@@ -60,8 +60,8 @@ find_package(Threads REQUIRED)
 #      recomputed message"
 # and silently fork itself off the network. The default was flipped
 # from OFF to ON in response to the 2026-05-24 seed-node stall
-# (post-mortem: BitcoinTalk "SOST Protocol -- Post-Mortem: Block 10109
-# Stall"). Verify any locally compiled binary has the code path via:
+# (see the BitcoinTalk post-mortem of the Block 10109
+# stall). Verify any locally compiled binary has the code path via:
 #
 #     strings build/sost-node  | grep -c 'POW-SIG/v11'   # must be > 0
 #     strings build/sost-miner | grep -c 'POW-SIG/v11'   # must be > 0

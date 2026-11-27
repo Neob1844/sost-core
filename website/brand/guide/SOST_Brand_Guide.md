@@ -1,4 +1,4 @@
-# Sovereign Stock Token — SOST · Brand Guide
+# Sovereign Stock Token - SOST · Brand Guide
 
 Version 3.2 · 14 November 2026 · https://sostcore.com/brand/
 
@@ -8,7 +8,7 @@ Version 3.2 · 14 November 2026 · https://sostcore.com/brand/
 |---|---|
 | Name | **Sovereign Stock Token** |
 | Ticker | **SOST** |
-| How to write it | **Sovereign Stock Token — SOST** (name, dash, ticker); **SOST** alone where only the ticker fits |
+| How to write it | **Sovereign Stock Token - SOST** (name, dash, ticker); **SOST** alone where only the ticker fits |
 | Asset | Native coin of the SOST proof-of-work blockchain (8 decimals) |
 | Official website | https://sostcore.com |
 | Source code | https://github.com/Neob1844/sost-core |
@@ -89,7 +89,7 @@ Typefaces on sostcore.com: Space Grotesk (headings), Inter (text), IBM Plex Mono
 - Use the files of this kit as supplied.
 - Scale uniformly.
 - Use the circle-safe icons where the platform crops to a circle.
-- Write the name as **Sovereign Stock Token — SOST**, or **SOST** where only the ticker fits.
+- Write the name as **Sovereign Stock Token - SOST**, or **SOST** where only the ticker fits.
 
 ## 9. Incorrect use
 
@@ -99,7 +99,7 @@ Typefaces on sostcore.com: Space Grotesk (headings), Inter (text), IBM Plex Mono
 - Adding a ring, circle, frame or badge around the logo.
 - Placing the logo on busy backgrounds that reduce its legibility, or inside the clear space of other marks.
 - Presenting the legacy logo as the current logo, or using any other emblem as a SOST logo.
-- Any other name or variant of the name: the project is **Sovereign Stock Token — SOST**.
+- Any other name or variant of the name: the project is **Sovereign Stock Token - SOST**.
 - Suggesting endorsements, partnerships or returns that SOST has not announced.
 
 ## 10. Contents of the kit

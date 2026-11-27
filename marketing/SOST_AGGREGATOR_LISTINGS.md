@@ -14,7 +14,7 @@ genesis_block.json). Do not alter them.
 
 | Field | Value |
 |---|---|
-| Project name | Sovereign Stock Token — SOST |
+| Project name | Sovereign Stock Token - SOST |
 | Ticker / symbol | SOST |
 | Type | **Native Layer-1 Proof-of-Work coin** (NOT an ERC-20/BEP-20/token; no contract address) |
 | Chain | Own mainnet (SOST) |
@@ -50,7 +50,7 @@ genesis_block.json). Do not alter them.
 
 ## 1) CoinMooner — submit now (simplest)
 Submit at coinmooner.com ("Add coin"). It's a promo/voting board, not a certification.
-- Name: Sovereign Stock Token — SOST · Symbol: SOST · Chain/Platform: **Own blockchain / Native coin** (NOT BitcoinClone/BEP-20)
+- Name: Sovereign Stock Token - SOST · Symbol: SOST · Chain/Platform: **Own blockchain / Native coin** (NOT BitcoinClone/BEP-20)
 - Launch date: 2026-03-15
 - Website / Explorer / Whitepaper / GitHub / Telegram: as above
 - Audit: "Not provided" · KYC: "Not provided" (be honest)

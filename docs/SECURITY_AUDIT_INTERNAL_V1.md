@@ -1,6 +1,6 @@
 > **DISCARDED MODEL — HISTORICAL RECORD ONLY.** Gold-reserve, XAUT/PAXG, gold-custody and metal-token content in this document describes abandoned plans. SOST has no gold backing, no committed reserves and no obligation to acquire, hold or contribute gold, XAUT or PAXG. See [GOLD_MODEL_DISCARDED.md](GOLD_MODEL_DISCARDED.md).
 
-# Sovereign Stock Token — SOST — Internal Security Audit v1
+# Sovereign Stock Token - SOST — Internal Security Audit v1
 
 **Date:** 2026-03-28
 **Auditor:** Internal automated code review

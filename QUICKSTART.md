@@ -179,4 +179,4 @@ En el Explorer (`explorer.html`), busca la dirección del destinatario. Verás:
 
 ---
 
-*Sovereign Stock Token — SOST — sostcore.com*
+*Sovereign Stock Token - SOST — sostcore.com*

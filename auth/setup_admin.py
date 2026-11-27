@@ -38,7 +38,7 @@ def main():
     # 3. TOTP secret
     totp_secret = TOTPManager.generate_secret()
     totp = TOTPManager(totp_secret)
-    uri = totp.get_provisioning_uri(username=user, issuer="SOST Protocol")
+    uri = totp.get_provisioning_uri(username=user, issuer="Sovereign Stock Token - SOST")
 
     print()
     print("=" * 50)

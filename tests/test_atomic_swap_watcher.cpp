@@ -1,4 +1,4 @@
-// Sovereign Stock Token — SOST — Copyright (c) 2026 SOST Foundation
+// Sovereign Stock Token - SOST — Copyright (c) 2026 SOST Foundation
 // MIT License. See LICENSE file.
 //
 // OTC-2 — local watcher / auto-pilot tests (pure, no consensus, gate-agnostic).

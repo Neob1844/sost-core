@@ -1,4 +1,4 @@
-# Sovereign Stock Token — SOST — Consensus Feature Audit
+# Sovereign Stock Token - SOST — Consensus Feature Audit
 
 **Date:** 2026-03-29
 **Auditor:** NeoB

@@ -20,7 +20,7 @@ class TOTPManager:
         """Generate a new TOTP shared secret (base32, 32 chars)."""
         return pyotp.random_base32(length=32)
 
-    def get_provisioning_uri(self, username="admin", issuer="SOST Protocol"):
+    def get_provisioning_uri(self, username="admin", issuer="Sovereign Stock Token - SOST"):
         """Generate otpauth:// URI for QR code scanning."""
         if not self.secret:
             return None

@@ -1,4 +1,4 @@
-[center][size=14pt][b][color=#DAA520]Sovereign Stock Token — SOST — Update & V6 Coordinated Hard Fork[/color][/b][/size]
+[center][size=14pt][b][color=#DAA520]Sovereign Stock Token - SOST — Update & V6 Coordinated Hard Fork[/color][/b][/size]
 [size=12pt][b]PoPC operational launch & Gold Vault governance: block 10,000[/b][/size]
 [size=10pt]Original target was block 5,000. The activation is being moved to 10,000 — the reasons are explained below.[/size][/center]
 
@@ -18,7 +18,7 @@
 
 [size=12pt][b]Status of the chain[/b][/size]
 
-The Sovereign Stock Token — SOST is alive, mined by ~24 independent miners, and accumulating its constitutional 25% Gold Vault and 25% PoPC Pool allocations every block since genesis (March 15, 2026). [b]The chain is healthy.[/b]
+The Sovereign Stock Token - SOST is alive, mined by ~24 independent miners, and accumulating its constitutional 25% Gold Vault and 25% PoPC Pool allocations every block since genesis (March 15, 2026). [b]The chain is healthy.[/b]
 
 The original activation height for [b]four[/b] mechanisms was block 5,000:
 
@@ -315,6 +315,6 @@ A: Run a node. Run a miner. Run an explorer mirror. Verify the audit. For contri
 
 [hr]
 
-[center][b]NeoB — Sovereign Stock Token — SOST[/b]
+[center][b]NeoB — Sovereign Stock Token - SOST[/b]
 [url=https://sostcore.com]sostcore.com[/url] · [url=https://github.com/Neob1844/sost-core]GitHub[/url] · [url=https://sostcore.com/sost-explorer.html]Explorer[/url]
 [size=8pt]Not financial advice. SOST is experimental software. PoPC is an experimental cooperative reward system. The Gold Vault does not yet have full consensus-enforced spending governance — that activates at block 10,000 with the V6 hard fork described in this post. Review the source code, run the verification commands, and form an independent opinion before participating.[/size][/center]

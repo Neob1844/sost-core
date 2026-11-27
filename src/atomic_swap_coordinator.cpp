@@ -1,4 +1,4 @@
-// Sovereign Stock Token — SOST — Copyright (c) 2026 SOST Foundation
+// Sovereign Stock Token - SOST — Copyright (c) 2026 SOST Foundation
 // MIT License. See LICENSE file.
 //
 // See include/sost/atomic_swap_coordinator.h for the API contract and

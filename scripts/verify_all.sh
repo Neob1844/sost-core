@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sovereign Stock Token — SOST — Full Build + Test Verification
+# Sovereign Stock Token - SOST — Full Build + Test Verification
 # Generates build/VERIFICATION_SUMMARY.md with status tables
 set -e
 
@@ -9,7 +9,7 @@ BUILD_DIR="$PROJ_ROOT/build"
 mkdir -p "$BUILD_DIR"
 cd "$BUILD_DIR"
 
-echo "=== Sovereign Stock Token — SOST — Full Verification ==="
+echo "=== Sovereign Stock Token - SOST — Full Verification ==="
 echo ""
 
 # Step 1: Build
@@ -36,7 +36,7 @@ SUMMARY="$BUILD_DIR/VERIFICATION_SUMMARY.md"
 TIMESTAMP=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 cat > "$SUMMARY" << HEADER
-# Sovereign Stock Token — SOST — Verification Summary
+# Sovereign Stock Token - SOST — Verification Summary
 
 **Generated:** $TIMESTAMP
 

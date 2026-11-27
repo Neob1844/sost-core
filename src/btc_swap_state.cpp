@@ -1,4 +1,4 @@
-// Sovereign Stock Token — SOST — Copyright (c) 2026 SOST Foundation
+// Sovereign Stock Token - SOST — Copyright (c) 2026 SOST Foundation
 // MIT License. See LICENSE file.
 //
 // btc_swap_state.cpp — BTC HTLC swap state machine + persistable record.

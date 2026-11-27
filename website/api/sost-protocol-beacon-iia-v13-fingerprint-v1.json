@@ -2,7 +2,7 @@
   "registry_type": "operator_key_fingerprint",
   "name": "Beacon Phase II-A Operator Key",
   "version": "V13",
-  "project": "Sovereign Stock Token — SOST",
+  "project": "Sovereign Stock Token - SOST",
   "key_type": "secp256k1 uncompressed",
   "pubkey_fingerprint_full": "bbb560e3ec86114a59762d467d645c88cfe0497a8f7ca542c973e2e0def8186b",
   "fingerprint_method": "sha256 over ASCII hex string of uncompressed pubkey",
@@ -14,5 +14,5 @@
     "https://github.com/Neob1844/sost-core/blob/main/README.md",
     "https://github.com/Neob1844/sost-core/blob/main/docs/BEACON_CUSTODY_STATUS.md"
   ],
-  "legal_notice": "This is a public on-chain timestamp of the Sovereign Stock Token — SOST operator Beacon II-A public key fingerprint, anchoring the canonical fingerprint in the chain itself for independent verification. It is not a patent, trademark, copyright, or legal ownership registration."
+  "legal_notice": "This is a public on-chain timestamp of the Sovereign Stock Token - SOST operator Beacon II-A public key fingerprint, anchoring the canonical fingerprint in the chain itself for independent verification. It is not a patent, trademark, copyright, or legal ownership registration."
 }

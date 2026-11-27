@@ -1,5 +1,5 @@
 [Unit]
-Description=Sovereign Stock Token — SOST Miner
+Description=Sovereign Stock Token - SOST Miner
 After=sost-node.service
 Requires=sost-node.service
 

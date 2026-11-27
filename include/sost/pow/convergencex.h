@@ -1,4 +1,4 @@
-// Sovereign Stock Token — SOST — Copyright (c) 2026 SOST Foundation
+// Sovereign Stock Token - SOST — Copyright (c) 2026 SOST Foundation
 // MIT License. See LICENSE file.
 #pragma once
 // ConvergenceX v2.0: Persistent dataset cache + per-block program generation

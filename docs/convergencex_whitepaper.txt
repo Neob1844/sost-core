@@ -6,7 +6,7 @@
 
 **Technical Whitepaper v4.0**
 
-> **Living Document Notice:** This whitepaper reflects the genesis design of Sovereign Stock Token — SOST. SOST is a
+> **Living Document Notice:** This whitepaper reflects the genesis design of Sovereign Stock Token - SOST. SOST is a
 > dynamic project under continuous development, with ongoing improvements in narrative, DeFi mechanics,
 > and security. Operational parameters (non-consensus) may be updated or adapted over time. Any changes
 > will be made in the interest of the project's long-term health and the benefit of all SOST holders.
@@ -2963,7 +2963,7 @@ C16: Progressive decentralization is irreversible. At V6 activation (block 10,00
 ConvergenceX is open source technology. The source code is publicly
 readable, auditable, and open to contribution without restriction.
 
-ConvergenceX and the Sovereign Stock Token — SOST implementation are released under the
+ConvergenceX and the Sovereign Stock Token - SOST implementation are released under the
 MIT License. The software may be used, copied, modified, integrated,
 distributed and deployed without restriction and without any licence fee,
 security deposit, registration or additional permission.
@@ -3898,7 +3898,7 @@ MAX_REORG_DEPTH = 500 blocks (~3.5 days). Combined with 1000-block
 coinbase maturity and ConvergenceX memory-hard requirements, this
 provides robust protection against deep reorganization attacks.
 
-Sovereign Stock Token — SOST Whitepaper v4.0 — Normative Specification
+Sovereign Stock Token - SOST Whitepaper v4.0 — Normative Specification
 Last updated: March 2026
 Previous versions: v3.7 (deprecated)
 
@@ -4043,7 +4043,7 @@ operational phase.
 
 ## 8.4 Post-Quantum Cryptography Roadmap
 
-Sovereign Stock Token — SOST currently uses secp256k1 elliptic curve cryptography for transaction signing — the same battle-tested scheme used by Bitcoin since 2009. While no practical quantum threat exists today, SOST is designed with long-term constitutional integrity in mind.
+Sovereign Stock Token - SOST currently uses secp256k1 elliptic curve cryptography for transaction signing — the same battle-tested scheme used by Bitcoin since 2009. While no practical quantum threat exists today, SOST is designed with long-term constitutional integrity in mind.
 
 ### Current Security Baseline
 

@@ -32,11 +32,12 @@
     maxSupply: '4,669,201.54789641',
     maturity: { participant: 1000, other: 5000 },
     lines: [                               // V17 strategic direction (announcement 27-Nov-2026)
-      { key: 'uc', label: 'Autonomous Useful Compute', status: 'LAB TESTING' },
-      { key: 'aegis', label: 'SOST AEGIS — Autonomous Cyber Defense', status: 'AUDIT & DESIGN STARTED' },
-      { key: 'bridge', label: 'SOST–wSOST — Autonomous Cross-Chain Settlement', status: 'REAL FUNDS: NO-GO' }
+      { key: 'uc', label: 'SOST Autonomous Useful Compute', status: 'LAB TESTING' },
+      { key: 'aegis', label: 'SOST AEGIS — Dynamic Adaptive Security', status: 'AUDIT & DESIGN STARTED' },
+      { key: 'bridge', label: 'SOST–wSOST Atomic Bridge', status: 'REAL FUNDS: NO-GO' }
     ],
-    bridgeLevels: [2000, 20000, 200000],    // PROPOSED renewable live-exposure levels (SOST); not production limits
+    bridgeLevels: [2000, 20000, 200000],
+    computeModes: ['CPU ONLY', 'GPU ONLY', 'FULL / HYBRID'],   // mandatory design requirement; not yet operational    // PROPOSED renewable live-exposure levels (SOST); not production limits
     links: { explore: 'sost-v17.html', guide: 'sost-v17-upgrade.html', news: 'news.html#v17-strategic-direction', compute: 'sost-autonomous-compute.html' }
   });
 
@@ -75,7 +76,7 @@
 '.sost-v17-live{color:#94a3b8;font-variant-numeric:tabular-nums}' +
 '.sost-v17-live b{color:#e2e8f0}' +
 '.sost-v17-body{padding:4px 16px 16px;border-top:1px solid rgba(148,163,184,.14)}' +
-'.sost-v17-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px}' +
+'.sost-v17-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}' +
 '.sost-v17-box{padding:10px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.18);background:rgba(15,23,42,.55)}' +
 '.sost-v17-box h4{margin:0 0 5px;font-size:11px;letter-spacing:1px;text-transform:uppercase}' +
 '.sost-v17-box ul{margin:0;padding-left:16px}.sost-v17-box li{margin:2px 0}' +
@@ -101,7 +102,7 @@
   }).join('');
 
   var HTML = '' +
-'<div class="sost-v17" role="region" aria-label="SOST V17 status: target block ' + fmt(V17.target) + ', in development, not active. Autonomous Useful Compute, SOST AEGIS and SOST-wSOST bridge">' +
+'<div class="sost-v17" role="region" aria-label="SOST V17 status: target block ' + fmt(V17.target) + ', in development, not active. SOST Autonomous Useful Compute, SOST AEGIS Dynamic Adaptive Security and SOST-wSOST Atomic Bridge">' +
 ' <div class="sost-v17-row">' +
 '  <img class="sost-v17-sig" src="/brand/legacy/sost-legacy-logo-512.png" alt="" width="30" height="30" decoding="async">' +
 '  <span class="sost-v17-title">SOST V17 &middot; <em>TARGET BLOCK #' + fmt(V17.target) + '</em></span>' +
@@ -130,11 +131,16 @@
 '   <div class="sost-v17-box off"><h4>Developed, closed to the public</h4><ul>' +
 '    <li>Useful Compute marketplace (lab only)</li><li>Universal Assets (public issuance OFF)</li>' +
 '    <li>SOST&harr;wSOST bridge (1:1 mint/burn, no pre-mint, closed to real funds)</li></ul></div>' +
-'   <div class="sost-v17-box dev"><h4>SOST&ndash;wSOST &middot; renewable exposure levels</h4><ul>' +
+'   <div class="sost-v17-box dev"><h4>SOST Autonomous Useful Compute</h4><ul>' +
+'    <li>Three selectable computing modes: <b>' + V17.computeModes.join(' &middot; ') + '</b> for providers and customer job cards</li>' +
+'    <li><b>ComputeRank</b> &mdash; verifiable reputation system; <b>ComputeSbPoW</b> &mdash; verified cryptographic identity system</li>' +
+'    <li>Customers pay in SOST for verified work; separate from mining. Mandatory requirements, in development &mdash; not operational</li></ul></div>' +
+'   <div class="sost-v17-box dev"><h4>SOST&ndash;wSOST Atomic Bridge &middot; renewable exposure levels</h4><ul>' +
 '    <li>Proposed live-exposure levels <b>' + V17.bridgeLevels.map(fmt).join(' / ') + ' SOST</b>, plus per-operation and time-window limits</li>' +
 '    <li>Each increase: 2-of-3 authorisation <b>and</b> a clean operating period; never automatic at a block height</li>' +
 '    <li>No key can mint, move or freeze funds. <b>Real funds: NO-GO.</b> The fork does not open the bridge</li></ul></div>' +
-'   <div class="sost-v17-box dev"><h4>SOST AEGIS &middot; autonomous cyber defense</h4><ul>' +
+'   <div class="sost-v17-box dev"><h4>SOST AEGIS &middot; Dynamic Adaptive Security</h4><ul>' +
+'    <li><b>Preventive &middot; Adaptive &middot; Continuous &middot; Verifiable</b></li>' +
 '    <li>Six subsystems: INTEL, SENTRY, LAB, WATCH, VERIFY, GUARD</li>' +
 '    <li>Initial audit and design started; observation mode first; not yet operational</li>' +
 '    <li>No access to keys or funds, no consensus changes; an AI alert can never halt the chain</li></ul></div>' +

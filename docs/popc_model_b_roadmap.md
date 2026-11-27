@@ -376,5 +376,5 @@ the open questions are resolved and the spec is signed off.
 ---
 
 **Document status:** draft, pending design decisions.
-**Owner:** NeoB (Sovereign Stock Token — SOST).
+**Owner:** NeoB (Sovereign Stock Token - SOST).
 **Last updated:** 2026-04-15 (block ~4420).

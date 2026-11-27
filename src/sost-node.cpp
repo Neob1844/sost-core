@@ -1,4 +1,4 @@
-// Sovereign Stock Token — SOST — Copyright (c) 2026 SOST Foundation
+// Sovereign Stock Token - SOST — Copyright (c) 2026 SOST Foundation
 // MIT License. See LICENSE file.
 //
 // sost-node.cpp — SOST Full Node v0.3.2
@@ -10574,7 +10574,7 @@ int main(int argc, char** argv) {
     // cannot validate any Phase 2 block and would silently reject every
     // candidate, contributing nothing to consensus. Fail loudly here
     // instead of going through the motions.
-    // See post-mortem: BitcoinTalk "SOST Protocol -- Post-Mortem: Block 10109 Stall".
+    // See the BitcoinTalk post-mortem of the Block 10109 stall.
     if (ACTIVE_PROFILE == Profile::MAINNET) {
         if (!sost::sbpow::phase2_verification_compiled_in()) {
             fprintf(stderr,

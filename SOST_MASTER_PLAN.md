@@ -1,6 +1,6 @@
 > **DISCARDED MODEL — HISTORICAL RECORD ONLY.** Gold-reserve, XAUT/PAXG, gold-custody and metal-token content in this document describes abandoned plans. SOST has no gold backing, no committed reserves and no obligation to acquire, hold or contribute gold, XAUT or PAXG. See [GOLD_MODEL_DISCARDED.md](docs/GOLD_MODEL_DISCARDED.md).
 
-# Sovereign Stock Token — SOST — Master Plan & Handoff Document
+# Sovereign Stock Token - SOST — Master Plan & Handoff Document
 ## CTO Briefing — March 5, 2026
 
 ---
@@ -513,5 +513,5 @@ location / {
 
 ---
 
-*Sovereign Stock Token — SOST — Immutable by Design*
+*Sovereign Stock Token - SOST — Immutable by Design*
 *sostcore.com*

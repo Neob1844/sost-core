@@ -1,7 +1,7 @@
 # Atomic Swap — libwally-core vendoring ceremony record
 
 **Date (UTC):** 2026-05-25
-**Operator:** Sovereign Stock Token — SOST maintainer (local WSL/ZBook dev environment)
+**Operator:** Sovereign Stock Token - SOST maintainer (local WSL/ZBook dev environment)
 **Branch:** `feat/atomic-swap-htlc-v13-candidate`
 **Phase:** C.0 (signature ceremony) + C.1 (submodule pin + CMake probe)
 **Result:** OK — submodule vendored, signature verified, build OFF unchanged.

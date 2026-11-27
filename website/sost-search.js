@@ -7,7 +7,7 @@
   var EXPLORER = 'sost-explorer.html';
 
   var PAGES = [
-    { title: 'Home', desc: 'Sovereign Stock Token — SOST overview', url: 'index.html', kw: 'home protocol gold pow sovereign stock token' },
+    { title: 'Home', desc: 'Sovereign Stock Token - SOST overview', url: 'index.html', kw: 'home protocol gold pow sovereign stock token' },
     { title: 'Genesis Block', desc: 'Block zero — genesis parameters, constitutional addresses, raw data', url: 'sost-genesis.html', kw: 'genesis block zero origin first block constitutional addresses parameters verification founder vault' },
     { title: 'Technology', desc: 'ConvergenceX PoW, cASERT unified difficulty', url: 'sost-technology.html', kw: 'convergencex algorithm mining cpu asert casert difficulty pow proof work' },
     { title: 'wSOST · SOST Atomic Bridge', desc: 'Research, not active, not deployed: SOST ↔ wSOST 1:1 from a fixed pre-issued inventory, no mint/burn, no bridge fee', url: 'sost-wsost-gold-vault.html', kw: 'wsost wrapped sost bridge gold reserve v2 gold vault xaut paxg governance vote voting block 40000 research horizon erc20 ethereum proof of reserves' },

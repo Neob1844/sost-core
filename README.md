@@ -1,6 +1,6 @@
 <p align="center"><img src="website/brand/exchange/sost-icon-200.png" width="120" height="120" alt="SOST official logo: Gold Sigma / Rainbow Edition"></p>
 
-# Sovereign Stock Token — SOST
+# Sovereign Stock Token - SOST
 
 Native Layer 1 Proof-of-Work Blockchain
 
@@ -375,7 +375,7 @@ SOST is provided "AS IS" without warranty of any kind.
 
 ## License
 
-Sovereign Stock Token — SOST and the ConvergenceX implementation contained in this repository are released under the **MIT License**. See [LICENSE](LICENSE) for full terms.
+Sovereign Stock Token - SOST and the ConvergenceX implementation contained in this repository are released under the **MIT License**. See [LICENSE](LICENSE) for full terms.
 
 The software may be used, copied, modified, integrated, distributed and deployed in accordance with the MIT License.
 

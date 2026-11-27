@@ -1,6 +1,6 @@
 #!/bin/bash
 # ===========================================================================
-# Sovereign Stock Token — SOST — VPS Deployment Script
+# Sovereign Stock Token - SOST — VPS Deployment Script
 # Run on a fresh Ubuntu 24.04 VPS (4GB+ RAM)
 # ===========================================================================
 set -e
