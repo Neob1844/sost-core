@@ -1,4 +1,4 @@
-# SOST Protocol — Arquitectura del Sistema
+# Sovereign Stock Token — SOST — Arquitectura del Sistema
 
 ## Diagrama General
 

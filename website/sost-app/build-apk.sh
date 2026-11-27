@@ -1,10 +1,10 @@
 #!/bin/bash
-# SOST Protocol — PWA to APK build script
+# Sovereign Stock Token — SOST — PWA to APK build script
 # Requires: Node.js, Java JDK 11+
 #
 # Option 1: Use Bubblewrap (Google's official PWA→TWA tool)
 #   npm install -g @nicolo-ribaudo/pwa-to-apk
-#   pwa-to-apk --name "SOST Protocol" --package "com.sostprotocol.app" --url "https://sostcore.com/sost-app/" --icon ./icon-512.png
+#   pwa-to-apk --name "Sovereign Stock Token — SOST" --package "com.sostprotocol.app" --url "https://sostcore.com/sost-app/" --icon ./icon-512.png
 #
 # Option 2: Use PWABuilder (web-based)
 #   1. Go to https://www.pwabuilder.com/
@@ -22,7 +22,7 @@
 # - Uploaded to Google Play ($25 one-time developer fee)
 # - Distributed via F-Droid (requires signing key)
 
-echo "SOST Protocol PWA → APK"
+echo "Sovereign Stock Token — SOST PWA → APK"
 echo "========================"
 echo ""
 echo "The SOST app is a Progressive Web App (PWA)."

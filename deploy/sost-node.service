@@ -1,5 +1,5 @@
 [Unit]
-Description=SOST Protocol Full Node
+Description=Sovereign Stock Token — SOST Full Node
 After=network-online.target
 Wants=network-online.target
 

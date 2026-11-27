@@ -1,4 +1,4 @@
-// SOST Protocol — Copyright (c) 2026 SOST Foundation
+// Sovereign Stock Token — SOST — Copyright (c) 2026 SOST Foundation
 // MIT License. See LICENSE file.
 //
 // OTC-5 — canonical cross-chain atomic-swap policy layer (pure).

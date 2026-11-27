@@ -53,11 +53,11 @@ liquidity guarantee.
 
 ### Hard invariants
 
-- **SOST Protocol does not intermediate trades.** Every post on the
+- **Sovereign Stock Token — SOST does not intermediate trades.** Every post on the
   board is between users, at the users' own risk.
-- **SOST Protocol does not custody funds.** No SOST address holds
+- **Sovereign Stock Token — SOST does not custody funds.** No SOST address holds
   buyer or seller balances on behalf of a counterparty.
-- **SOST Protocol does not provide escrow.** Anyone claiming to be
+- **Sovereign Stock Token — SOST does not provide escrow.** Anyone claiming to be
   "official escrow", "admin escrow", or "SOST escrow" is a scammer.
 - **Admins never DM first.** Real moderators never initiate private
   messages asking for funds, wallet credentials, or test transfers.
@@ -89,7 +89,7 @@ liquidity guarantee.
 
 ### Liability
 
-Posts on this board are user content. SOST Protocol, its contributors,
+Posts on this board are user content. Sovereign Stock Token — SOST, its contributors,
 and the moderation bot are **not** parties to any trade arranged here
 and are **not** liable for losses arising from such trades. Trade at
 your own risk and use independent escrow when the counterparty is
@@ -138,7 +138,7 @@ the rules below.
 
 Before posting or replying in the OTC / P2P Board, confirm:
 
-1. SOST Protocol does NOT intermediate, custody, or escrow my trade.
+1. Sovereign Stock Token — SOST does NOT intermediate, custody, or escrow my trade.
 2. I will verify any payment DIRECTLY in my bank/wallet.
 3. I know payment methods with chargeback risk and will wait their
    clearing window.
@@ -174,7 +174,7 @@ experiences with past OTC / P2P counterparties.
 
 ### Hard invariants
 
-- **SOST Protocol does NOT verify, attest, or endorse any reputation
+- **Sovereign Stock Token — SOST does NOT verify, attest, or endorse any reputation
   claim posted in this room.** A positive review is not a SOST
   guarantee. A negative review is not a SOST accusation.
 - **Reputation in a non-custodial board is community-curated, not

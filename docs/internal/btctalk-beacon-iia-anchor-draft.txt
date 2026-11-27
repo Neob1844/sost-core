@@ -1,10 +1,10 @@
-SUBJECT: SOST Protocol Registry — First Official Entry: V13 Beacon II-A Operator Key Anchored On-Chain
+SUBJECT: Sovereign Stock Token — SOST Registry — First Official Entry: V13 Beacon II-A Operator Key Anchored On-Chain
 
 STATUS: DRAFT — for operator (NeoB) to post on BitcoinTalk from the official account.
 
 ------------------------------------------------------------------------------
 
-[b]SOST Protocol Registry — First Official Entry: V13 Beacon II-A Operator Key Anchored On-Chain[/b]
+[b]Sovereign Stock Token — SOST Registry — First Official Entry: V13 Beacon II-A Operator Key Anchored On-Chain[/b]
 
 The canonical SOST Beacon Phase II-A operator-key fingerprint is now anchored on the SOST chain itself, as the first OFFICIAL entry in the Protocol Registry. The fingerprint was already cross-published (source code, README, whitepaper, this forum); this commits it to the ledger, so the operator advisory key has a permanent, independently-verifiable on-chain timestamp.
 
@@ -12,7 +12,7 @@ The canonical SOST Beacon Phase II-A operator-key fingerprint is now anchored on
 [list]
 [li][b]Block:[/b] 11,034 — 2026-05-31 06:17:21 UTC[/li]
 [li][b]Txid:[/b] [tt]c6ade3c635d0e5f8814e3512db7974d70908d6bf5000ddc7aafa708452f810a1[/tt][/li]
-[li][b]Signer:[/b] [tt]sost1a8eae8f80fedd8d86187db628a0d81e0367f76de[/tt] (SOST Protocol developer address, on the OFFICIAL whitelist)[/li]
+[li][b]Signer:[/b] [tt]sost1a8eae8f80fedd8d86187db628a0d81e0367f76de[/tt] (Sovereign Stock Token — SOST developer address, on the OFFICIAL whitelist)[/li]
 [li][b]Capsule (Open Note):[/b] [tt]sost-protocol beacon-iia-v13 ceb19dd6b5fd676f[/tt][/li]
 [li][b]Manifesto:[/b] [url=https://sostcore.com/api/sost-protocol-beacon-iia-v13-fingerprint-v1.json]sostcore.com/api/sost-protocol-beacon-iia-v13-fingerprint-v1.json[/url][/li]
 [li][b]Manifesto SHA-256:[/b] [tt]ceb19dd6b5fd676f0ec8aa97d1514f09b01a8b000f183afa9a8a0aaf9c135c48[/tt][/li]
@@ -50,4 +50,4 @@ Beacon is advisory-only. The operator key can sign notices that nodes display, b
 [li]Source: [url=https://github.com/Neob1844/sost-core]github.com/Neob1844/sost-core[/url] (branch main)[/li]
 [/list]
 
-— SOST Protocol
+— Sovereign Stock Token — SOST

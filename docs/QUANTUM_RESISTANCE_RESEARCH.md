@@ -1,4 +1,4 @@
-# Quantum Resistance Research — SOST Protocol
+# Quantum Resistance Research — Sovereign Stock Token — SOST
 
 ## The Threat
 

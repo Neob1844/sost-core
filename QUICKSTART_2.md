@@ -1,4 +1,4 @@
-# SOST Protocol — Guía de Instalación, Minado y Transferencias
+# Sovereign Stock Token — SOST — Guía de Instalación, Minado y Transferencias
 
 Esta guía cubre desde la instalación hasta tu primera transferencia. Cada comando incluye exactamente qué escribir y qué esperar como respuesta.
 
@@ -441,4 +441,4 @@ cp -r ~/.sost/chainstate_backup_<timestamp> ~/.sost/chainstate
 - El **minero** construye bloques incluyendo TXs del mempool, los envía al nodo por RPC
 - Los **peers** se sincronizan automáticamente al conectarse
 
-*SOST Protocol — [sostcore.com](https://sostcore.com)*
+*Sovereign Stock Token — SOST — [sostcore.com](https://sostcore.com)*

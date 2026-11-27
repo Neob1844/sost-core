@@ -1,6 +1,6 @@
 // license.h — ConvergenceX optional on-chain attestation (NOT a usage requirement)
 //
-// SOST Protocol / ConvergenceX is released under the MIT License. NO licence,
+// Sovereign Stock Token — SOST / ConvergenceX is released under the MIT License. NO licence,
 // fee, deposit, registration or permission is required to use, modify, run or
 // commercially deploy this software — including by exchanges, custodians, wallet
 // providers, explorers, miners and infrastructure operators. Nothing in consensus

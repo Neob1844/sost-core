@@ -1,4 +1,4 @@
-# SOST Protocol — https://sostcore.com
+# Sovereign Stock Token — SOST — https://sostcore.com
 # Crawl everything, respect rate limits
 
 User-agent: *

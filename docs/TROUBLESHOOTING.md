@@ -1,4 +1,4 @@
-# SOST Protocol — Guía de Troubleshooting
+# Sovereign Stock Token — SOST — Guía de Troubleshooting
 
 Formato: SÍNTOMA → CAUSA PROBABLE → SOLUCIÓN
 

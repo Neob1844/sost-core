@@ -31,7 +31,13 @@
     today: '50% miner / 50% DTD (V16 rules)',
     maxSupply: '4,669,201.54789641',
     maturity: { participant: 1000, other: 5000 },
-    links: { explore: 'sost-v17.html', guide: 'sost-v17-upgrade.html', news: 'news.html#v17-45000', compute: 'sost-autonomous-compute.html' }
+    lines: [                               // V17 strategic direction (announcement 27-Nov-2026)
+      { key: 'uc', label: 'Autonomous Useful Compute', status: 'LAB TESTING' },
+      { key: 'aegis', label: 'SOST AEGIS — Autonomous Cyber Defense', status: 'AUDIT & DESIGN STARTED' },
+      { key: 'bridge', label: 'SOST–wSOST — Autonomous Cross-Chain Settlement', status: 'REAL FUNDS: NO-GO' }
+    ],
+    bridgeLevels: [2000, 20000, 200000],    // PROPOSED renewable live-exposure levels (SOST); not production limits
+    links: { explore: 'sost-v17.html', guide: 'sost-v17-upgrade.html', news: 'news.html#v17-strategic-direction', compute: 'sost-autonomous-compute.html' }
   });
 
   function fmt(n) { return Number(n).toLocaleString('en-US'); }
@@ -74,16 +80,28 @@
 '.sost-v17-box h4{margin:0 0 5px;font-size:11px;letter-spacing:1px;text-transform:uppercase}' +
 '.sost-v17-box ul{margin:0;padding-left:16px}.sost-v17-box li{margin:2px 0}' +
 '.sost-v17-box.on h4{color:#4ade80}.sost-v17-box.dev h4{color:#fcd34d}.sost-v17-box.off h4{color:#f87171}' +
+'.sost-v17-lines{display:flex;gap:6px 8px;flex-wrap:wrap;padding:0 14px 9px}' +
+'.sost-v17-line{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:8px;font-size:11.5px;font-weight:700;color:#e2e8f0;' +
+'  border:1px solid rgba(148,163,184,.22);background:rgba(148,163,184,.07);white-space:nowrap}' +
+'.sost-v17-line s{text-decoration:none;font-size:9.5px;letter-spacing:.7px;padding:1px 6px;border-radius:999px;border:1px solid currentColor}' +
+'.sost-v17-line.uc{border-color:rgba(94,234,212,.4)}.sost-v17-line.uc s{color:#fcd34d}' +
+'.sost-v17-line.aegis{border-color:rgba(167,139,250,.45)}.sost-v17-line.aegis s{color:#c4b5fd}' +
+'.sost-v17-line.bridge{border-color:rgba(96,165,250,.45)}.sost-v17-line.bridge s{color:#f87171}' +
 '.sost-v17-foot{margin-top:10px;font-size:11px;color:#8b95a5}' +
-'@media (max-width:640px){.sost-v17{margin:8px}.sost-v17-row{padding:10px 11px;gap:8px}.sost-v17-title{font-size:12.5px;white-space:normal}' +
+'@media (max-width:640px){.sost-v17-lines{padding:0 11px 8px}.sost-v17-line{white-space:normal}' +
+'  .sost-v17{margin:8px}.sost-v17-row{padding:10px 11px;gap:8px}.sost-v17-title{font-size:12.5px;white-space:normal}' +
 '  .sost-v17-sp{display:none}.sost-v17-msg{padding:0 11px 10px;font-size:12px}.sost-v17-body{padding:4px 11px 13px;font-size:12.5px}}';
 
   var pills = V17.allocation.map(function (a) {
     return '<span class="sost-v17-pill' + (a.key === 'uc' ? ' uc' : '') + '" title="' + a.long + '"><b>' + a.pct + '%</b> ' + a.label + '</span>';
   }).join('');
 
+  var lines = V17.lines.map(function (l) {
+    return '<span class="sost-v17-line ' + l.key + '">' + l.label + ' <s>' + l.status + '</s></span>';
+  }).join('');
+
   var HTML = '' +
-'<div class="sost-v17" role="region" aria-label="SOST V17 status: target block ' + fmt(V17.target) + ', in development, not active">' +
+'<div class="sost-v17" role="region" aria-label="SOST V17 status: target block ' + fmt(V17.target) + ', in development, not active. Autonomous Useful Compute, SOST AEGIS and SOST-wSOST bridge">' +
 ' <div class="sost-v17-row">' +
 '  <img class="sost-v17-sig" src="/brand/legacy/sost-legacy-logo-512.png" alt="" width="30" height="30" decoding="async">' +
 '  <span class="sost-v17-title">SOST V17 &middot; <em>TARGET BLOCK #' + fmt(V17.target) + '</em></span>' +
@@ -93,8 +111,10 @@
 '  <span class="sost-v17-links"><a href="' + V17.links.explore + '">Explore V17</a><a href="' + V17.links.guide + '">Operator Upgrade Guide</a>' +
 '   <button type="button" class="sost-v17-more" aria-expanded="false" aria-controls="sostV17Body">Details<i>&#9662;</i></button></span>' +
 ' </div>' +
-' <div class="sost-v17-msg">Block #' + fmt(V17.previousTarget) + ' activation and the previous upgrade window are <b>obsolete</b>. ' +
-'  V17 is targeting block <b>#' + fmt(V17.target) + '</b>, subject to final validation and coordinated release. ' +
+' <div class="sost-v17-lines" aria-label="V17 strategic direction">' + lines + '</div>' +
+' <div class="sost-v17-msg"><b>A new strategic direction.</b> V17 is targeting block <b>#' + fmt(V17.target) + '</b> ' +
+'  (original target #' + fmt(V17.previousTarget) + '), subject to final security validation and coordinated release; #' + fmt(V17.previousTarget) +
+'  could only be kept if every validation finishes early and is announced well in advance &mdash; never silently. ' +
 '  Current V16 mining continues normally. <b>No official V17 binaries are available yet.</b> ' +
 '  <span class="sost-v17-live" data-v17-live></span></div>' +
 ' <div class="sost-v17-body" id="sostV17Body" hidden>' +
@@ -105,10 +125,19 @@
 '   <div class="sost-v17-box dev"><h4>In V17 (not active)</h4><ul>' +
 '    <li>70 / 5 / 5 / 20 allocation (proposed)</li><li>Jackpot resolved by a VDF</li>' +
 '    <li>Miner coinbase maturity ' + fmt(V17.maturity.participant) + ' / ' + fmt(V17.maturity.other) + ' blocks per UTXO</li>' +
-'    <li>P2P, reorg and consensus hardening; multisig</li></ul></div>' +
+'    <li>P2P, reorg and consensus hardening; multisig</li>' +
+'    <li>Mandatory security gates for release-critical tests</li></ul></div>' +
 '   <div class="sost-v17-box off"><h4>Developed, closed to the public</h4><ul>' +
 '    <li>Useful Compute marketplace (lab only)</li><li>Universal Assets (public issuance OFF)</li>' +
 '    <li>SOST&harr;wSOST bridge (1:1 mint/burn, no pre-mint, closed to real funds)</li></ul></div>' +
+'   <div class="sost-v17-box dev"><h4>SOST&ndash;wSOST &middot; renewable exposure levels</h4><ul>' +
+'    <li>Proposed live-exposure levels <b>' + V17.bridgeLevels.map(fmt).join(' / ') + ' SOST</b>, plus per-operation and time-window limits</li>' +
+'    <li>Each increase: 2-of-3 authorisation <b>and</b> a clean operating period; never automatic at a block height</li>' +
+'    <li>No key can mint, move or freeze funds. <b>Real funds: NO-GO.</b> The fork does not open the bridge</li></ul></div>' +
+'   <div class="sost-v17-box dev"><h4>SOST AEGIS &middot; autonomous cyber defense</h4><ul>' +
+'    <li>Six subsystems: INTEL, SENTRY, LAB, WATCH, VERIFY, GUARD</li>' +
+'    <li>Initial audit and design started; observation mode first; not yet operational</li>' +
+'    <li>No access to keys or funds, no consensus changes; an AI alert can never halt the chain</li></ul></div>' +
 '  </div>' +
 '  <div class="sost-v17-foot">The status changes only with an authorised, published release &mdash; never automatically at a block height. ' +
 '   Internal reviews are not independent audits. <a href="' + V17.links.news + '" style="color:#7dd3fc">Read the announcement</a> &middot; ' +

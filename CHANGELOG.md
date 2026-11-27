@@ -1,4 +1,4 @@
-# SOST Protocol — Changelog
+# Sovereign Stock Token — SOST — Changelog
 
 ## v1.1.0 — Transcript V2 (Pre-Launch)
 

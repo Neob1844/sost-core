@@ -1,4 +1,4 @@
-// SOST Protocol — Copyright (c) 2026 SOST Foundation
+// Sovereign Stock Token — SOST — Copyright (c) 2026 SOST Foundation
 // MIT License. See LICENSE file.
 //
 // sost-node.cpp — SOST Full Node v0.3.2

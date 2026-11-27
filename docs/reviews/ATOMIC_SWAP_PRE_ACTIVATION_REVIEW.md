@@ -111,7 +111,7 @@ broadcast or mempool functions.
 
 **No, by construction.**
 
-- SOST Protocol holds no keys for `SOSTEscrow.sol`.
+- Sovereign Stock Token — SOST holds no keys for `SOSTEscrow.sol`.
 - SOST DEX has no admin role to release escrow.
 - The new atomic-swap HTLC code introduces zero custodial surface:
   build functions produce unsigned tx for the user to sign locally;

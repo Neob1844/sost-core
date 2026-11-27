@@ -33,7 +33,7 @@ pragma solidity ^0.8.24;
 //   - If the watcher fails, the user still gets their gold back at expiry
 //   - The contract emits events that the watcher reads
 //
-// SOST Protocol — Copyright (c) 2026 SOST Protocol
+// Sovereign Stock Token — SOST — Copyright (c) 2026 Sovereign Stock Token — SOST
 // MIT License. See LICENSE file.
 // ============================================================================
 

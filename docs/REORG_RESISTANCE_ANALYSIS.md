@@ -9,7 +9,7 @@
 
 ## Comparison Table
 
-| Mechanism | Bitcoin | SOST Protocol | SOST Advantage |
+| Mechanism | Bitcoin | Sovereign Stock Token — SOST | SOST Advantage |
 |-----------|---------|---------------|---------------|
 | **Difficulty adjustment** | Every 2,016 blocks (~2 weeks) | Per-block (cASERT exponential, 24h halflife) | Responds to hashrate changes 2,016x faster |
 | **Coinbase maturity** | 100 blocks (~17 hours) | 1,000 blocks (~7 days) | 10x longer lockup = 10x less incentive to reorg for rewards |

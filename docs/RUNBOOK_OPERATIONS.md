@@ -1,4 +1,4 @@
-# SOST Protocol — Runbook de Operaciones
+# Sovereign Stock Token — SOST — Runbook de Operaciones
 
 Guía paso a paso para mantener el sistema. Pensado para operar SIN asistencia de IA.
 Todos los comandos son copy-paste. Ejecutar en el VPS salvo que se indique lo contrario.
