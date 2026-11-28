@@ -190,6 +190,19 @@
     <p class="hero-sub">Every SOST hard fork, network upgrade and milestone since genesis (2026-03-15) — ordered newest-first and explained in detail. This is the canonical changelog. Public announcements are cross-posted on the <a href="https://bitcointalk.org/index.php?topic=5579432.0" target="_blank" rel="noopener" style="color:#22d3ee">BitcoinTalk ANN thread</a>. Public launch: <b>2026-06-16</b>.</p>
   </div>
 </section>
+<!-- ============ STATUS UPDATE 28-Nov-2026 ============ -->
+<section class="section" id="status-20261128"><div class="container">
+  <article style="border:1px solid rgba(56,189,248,.45);border-radius:14px;padding:18px 22px">
+    <div style="font:800 11px ui-monospace,monospace;letter-spacing:1.5px;color:#7dd3fc;text-transform:uppercase">28 Nov 2026 &middot; Status update &middot; V17: IN DEVELOPMENT &mdash; NOT ACTIVE</div>
+    <h2 style="margin:8px 0 10px;font-size:22px">V17 RC15, whitepaper v4.8 and one official Telegram channel</h2>
+    <ul style="font-size:14.5px;line-height:1.75;color:var(--text-secondary,#94a3b8);margin:0;padding-left:20px">
+      <li><b>V17 RC15</b> is the main V17 candidate: reproducible build, 202/202 unit tests in the mainnet configuration with UCM-2 both on and off. Its complete validation (release battery and full replay from genesis) is in progress. RC15 is <b>not frozen and not a release</b>; RC14 is kept as a technical reference.</li>
+      <li><b>Whitepaper v4.8</b> is published: target block #45,000, proposed allocation 70 / 5 / 5 / 20, the SOST&ndash;wSOST Atomic Bridge (1:1 lock/mint and burn/release, no pre-mint) integrated in V17 with effective exposure zero. <a href="sost-whitepaper.html" style="color:#7dd3fc">Read it</a> &middot; <a href="whitepaper.pdf" style="color:#7dd3fc">PDF</a>. Version 4.7 remains available as a historical document.</li>
+      <li>Status: <b>SOST Autonomous Useful Compute</b> &mdash; LAB TESTING &middot; <b>SOST AEGIS &mdash; Dynamic Adaptive Security</b> &mdash; prototype in validation &middot; <b>SOST&ndash;wSOST Atomic Bridge</b> &mdash; REAL FUNDS: NO-GO.</li>
+      <li>The only official Telegram channel is <a href="https://t.me/sostcore" target="_blank" rel="noopener" style="color:#7dd3fc">t.me/sostcore</a>.</li>
+    </ul>
+  </article>
+</div></section>
 <!-- ============ V17 — A NEW STRATEGIC DIRECTION (AUC + AEGIS + SOST–wSOST Atomic Bridge), 27-Nov-2026 ============ -->
 <section class="section" id="v17-strategic-direction"><div class="container">
   <article style="border:2px solid rgba(167,139,250,.6);border-radius:14px;background:linear-gradient(180deg,rgba(167,139,250,.08),transparent 55%);padding:20px 22px">
@@ -207,7 +220,7 @@
       <tr><td style="padding:7px 10px;border-top:1px solid rgba(148,163,184,.18)"><b style="color:#00BFFF">CPU ONLY</b></td><td style="padding:7px 10px;border-top:1px solid rgba(148,163,184,.18)">Enabled</td><td style="padding:7px 10px;border-top:1px solid rgba(148,163,184,.18)">Disabled</td><td style="padding:7px 10px;border-top:1px solid rgba(148,163,184,.18)">CPU-compatible jobs</td></tr>
       <tr><td style="padding:7px 10px;border-top:1px solid rgba(148,163,184,.18)"><b style="color:#A855F7">GPU ONLY</b></td><td style="padding:7px 10px;border-top:1px solid rgba(148,163,184,.18)">Disabled as a job resource</td><td style="padding:7px 10px;border-top:1px solid rgba(148,163,184,.18)">Enabled</td><td style="padding:7px 10px;border-top:1px solid rgba(148,163,184,.18)">GPU-compatible jobs</td></tr>
       <tr><td style="padding:7px 10px;border-top:1px solid rgba(148,163,184,.18)"><b style="color:#28C76F">FULL / HYBRID</b></td><td style="padding:7px 10px;border-top:1px solid rgba(148,163,184,.18)">Enabled</td><td style="padding:7px 10px;border-top:1px solid rgba(148,163,184,.18)">Enabled</td><td style="padding:7px 10px;border-top:1px solid rgba(148,163,184,.18)">Automatic CPU/GPU scheduling</td></tr></table></div>
-    <p style="font-size:14.5px;line-height:1.75;color:var(--text-secondary,#94a3b8)"><b>ComputeRank</b> &mdash; a verifiable reputation system for providers, customers and verifiers, computed only from settled, verified service evidence. The current laboratory version was designed independently; a possible later adaptation of the GeaSpirit Ranking Score has not been evaluated and is not part of the current implementation. <b>ComputeSbPoW</b> &mdash; a verified cryptographic identity system adapting existing SOST SbPoW mechanisms, kept separate from mining and wallet keys. Both complement result verification; neither replaces it. All modes settle in SOST under the same rules, with service-based pricing for equivalent verified results rather than hardware multipliers, subject to measured benchmarks. This does not change ConvergenceX mining: commercial GPU work does not introduce GPU mining. SOST makes no claim that these general concepts are novel or patented; implementation is subject to technical validation and intellectual-property review. <b>These are requirements under development &mdash; not yet operational.</b></p>
+    <p style="font-size:14.5px;line-height:1.75;color:var(--text-secondary,#94a3b8)"><b>ComputeRank</b> &mdash; a verifiable reputation system for providers, customers and verifiers, computed only from settled, verified service evidence. ComputeRank has a first independent implementation in the laboratory; evaluating and adapting technology components of the GeaSpirit Ranking Score is part of ongoing research and development. <b>ComputeSbPoW</b> &mdash; a verified cryptographic identity system adapting existing SOST SbPoW mechanisms, kept separate from mining and wallet keys. Both complement result verification; neither replaces it. All modes settle in SOST under the same rules, with service-based pricing for equivalent verified results rather than hardware multipliers, subject to measured benchmarks. This does not change ConvergenceX mining: commercial GPU work does not introduce GPU mining. SOST makes no claim that these general concepts are novel or patented; implementation is subject to technical validation and intellectual-property review. <b>These are requirements under development &mdash; not yet operational.</b></p>
 
     <h3 style="font-size:15px;letter-spacing:.3px;color:#a78bfa;margin:20px 0 6px;font-weight:800">2 &middot; Proposed V17 allocation &mdash; 70 / 5 / 5 / 20</h3>
     <p style="font-size:14.5px;line-height:1.75;color:var(--text-secondary,#94a3b8)"><b>70&nbsp;%</b> ConvergenceX PoW miners, <b>5&nbsp;%</b> DTD Standard (uniform among eligible identities), <b>5&nbsp;%</b> DTD Jackpot (uniform, resolved by a VDF), <b>20&nbsp;%</b> Useful Compute Vault. The vault is not an unconditional subsidy: commercial jobs are funded by the customers who buy them, and any protocol-funded incentive must be objectively defined, bounded and protected against abuse. <b>Maximum supply unchanged: 4,669,201.54789641 SOST.</b></p>
@@ -2260,7 +2273,7 @@ sudo systemctl restart sost-miner</pre>
 <script src="js/sost-pwa-install.js?v=v392"></script>
 <script src="js/crt-effects.js?v=v392"></script>
 <script src="js/developer-note.js?v=v393" defer></script>
-<script src="js/v16-jackpot-notice.js?v=v17i" defer></script>
+<script src="js/v16-jackpot-notice.js?v=v17j" defer></script>
 
 <!-- NON-CUSTODIAL DISCLAIMER (footer) -->
 <section style="border-top:1px solid var(--border-dim);background:rgba(245,158,11,0.04)">

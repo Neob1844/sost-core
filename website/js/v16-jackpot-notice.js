@@ -22,6 +22,7 @@
     status: 'IN DEVELOPMENT',
     statusLong: 'IN DEVELOPMENT — NOT ACTIVE',
     released: false,                       // no official V17 binaries, tag or checksums exist
+    candidate: 'RC15',                     // main V17 candidate (owner 28-Nov-2026): in validation, not frozen, not a release
     allocation: [                          // PROPOSED V17 allocation of the block subsidy
       { pct: 70, key: 'pow', label: 'PoW', long: 'Proof-of-Work miners (+ all fees)' },
       { pct: 5,  key: 'dtd', label: 'DTD', long: 'Deterministic Token Distribution' },
@@ -33,7 +34,7 @@
     maturity: { participant: 1000, other: 5000 },
     lines: [                               // V17 strategic direction (announcement 27-Nov-2026)
       { key: 'uc', label: 'SOST Autonomous Useful Compute', status: 'LAB TESTING' },
-      { key: 'aegis', label: 'SOST AEGIS — Dynamic Adaptive Security', status: 'AUDIT & DESIGN STARTED' },
+      { key: 'aegis', label: 'SOST AEGIS — Dynamic Adaptive Security', status: 'PROTOTYPE IN VALIDATION' },
       { key: 'bridge', label: 'SOST–wSOST Atomic Bridge', status: 'REAL FUNDS: NO-GO' }
     ],
     bridgeLevels: [2000, 20000, 200000],
@@ -127,22 +128,23 @@
 '    <li>70 / 5 / 5 / 20 allocation (proposed)</li><li>Jackpot resolved by a VDF</li>' +
 '    <li>Miner coinbase maturity ' + fmt(V17.maturity.participant) + ' / ' + fmt(V17.maturity.other) + ' blocks per UTXO</li>' +
 '    <li>P2P, reorg and consensus hardening; multisig</li>' +
-'    <li>Mandatory security gates for release-critical tests</li></ul></div>' +
+'    <li>Mandatory security gates for release-critical tests</li>' +
+'    <li>Current candidate: <b>' + V17.candidate + '</b> &mdash; in validation; not frozen and not a release</li></ul></div>' +
 '   <div class="sost-v17-box off"><h4>Developed, closed to the public</h4><ul>' +
 '    <li>Useful Compute marketplace (lab only)</li><li>Universal Assets (public issuance OFF)</li>' +
 '    <li>SOST&harr;wSOST bridge (1:1 mint/burn, no pre-mint, closed to real funds)</li></ul></div>' +
 '   <div class="sost-v17-box dev"><h4>SOST Autonomous Useful Compute</h4><ul>' +
 '    <li>Three selectable computing modes: <b>' + V17.computeModes.join(' &middot; ') + '</b> for providers and customer job cards</li>' +
-'    <li><b>ComputeRank</b> &mdash; verifiable reputation system; <b>ComputeSbPoW</b> &mdash; verified cryptographic identity system</li>' +
-'    <li>Customers pay in SOST for verified work; separate from mining. Mandatory requirements, in development &mdash; not operational</li></ul></div>' +
+'    <li><b>ComputeRank</b> &mdash; Verifiable Reputation System (first independent implementation in the lab; evaluating and adapting components of the GeaSpirit Ranking Score is ongoing R&amp;D); <b>ComputeSbPoW</b> &mdash; Verified Cryptographic Identity System</li>' +
+'    <li>Customers pay in SOST for verified work; separate from mining. <b>LAB TESTING</b> &mdash; not operational, no real commercial payments</li></ul></div>' +
 '   <div class="sost-v17-box dev"><h4>SOST&ndash;wSOST Atomic Bridge &middot; renewable exposure levels</h4><ul>' +
 '    <li>Proposed live-exposure levels <b>' + V17.bridgeLevels.map(fmt).join(' / ') + ' SOST</b>, plus per-operation and time-window limits</li>' +
-'    <li>Each increase: 2-of-3 authorisation <b>and</b> a clean operating period; never automatic at a block height</li>' +
+'    <li>Each increase: multi-key authorisation <b>and</b> a clean operating period; never automatic at a block height (final governance under review)</li>' +
 '    <li>No key can mint, move or freeze funds. <b>Real funds: NO-GO.</b> The fork does not open the bridge</li></ul></div>' +
 '   <div class="sost-v17-box dev"><h4>SOST AEGIS &middot; Dynamic Adaptive Security</h4><ul>' +
 '    <li><b>Preventive &middot; Adaptive &middot; Continuous &middot; Verifiable</b></li>' +
 '    <li>Six subsystems: INTEL, SENTRY, LAB, WATCH, VERIFY, GUARD</li>' +
-'    <li>Initial audit and design started; observation mode first; not yet operational</li>' +
+'    <li>Six modules implemented as a prototype, in validation; not yet fully operational</li>' +
 '    <li>No access to keys or funds, no consensus changes; an AI alert can never halt the chain</li></ul></div>' +
 '  </div>' +
 '  <div class="sost-v17-foot">The status changes only with an authorised, published release &mdash; never automatically at a block height. ' +
