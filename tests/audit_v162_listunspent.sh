@@ -180,7 +180,7 @@ sect "the real node — read-only, public data, nothing moved"
 REAL_ADDR="${REAL_ADDR:-sost1ad01a1ce3ae7d0dbcc1baae7a11e9ecde28683a2}"
 if curl -s --max-time 8 -H 'content-type: application/json' \
      --data '{"method":"getblockcount","params":[],"id":1}' http://127.0.0.1:18232/ | grep -q result; then
-  "$CLI" --wallet "$W/w.json" --rpc 127.0.0.1:18232 --rpc-user "${RPC_USER:-AdminNeoB}" \
+  "$CLI" --wallet "$W/w.json" --rpc 127.0.0.1:18232 --rpc-user "${RPC_USER:?set RPC_USER}" \
      --rpc-pass-file "${RPC_PASS_FILE:-/home/sost/.sost/rpc.pass}" listunspent "$REAL_ADDR" > "$W/real.out" 2>&1 || true
   N=$(grep -c '^txid: ' "$W/real.out" || true)
   [[ "$N" -gt 100 ]] && ok "a real mining address returns $N on-chain UTXOs (the old bug printed zero)" \

@@ -12,7 +12,7 @@ set -uo pipefail
 EXPECTED_NODE_SHA="${EXPECTED_NODE_SHA:-304d056d504960b4179543672f14bee28146788b985363a5e95d476cc6b1492e}"
 EXPECTED_COMMIT="${EXPECTED_COMMIT:-a69e7182e8dacc8a6143918d6dbf7a9e35294339}"
 EXPECTED_ACTIVATION="${EXPECTED_ACTIVATION:-30000}"
-RPC_USER="${RPC_USER:-AdminNeoB}"
+RPC_USER="${RPC_USER:-$(sed -n "s/^RPC_USER=//p" /etc/sost/rpc.env 2>/dev/null)}"   # from the private rpc.env, never hard-coded (AEGIS H11)
 RPC_PASS_FILE="${RPC_PASS_FILE:-/etc/sost/rpc.pass}"
 
 say() { printf '%-22s %s\n' "$1" "$2"; }

@@ -6,7 +6,7 @@
 # fork and immediately after #30000.
 #   ssh root@VPS bash -s < scripts/ops/prefork_checklist.sh
 set -uo pipefail
-RPC_USER="${RPC_USER:-AdminNeoB}"; RPC_PASS_FILE="${RPC_PASS_FILE:-/etc/sost/rpc.pass}"; RPC_PORT="${RPC_PORT:-18232}"
+RPC_USER="${RPC_USER:-$(sed -n "s/^RPC_USER=//p" /etc/sost/rpc.env 2>/dev/null)}"   # from the private rpc.env, never hard-coded (AEGIS H11); RPC_PASS_FILE="${RPC_PASS_FILE:-/etc/sost/rpc.pass}"; RPC_PORT="${RPC_PORT:-18232}"
 V16=30000; JV2=30186
 pass=$(cat "$RPC_PASS_FILE" 2>/dev/null)
 rpc(){ curl -s --max-time 8 -u "$RPC_USER:$pass" -H 'content-type: application/json' --data "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"$1\",\"params\":${2:-[]}}" "http://127.0.0.1:$RPC_PORT/"; }

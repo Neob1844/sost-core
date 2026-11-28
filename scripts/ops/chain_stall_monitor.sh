@@ -8,7 +8,7 @@
 #
 # cron (VPS): */5 * * * * /opt/sost/scripts/ops/chain_stall_monitor.sh
 set -uo pipefail
-RPC_USER="${RPC_USER:-AdminNeoB}"
+RPC_USER="${RPC_USER:-$(sed -n "s/^RPC_USER=//p" /etc/sost/rpc.env 2>/dev/null)}"   # from the private rpc.env, never hard-coded (AEGIS H11)
 RPC_PASS_FILE="${RPC_PASS_FILE:-/etc/sost/rpc.pass}"
 RPC_PORT="${RPC_PORT:-18232}"
 STALL_SECS="${STALL_SECS:-1800}"        # 30 min (~3 block times at 10 min); alert past this

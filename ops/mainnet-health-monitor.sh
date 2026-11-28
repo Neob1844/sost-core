@@ -38,7 +38,7 @@
 # Env overrides (all optional):
 #   LOCAL_PORT=18232  STRATO_PORT=18232
 #   SSH_HOST=root@212.132.108.244  SSH_KEY=~/.ssh/sost_vps  SSH_TIMEOUT=10
-#   RPC_USER=AdminNeoB  RPC_PASS_FILE=/etc/sost/rpc.pass   (STRATO-side, for chainwork)
+#   RPC_USER=<from /etc/sost/rpc.env>  RPC_PASS_FILE=/etc/sost/rpc.pass   (STRATO-side, for chainwork)
 #   STALL_SECS=1800  MIN_PEERS=1  MAX_HEIGHT_GAP=2  EXPECTED_VERSION=
 #   HISTORY=~/.sost/mainnet-health-history.jsonl   (rolling, light, append-only)
 #
@@ -54,7 +54,7 @@ STRATO_PORT="${STRATO_PORT:-18232}"
 SSH_HOST="${SSH_HOST:-root@212.132.108.244}"
 SSH_KEY="${SSH_KEY:-$HOME/.ssh/sost_vps}"
 SSH_TIMEOUT="${SSH_TIMEOUT:-10}"
-RPC_USER="${RPC_USER:-AdminNeoB}"
+RPC_USER="${RPC_USER:-$(sed -n "s/^RPC_USER=//p" /etc/sost/rpc.env 2>/dev/null)}"   # from the private rpc.env, never hard-coded (AEGIS H11)
 RPC_PASS_FILE="${RPC_PASS_FILE:-/etc/sost/rpc.pass}"
 STALL_SECS="${STALL_SECS:-1800}"
 MIN_PEERS="${MIN_PEERS:-1}"

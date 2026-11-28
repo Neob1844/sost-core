@@ -79,7 +79,7 @@ sha256sum "$(readlink -f /proc/$PID/exe)"        # == the published sost-node ha
 
 ss -ltnp | grep -E '18232|19333'                 # RPC + P2P listening
 
-RPC_USER=AdminNeoB
+RPC_USER=<choose a random, non-personal name>
 read -rsp "RPC password: " RPC_PASS; echo
 curl -s -u "$RPC_USER:$RPC_PASS" -H 'Content-Type: application/json' \
   --data '{"jsonrpc":"1.0","id":"check","method":"getblockcount","params":[]}' \
@@ -134,7 +134,7 @@ install -m 0755 /home/sost/sost-v162/build/sost-cli   build/sost-cli
   --wallet /home/sost/sost-keys/cex-wallet.json \
   --mining-key-label "SOST CEX LIQUIDITY RESERVE" \
   --genesis /home/sost/SOST/sostcore/sost-core/genesis_block.json \
-  --rpc 127.0.0.1:18232 --rpc-user AdminNeoB --rpc-pass "<your rpc password>" \
+  --rpc 127.0.0.1:18232 --rpc-user "$RPC_USER" --rpc-pass "<your rpc password>" \
   --blocks 999999 --max-nonce 500000 --profile mainnet --realtime --threads 13
 ```
 

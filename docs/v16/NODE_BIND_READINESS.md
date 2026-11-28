@@ -35,7 +35,7 @@ La línea de órdenes actual no incluye `--node-key-file`:
 
 ```
 /opt/sost/build/sost-node --genesis genesis_block.json --chain chain.json \
-  --rpc-user AdminNeoB --rpc-pass-file /etc/sost/rpc.pass \
+  --rpc-user "$RPC_USER" --rpc-pass-file /etc/sost/rpc.pass \
   --profile mainnet --p2p-enc on --connect 127.0.0.1:1
 ```
 
@@ -77,10 +77,10 @@ CONF
 sudo systemctl daemon-reload && sudo systemctl restart sost-node
 
 # 2. Comprobar que el nodo la ha tomado (lectura)
-/opt/sost/build/sost-cli --rpc-user AdminNeoB --rpc-pass-file /etc/sost/rpc.pass getinfo
+/opt/sost/build/sost-cli --rpc-user "$RPC_USER" --rpc-pass-file /etc/sost/rpc.pass getinfo
 
 # 3. Registrar el vínculo (ESTO SÍ ES UNA TRANSACCIÓN)
-/opt/sost/build/sost-cli --rpc-user AdminNeoB --rpc-pass-file /etc/sost/rpc.pass \
+/opt/sost/build/sost-cli --rpc-user "$RPC_USER" --rpc-pass-file /etc/sost/rpc.pass \
   --mining-key-label "SOST CEX LIQUIDITY RESERVE" createnodebind
 
 # 4. Confirmar que está en cadena antes del #30.186 (NO existe "getnodebinds")
