@@ -19,7 +19,7 @@
 - SSH: key-only authentication (ed25519), password login disabled
 - Firewall: UFW active — ports 22, 80, 443, 19333 only
 - Fail2ban: active, blocks brute force
-- RPC: strong credentials (`NeoB_1_248` / long pass), NOT exposed in explorer HTML
+- RPC: strong credentials ([redacted]), NOT exposed in explorer HTML
 - Explorer: read-only RPC calls without authentication, no credentials visible to public
 - Nginx: `limit_except POST OPTIONS { deny all; }` blocks GET scanners on /rpc
 - Git: wallet.json purged from history with `git filter-repo`, `.gitignore` updated
@@ -428,7 +428,7 @@ VPS (212.132.108.244)
 STRATO
 ├── sostcore.com — main website (Strato hosting)
 ├── explorer.sostcore.com — DNS A record → 212.132.108.244
-└── SFTP: su978586 @ 5019225769.ssh.w2.strato.hosting
+└── SFTP: [redacted]
 
 GITHUB
 └── github.com/Neob1844/sost-core (PRIVATE) → migrate to SOST-Protocol org
@@ -440,10 +440,13 @@ GITHUB
 
 | Service | User | Notes |
 |---------|------|-------|
-| VPS SSH | root | key-only (id_ed25519), password disabled |
-| Node RPC | NeoB_1_248 | strong pass, not in explorer HTML |
-| Strato SFTP | su978586 | for explorer uploads to Strato hosting |
+| VPS SSH | [redacted] | key-only (id_ed25519), password disabled |
+| Node RPC | [redacted] | strong pass, not in explorer HTML |
+| Hosting SFTP | [redacted] | for explorer uploads |
 | GitHub | Neob1844 | use PAT for HTTPS push |
+
+> **[28-Nov-2026]** Account names were removed from this public document (AEGIS finding H6). Operational access
+> data must live only in private storage.
 
 ---
 
