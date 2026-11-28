@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style id="sost-global-zoom">html{zoom:1.0}</style>
+<!-- M26 favicon + icon pack -->
+<link rel="icon" href="/favicon.ico?v=fv20261117" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=fv20261117">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=fv20261117">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=fv20261117">
+<link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png?v=fv20261117">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=fv20261117">
+<link rel="manifest" href="/site.webmanifest?v=sl20261114a">
+<meta name="theme-color" content="#05070a">
+<!-- M26 OG / Twitter fallback -->
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta charset="UTF-8">
+<link rel="canonical" href="https://sostcore.com/sost-whitepaper-v4.7-historical.html">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOST Whitepaper v4.7 (historical, 16 Nov 2026)</title>
+<meta name="description" content="SOST technical whitepaper v4.7, 16 November 2026: ConvergenceX PoW, cASERT, exact supply 4,669,201.54789641 SOST, 50% miner / 50% DTD since #25,000, V17 target #45,000 (in development, not active), wSOST planned (not deployed).">
+<meta name="keywords" content="SOST whitepaper, ConvergenceX whitepaper, proof of work whitepaper, metals reserve (historical, no longer funded) whitepaper, cASERT, constitutional protocol">
+<meta name="author" content="SOST">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SOST Whitepaper v4.7 (16 Nov 2026)">
+<meta property="og:description" content="SOST technical whitepaper v4.7, 16 November 2026. Current rules, V17 proposal (not active), wSOST planned (not deployed).">
+<meta property="og:url" content="https://sostcore.com/sost-whitepaper.html">
+<meta property="og:site_name" content="SOST">
+<meta property="og:image" content="https://sostcore.com/og-sost-logo.png?v=sl20261113">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SOST Whitepaper v4.7 (16 Nov 2026)">
+<meta name="twitter:description" content="SOST technical whitepaper v4.7, 16 November 2026. Current rules, V17 proposal (not active), wSOST planned (not deployed).">
+<meta name="twitter:image" content="https://sostcore.com/og-sost-logo.png?v=sl20261113">
+<style>
+  :root {
+    --bg-deep: #000000;
+    --bg-panel: #050505;
+    --bg-card: #0a0a0a;
+    --bg-hover: #111111;
+    --border-dim: #1a1a1a;
+    --border-med: #2a2a2a;
+    --border-bright: #3a3a3a;
+    --red-primary: #fb010d;
+    --red-bright: #ff2d3b;
+    --red-dim: #8b1a22;
+    --red-glow: #fb010d33;
+    --red-subtle: #fb010d18;
+    --green-primary: #4ade80;
+    --green-dim: #22c55e44;
+    --cyan-primary: #22d3ee;
+    --cyan-dim: #22d3ee33;
+    --red-accent: #fb010d;
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --text-dim: #64748b;
+    --text-muted: #475569;
+    --font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+    --font-display: 'Space Grotesk', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-med) var(--bg-deep);
+  }
+
+  body {
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 60px, var(--border-dim) 60px, var(--border-dim) 61px),
+      repeating-linear-gradient(90deg, transparent, transparent 60px, var(--border-dim) 60px, var(--border-dim) 61px);
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(0,0,0,0.94);
+    border-bottom: 1px solid var(--border-dim);
+    backdrop-filter: blur(16px);
+    padding: 12px 0;
+  }
+  nav .container{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;flex-wrap:wrap;}
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--text-primary);
+    letter-spacing: 2px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-logo .brand-sost {
+    color: var(--red-primary);font-size:1.76em}
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 13.2px;
+    font-weight: 400;
+    padding: 4px 10px;
+    border-radius: 4px;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .nav-links a:hover {
+    color: var(--text-primary);
+    background: var(--bg-card);
+  }
+  .nav-links a.active {
+
+    color: var(--red-primary);
+    background: var(--red-subtle);
+    border-bottom: none;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    padding: 80px 0 60px;
+    border-bottom: 1px solid var(--border-dim);
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 300px;
+    background: radial-gradient(ellipse 80% 50% at 20% 0%, rgba(230,57,70,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-size: 11px;
+    color: var(--red-primary);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-label::before {
+    content: '//';
+    color: var(--text-muted);
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+  }
+  .hero h1 span {
+    color: var(--red-primary);
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: var(--text-secondary);
+    max-width: 680px;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .protocol-badge {
+    margin-top: 32px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    border: 1px solid var(--border-med);
+    border-radius: 6px;
+    background: var(--bg-card);
+    font-size: 11px;
+  }
+  .protocol-badge .tag {
+    color: var(--green-primary);
+    font-weight: 600;
+  }
+  .protocol-badge .sep {
+    color: var(--text-muted);
+  }
+  .protocol-badge .val {
+    color: var(--text-secondary);
+  }
+
+  /* ---- DOWNLOAD BAR ---- */
+  .download-bar {
+    margin-top: 24px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .dl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: 1px solid var(--red-dim);
+    border-radius: 5px;
+    background: linear-gradient(135deg, rgba(230,57,70,0.12), rgba(230,57,70,0.04));
+    color: var(--red-primary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+  .dl-btn:hover {
+    background: linear-gradient(135deg, rgba(230,57,70,0.22), rgba(230,57,70,0.10));
+    border-color: var(--red-primary);
+    box-shadow: 0 0 16px rgba(230,57,70,0.15);
+    transform: translateY(-1px);
+  }
+  .dl-btn svg {
+    width: 14px; height: 14px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .dl-btn.secondary {
+    border-color: var(--border-med);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+  }
+  .dl-btn.secondary:hover {
+    border-color: var(--border-bright);
+    color: var(--text-primary);
+    box-shadow: none;
+  }
+
+  /* ---- SECTION ---- */
+  .section {
+    padding: 64px 0;
+    border-bottom: 1px solid var(--border-dim);
+  }
+  .section-header {
+    margin-bottom: 40px;
+  }
+  .section-id {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+  }
+  .section-title .accent {
+    color: var(--red-primary);
+  }
+
+  /* ---- SPEC BLOCK ---- */
+  .spec-block {
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    transition: border-color 0.3s;
+  }
+  .spec-block:hover {
+    border-color: var(--border-med);
+  }
+  .spec-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-dim);
+    background: var(--bg-panel);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .spec-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .spec-icon {
+    width: 10px; height: 10px;
+    border-radius: 2px;
+  }
+  .spec-icon.red { background: var(--red-primary); box-shadow: 0 0 8px var(--red-glow); }
+  .spec-icon.green { background: var(--green-primary); box-shadow: 0 0 6px var(--green-dim); }
+  .spec-icon.cyan { background: var(--cyan-primary); box-shadow: 0 0 6px var(--cyan-dim); }
+
+  .spec-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-primary);
+    letter-spacing: 0.5px;
+  }
+  .spec-tag {
+    font-size: 10px;
+    color: var(--text-muted);
+    padding: 2px 8px;
+    border: 1px solid var(--border-dim);
+    border-radius: 3px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .spec-tag.consensus { color: var(--green-primary); border-color: var(--green-dim); }
+  .spec-tag.overlay { color: var(--cyan-primary); border-color: var(--cyan-dim); }
+  .spec-tag.immutable { color: var(--red-primary); border-color: var(--red-glow); }
+
+  .spec-body {
+    padding: 20px;
+  }
+  .spec-desc {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+
+  /* ---- CODE TABLE ---- */
+  .code-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+  .code-table tr {
+    border-bottom: 1px solid var(--border-dim);
+    transition: background 0.15s;
+  }
+  .code-table tr:last-child { border-bottom: none; }
+  .code-table tr:hover { background: var(--bg-hover); }
+  .code-table td {
+    padding: 8px 12px;
+    vertical-align: top;
+  }
+  .code-table .key {
+    color: var(--red-primary);
+    font-weight: 500;
+    white-space: nowrap;
+    width: 240px;
+    min-width: 180px;
+  }
+  .code-table .val {
+    color: var(--text-secondary);
+    font-weight: 300;
+  }
+  .code-table .val code {
+    color: var(--green-primary);
+    background: rgba(34, 197, 94, 0.08);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+  }
+  .code-table .val .comment {
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  /* ---- ARCH DIAGRAM ---- */
+  .arch-flow {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin: 32px 0;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  .arch-node {
+    flex: 1;
+    min-width: 160px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    padding: 20px 16px;
+    text-align: center;
+    position: relative;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+  .arch-node:first-child { border-radius: 8px 0 0 8px; }
+  .arch-node:last-child { border-radius: 0 8px 8px 0; }
+  .arch-node:hover {
+    border-color: var(--red-primary);
+    z-index: 2;
+    transform: translateY(-2px);
+  }
+  .arch-node::after {
+    content: '→';
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 14px;
+    z-index: 3;
+  }
+  .arch-node:last-child::after { display: none; }
+  .arch-node .node-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+  }
+  .arch-node .node-name {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+  .arch-node .node-detail {
+    font-size: 11px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  /* ---- CODE SNIPPET ---- */
+  .code-snippet {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-dim);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    overflow-x: auto;
+    font-size: 11px;
+    line-height: 1.8;
+    position: relative;
+  }
+  .code-snippet::before {
+    content: attr(data-label);
+    position: absolute;
+    top: 0; right: 0;
+    background: var(--border-dim);
+    color: var(--text-muted);
+    font-size: 10px;
+    padding: 2px 10px;
+    border-radius: 0 6px 0 4px;
+    letter-spacing: 1px;
+  }
+  .code-snippet .kw { color: var(--cyan-primary); }
+  .code-snippet .fn { color: var(--red-primary); }
+  .code-snippet .str { color: var(--green-primary); }
+  .code-snippet .num { color: var(--red-primary); }
+  .code-snippet .cmt { color: var(--text-muted); font-style: italic; }
+
+  /* ---- MODE GRID ---- */
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .mode-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-dim);
+    border-radius: 6px;
+    padding: 16px;
+    transition: border-color 0.3s;
+  }
+  .mode-card:hover { border-color: var(--border-med); }
+  .mode-card .mode-name {
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mode-card .mode-name .indicator {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+  }
+  .mode-card .mode-params {
+    font-size: 11px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+  .mode-card .mode-params span {
+    color: var(--text-secondary);
+  }
+
+  /* ---- PRINCIPLE CARDS ---- */
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .principle-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    border-radius: 8px;
+    padding: 24px;
+    transition: border-color 0.3s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .principle-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--card-accent, var(--red-primary));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .principle-card:hover {
+    border-color: var(--border-med);
+    transform: translateY(-2px);
+  }
+  .principle-card:hover::before { opacity: 1; }
+  .principle-card .p-label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+  .principle-card .p-desc {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    padding: 48px 0;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  footer a {
+    color: var(--red-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  footer a:hover { color: var(--red-primary); }
+  .footer-logo {
+    width: 32px; height: 32px;
+    margin: 0 auto 12px;
+    opacity: 0.4;
+    filter: grayscale(0.3);
+  }
+
+  /* ---- ANIMATIONS ---- */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeUp 0.6s ease forwards;
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+  .delay-4 { animation-delay: 0.4s; }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 768px) {
+    .hero { padding: 48px 0 40px; }
+    .section { padding: 40px 0; }
+    .arch-flow { flex-direction: column; }
+    .arch-node { border-radius: 0 !important; }
+    .arch-node:first-child { border-radius: 8px 8px 0 0 !important; }
+    .arch-node:last-child { border-radius: 0 0 8px 8px !important; }
+    .arch-node::after {
+      content: '↓';
+      right: 50%; top: auto; bottom: -8px;
+      transform: translateX(50%);
+    }
+    .code-table .key { width: auto; min-width: 140px; }
+    .nav-links { display: none; width:100%; } .nav-links.open { display:flex; } .nav-hamburger { display:block; }
+    .download-bar { flex-direction: column; }
+  }
+
+  /* === CANONICAL NAV CSS === */
+  nav { position: sticky; top: 0; z-index: 100; background: rgba(0,0,0,0.94); border-bottom: 1px solid var(--border-dim); backdrop-filter: blur(16px); padding: 12px 0; }
+  nav .container{ display: flex; align-items: center; justify-content: space-between; gap: 16px;flex-wrap:wrap;}
+  .nav-logo { font-family: var(--font-display); font-weight: 700; font-size: 26px; color: var(--text-primary); letter-spacing: 3px; text-decoration: none; display: flex; align-items: center; gap: 14px; }
+  .nav-logo .brand-sost { color: var(--red-primary);font-size:1.76em}
+  .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+  .nav-links a { color: var(--text-dim); text-decoration: none; font-size: 13.2px; font-weight: 400; padding: 4px 10px; border-radius: 4px; transition: all 0.2s; letter-spacing: 0.5px; white-space: nowrap; }
+  .nav-links a:hover { color: var(--text-primary); background: rgba(255,255,255,0.05); }
+  .nav-links a.active { color: var(--red-primary); border-bottom: 1px solid var(--red-primary); }
+  .nav-hamburger { display: none; background: none; border: 1px solid var(--border-dim); color: var(--text-dim); font-size: 20px; padding: 4px 8px; cursor: pointer; border-radius: 4px; line-height: 1; }
+  @media (max-width: 768px) { .nav-hamburger { display: block; } .nav-links { display: none; width: 100%; } .nav-links.open { display: flex; } }
+  /* === END NAV CSS === */
+@keyframes dexBtnRainbow{0%{background-position:0% center}100%{background-position:200% center}}@keyframes dexBtnGlow{0%,100%{box-shadow:0 0 16px rgba(245,158,11,0.5),0 0 32px rgba(74,222,128,0.2)}50%{box-shadow:0 0 24px rgba(245,158,11,0.8),0 0 48px rgba(74,222,128,0.4),0 0 64px rgba(192,132,252,0.3)}}@keyframes asBtnGlow{0%,100%{box-shadow:0 0 10px rgba(255,212,0,.45),0 0 18px rgba(123,45,126,.3)}50%{box-shadow:0 0 26px rgba(255,212,0,1),0 0 52px rgba(123,45,126,.75),0 0 80px rgba(91,42,94,.5)}}
+</style>
+
+<script src="js/security.js?v=v576"></script>
+<script src="js/nav-toggle.js?v=rs20261112g-f20261117d"></script>
+<link rel="stylesheet" href="css/atomix-btn.css?v=v481">
+<link rel="preload" href="fonts/goldman-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/sost-wordmark.css?v=v569">
+<!-- u-skin (DIRECTIVA 4D §5-E) -->
+<link rel="stylesheet" href="universe/core/u-legacy-skin.css">
+<script>(function(c){c.add('u-skin-pre');addEventListener('load',function(){if(!c.contains('u-skin'))c.remove('u-skin-pre')})})(document.documentElement.classList)</script>
+<link rel="preload" href="fonts/inter-latin-wght400-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/spacegrotesk-500-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="universe/core/u-type.css?v=id30000">
+<style>
+.wp{max-width:980px;margin:0 auto;padding:0 24px 60px;position:relative;z-index:1}
+.wp-hero{padding:36px 0 18px;border-bottom:1px solid var(--border-dim);margin-bottom:22px}
+.wp-hero h1{font-family:var(--font-display);font-size:clamp(26px,5vw,42px);letter-spacing:.02em;line-height:1.15}
+.wp-hero h1 b{color:var(--red-primary)}
+.wp-hero .sub{color:#e3b23c;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-top:8px}
+.wp-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.wp-meta a,.wp-meta span{font-size:12px;border:1px solid var(--border-med);border-radius:8px;padding:6px 10px;color:var(--text-secondary);text-decoration:none}
+.wp-meta a:hover{border-color:var(--red-primary);color:#fff}
+.wp-toc{background:var(--bg-card);border:1px solid var(--border-dim);border-radius:10px;padding:14px 18px;margin:0 0 26px}
+.wp-toc b{font-size:12px;letter-spacing:.14em;color:var(--text-dim)}
+.wp-toc ol{margin:8px 0 0 18px;columns:2;column-gap:28px;font-size:13px}
+.wp-toc a{color:var(--cyan-primary);text-decoration:none}
+.wp h2{font-family:var(--font-display);font-size:22px;margin:38px 0 12px;padding-top:8px;border-top:1px solid var(--border-dim);color:#fff;scroll-margin-top:150px}
+.wp h3{font-size:15px;margin:22px 0 8px;color:#e3b23c}
+.wp p,.wp li{color:var(--text-primary);font-size:14px}
+.wp p{margin:0 0 12px}.wp ul,.wp ol{margin:0 0 12px 22px}
+.wp hr{border:0;border-top:1px solid var(--border-dim);margin:22px 0}
+.wp blockquote{border-left:3px solid var(--red-primary);background:rgba(251,1,13,.06);padding:10px 16px;margin:0 0 14px;border-radius:0 8px 8px 0}
+.wp code{font-size:12.5px;color:#fda4af;word-break:break-all}
+.wp .tw{overflow-x:auto;margin:0 0 16px;border:1px solid var(--border-dim);border-radius:8px}
+.wp table{border-collapse:collapse;width:100%;font-size:13px}
+.wp th,.wp td{padding:8px 10px;border-bottom:1px solid var(--border-dim);text-align:left;vertical-align:top}
+.wp th{background:#0d0d0d;color:var(--text-secondary);font-weight:600}
+.st{display:inline-block;white-space:nowrap;font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:1px 6px;border-radius:4px;border:1px solid}
+.st-ok{color:#4ade80;border-color:#22c55e66}.st-prop{color:#fbbf24;border-color:#f59e0b66}.st-lab{color:#67e8f9;border-color:#22d3ee66}
+.st-plan{color:#c4b5fd;border-color:#8b5cf666}.st-def{color:#94a3b8;border-color:#64748b88}.st-ret{color:#fca5a5;border-color:#ef444466}.st-blk{color:#fb923c;border-color:#f9731666}
+@media(max-width:640px){.wp-toc ol{columns:1}.wp{padding:0 16px 40px}.wp th,.wp td{padding:6px 7px;font-size:12px}}
+@media print{nav,footer,.swap-retired-notice{display:none!important}}
+</style>
+</head>
+<body>
+
+
+
+
+
+
+<nav>
+  <div class="container">
+    <a href="sost-explorer.html" class="nav-logo">
+      <img src="universe/assets/brand/sost-eye-256.png?v=sl20261113" alt="SOST" style="height:110px;width:110px;object-fit:cover;filter:drop-shadow(0 0 12px rgba(251,1,13,.95)) drop-shadow(0 0 30px rgba(251,1,13,.6))"><span><span class="brand-sost">SOST</span></span>
+    </a>
+    <a href="casert-spec.html" style="flex:1 1 0;display:flex;justify-content:center;align-items:center;text-decoration:none;" title="ConvergenceX — memory-hard PoW">
+      <img src="convergencex-logo.png?v=v392" alt="ConvergenceX" style="width:110px;height:110px;border-radius:20%;object-fit:contain;filter:drop-shadow(0 0 12px rgba(34,211,238,.95)) drop-shadow(0 0 30px rgba(34,211,238,.6));image-rendering:-webkit-optimize-contrast">
+    </a>
+    
+      <!-- 4th nav icon: open the SOST 2-minute intro video in a modal -->
+      <a href="sost-dex.html" class="atomix-btn" style="display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:110px;height:110px;min-width:110px;border-radius:20%;border:1px solid #a855f7;text-decoration:none;line-height:1;flex:0 0 auto;" title="Atomic Swap DEX" aria-label="Atomic Swap DEX"><span class="atomix-icon" style="font-size:34px;font-weight:900;margin-bottom:2px">&#9883;</span><span class="atomix-label" style="font-size:11px;font-weight:700;letter-spacing:.5px;text-align:center">ATOMIC<br>SWAP DEX</span></a>
+    <button class="nav-hamburger" onclick="this.nextElementSibling.classList.toggle('open')">&#9776;</button>
+    <div class="nav-links">
+            <a href="javascript:void(0)" data-watch="1" onclick="openSv()" title="Watch · SOST videos">▶ Watch</a>
+            <a href="index.html">Home</a>
+      <a href="sost-protocol-spec.html">Layer 1</a>
+      <a href="sost-genesis.html">Genesis</a>
+      <a href="sost-technology.html">Technology</a>
+      <a href="sost-transactions.html">Transactions</a>
+      <a href="sost-gold-reserve.html">Gold model (discarded)</a>
+      <a href="sost-reference.html" style="color:#e3b23c">Gold reference (info only)</a>
+      <a href="sost-tokenomics.html">Tokenomics</a>
+      <a href="sost-roadmap.html">Roadmap</a>
+      <a href="sost-protocol-spec.html">Protocol Spec</a>
+      <a href="sost-whitepaper.html" class="active">Whitepaper</a>
+      <a href="sost-mine.html" style="color:var(--red-primary)">Mine</a>
+      <a href="sost-network-status.html">Network</a>
+      <a href="sost-mining-calculator.html">Calculator</a>
+      <a href="sost-why-no-pools.html">Why No Pools</a>
+      <a href="sost-getting-started.html">Getting Started</a>
+      <a href="sost-quickstart.html">Quick Start</a>
+      <a href="sost-community.html">Community</a>
+      <a href="sost-foundation.html">Governance</a>
+      <a href="sost-foundation-balances.html">Governance Balances</a>
+      <a href="sost-e2e.html" style="color:var(--green-primary)">E2E Protocol</a>
+      <!-- DEX link replaced by rainbow button next to logo -->
+      <a href="sost-gold-dex.html">Atomic Swap DEX</a>
+      <a href="sost-security.html">Security</a>
+      <a href="sost-faq.html">FAQ</a>
+      <a href="protocol-registry.html" style="color:#d946ef">Protocol Registry</a>
+      <a href="casert-spec.html">cASERT</a>
+      <a href="sost-explorer.html" style="color:#fbbf24">Explorer</a>
+      <a href="sost-help.html">Help</a>
+      <a href="sost-miner-troubleshooter.html">Troubleshooter</a>
+      <a href="sost-markets.html">Markets <span style="display:inline-block;font-size:7px;color:#4ade80;background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.25);border-radius:3px;padding:1px 4px;vertical-align:middle;margin-left:2px;letter-spacing:0.5px;font-weight:600;line-height:1;text-shadow:0 0 6px rgba(74,222,128,0.4);">LIVE</span></a>
+      <a href="sost-infrastructure.html">Infrastructure</a>
+      <a href="sost-otc.html" style="color:var(--green-primary)">OTC / P2P</a>
+      <a href="sost-wallet.html" style="color:#fb010d">Wallet</a>
+      <a href="universe/install.html" style="color:var(--cyan-primary)">📱 App</a>
+      <a href="sost-talk.html" style="color:var(--gold)"><span style="color:var(--red-primary)">SOST</span> Talk</a>
+      <a href="sost-contact.html">Contact</a>
+    </div>
+  </div>
+</nav>
+<div id="wpHistoricalBanner" role="note" style="max-width:1100px;margin:16px auto 0;padding:0 24px;position:relative;z-index:5"><div style="background:#1a1203;border:1px solid #5c4410;border-left:4px solid #e3b23c;border-radius:10px;padding:12px 16px;color:#f5d98b;font-size:13px;line-height:1.6"><b>HISTORICAL DOCUMENT — whitepaper v4.7 (16 November 2026).</b> Content kept unchanged for the record. It is superseded by <a href="sost-whitepaper.html" style="color:#fff">whitepaper v4.8 (28 November 2026)</a>. This version was written for a V17 target of block #40,000 (now #45,000) and describes wSOST as a fixed-inventory design outside V17; the current design is a 1:1 lock/mint and burn/release Atomic Bridge integrated in V17 with exposure fixed at zero.</div></div>
+<main class="wp"><span id="adaptive-node-participation"></span><span id="research-wsost-grv2"></span><span id="research-atomic-bridge"></span><span id="research-horizon"></span><span id="pow-control"></span><span id="pow-control-three-layers"></span><span id="sec-sacs"></span><span id="sec-trading"></span><span id="sec-codebase"></span><span id="btc-eth-sost"></span><span id="sost-vs-btc-eth"></span><header class="wp-hero"><h1><b>SOST</b> — Sovereign Stock Token<br>Technical Whitepaper</h1>
+<div class="sub">Version 4.7 · 16 November 2026</div>
+<div class="wp-meta"><span>Data at block #35,246</span><span>Production rules: V16 (release V30000)</span><span>V17: target #45,000 (was #40,000), in development, not active</span>
+<a href="whitepaper.pdf">PDF</a><a href="sost-whitepaper-v4.6-historical.html">v4.6 (historical)</a><a href="whitepaper-reader.html">Full historical whitepaper</a><a href="whitepaper-v4.0-historical.pdf">v4.0 PDF (historical)</a></div></header><div class="swap-retired-notice" role="alert" style="position:relative;z-index:5;margin:0 0 18px;box-sizing:border-box;padding:12px 16px;border:1px solid #5a1418;border-left:4px solid #fb010d;border-radius:10px;background:#2a0606;color:#ffb3b3;font-size:13.5px;font-weight:600;line-height:1.6;text-align:left">&#9940; SECURITY NOTICE — RETIRED: The affected HTLC atomic swap contracts have been retired following a security finding (H-01). Do not use these contracts or send funds to them. Public atomic swaps are not currently authorized. <span style="font-weight:400;opacity:.85">Reference: security advisory 2026-10-30, finding F-1 (published as H-01).</span></div><nav class="wp-toc" aria-label="Contents"><b>CONTENTS</b><ol><li><a href="#sec-notices">Important notices</a></li><li><a href="#sec-summary">1. Summary</a></li><li><a href="#sec-status">2. Feature status (15 November 2026)</a></li><li><a href="#sec-consensus">3. Consensus</a></li><li><a href="#sec-supply">4. Monetary policy and supply</a></li><li><a href="#sec-dtd">5. Block reward and the DTD</a></li><li><a href="#sec-reserve">6. Gold Funding Vault and PoPC Pool</a></li><li><a href="#sec-upgrades">7. Network upgrades (history)</a></li><li><a href="#sec-decentralization">8. Decentralisation (measured)</a></li><li><a href="#sec-v17">9. V17 — BLOCK #40,000: PROPOSED CONSENSUS UPGRADE</a></li><li><a href="#research-bridge-status">10. wSOST — PLANNED ETHEREUM ERC-20 INTEROPERABILITY</a></li><li><a href="#sec-assets">11. Universal Assets (native assets)</a></li><li><a href="#sec-wallet">12. Wallet and Digital Vault</a></li><li><a href="#sec-positioning">13. Gold reference (unit of account)</a></li><li><a href="#sec-security">14. Security and risks</a></li><li><a href="#sec-verify">15. How to verify</a></li><li><a href="#sec-revisions">Revision history</a></li></ol></nav><p><strong>Revision:</strong> whitepaper v4.7, 16 November 2026 (consolidated technical revision of 15 November 2026, approved by the owner). It supersedes whitepaper v4.6 (12 November 2026); v4.6 and the earlier versions stay available as historical documents.</p>
+<div style="margin:12px 0 16px;padding:12px 16px;border:1px solid #f59e0b;border-left:4px solid #f59e0b;border-radius:8px;background:rgba(245,158,11,.07);font-size:14px;line-height:1.6" id="wp-update-45000"><b style="color:#fcd34d">Update, 27 November 2026 &mdash; V17 target is now block #45,000.</b> This whitepaper (v4.7, 16 November 2026) was written for a #40,000 target, which is <b>obsolete</b>. Where sections 5, 6 and 9 say #40,000 (activation, TB-1, maturity, timing), read <b>#45,000</b>, subject to final validation and a coordinated, authorised release. The proposed 70/5/5/20 allocation and the 4,669,201.54789641 SOST maximum supply are unchanged. Since this version, the SOST&harr;wSOST bridge (1:1 mint/burn, no pre-mint) has been integrated into the V17 development branch, closed to real funds. A revised whitepaper will replace this notice. <a href="news.html#v17-45000" style="color:#fcd34d;font-weight:700">Read the announcement</a></div>
+<p><strong>Data as of:</strong> mainnet block #35,246 (2026-11-15 08:51:53 UTC), read from the public read-only node RPC on 2026-11-15, 10:13–10:16 UTC.</p>
+<p><strong>Code references:</strong></p>
+<ul>
+<li>production node: tag <code>v30000-final.1</code>, commit <code>59a4e666</code>;</li>
+<li>V17 candidate: branch <code>int/v17-rc6-final</code>, commit <code>23126ce4</code> (RC6, approved by the founder as the main candidate on 15 November 2026; this commit adds the 2-of-3 bootstrap shape and the corrected maturity reporting; full release gates still pending; RC5, commit <code>a4d7c108</code>, is kept as a fallback). Not published;</li>
+<li>repository: <code>github.com/Neob1844/sost-core</code>.</li>
+</ul>
+<hr />
+<h2 id="sec-notices">Important notices</h2>
+<ul>
+<li><strong>Not a MiCAR white paper.</strong> This document is not a crypto-asset white paper within the meaning of Regulation (EU) 2023/1114 (MiCAR). It has not been notified to, reviewed by or approved by any competent authority.</li>
+<li><strong>Not an offer.</strong> It is a technical description of experimental open-source software. It is not an offer to the public, an invitation to invest or investment advice.</li>
+<li><strong>No exchange approval.</strong> No exchange (CEX or otherwise) has approved, reviewed or endorsed SOST or this document. Any listing application is preliminary, and its outcome is unknown.</li>
+<li><strong>No ERC-20 token exists.</strong> wSOST is planned and not deployed. No wSOST contract and no wSOST address exist.</li>
+<li><strong>No market price.</strong> SOST is not listed on any exchange and has no market price. SOST gives no shares, equity, debt, dividends, profit participation, voting rights or redemption rights.</li>
+<li><strong>No backing, no gold commitments.</strong> SOST is not backed by gold or any external asset, has no gold reserves, no obligation to acquire, hold or contribute gold, XAUT or PAXG, no peg, no convertibility and gives no right to redeem anything. DTD and the DTD Jackpot distribute SOST itself; they are not backing mechanisms.</li>
+<li><strong>Statuses.</strong> Every feature below carries one: <strong><span class="st st-ok">ACTIVE</span></strong> (in force on mainnet today) · <strong><span class="st st-prop">PROPOSED</span></strong> (in the V17 candidate, not active) · <strong><span class="st st-lab">LAB</span></strong> (implemented and tested only in a laboratory) · <strong><span class="st st-plan">PLANNED</span></strong> (design) · <strong><span class="st st-def">DEFERRED</span></strong> (in code, switched off on mainnet) · <strong><span class="st st-ret">RETIRED</span></strong> · <strong><span class="st st-blk">BLOCKED</span></strong> (cannot proceed until stated conditions are met).</li>
+</ul>
+<hr />
+<h2 id="sec-summary">1. Summary</h2>
+<ul>
+<li>SOST is an independent Layer-1 proof-of-work blockchain. Mainnet has run since 15 March 2026 18:00 UTC, with no premine and no ICO.</li>
+<li>Blocks target 600 seconds. Their proof of work is <strong>ConvergenceX</strong>, a memory-hard, sequential function about 8 GB in size.</li>
+<li>Emission decays smoothly by a factor of e^−1/4 per epoch of 131,553 blocks, towards a maximum of <strong>4,669,201.54789641 SOST</strong>.</li>
+<li>Since block #25,000 every block pays 50 % to its miner and 50 % to the <strong>DTD</strong> (Decentralised Transaction Distribution), a draw among recent miners.</li>
+<li>A proposed upgrade, <strong>V17</strong>, would change this to 70 % miner / 5 % DTD / 5 % Jackpot accumulator / 20 % Useful Compute vault (withheld; Useful Compute stays OFF) from block #40,000. It is <strong>not active and not released</strong>.</li>
+</ul>
+<h2 id="sec-status">2. Feature status (15 November 2026)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ConvergenceX PoW, cASERT difficulty (bitsQ + Equalizer)</td>
+<td><span class="st st-ok">ACTIVE</span></td>
+</tr>
+<tr>
+<td>Reward 50 % miner / 50 % DTD (since #25,000)</td>
+<td><span class="st st-ok">ACTIVE</span></td>
+</tr>
+<tr>
+<td>DTD Jackpot V2 (since #30,000), funded by the frozen reserve</td>
+<td><span class="st st-ok">ACTIVE</span></td>
+</tr>
+<tr>
+<td>Gold Funding Vault / PoPC Pool emission (25 % + 25 %, blocks 0–24,999)</td>
+<td><span class="st st-ret">RETIRED</span>; balances frozen by consensus</td>
+</tr>
+<tr>
+<td>PoPC custody commitments</td>
+<td>paused / legacy</td>
+</tr>
+<tr>
+<td>V17 upgrade at #40,000 (70/5/5/20, J, U withheld, DTD-F1, Transcript V3, native multisig)</td>
+<td><span class="st st-prop">PROPOSED</span>, not released</td>
+</tr>
+<tr>
+<td>Native assets / Universal Assets layer</td>
+<td><span class="st st-def">DEFERRED</span> on mainnet (fail-closed)</td>
+</tr>
+<tr>
+<td>Asset activation gate (2-of-3 bootstrap installs 2–5 custodians; 2,016 / 1,008-block notices; single-custodian veto; rotation without a fork)</td>
+<td><span class="st st-lab">LAB</span> only, switched off</td>
+</tr>
+<tr>
+<td>wSOST ERC-20 and the SOST ↔ wSOST bridge</td>
+<td><span class="st st-plan">PLANNED</span>; contracts <span class="st st-lab">LAB</span> only; <span class="st st-blk">BLOCKED</span> for value</td>
+</tr>
+<tr>
+<td>Web wallet (self-custodial)</td>
+<td><span class="st st-ok">ACTIVE</span></td>
+</tr>
+<tr>
+<td>Multisig addresses (<code>sost3</code>)</td>
+<td>not active on mainnet</td>
+</tr>
+<tr>
+<td>HTLC atomic swap contracts affected by finding H-01</td>
+<td><span class="st st-ret">RETIRED</span> — do not use</td>
+</tr>
+<tr>
+<td>Independent external security audit</td>
+<td>none performed</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sec-consensus">3. Consensus</h2>
+<h3>3.1 Proof of work: ConvergenceX</h3>
+<ul>
+<li>Each attempt runs 100,000 sequential rounds over a 32×32 integer problem.</li>
+<li>It uses a 4 GB dataset and a 4 GB scratchpad. Memory reads depend on the running state, and a program is generated per block.</li>
+<li>A stability check closes the attempt. The result is a 32-byte commitment.</li>
+<li>The reference miner is CPU-oriented; consensus does not enforce CPU-only mining.</li>
+<li>Verification needs only a few megabytes.</li>
+</ul>
+<h3>3.2 Difficulty: cASERT</h3>
+<p>cASERT combines two independent controls:</p>
+<ul>
+<li><strong>bitsQ</strong> (Q16.16 fixed point, integer-only, per block) sets how rare a winning commitment must be.</li>
+<li>The <strong>Equalizer</strong> selects one of 43 hardness profiles (E7 easing … B0 normal … H35 maximum). That profile sets the stability parameters every attempt must satisfy.</li>
+</ul>
+<p>Every node recomputes both values and rejects a block that declares anything else.</p>
+<h3>3.3 Chain selection and finality</h3>
+<ul>
+<li>Nodes follow the valid chain with the most cumulative work.</li>
+<li>Reorganisations deeper than 500 blocks are rejected.</li>
+<li>On exactly equal cumulative work a node keeps the tip it saw first. V17 proposes TB-1: from #40,000, equal-work tips are ordered by a deterministic hash so every node picks the same one (section B). TB-1 only breaks ties; it never overrides more work and does not reduce what a majority of the hash power can do.</li>
+<li>Coinbase outputs mature after 1,000 blocks. (V17 proposes 5,000 blocks for the miner reward of a miner that is not a DTD node participant; see section B.)</li>
+<li>Hard-coded checkpoints in the source release fix the early history: 14 checkpoints, up to block #3,554.</li>
+<li>Beyond those checkpoints, security is probabilistic proof of work. There is no validator quorum and no miner vote. A party with a majority of the hash power can produce a heavier chain (see §8).</li>
+</ul>
+<h3>3.4 Block identity</h3>
+<ul>
+<li>Since #7,100 every block carries a mandatory miner public key and a Schnorr (BIP-340) signature (SbPoW).</li>
+<li>The DTD uses this as the miner's on-chain identity.</li>
+</ul>
+<h2 id="sec-supply">4. Monetary policy and supply</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit</td>
+<td>1 SOST = 100,000,000 stocks</td>
+</tr>
+<tr>
+<td>Initial reward R0</td>
+<td>7.85100863 SOST per block</td>
+</tr>
+<tr>
+<td>Epoch</td>
+<td>131,553 blocks (≈ 2.5 years)</td>
+</tr>
+<tr>
+<td>Decay per epoch</td>
+<td>q = e^−1/4 ≈ 0.7788, integer fixed point (≈ 9 % per year, no halvings)</td>
+</tr>
+<tr>
+<td>Last epoch paying a subsidy</td>
+<td>81 (1 stock per block)</td>
+</tr>
+<tr>
+<td><strong>Maximum emission (sum of the schedule)</strong></td>
+<td><strong>466,920,154,789,641 stocks = 4,669,201.54789641 SOST</strong></td>
+</tr>
+<tr>
+<td>Validation cap <code>SUPPLY_MAX_STOCKS</code></td>
+<td>466,920,160,910,299 stocks — a technical upper bound the schedule never reaches (difference 0.06120658 SOST, never issued)</td>
+</tr>
+<tr>
+<td>Emitted by block #35,246 (schedule)</td>
+<td>276,724.50118161 SOST (5.93 % of the maximum)</td>
+</tr>
+<tr>
+<td>Premine / ICO</td>
+<td>none</td>
+</tr>
+</tbody>
+</table></div>
+<p>The maximum is often rounded to "≈ 4,669,201 SOST", which corresponds to Feigenbaum's δ × 10⁶. Fees create no supply.</p>
+<h2 id="sec-dtd">5. Block reward and the DTD</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Heights</th>
+<th>Rule</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–24,999</td>
+<td>normal blocks 50 % miner / 25 % Gold Funding Vault / 25 % PoPC Pool; from #7,100, draw blocks 50 % miner / 50 % DTD</td>
+<td><span class="st st-ret">RETIRED</span></td>
+</tr>
+<tr>
+<td><strong>25,000 onwards</strong></td>
+<td><strong>every block: 50 % miner / 50 % DTD of subsidy + fees</strong>; 0 % to the vault and pool</td>
+<td><strong><span class="st st-ok">ACTIVE</span></strong></td>
+</tr>
+<tr>
+<td>40,000 onwards (if V17 is adopted)</td>
+<td>70 % miner / 5 % DTD / 5 % J / 20 % U (withheld); fees 100 % to the miner</td>
+<td><span class="st st-prop">PROPOSED</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Normal DTD (<span class="st st-ok">ACTIVE</span>)</strong></p>
+<ul>
+<li>Each block draws one winner, uniformly, among addresses that produced a signed block in the last 288 blocks.</li>
+<li>Cooldown rules apply. An unpaid share rolls over.</li>
+<li>An anti-dominance rule excludes any address with ≥ 10 % of the last 288 blocks. Since #30,000 it is armed only when at least 11 distinct miners are in that window. Today the window holds 2, so the rule is not armed.</li>
+</ul>
+<p><strong>DTD Jackpot V2 (<span class="st st-ok">ACTIVE</span> since #30,000)</strong></p>
+<ul>
+<li>Paid every 288 blocks since #25,290: base 100 SOST, cap 500 SOST, with rollover.</li>
+<li>It is funded only by the frozen reserve (§6).</li>
+<li>A winner needs ≥ 3 PoW blocks in the last 2,016, an active <code>NODE_BIND</code> and heartbeats in 3 of the last 4 epochs.</li>
+<li>Weight is linear in PoW blocks, so running more nodes adds no weight.</li>
+</ul>
+<h2 id="sec-reserve">6. Gold Funding Vault and PoPC Pool</h2>
+<ul>
+<li><strong>History.</strong> Until block #24,999 consensus sent 25 % of each normal block to the Gold Funding Vault and 25 % to the PoPC Pool.</li>
+<li><strong>Since #25,000 (<span class="st st-ok">ACTIVE</span>).</strong> Both receive nothing. Their balances form a frozen consensus reserve ("H"), which only the DTD Jackpot spends.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Address</th>
+<th>Balance on 2026-11-15 (public RPC)</th>
+<th>UTXOs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gold Funding Vault <code>sost11a9c6fe1de076fc31c8e74ee084f8e5025d2bb4d</code></td>
+<td>32,337.91815416 SOST</td>
+<td>16,508</td>
+</tr>
+<tr>
+<td>PoPC Pool <code>sost1d876c5b8580ca8d2818ab0fed393df9cb1c3a30f</code></td>
+<td>32,336.36831856 SOST</td>
+<td>16,475</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>These balances are not gold, not a peg and not a redemption fund. "50/25/25" describes only blocks 0–24,999; it is not the current rule.</li>
+<li>Custody of the keys of these addresses is to be confirmed by the founder.</li>
+<li><strong>Discarded plans, not in force and carrying no commitment:</strong> a tokenized-gold reserve, conversion of vault SOST to XAUT/PAXG, and allocation of vault SOST to exchange listings. SOST has no gold reserves and no obligation to acquire, hold or contribute gold, XAUT or PAXG. Any use of these balances other than the consensus Jackpot rule would require a network-adopted consensus change.</li>
+</ul>
+<h2 id="sec-upgrades">7. Network upgrades (history)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Height</th>
+<th>Upgrade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,450 – 5,175</td>
+<td>early cASERT calibration upgrades (V2–V6)</td>
+</tr>
+<tr>
+<td>7,000 / 7,100</td>
+<td>cASERT V11; SbPoW signed blocks and the DTD draw (phase 2)</td>
+</tr>
+<tr>
+<td>7,350</td>
+<td>V12 difficulty relief cascade</td>
+</tr>
+<tr>
+<td>12,000 / 12,100</td>
+<td>V13: full Equalizer range E7–H35, 30 s future-timestamp cap, DTD anti-dominance and SbPoW-activity gates</td>
+</tr>
+<tr>
+<td>15,000</td>
+<td>V14 validation hardening</td>
+</tr>
+<tr>
+<td>16,000 / 17,000</td>
+<td>V14.5 native HTLC claim/refund rules; V14.7 relay/policy flag-day for atomic-swap transactions</td>
+</tr>
+<tr>
+<td>25,000</td>
+<td>V15: DTD on every block, vault/pool emission stopped, Historical Jackpot from #25,290</td>
+</tr>
+<tr>
+<td>30,000</td>
+<td>V16 (release V30000): DTD Jackpot V2; native assets kept deferred</td>
+</tr>
+<tr>
+<td>40,000</td>
+<td>V17 — proposed, see §9</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every rule change so far has been a hard fork at an announced height, adopted by the nodes that run the release. No party can change the rules of nodes that do not upgrade.</p>
+<h2 id="sec-decentralization">8. Decentralisation (measured)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Window to #35,246</th>
+<th>Producing addresses</th>
+<th>Top address</th>
+<th>Top two</th>
+<th>Nakamoto coefficient</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>last 288 blocks</td>
+<td>2</td>
+<td>93.06 %</td>
+<td>100 %</td>
+<td>1</td>
+</tr>
+<tr>
+<td>last 2,016 blocks</td>
+<td>51</td>
+<td>73.16 %</td>
+<td>97.56 %</td>
+<td>1</td>
+</tr>
+<tr>
+<td>last 30 days (4,320 blocks)</td>
+<td>52</td>
+<td>52.75 %</td>
+<td>96.45 %</td>
+<td>1</td>
+</tr>
+<tr>
+<td>all time</td>
+<td>230</td>
+<td>22.81 %</td>
+<td>—</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Addresses are not miners.</strong> One operator can use many addresses, so 230 producing addresses do not mean 230 miners. The number of independent operators cannot be derived from the chain and is likely lower.</li>
+<li>Block production is currently highly concentrated. A single majority producer could reorganise up to 500 blocks.</li>
+<li>The public node had 4 inbound peers when this revision was measured.</li>
+<li>The only operating DNS seed runs on the same server as the website and the public node.</li>
+</ul>
+<h2 id="sec-v17">9. V17 — BLOCK #40,000: PROPOSED CONSENSUS UPGRADE</h2>
+<p style="padding:8px 12px;border-left:3px solid #f59e0b;background:rgba(245,158,11,.06)"><b>Target moved to #45,000 (27 November 2026).</b> Every #40,000 in this section now reads #45,000; the timing estimate below is superseded. See the <a href="#wp-update-45000">update notice</a>.</p>
+<blockquote>
+<p><strong>Status: <span class="st st-prop">PROPOSED</span>, NOT YET ACTIVE.</strong></p>
+<ul>
+<li>No V17 release, tag, binary or checksum has been published.</li>
+<li>Activation needs a published release, adopted by validating nodes and miners before block #40,000. The release decision depends on the P0 criteria below.</li>
+</ul>
+</blockquote>
+<h3>A. V16 — <span class="st st-ok">ACTIVE</span> TODAY</h3>
+<ul>
+<li>50 % miner / 50 % DTD of subsidy + fees.</li>
+<li>DTD Jackpot V2 funded only by the frozen reserve.</li>
+<li>Winner seeds derived from the block id.</li>
+<li>ConvergenceX Transcript V2.</li>
+<li>No native multisig; native assets deferred.</li>
+<li>Maturity 1,000 blocks; reorg cap 500.</li>
+</ul>
+<h3>B. V17 — <span class="st st-prop">PROPOSED</span>, NOT YET ACTIVE</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Proposed rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block reward</td>
+<td>70 % miner / 5 % DTD / 5 % Jackpot accumulator J / 20 % Useful Compute vault U (DTD, J and U rounded down; the miner takes the remainder). U is withheld: no address, no key, no spend path while Useful Compute stays OFF</td>
+</tr>
+<tr>
+<td>Fees</td>
+<td>100 % to the block miner</td>
+</tr>
+<tr>
+<td>J</td>
+<td>integer consensus balance with no address, key or custodian. Jackpots pay from the frozen reserve first, then from J</td>
+</tr>
+<tr>
+<td>Jackpot draw</td>
+<td>uniform among eligible miners (1/E; NODE_BIND, heartbeats, at least 3 valid blocks in the window). The prize goes to a keyless escrow; a class-group VDF (2<sup>32</sup> sequential steps) over the draw seed decides the winner, and a permissionless claim pays the winner exactly the escrowed amount after 1,000 blocks. No expiry, no re-draw; the chain never waits for the proof</td>
+</tr>
+<tr>
+<td>Winner seed (DTD-F1)</td>
+<td>from the PoW commitment, so re-signing a block cannot change a winner</td>
+</tr>
+<tr>
+<td>Normal DTD eligibility</td>
+<td>current rules plus an active <code>NODE_BIND</code> and the heartbeat rule</td>
+</tr>
+<tr>
+<td>Proof of work</td>
+<td>Transcript V3: full re-execution of every block proof</td>
+</tr>
+<tr>
+<td>Miner reward maturity</td>
+<td>1,000 blocks if the block's miner is a DTD node participant at that block (an active <code>NODE_BIND</code> and the heartbeat rule, the same test as normal DTD eligibility); 5,000 blocks otherwise. It applies only to the miner output, is fixed when the output is created and is never re-evaluated. Fees are paid inside the miner output, so they follow the same maturity (decision D10, approved 15 November 2026: fees and subsidy are not separated). DTD, Jackpot and every output created before #40,000 keep 1,000</td>
+</tr>
+<tr>
+<td>Fork choice on equal work (TB-1)</td>
+<td>The chain with the most cumulative work still wins. Only when two tips have exactly equal work and both are at or above #40,000, every node picks the one whose <code>SHA-256("SOST/fork-choice/tiebreak/v1" ‖ block id)</code> is lower, instead of the first one it saw. This is fork choice only: no block becomes valid or invalid because of it</td>
+</tr>
+<tr>
+<td>Native multisig</td>
+<td>M-of-N (N ≤ 15), <code>sostms1…</code> addresses</td>
+</tr>
+<tr>
+<td>Limits</td>
+<td>1 MB, 65,536 transactions and 12,000 signature checks per block</td>
+</tr>
+<tr>
+<td>Unchanged</td>
+<td>schedule and maximum supply, reorg cap 500, most-work selection</td>
+</tr>
+<tr>
+<td>Not included</td>
+<td>public issuance of native assets (see section 11), wSOST / bridge (the fork activates no bridge), any change to reserves or keys, the per-epoch difficulty rule D&prime; in chain selection (kept as research: after a sharp hashrate drop it could leave intervals of several hours between blocks for two to three days)</td>
+</tr>
+<tr>
+<td>Node hardening (not consensus)</td>
+<td>block relay and sync liveness, tip polling, deferred proof-of-work checks with limits, recovery after failed reorganisations, peer penalties. These help nodes follow the existing most-work rule reliably; unlike TB-1 they do not change which chain wins, and neither they nor TB-1 protect against a majority of the hash power</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Compatibility</strong></p>
+<ul>
+<li>Before #40,000 a V17 node validates exactly like V30000.</li>
+<li>From #40,000, V16 nodes reject V17 blocks, so every node and miner must upgrade before that height.</li>
+</ul>
+<p><strong>Release criteria</strong> (all must be met):</p>
+<ul>
+<li>gates pass on the exact release commit;</li>
+<li>a replay of mainnet history reproduces the production UTXO-set root;</li>
+<li>two independent nodes sync the full history;</li>
+<li>fork-boundary tests pass;</li>
+<li>the maturity decision is recorded (done on 15 November 2026: 1,000 / 5,000);</li>
+<li>the build is reproducible;</li>
+<li>operators are ready;</li>
+<li>no P0 defect is open.</li>
+</ul>
+<p><strong>NO-GO procedure.</strong></p>
+<ul>
+<li>If a criterion fails, no release is published and V30000 keeps running. This creates no chain split.</li>
+<li>The only alternative height prepared is #50,000, with a new build and full gates.</li>
+<li>The height is never changed unilaterally.</li>
+</ul>
+<p><strong>Timing.</strong> At 600 s per block, #40,000 is about 4,754 blocks after #35,246, around 18 December 2026. The recent block rate is faster, so the date could be earlier. This is an estimate, not a commitment.</p>
+<h2 id="research-bridge-status">10. wSOST — PLANNED ETHEREUM ERC-20 INTEROPERABILITY</h2>
+<blockquote>
+<p><strong>Status: <span class="st st-plan">PLANNED</span>. NOT DEPLOYED. NOT AVAILABLE.</strong></p>
+<ul>
+<li>No wSOST contract exists on Ethereum mainnet or on any public test network, and no contract address has been published. Any address presented as "wSOST" is not from this project.</li>
+<li>wSOST is not part of V17, and block #40,000 does not create, activate or list wSOST.</li>
+</ul>
+</blockquote>
+<p><strong>Intended design</strong> (implemented and tested only in a local laboratory):</p>
+<ul>
+<li>wSOST would be an ERC-20 representation at 1 SOST = 1 wSOST.</li>
+<li>A fixed inventory equal to the exact maximum SOST supply would be created once and held immobilised by the bridge contract. No mint and no burn would happen per operation.</li>
+<li>A wSOST would leave the inventory only against a verified, keyless SOST deposit, and would return to it on exit.</li>
+<li>There is no owner, administrator, upgrade path, manual pause or blacklist. The protocol fee is zero: users would pay only network gas.</li>
+</ul>
+<p><strong>Conditions before any deployment with value:</strong></p>
+<ol>
+<li>new consensus rules on the SOST side (keyless deposit and release), which are not in V17;</li>
+<li>decentralised block production;</li>
+<li>an independent external audit;</li>
+<li>legal and regulatory review.</li>
+</ol>
+<p><strong>Retired designs:</strong> lock/mint with an off-chain authoriser, and a mandatory "Gold Access Key" paid in XAUT.</p>
+<p><strong>Not wSOST, not a reserve:</strong> an Ethereum account (<code>0xd389…C7a6</code>) that earlier versions of the website linked as network-held tokenized gold is an externally owned account, not a contract. It is not a SOST reserve and carries no commitment: SOST has no obligation to hold, add or maintain any gold, XAUT or PAXG, and holders have no claim on that account. It is not wSOST.</p>
+<h2 id="sec-assets">11. Universal Assets (native assets)</h2>
+<ul>
+<li>The native-asset layer (issuance, transfer and burn of user assets) exists in the code.</li>
+<li>It is <strong><span class="st st-def">DEFERRED</span> on mainnet</strong>: its activation height is <code>INT64_MAX</code>, so every asset operation is rejected (fail-closed). V17 does not change this.</li>
+<li>The V17 candidate (RC6) includes the asset rules and a threshold-signature activation gate. <strong>Public issuance stays closed:</strong> reaching #40,000 does not open it, and no RPC, CLI, wallet or hand-built transaction can open it (36 tests on the mainnet build).</li>
+<li>Gate governance (candidate, 15 November 2026): a one-time 2-of-3 <strong>bootstrap</strong> (three public keys compiled into the V17 rules; one key alone is not enough) can only install the first group of 2 to 5 custodians, with at least 2,016 blocks of notice, and has no power afterwards. This initial set is multi-signature protection, not decentralised governance by itself; custody is spread to independent custodians later by key rotation, without a fork. Custodians act with a quorum of at least 2-of-2, 2-of-3, 3-of-4 or 4-of-5 and can be replaced or re-sized later without a fork. A first opening or a key rotation needs 2,016 blocks of notice; lifting an emergency restriction needs 1,008. Any single custodian can veto a pending opening. The gate can only open or restrict the creation of new assets. It cannot move, freeze or confiscate SOST or existing assets.</li>
+<li><strong>Governance is pending.</strong> The three bootstrap public keys have not been provided. The official release build refuses to compile without them; a build without them keeps the mainnet gate closed, and it could then only be enabled by a later hard fork.</li>
+<li>The website's "Asset Passport" registry is a web tool that records hashes off-chain. It does not issue on-chain assets.</li>
+</ul>
+<h2 id="sec-wallet">12. Wallet and Digital Vault</h2>
+<ul>
+<li>The web wallet is self-custodial. Keys are generated and used in the browser, and the server never receives them.</li>
+<li>Keys are encrypted locally with AES-256-GCM, using a key derived with PBKDF2 (100,000 iterations). The wallet auto-locks after inactivity.</li>
+<li>Optional TOTP (two-factor) screens are <strong>interface protections only</strong>. They are not part of transaction authorisation and do not change what the key can sign.</li>
+<li>Multisignature (<code>sost3</code>) addresses are <strong>not active on mainnet</strong>. Native multisig exists only in the V17 proposal.</li>
+<li>The V17 candidate's Digital Vault (not published) adds: binding a mining address to a node (<code>NODE_BIND</code>, signed in two halves so the node key never enters the browser), heartbeat and DTD/Jackpot status, the maturity of each reward (1,000 or 5,000 blocks), manual coin selection, and a two-signature native multisig workflow that the wallet refuses before #40,000.</li>
+<li>The wallet has not been externally audited.</li>
+</ul>
+<h2 id="sec-positioning">13. Gold reference (unit of account)</h2>
+<ul>
+<li>SOST publishes an informational reference of 1 SOST ≡ 0.8886707657 mg of gold: one thousandth of the gold content of a 1944 Bretton Woods dollar.</li>
+<li>The reference tracks the live gold price. It is <strong>not a market price, a peg, a floor, backing, a guarantee, a redemption or exchange right, or an economic commitment</strong>, and no reserve stands behind it. It is informational only and is not part of SOST tokenomics, which consist of Proof of Work + DTD and DTD Jackpot.</li>
+<li>If SOST is ever traded, its price would be set by the market.</li>
+</ul>
+<h2 id="sec-security">14. Security and risks</h2>
+<ul>
+<li><strong>No independent external audit</strong> of the node, the wallet or any contract.</li>
+<li><strong>Concentrated block production</strong> (§8). A majority producer can reorganise up to 500 blocks and could censor transactions.</li>
+<li><strong>Small network.</strong> Few peers, one DNS seed, and the public infrastructure on one server.</li>
+<li><strong>Hard-fork coordination.</strong> Operators who do not upgrade before an adopted fork follow a different chain.</li>
+<li><strong>Retired contracts.</strong> The HTLC atomic swap contracts affected by finding H-01 are retired. Do not use them or send funds to them.</li>
+<li><strong>Experimental software.</strong> It may contain defects that cause loss of funds.</li>
+<li><strong>Regulatory uncertainty.</strong> No regulatory assessment, authorisation or legal opinion is claimed.</li>
+</ul>
+<h2 id="sec-verify">15. How to verify</h2>
+<ul>
+<li>Source code: <code>github.com/Neob1844/sost-core</code>.</li>
+<li>Production rules: tag <code>v30000-final.1</code> (commit <code>59a4e666</code>).</li>
+<li>V17 candidate: commit <code>6ca754de</code>. It has not been published yet, so it cannot be checked from the public repository until the release is published.</li>
+<li>Constants: <code>include/sost/params.h</code>, <code>include/sost/consensus_constants.h</code>, <code>src/subsidy.cpp</code>.</li>
+<li>Chain data: the public explorer at <code>sostcore.com/sost-explorer.html</code> and the read-only RPC.</li>
+<li>Concentration figures: <code>ops/mining-concentration.py</code>.</li>
+</ul>
+<h2 id="sec-revisions">Revision history</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Revision</th>
+<th>Date</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v4.7</td>
+<td>16 Nov 2026</td>
+<td>This document: consolidated technical revision of 15 Nov 2026 (current state, V17 proposal, wSOST disclosure, measured decentralisation, exact supply), approved and published; gold commitments of earlier versions explicitly withdrawn (16 Nov 2026)</td>
+</tr>
+<tr>
+<td>v4.6</td>
+<td>12 Nov 2026</td>
+<td>historical; archived</td>
+</tr>
+<tr>
+<td>v4.5 / v4.0</td>
+<td>Mar 2026</td>
+<td>historical genesis design (includes the retired 50/25/25 reserve model)</td>
+</tr>
+</tbody>
+</table></div></main>
+<footer>
+  <div class="container">
+    <p style="margin-bottom:8px;letter-spacing:4px;font-size:14px;color:var(--text-dim);">SOST</p>
+    <p>Sovereign Stock Token &middot; <a href="https://github.com/Neob1844/sost-core" target="_blank" rel="noopener">GitHub</a> &middot; <a href="sost-whitepaper.html">Whitepaper</a> &middot; <a href="#">BTCTalk ANN</a></p>
+    <p style="margin-top:8px;">Genesis: 2026-03-15 18:00:00 UTC &middot; <span style="color:hsl(240,85%,65%)">C</span><span style="color:hsl(220,85%,60%)">o</span><span style="color:hsl(190,85%,55%)">n</span><span style="color:hsl(160,85%,50%)">v</span><span style="color:hsl(130,85%,50%)">e</span><span style="color:hsl(100,85%,50%)">r</span><span style="color:hsl(70,85%,50%)">g</span><span style="color:hsl(50,85%,50%)">e</span><span style="color:hsl(35,85%,50%)">n</span><span style="color:hsl(20,85%,50%)">c</span><span style="color:hsl(5,85%,45%)">e</span><span style="color:#fb010d">X</span> proof-of-work</p>
+    <p style="margin-top:4px;font-size:11px;color:var(--text-dim);">Open source. <a href="sost-license.html" style="color:inherit;">MIT License — fully open source</a></p>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('.dl-btn[data-download]').forEach(function(btn) {
+  btn.addEventListener('click', function(e) {
+    e.preventDefault();
+    var html = document.documentElement.outerHTML;
+    var blob = new Blob(['<!DOCTYPE html>\n' + html], { type: 'text/html' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = btn.getAttribute('data-download');
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+});
+</script>
+
+<script src="sost-search.js?v=v553"></script>
+<link rel="stylesheet" href="css/crt-effects.css?v=v392">
+<script src="js/sost-pwa-install.js?v=v392"></script>
+<script src="js/crt-effects.js?v=v392"></script>
+<script src="js/developer-note.js?v=v393" defer></script>
+<script src="js/v16-jackpot-notice.js?v=v17i" defer></script>
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- SOST Watch films (2026-11 cinematic rebuild, 1920x1080, H.264 / AAC, EN/ES subtitles; music Scott Buckley, CC BY 4.0) -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div id="sv-modal" class="sv-modal" aria-hidden="true" onclick="closeSv(event)">
+  <div class="sv-content" onclick="event.stopPropagation()">
+    <button class="sv-close" type="button" onclick="closeSv(null,true)" aria-label="Close">&times;</button>
+    <!-- STEP 1 — chooser -->
+    <div id="sv-chooser" class="sv-chooser">
+      <div class="sv-ch-title">&#9654; CHOOSE A VIDEO</div>
+      <div class="sv-cards">
+        <button class="sv-card sv-card-sost" type="button"
+          onclick="pickSv('sost-film-universe.mp4?v=f20261117d','SOST: A New Digital Universe &middot; 2:23')">
+          <span class="sv-thumb" style="background-image:url('sost-film-universe-poster.jpg?v=f20261117d')"><span class="sv-play">&#9654;</span></span>
+          <span class="sv-card-h">SOST: A New Digital Universe</span>
+          <span class="sv-card-s">Cinematic overview &middot; 2:23</span>
+        </button>
+        <button class="sv-card sv-card-mech" type="button"
+          onclick="pickSv('sost-film-inside.mp4?v=f20261117d','Inside SOST: The Protocol in Motion &middot; 2:20')">
+          <span class="sv-thumb" style="background-image:url('sost-film-inside-poster.jpg?v=f20261117d')"><span class="sv-play">&#9654;</span></span>
+          <span class="sv-card-h">Inside SOST</span>
+          <span class="sv-card-s">How the protocol works today: mining, blocks, DTD, Jackpot, V17 &middot; 2:20</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 2 — player -->
+    <div id="sv-player" class="sv-player" style="display:none">
+      <video id="sv-video" class="sv-video" controls preload="metadata" playsinline>
+        <source id="sv-source" src="" type="video/mp4">
+        Your browser does not support HTML5 video.
+      </video>
+      <div class="sv-caption" id="sv-caption"></div>
+      <button class="sv-back" type="button" onclick="backSv()">&larr;&nbsp; Choose another video</button>
+    </div>
+  </div>
+</div>
+<style>
+  .sv-modal{
+    display:none; position:fixed; inset:0; z-index:9999;
+    background:rgba(0,0,0,.975); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    align-items:center; justify-content:center;
+  }
+  .sv-modal.open{ display:flex; }
+  .sv-content{ position:relative; max-width:92vw; max-height:88vh;
+    display:flex; flex-direction:column; gap:14px; align-items:center; }
+  .sv-video{ max-width:92vw; max-height:80vh; background:#000;
+    border-radius:10px; box-shadow:0 0 60px rgba(251,1,13,.18); outline:none; }
+  .sv-close{
+    position:absolute; top:-46px; right:-2px;
+    background:rgba(0,0,0,.8); border:1px solid rgba(255,255,255,.22);
+    color:#fff; width:38px; height:38px; border-radius:50%;
+    font-size:22px; line-height:1; cursor:pointer; padding:0;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .sv-close:hover{ background:rgba(251,1,13,.4); border-color:#fb010d; }
+  .sv-caption{ text-align:center; font-size:11px; letter-spacing:3px;
+    color:#94a3b8; font-family:'JetBrains Mono','IBM Plex Mono',monospace;
+    text-transform:uppercase; }
+  .sv-player{ flex-direction:column; gap:14px; align-items:center; }
+  /* chooser */
+  .sv-ch-title{ text-align:center; font-size:12px; letter-spacing:4px; color:#22d3ee;
+    font-family:'JetBrains Mono','IBM Plex Mono',monospace; text-transform:uppercase; margin-bottom:6px; }
+  .sv-cards{ display:flex; gap:22px; flex-wrap:wrap; justify-content:center; max-width:92vw; }
+  /* A single film must look chosen, not like a card went missing: the chooser widens and
+     the heading says how many there are. */
+  .sv-cards .sv-card:only-child{width:560px;max-width:76vw}
+  .sv-cards .sv-card:only-child .sv-thumb{aspect-ratio:16/9}
+
+  .sv-card{ width:340px; max-width:42vw; min-width:240px; background:linear-gradient(160deg,#0a1117,#0c1620);
+    border:1px solid rgba(34,211,238,.30); border-radius:14px; padding:0 0 16px; cursor:pointer;
+    display:flex; flex-direction:column; align-items:stretch; overflow:hidden; text-align:left;
+    transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+  .sv-card:hover{ transform:translateY(-4px); }
+  .sv-card-sost:hover{ border-color:#22d3ee; box-shadow:0 0 26px rgba(34,211,238,.35); }
+  .sv-card-gea{ border-color:rgba(0,255,65,.30); }
+  .sv-card-gea:hover{ border-color:#00ff41; box-shadow:0 0 26px rgba(0,255,65,.30); }
+  .sv-thumb{ position:relative; width:100%; aspect-ratio:16/9; background:#000 center/cover no-repeat;
+    display:flex; align-items:center; justify-content:center; }
+  .sv-play{ width:58px; height:58px; border-radius:50%; background:rgba(0,0,0,.55);
+    border:2px solid rgba(255,255,255,.85); color:#fff; font-size:22px;
+    display:flex; align-items:center; justify-content:center; padding-left:4px; transition:transform .18s ease; }
+  .sv-card:hover .sv-play{ transform:scale(1.12); }
+  .sv-card-h{ font-size:18px; font-weight:800; color:#e5e7eb; margin:14px 16px 2px;
+    font-family:'Inter',system-ui,sans-serif; }
+  .sv-card-s{ font-size:12.5px; color:#94a3b8; margin:0 16px; font-family:'Inter',system-ui,sans-serif; }
+  .sv-back{ background:transparent; border:1px solid rgba(255,255,255,.22); color:#cbd5e1;
+    border-radius:8px; padding:7px 14px; font-size:12px; cursor:pointer; letter-spacing:1px; }
+  .sv-back:hover{ border-color:#22d3ee; color:#22d3ee; }
+  @media(max-width:560px){ .sv-card{ max-width:88vw; } .sv-cards{ gap:14px; } }
+  /* HIDE NAV (sost_nav_collapsed) also hides this WATCH button */
+  body.nav-collapsed nav a[onclick="openSv()"]{ display:none !important; }
+</style>
+<script>
+  function openSv(){
+    var m=document.getElementById('sv-modal');
+    m.classList.add('open'); m.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    backSv();  // always start on the chooser
+  }
+  function pickSv(src,cap){
+    document.getElementById('sv-chooser').style.display='none';
+    document.getElementById('sv-player').style.display='flex';
+    document.getElementById('sv-caption').innerHTML=cap;
+    var v=document.getElementById('sv-video'), s=document.getElementById('sv-source');
+    s.setAttribute('src',src); var b=src.split('?')[0].replace(/\.mp4$/,'');[].slice.call(v.querySelectorAll('track')).forEach(function(t){v.removeChild(t);});if(!document.getElementById('sv-cue-css')){var cs=document.createElement('style');cs.id='sv-cue-css';cs.textContent='video::cue{font-size:clamp(15px,2.8vh,34px);line-height:1.35;color:#fff;background:rgba(0,0,0,.62)}';document.head.appendChild(cs);}if(/sost-film-/.test(b)){[['en','English'],['es','Espa\u00f1ol']].forEach(function(l){var t=document.createElement('track');t.kind='subtitles';t.srclang=l[0];t.label=l[1];t.src=b+'.'+l[0]+'.vtt?v=f20261117db';if(l[0]==='en'){t.default=true;}v.appendChild(t);});var en=function(){for(var i=0;i<v.textTracks.length;i++){var k=v.textTracks[i];k.mode=(k.language==='en')?'showing':'disabled';}};en();v.addEventListener('loadedmetadata',en,{once:true});} v.load();
+    try{ v.currentTime=0; v.play().catch(function(){}); }catch(e){}
+  }
+  function backSv(){
+    var v=document.getElementById('sv-video');
+    try{ v.pause(); }catch(e){}
+    document.getElementById('sv-player').style.display='none';
+    document.getElementById('sv-chooser').style.display='block';
+  }
+  function closeSv(evt, force){
+    if(evt && !force && evt.target.id!=='sv-modal') return;
+    var m=document.getElementById('sv-modal');
+    m.classList.remove('open'); m.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+    var v=document.getElementById('sv-video');
+    try{ v.pause(); }catch(e){}
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape') closeSv(null,true);
+  });
+</script>
+<!-- u-skin (DIRECTIVA 4D §5-E) -->
+<script>window.SOSTU_NAV_FROM_ROOT=true;window.SOSTU_SECTION='technology'</script>
+<script src="universe/core/u-nav.js?v=in20261127"></script>
+<script src="universe/core/u-legacy-skin.js?v=rs20261112g"></script>
+<!-- site soundtrack player (owner order 4 Nov 2026): replaces the NES chiptune button, js/retro-sounds.js and js/sost-music.js -->
+<link rel="stylesheet" href="universe/core/u-audio.css?v=gm-20261104">
+<script src="universe/core/u-audio.js?v=gm-20261104" data-autoplay data-dock="low" defer></script>
+<script src="universe/core/u-cursor.js?v=p0-20261105" defer></script>   <!-- gravitational cursor (one shared engine; off on touch, reduced motion and secret pages) -->
+</body>
+</html>

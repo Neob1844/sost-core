@@ -17,20 +17,20 @@
 <meta charset="UTF-8">
 <link rel="canonical" href="https://sostcore.com/sost-whitepaper.html">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SOST Whitepaper v4.7 (16 Nov 2026)</title>
-<meta name="description" content="SOST technical whitepaper v4.7, 16 November 2026: ConvergenceX PoW, cASERT, exact supply 4,669,201.54789641 SOST, 50% miner / 50% DTD since #25,000, V17 target #45,000 (in development, not active), wSOST planned (not deployed).">
+<title>SOST Whitepaper v4.8 (28 Nov 2026)</title>
+<meta name="description" content="Sovereign Stock Token - SOST technical whitepaper v4.8, 28 November 2026: ConvergenceX PoW, cASERT, exact supply 4,669,201.54789641 SOST, 50% miner / 50% DTD since #25,000, V17 target #45,000 (in development, not active), SOST-wSOST Atomic Bridge integrated in V17 with exposure zero (no wSOST deployed).">
 <meta name="keywords" content="SOST whitepaper, ConvergenceX whitepaper, proof of work whitepaper, metals reserve (historical, no longer funded) whitepaper, cASERT, constitutional protocol">
 <meta name="author" content="SOST">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SOST Whitepaper v4.7 (16 Nov 2026)">
-<meta property="og:description" content="SOST technical whitepaper v4.7, 16 November 2026. Current rules, V17 proposal (not active), wSOST planned (not deployed).">
+<meta property="og:title" content="SOST Whitepaper v4.8 (28 Nov 2026)">
+<meta property="og:description" content="Sovereign Stock Token - SOST technical whitepaper v4.8, 28 November 2026. Current rules; V17 proposal for block #45,000 (not active) with the SOST-wSOST Atomic Bridge integrated at exposure zero (no wSOST deployed).">
 <meta property="og:url" content="https://sostcore.com/sost-whitepaper.html">
 <meta property="og:site_name" content="SOST">
 <meta property="og:image" content="https://sostcore.com/og-sost-logo.png?v=sl20261113">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SOST Whitepaper v4.7 (16 Nov 2026)">
-<meta name="twitter:description" content="SOST technical whitepaper v4.7, 16 November 2026. Current rules, V17 proposal (not active), wSOST planned (not deployed).">
+<meta name="twitter:title" content="SOST Whitepaper v4.8 (28 Nov 2026)">
+<meta name="twitter:description" content="Sovereign Stock Token - SOST technical whitepaper v4.8, 28 November 2026. Current rules; V17 proposal for block #45,000 (not active) with the SOST-wSOST Atomic Bridge integrated at exposure zero (no wSOST deployed).">
 <meta name="twitter:image" content="https://sostcore.com/og-sost-logo.png?v=sl20261113">
 <style>
   :root {
@@ -680,6 +680,7 @@
 .st-plan{color:#c4b5fd;border-color:#8b5cf666}.st-def{color:#94a3b8;border-color:#64748b88}.st-ret{color:#fca5a5;border-color:#ef444466}.st-blk{color:#fb923c;border-color:#f9731666}
 @media(max-width:640px){.wp-toc ol{columns:1}.wp{padding:0 16px 40px}.wp th,.wp td{padding:6px 7px;font-size:12px}}
 @media print{nav,footer,.swap-retired-notice{display:none!important}}
+@media print{@page{size:A4;margin:16mm 15mm}html,body{background:#fff!important;color:#111!important;font-size:10.5pt!important}*{background:transparent!important;color:#111!important;box-shadow:none!important;text-shadow:none!important;-webkit-text-fill-color:#111!important}a{color:#0645ad!important;-webkit-text-fill-color:#0645ad!important}main.wp,.wp-hero{max-width:none!important;padding:0!important;margin:0!important;border:0!important}.wp-meta span,.wp-meta a{border:0!important;padding:0 8px 0 0!important;display:inline!important}.wp-hero h1{font-size:22pt!important}table,th,td{border-color:#999!important}.st{border:1px solid #666!important}canvas,.bg,.stars,#stars{display:none!important}}
 </style>
 </head>
 <body>
@@ -743,16 +744,16 @@
     </div>
   </div>
 </nav>
-<main class="wp"><span id="adaptive-node-participation"></span><span id="research-wsost-grv2"></span><span id="research-atomic-bridge"></span><span id="research-horizon"></span><span id="pow-control"></span><span id="pow-control-three-layers"></span><span id="sec-sacs"></span><span id="sec-trading"></span><span id="sec-codebase"></span><span id="btc-eth-sost"></span><span id="sost-vs-btc-eth"></span><header class="wp-hero"><h1><b>SOST</b> — Sovereign Stock Token<br>Technical Whitepaper</h1>
-<div class="sub">Version 4.7 · 16 November 2026</div>
-<div class="wp-meta"><span>Data at block #35,246</span><span>Production rules: V16 (release V30000)</span><span>V17: target #45,000 (was #40,000), in development, not active</span>
-<a href="whitepaper.pdf">PDF</a><a href="sost-whitepaper-v4.6-historical.html">v4.6 (historical)</a><a href="whitepaper-reader.html">Full historical whitepaper</a><a href="whitepaper-v4.0-historical.pdf">v4.0 PDF (historical)</a></div></header><div class="swap-retired-notice" role="alert" style="position:relative;z-index:5;margin:0 0 18px;box-sizing:border-box;padding:12px 16px;border:1px solid #5a1418;border-left:4px solid #fb010d;border-radius:10px;background:#2a0606;color:#ffb3b3;font-size:13.5px;font-weight:600;line-height:1.6;text-align:left">&#9940; SECURITY NOTICE — RETIRED: The affected HTLC atomic swap contracts have been retired following a security finding (H-01). Do not use these contracts or send funds to them. Public atomic swaps are not currently authorized. <span style="font-weight:400;opacity:.85">Reference: security advisory 2026-10-30, finding F-1 (published as H-01).</span></div><nav class="wp-toc" aria-label="Contents"><b>CONTENTS</b><ol><li><a href="#sec-notices">Important notices</a></li><li><a href="#sec-summary">1. Summary</a></li><li><a href="#sec-status">2. Feature status (15 November 2026)</a></li><li><a href="#sec-consensus">3. Consensus</a></li><li><a href="#sec-supply">4. Monetary policy and supply</a></li><li><a href="#sec-dtd">5. Block reward and the DTD</a></li><li><a href="#sec-reserve">6. Gold Funding Vault and PoPC Pool</a></li><li><a href="#sec-upgrades">7. Network upgrades (history)</a></li><li><a href="#sec-decentralization">8. Decentralisation (measured)</a></li><li><a href="#sec-v17">9. V17 — BLOCK #40,000: PROPOSED CONSENSUS UPGRADE</a></li><li><a href="#research-bridge-status">10. wSOST — PLANNED ETHEREUM ERC-20 INTEROPERABILITY</a></li><li><a href="#sec-assets">11. Universal Assets (native assets)</a></li><li><a href="#sec-wallet">12. Wallet and Digital Vault</a></li><li><a href="#sec-positioning">13. Gold reference (unit of account)</a></li><li><a href="#sec-security">14. Security and risks</a></li><li><a href="#sec-verify">15. How to verify</a></li><li><a href="#sec-revisions">Revision history</a></li></ol></nav><p><strong>Revision:</strong> whitepaper v4.7, 16 November 2026 (consolidated technical revision of 15 November 2026, approved by the owner). It supersedes whitepaper v4.6 (12 November 2026); v4.6 and the earlier versions stay available as historical documents.</p>
-<div style="margin:12px 0 16px;padding:12px 16px;border:1px solid #f59e0b;border-left:4px solid #f59e0b;border-radius:8px;background:rgba(245,158,11,.07);font-size:14px;line-height:1.6" id="wp-update-45000"><b style="color:#fcd34d">Update, 27 November 2026 &mdash; V17 target is now block #45,000.</b> This whitepaper (v4.7, 16 November 2026) was written for a #40,000 target, which is <b>obsolete</b>. Where sections 5, 6 and 9 say #40,000 (activation, TB-1, maturity, timing), read <b>#45,000</b>, subject to final validation and a coordinated, authorised release. The proposed 70/5/5/20 allocation and the 4,669,201.54789641 SOST maximum supply are unchanged. Since this version, the SOST&harr;wSOST bridge (1:1 mint/burn, no pre-mint) has been integrated into the V17 development branch, closed to real funds. A revised whitepaper will replace this notice. <a href="news.html#v17-45000" style="color:#fcd34d;font-weight:700">Read the announcement</a></div>
-<p><strong>Data as of:</strong> mainnet block #35,246 (2026-11-15 08:51:53 UTC), read from the public read-only node RPC on 2026-11-15, 10:13–10:16 UTC.</p>
+<main class="wp"><span id="adaptive-node-participation"></span><span id="research-wsost-grv2"></span><span id="research-atomic-bridge"></span><span id="research-horizon"></span><span id="pow-control"></span><span id="pow-control-three-layers"></span><span id="sec-sacs"></span><span id="sec-trading"></span><span id="sec-codebase"></span><span id="btc-eth-sost"></span><span id="sost-vs-btc-eth"></span><header class="wp-hero"><h1>Sovereign Stock Token - <b>SOST</b><br>Technical Whitepaper</h1>
+<div class="sub">Version 4.8 · 28 November 2026</div>
+<div class="wp-meta"><span>Data at block #37,179</span><span>Production rules: V16 (release V30000)</span><span>V17: target #45,000, in development, not active</span>
+<a href="whitepaper.pdf">PDF</a><a href="sost-whitepaper-v4.7-historical.html">v4.7 (historical)</a><a href="sost-whitepaper-v4.6-historical.html">v4.6 (historical)</a><a href="whitepaper-reader.html">Full historical whitepaper</a><a href="whitepaper-v4.0-historical.pdf">v4.0 PDF (historical)</a></div></header><div class="swap-retired-notice" role="alert" style="position:relative;z-index:5;margin:0 0 18px;box-sizing:border-box;padding:12px 16px;border:1px solid #5a1418;border-left:4px solid #fb010d;border-radius:10px;background:#2a0606;color:#ffb3b3;font-size:13.5px;font-weight:600;line-height:1.6;text-align:left">&#9940; SECURITY NOTICE — RETIRED: The affected HTLC atomic swap contracts have been retired following a security finding (H-01). Do not use these contracts or send funds to them. Public atomic swaps are not currently authorized. <span style="font-weight:400;opacity:.85">Reference: security advisory 2026-10-30, finding F-1 (published as H-01).</span></div><nav class="wp-toc" aria-label="Contents"><b>CONTENTS</b><ol><li><a href="#sec-notices">Important notices</a></li><li><a href="#sec-summary">1. Summary</a></li><li><a href="#sec-status">2. Feature status (28 November 2026)</a></li><li><a href="#sec-consensus">3. Consensus</a></li><li><a href="#sec-supply">4. Monetary policy and supply</a></li><li><a href="#sec-dtd">5. Block reward and the DTD</a></li><li><a href="#sec-reserve">6. Gold Funding Vault and PoPC Pool</a></li><li><a href="#sec-upgrades">7. Network upgrades (history)</a></li><li><a href="#sec-decentralization">8. Decentralisation (measured)</a></li><li><a href="#sec-v17">9. V17 — BLOCK #45,000: PROPOSED CONSENSUS UPGRADE</a></li><li><a href="#research-bridge-status">10. SOST–wSOST ATOMIC BRIDGE (INTEGRATED IN V17, EXPOSURE ZERO)</a></li><li><a href="#sec-assets">11. Universal Assets (native assets)</a></li><li><a href="#sec-wallet">12. Wallet and Digital Vault</a></li><li><a href="#sec-positioning">13. Gold reference (unit of account)</a></li><li><a href="#sec-security">14. Security and risks</a></li><li><a href="#sec-verify">15. How to verify</a></li><li><a href="#sec-revisions">Revision history</a></li></ol></nav><p><strong>Revision:</strong> whitepaper v4.8, 28 November 2026. It supersedes whitepaper v4.7 (16 November 2026), which was written for a #40,000 target; v4.7 and the earlier versions stay available as historical documents.</p>
+<p id="wp-update-45000"><strong>What changed since v4.7:</strong> the V17 target is block <strong>#45,000</strong> (owner decision of 26&ndash;27 November 2026; #40,000 is obsolete); the SOST&ndash;wSOST Atomic Bridge (1:1 lock/mint and burn/release, no pre-mint) is integrated in the V17 candidate with exposure fixed at zero; data refreshed to block #37,179. The 70/5/5/20 allocation and the 4,669,201.54789641 SOST maximum supply are unchanged.</p>
+<p><strong>Data as of:</strong> mainnet block #37,179 (2026-11-28 19:08 UTC), read from the public read-only node RPC on 2026-11-28. Section 8 keeps the window table measured at block #35,246 (15 November 2026) and adds the figures at #37,179.</p>
 <p><strong>Code references:</strong></p>
 <ul>
 <li>production node: tag <code>v30000-final.1</code>, commit <code>59a4e666</code>;</li>
-<li>V17 candidate: branch <code>int/v17-rc6-final</code>, commit <code>23126ce4</code> (RC6, approved by the founder as the main candidate on 15 November 2026; this commit adds the 2-of-3 bootstrap shape and the corrected maturity reporting; full release gates still pending; RC5, commit <code>a4d7c108</code>, is kept as a fallback). Not published;</li>
+<li>V17 candidate: RC14, commit <code>5bac7c82</code> (reproducible build; Atomic Bridge integrated with exposure zero). A later candidate, RC15 (commit <code>076762f1</code>), is RC14 plus a stricter bridge incident rule, a permissionless light-client keeper and a single-path transaction parser; its build is reproducible and its mainnet unit tests pass (202/202), and its full battery and replay are pending. The choice between RC14 and RC15 is the founder's. Neither is published;</li>
 <li>repository: <code>github.com/Neob1844/sost-core</code>.</li>
 </ul>
 <hr />
@@ -761,7 +762,7 @@
 <li><strong>Not a MiCAR white paper.</strong> This document is not a crypto-asset white paper within the meaning of Regulation (EU) 2023/1114 (MiCAR). It has not been notified to, reviewed by or approved by any competent authority.</li>
 <li><strong>Not an offer.</strong> It is a technical description of experimental open-source software. It is not an offer to the public, an invitation to invest or investment advice.</li>
 <li><strong>No exchange approval.</strong> No exchange (CEX or otherwise) has approved, reviewed or endorsed SOST or this document. Any listing application is preliminary, and its outcome is unknown.</li>
-<li><strong>No ERC-20 token exists.</strong> wSOST is planned and not deployed. No wSOST contract and no wSOST address exist.</li>
+<li><strong>No ERC-20 token exists.</strong> The SOST&ndash;wSOST Atomic Bridge is integrated in the V17 candidate with exposure fixed at zero, but no wSOST contract is deployed and no wSOST address exists.</li>
 <li><strong>No market price.</strong> SOST is not listed on any exchange and has no market price. SOST gives no shares, equity, debt, dividends, profit participation, voting rights or redemption rights.</li>
 <li><strong>No backing, no gold commitments.</strong> SOST is not backed by gold or any external asset, has no gold reserves, no obligation to acquire, hold or contribute gold, XAUT or PAXG, no peg, no convertibility and gives no right to redeem anything. DTD and the DTD Jackpot distribute SOST itself; they are not backing mechanisms.</li>
 <li><strong>Statuses.</strong> Every feature below carries one: <strong><span class="st st-ok">ACTIVE</span></strong> (in force on mainnet today) · <strong><span class="st st-prop">PROPOSED</span></strong> (in the V17 candidate, not active) · <strong><span class="st st-lab">LAB</span></strong> (implemented and tested only in a laboratory) · <strong><span class="st st-plan">PLANNED</span></strong> (design) · <strong><span class="st st-def">DEFERRED</span></strong> (in code, switched off on mainnet) · <strong><span class="st st-ret">RETIRED</span></strong> · <strong><span class="st st-blk">BLOCKED</span></strong> (cannot proceed until stated conditions are met).</li>
@@ -772,10 +773,11 @@
 <li>SOST is an independent Layer-1 proof-of-work blockchain. Mainnet has run since 15 March 2026 18:00 UTC, with no premine and no ICO.</li>
 <li>Blocks target 600 seconds. Their proof of work is <strong>ConvergenceX</strong>, a memory-hard, sequential function about 8 GB in size.</li>
 <li>Emission decays smoothly by a factor of e^−1/4 per epoch of 131,553 blocks, towards a maximum of <strong>4,669,201.54789641 SOST</strong>.</li>
-<li>Since block #25,000 every block pays 50 % to its miner and 50 % to the <strong>DTD</strong> (Decentralised Transaction Distribution), a draw among recent miners.</li>
-<li>A proposed upgrade, <strong>V17</strong>, would change this to 70 % miner / 5 % DTD / 5 % Jackpot accumulator / 20 % Useful Compute vault (withheld; Useful Compute stays OFF) from block #40,000. It is <strong>not active and not released</strong>.</li>
+<li>Since block #25,000 every block pays 50 % to its miner and 50 % to the <strong>DTD</strong> (Deterministic Token Distribution), a draw among recent miners.</li>
+<li>A proposed upgrade, <strong>V17</strong>, would change this to 70 % miner / 5 % DTD / 5 % Jackpot accumulator / 20 % Useful Compute vault (withheld; Useful Compute stays OFF) from block #45,000. It is <strong>not active and not released</strong>.</li>
+<li>Integrated in the V17 candidate: the SOST&ndash;wSOST Atomic Bridge (lock&rarr;mint, burn&rarr;release, no pre-mint) with exposure fixed at zero; real funds NO-GO (section 10).</li>
 </ul>
-<h2 id="sec-status">2. Feature status (15 November 2026)</h2>
+<h2 id="sec-status">2. Feature status (28 November 2026)</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -805,7 +807,7 @@
 <td>paused / legacy</td>
 </tr>
 <tr>
-<td>V17 upgrade at #40,000 (70/5/5/20, J, U withheld, DTD-F1, Transcript V3, native multisig)</td>
+<td>V17 upgrade at #45,000 (70/5/5/20, J, U withheld, DTD-F1, Transcript V3, native multisig, Atomic Bridge at exposure zero)</td>
 <td><span class="st st-prop">PROPOSED</span>, not released</td>
 </tr>
 <tr>
@@ -817,15 +819,15 @@
 <td><span class="st st-lab">LAB</span> only, switched off</td>
 </tr>
 <tr>
-<td>wSOST ERC-20 and the SOST ↔ wSOST bridge</td>
-<td><span class="st st-plan">PLANNED</span>; contracts <span class="st st-lab">LAB</span> only; <span class="st st-blk">BLOCKED</span> for value</td>
+<td>SOST ↔ wSOST Atomic Bridge (consensus side) and wSOST ERC-20</td>
+<td><span class="st st-prop">PROPOSED</span> in V17 with exposure zero; no wSOST contract deployed; <span class="st st-blk">BLOCKED</span> for real funds</td>
 </tr>
 <tr>
 <td>Web wallet (self-custodial)</td>
 <td><span class="st st-ok">ACTIVE</span></td>
 </tr>
 <tr>
-<td>Multisig addresses (<code>sost3</code>)</td>
+<td>Multisig addresses (<code>sostms1…</code>)</td>
 <td>not active on mainnet</td>
 </tr>
 <tr>
@@ -858,7 +860,7 @@
 <ul>
 <li>Nodes follow the valid chain with the most cumulative work.</li>
 <li>Reorganisations deeper than 500 blocks are rejected.</li>
-<li>On exactly equal cumulative work a node keeps the tip it saw first. V17 proposes TB-1: from #40,000, equal-work tips are ordered by a deterministic hash so every node picks the same one (section B). TB-1 only breaks ties; it never overrides more work and does not reduce what a majority of the hash power can do.</li>
+<li>On exactly equal cumulative work a node keeps the tip it saw first. V17 proposes TB-1: from #45,000, equal-work tips are ordered by a deterministic hash so every node picks the same one (section B). TB-1 only breaks ties; it never overrides more work and does not reduce what a majority of the hash power can do.</li>
 <li>Coinbase outputs mature after 1,000 blocks. (V17 proposes 5,000 blocks for the miner reward of a miner that is not a DTD node participant; see section B.)</li>
 <li>Hard-coded checkpoints in the source release fix the early history: 14 checkpoints, up to block #3,554.</li>
 <li>Beyond those checkpoints, security is probabilistic proof of work. There is no validator quorum and no miner vote. A party with a majority of the hash power can produce a heavier chain (see §8).</li>
@@ -906,8 +908,8 @@
 <td>466,920,160,910,299 stocks — a technical upper bound the schedule never reaches (difference 0.06120658 SOST, never issued)</td>
 </tr>
 <tr>
-<td>Emitted by block #35,246 (schedule)</td>
-<td>276,724.50118161 SOST (5.93 % of the maximum)</td>
+<td>Emitted by block #37,179 (schedule; equals the node's reported supply)</td>
+<td>291,900.50086340 SOST (6.25 % of the maximum); circulating outside the frozen reserves: 227,926.21439068 SOST</td>
 </tr>
 <tr>
 <td>Premine / ICO</td>
@@ -937,7 +939,7 @@
 <td><strong><span class="st st-ok">ACTIVE</span></strong></td>
 </tr>
 <tr>
-<td>40,000 onwards (if V17 is adopted)</td>
+<td>45,000 onwards (if V17 is adopted)</td>
 <td>70 % miner / 5 % DTD / 5 % J / 20 % U (withheld); fees 100 % to the miner</td>
 <td><span class="st st-prop">PROPOSED</span></td>
 </tr>
@@ -1029,13 +1031,14 @@
 <td>V16 (release V30000): DTD Jackpot V2; native assets kept deferred</td>
 </tr>
 <tr>
-<td>40,000</td>
-<td>V17 — proposed, see §9</td>
+<td>45,000</td>
+<td>V17 — proposed, see §9 (the earlier #40,000 target is obsolete)</td>
 </tr>
 </tbody>
 </table></div>
 <p>Every rule change so far has been a hard fork at an announced height, adopted by the nodes that run the release. No party can change the rules of nodes that do not upgrade.</p>
 <h2 id="sec-decentralization">8. Decentralisation (measured)</h2>
+<p><strong>At block #37,179 (28 November 2026):</strong> the top producing address mined 65.10 % of the last 1,000 blocks and the top two 95.70 %. The table below is the measurement at block #35,246 (15 November 2026).</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1083,13 +1086,13 @@
 <li>The public node had 4 inbound peers when this revision was measured.</li>
 <li>The only operating DNS seed runs on the same server as the website and the public node.</li>
 </ul>
-<h2 id="sec-v17">9. V17 — BLOCK #40,000: PROPOSED CONSENSUS UPGRADE</h2>
-<p style="padding:8px 12px;border-left:3px solid #f59e0b;background:rgba(245,158,11,.06)"><b>Target moved to #45,000 (27 November 2026).</b> Every #40,000 in this section now reads #45,000; the timing estimate below is superseded. See the <a href="#wp-update-45000">update notice</a>.</p>
+<h2 id="sec-v17">9. V17 — BLOCK #45,000: PROPOSED CONSENSUS UPGRADE</h2>
+<p>The target was moved from #40,000 to <strong>#45,000</strong> on 26&ndash;27 November 2026. #45,000 is planned as the last hard fork; the only alternative height prepared is #50,000.</p>
 <blockquote>
 <p><strong>Status: <span class="st st-prop">PROPOSED</span>, NOT YET ACTIVE.</strong></p>
 <ul>
 <li>No V17 release, tag, binary or checksum has been published.</li>
-<li>Activation needs a published release, adopted by validating nodes and miners before block #40,000. The release decision depends on the P0 criteria below.</li>
+<li>Activation needs a published release, adopted by validating nodes and miners before block #45,000. The release decision depends on the P0 criteria below.</li>
 </ul>
 </blockquote>
 <h3>A. V16 — <span class="st st-ok">ACTIVE</span> TODAY</h3>
@@ -1140,11 +1143,11 @@
 </tr>
 <tr>
 <td>Miner reward maturity</td>
-<td>1,000 blocks if the block's miner is a DTD node participant at that block (an active <code>NODE_BIND</code> and the heartbeat rule, the same test as normal DTD eligibility); 5,000 blocks otherwise. It applies only to the miner output, is fixed when the output is created and is never re-evaluated. Fees are paid inside the miner output, so they follow the same maturity (decision D10, approved 15 November 2026: fees and subsidy are not separated). DTD, Jackpot and every output created before #40,000 keep 1,000</td>
+<td>1,000 blocks if the block's miner is a DTD node participant at that block (an active <code>NODE_BIND</code> and the heartbeat rule, the same test as normal DTD eligibility); 5,000 blocks otherwise. It applies only to the miner output, is fixed when the output is created and is never re-evaluated. Fees are paid inside the miner output, so they follow the same maturity (decision D10, approved 15 November 2026: fees and subsidy are not separated). DTD, Jackpot and every output created before #45,000 keep 1,000</td>
 </tr>
 <tr>
 <td>Fork choice on equal work (TB-1)</td>
-<td>The chain with the most cumulative work still wins. Only when two tips have exactly equal work and both are at or above #40,000, every node picks the one whose <code>SHA-256("SOST/fork-choice/tiebreak/v1" ‖ block id)</code> is lower, instead of the first one it saw. This is fork choice only: no block becomes valid or invalid because of it</td>
+<td>The chain with the most cumulative work still wins. Only when two tips have exactly equal work and both are at or above #45,000, every node picks the one whose <code>SHA-256("SOST/fork-choice/tiebreak/v1" ‖ block id)</code> is lower, instead of the first one it saw. This is fork choice only: no block becomes valid or invalid because of it</td>
 </tr>
 <tr>
 <td>Native multisig</td>
@@ -1160,7 +1163,7 @@
 </tr>
 <tr>
 <td>Not included</td>
-<td>public issuance of native assets (see section 11), wSOST / bridge (the fork activates no bridge), any change to reserves or keys, the per-epoch difficulty rule D&prime; in chain selection (kept as research: after a sharp hashrate drop it could leave intervals of several hours between blocks for two to three days)</td>
+<td>public issuance of native assets (see section 11), opening of the bridge to real funds (the bridge rules are included, but its exposure is fixed at zero; see section 10), any change to reserves or keys, the per-epoch difficulty rule D&prime; in chain selection (kept as research: after a sharp hashrate drop it could leave intervals of several hours between blocks for two to three days)</td>
 </tr>
 <tr>
 <td>Node hardening (not consensus)</td>
@@ -1170,8 +1173,8 @@
 </table></div>
 <p><strong>Compatibility</strong></p>
 <ul>
-<li>Before #40,000 a V17 node validates exactly like V30000.</li>
-<li>From #40,000, V16 nodes reject V17 blocks, so every node and miner must upgrade before that height.</li>
+<li>Before #45,000 a V17 node validates exactly like V30000.</li>
+<li>From #45,000, V16 nodes reject V17 blocks, so every node and miner must upgrade before that height.</li>
 </ul>
 <p><strong>Release criteria</strong> (all must be met):</p>
 <ul>
@@ -1190,36 +1193,53 @@
 <li>The only alternative height prepared is #50,000, with a new build and full gates.</li>
 <li>The height is never changed unilaterally.</li>
 </ul>
-<p><strong>Timing.</strong> At 600 s per block, #40,000 is about 4,754 blocks after #35,246, around 18 December 2026. The recent block rate is faster, so the date could be earlier. This is an estimate, not a commitment.</p>
-<h2 id="research-bridge-status">10. wSOST — PLANNED ETHEREUM ERC-20 INTEROPERABILITY</h2>
+<p><strong>Timing.</strong> At 600 s per block, #45,000 is 7,821 blocks after #37,179, around 22 January 2027. Block production is bursty, so the date can move. This is an estimate, not a commitment.</p>
+<h2 id="research-bridge-status">10. SOST–wSOST ATOMIC BRIDGE (INTEGRATED IN V17, EXPOSURE ZERO)</h2>
 <blockquote>
-<p><strong>Status: <span class="st st-plan">PLANNED</span>. NOT DEPLOYED. NOT AVAILABLE.</strong></p>
+<p><strong>Status: <span class="st st-prop">PROPOSED</span> in V17. Exposure fixed at zero. Real funds: <span class="st st-blk">NO-GO</span>.</strong></p>
 <ul>
 <li>No wSOST contract exists on Ethereum mainnet or on any public test network, and no contract address has been published. Any address presented as "wSOST" is not from this project.</li>
-<li>wSOST is not part of V17, and block #40,000 does not create, activate or list wSOST.</li>
+<li>The bridge rules are part of the V17 candidate, but reaching block #45,000 does not open the bridge, create wSOST or list it. Integrating the code, activating V17 and opening the bridge are three separate milestones.</li>
 </ul>
 </blockquote>
-<p><strong>Intended design</strong> (implemented and tested only in a local laboratory):</p>
+<p><strong>Design</strong> (V17 candidate; tested in a local laboratory and on devnet only):</p>
 <ul>
-<li>wSOST would be an ERC-20 representation at 1 SOST = 1 wSOST.</li>
-<li>A fixed inventory equal to the exact maximum SOST supply would be created once and held immobilised by the bridge contract. No mint and no burn would happen per operation.</li>
-<li>A wSOST would leave the inventory only against a verified, keyless SOST deposit, and would return to it on exit.</li>
-<li>There is no owner, administrator, upgrade path, manual pause or blacklist. The protocol fee is zero: users would pay only network gas.</li>
+<li>wSOST is an ERC-20 representation at 1 SOST = 1 wSOST.</li>
+<li><strong>Lock &rarr; mint.</strong> A keyless SOST deposit is locked by consensus; once proven on Ethereum, the bridge contract mints the same amount of wSOST. There is <strong>no pre-mint and no pre-issued inventory</strong>.</li>
+<li><strong>Burn &rarr; release.</strong> A wSOST burn, proven to SOST consensus through an Ethereum light client inside the SOST node, releases the same amount of native SOST.</li>
+<li><strong>Conservation.</strong> One native SOST stays locked for each outstanding wSOST. Every deposit and burn has a unique identity, and replays are rejected on both chains.</li>
+<li>No administrator can mint, release or transfer funds. There is no manual pause, blacklist or upgrade path, and the protocol fee is zero: users pay only network fees.</li>
+<li>Each settlement step is atomic and replay-safe on its own chain. Cross-chain completion depends on proofs, confirmations and reorganisation handling.</li>
 </ul>
-<p><strong>Conditions before any deployment with value:</strong></p>
+<p><strong>Exposure levels</strong> (renewable caps on outstanding exposure):</p>
+<div class="tw"><table>
+<thead><tr><th>Level</th><th>Outstanding cap</th><th>Sliding ≈ daily window</th><th>Clean period before it applies</th></tr></thead>
+<tbody>
+<tr><td>1 — initial</td><td>2,000 SOST</td><td>500 SOST</td><td>none (after the opening delay)</td></tr>
+<tr><td>2 — controlled expansion</td><td>20,000 SOST</td><td>5,000 SOST</td><td>8,640 blocks (≈ 60 days)</td></tr>
+<tr><td>3 — expanded capacity</td><td>200,000 SOST</td><td>50,000 SOST</td><td>25,920 blocks (≈ 180 days)</td></tr>
+</tbody></table></div>
+<ul>
+<li>At most 500 SOST per operation. A completed redemption frees capacity.</li>
+<li>Opening needs the audited contract proven on Ethereum, approval by 2 of 3 authorised deployer keys and then a delay of 4,320 blocks (≈ 30 days). Raising a level needs 2-of-3 approval <strong>and</strong> the clean period. These keys cannot mint, withdraw or transfer funds.</li>
+<li>Any incident (a stale light client) drops capacity to zero while it lasts and restarts the clean period. No block height alone opens the bridge or raises a level.</li>
+<li><strong>Why exposure is zero today:</strong> in the candidate the deployer set and the audited contract code hash are empty by design, so the rule cannot open and every bridge deposit from #45,000 is rejected.</li>
+</ul>
+<p><strong>Conditions before any operation with real funds:</strong></p>
 <ol>
-<li>new consensus rules on the SOST side (keyless deposit and release), which are not in V17;</li>
-<li>decentralised block production;</li>
-<li>an independent external audit;</li>
-<li>legal and regulatory review.</li>
+<li>decentralised block production (today's concentration does not meet even the Level 1 criterion, §8);</li>
+<li>an independent external audit of the contract and the consensus side;</li>
+<li>legal and regulatory review;</li>
+<li>an express decision by the founder.</li>
 </ol>
-<p><strong>Retired designs:</strong> lock/mint with an off-chain authoriser, and a mandatory "Gold Access Key" paid in XAUT.</p>
+<p><strong>Security assumption.</strong> The bridge inherits the security of both chains. A light client does not independently validate every SOST transaction, and additional confirmations do not remove the risk of a sustained hostile mining majority on SOST. Exposure limits reduce potential losses; they cannot remove the proof-of-work assumption.</p>
+<p><strong>Retired designs:</strong> lock/mint with an off-chain authoriser; a mandatory "Gold Access Key" paid in XAUT; and the fixed-inventory model described in v4.7 (an inventory equal to the maximum supply, held without mint or burn).</p>
 <p><strong>Not wSOST, not a reserve:</strong> an Ethereum account (<code>0xd389…C7a6</code>) that earlier versions of the website linked as network-held tokenized gold is an externally owned account, not a contract. It is not a SOST reserve and carries no commitment: SOST has no obligation to hold, add or maintain any gold, XAUT or PAXG, and holders have no claim on that account. It is not wSOST.</p>
 <h2 id="sec-assets">11. Universal Assets (native assets)</h2>
 <ul>
 <li>The native-asset layer (issuance, transfer and burn of user assets) exists in the code.</li>
 <li>It is <strong><span class="st st-def">DEFERRED</span> on mainnet</strong>: its activation height is <code>INT64_MAX</code>, so every asset operation is rejected (fail-closed). V17 does not change this.</li>
-<li>The V17 candidate (RC6) includes the asset rules and a threshold-signature activation gate. <strong>Public issuance stays closed:</strong> reaching #40,000 does not open it, and no RPC, CLI, wallet or hand-built transaction can open it (36 tests on the mainnet build).</li>
+<li>The V17 candidate includes the asset rules and a threshold-signature activation gate. <strong>Public issuance stays closed:</strong> reaching #45,000 does not open it, and no RPC, CLI, wallet or hand-built transaction can open it (36 tests on the mainnet build).</li>
 <li>Gate governance (candidate, 15 November 2026): a one-time 2-of-3 <strong>bootstrap</strong> (three public keys compiled into the V17 rules; one key alone is not enough) can only install the first group of 2 to 5 custodians, with at least 2,016 blocks of notice, and has no power afterwards. This initial set is multi-signature protection, not decentralised governance by itself; custody is spread to independent custodians later by key rotation, without a fork. Custodians act with a quorum of at least 2-of-2, 2-of-3, 3-of-4 or 4-of-5 and can be replaced or re-sized later without a fork. A first opening or a key rotation needs 2,016 blocks of notice; lifting an emergency restriction needs 1,008. Any single custodian can veto a pending opening. The gate can only open or restrict the creation of new assets. It cannot move, freeze or confiscate SOST or existing assets.</li>
 <li><strong>Governance is pending.</strong> The three bootstrap public keys have not been provided. The official release build refuses to compile without them; a build without them keeps the mainnet gate closed, and it could then only be enabled by a later hard fork.</li>
 <li>The website's "Asset Passport" registry is a web tool that records hashes off-chain. It does not issue on-chain assets.</li>
@@ -1229,8 +1249,8 @@
 <li>The web wallet is self-custodial. Keys are generated and used in the browser, and the server never receives them.</li>
 <li>Keys are encrypted locally with AES-256-GCM, using a key derived with PBKDF2 (100,000 iterations). The wallet auto-locks after inactivity.</li>
 <li>Optional TOTP (two-factor) screens are <strong>interface protections only</strong>. They are not part of transaction authorisation and do not change what the key can sign.</li>
-<li>Multisignature (<code>sost3</code>) addresses are <strong>not active on mainnet</strong>. Native multisig exists only in the V17 proposal.</li>
-<li>The V17 candidate's Digital Vault (not published) adds: binding a mining address to a node (<code>NODE_BIND</code>, signed in two halves so the node key never enters the browser), heartbeat and DTD/Jackpot status, the maturity of each reward (1,000 or 5,000 blocks), manual coin selection, and a two-signature native multisig workflow that the wallet refuses before #40,000.</li>
+<li>Multisignature (<code>sostms1…</code>) addresses are <strong>not active on mainnet</strong>. Native multisig exists only in the V17 proposal.</li>
+<li>The V17 candidate's Digital Vault (not published) adds: binding a mining address to a node (<code>NODE_BIND</code>, signed in two halves so the node key never enters the browser), heartbeat and DTD/Jackpot status, the maturity of each reward (1,000 or 5,000 blocks), manual coin selection, and a two-signature native multisig workflow that the wallet refuses before #45,000.</li>
 <li>The wallet has not been externally audited.</li>
 </ul>
 <h2 id="sec-positioning">13. Gold reference (unit of account)</h2>
@@ -1253,7 +1273,7 @@
 <ul>
 <li>Source code: <code>github.com/Neob1844/sost-core</code>.</li>
 <li>Production rules: tag <code>v30000-final.1</code> (commit <code>59a4e666</code>).</li>
-<li>V17 candidate: commit <code>6ca754de</code>. It has not been published yet, so it cannot be checked from the public repository until the release is published.</li>
+<li>V17 candidate: RC14 commit <code>5bac7c82</code> (RC15 <code>076762f1</code> as the later alternative). It has not been published yet, so it cannot be checked from the public repository until the release is published.</li>
 <li>Constants: <code>include/sost/params.h</code>, <code>include/sost/consensus_constants.h</code>, <code>src/subsidy.cpp</code>.</li>
 <li>Chain data: the public explorer at <code>sostcore.com/sost-explorer.html</code> and the read-only RPC.</li>
 <li>Concentration figures: <code>ops/mining-concentration.py</code>.</li>
@@ -1269,9 +1289,14 @@
 </thead>
 <tbody>
 <tr>
+<td>v4.8</td>
+<td>28 Nov 2026</td>
+<td>This document: V17 target #45,000 (replaces #40,000); SOST&ndash;wSOST Atomic Bridge (1:1 lock/mint and burn/release, no pre-mint) integrated in V17 with exposure zero, replacing the fixed-inventory model; DTD named Deterministic Token Distribution; official name Sovereign Stock Token - SOST; multisig prefix <code>sostms1</code>; candidate references RC14/RC15; data at #37,179</td>
+</tr>
+<tr>
 <td>v4.7</td>
 <td>16 Nov 2026</td>
-<td>This document: consolidated technical revision of 15 Nov 2026 (current state, V17 proposal, wSOST disclosure, measured decentralisation, exact supply), approved and published; gold commitments of earlier versions explicitly withdrawn (16 Nov 2026)</td>
+<td>historical (archived as sost-whitepaper-v4.7-historical.html): consolidated technical revision of 15 Nov 2026 (current state, V17 proposal, wSOST disclosure, measured decentralisation, exact supply), approved and published; gold commitments of earlier versions explicitly withdrawn (16 Nov 2026)</td>
 </tr>
 <tr>
 <td>v4.6</td>
