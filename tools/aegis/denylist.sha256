@@ -1,0 +1,6 @@
+# SHA-256 of operational identifiers that must never appear in the public repo (account names, hosts).
+# Values are not stored here. Add one with: printf %s 'value' | sha256sum
+861625143cfc58f74bf6e1f65ef40af2ea7190a57e882baf88a040eb1053c91c
+ffcf7dd0aad4aecf9fc234cf9a8d7fbb05456596f17b407e3d9801066eb485c0
+31937f997deb105be3214b759a8e702e82d05ee8525faf95d5345d254f712a9d
+e766d7b5471417ea4b55e40fa8c44718118a4309c8332537f7c063c584458f05

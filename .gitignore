@@ -115,3 +115,18 @@ tests/test_reorg
 .devnet/
 website/dex-devnet-config.json
 /err
+
+# AEGIS H11 (29-Nov-2026): never commit wallets, keys or credential files
+w.json
+wa.json
+wb.json
+*wallet.dat
+*.pem
+*.pass
+rpc.env
+rpc.pass
+.env
+.env.*
+!.env.example
+id_rsa*
+id_ed25519*

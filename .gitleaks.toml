@@ -1,0 +1,41 @@
+# SOST AEGIS — gitleaks configuration (second, independent scanner; tools/aegis/secret_scan.py is the primary one).
+# The default gitleaks rules did NOT detect the 4 hex private keys of the historical wallet.json (AEGIS H11),
+# so SOST-specific rules are added on top of the defaults. That key also entered through a MERGE commit, which
+# 'git log -p' does not diff by default: always scan with --log-opts='-m ...' (as the CI does).
+title = "SOST AEGIS gitleaks"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "sost-hex-private-key"
+description = "64-hex private key in key/value form (privkey, private_key, secret_key, sk, seed, master key)"
+regex = '''(?i)\b(?:priv(?:ate)?[_-]?key|privkey|secret[_-]?key|seckey|signing[_-]?key|sk|seed|master[_ -]?key)\b["'`]?\s*[:=]\s*["'`]?(?:0x)?([0-9a-f]{64})\b'''
+secretGroup = 1
+entropy = 3.0
+keywords = ["priv", "secret", "sk", "seed", "key"]
+
+[[rules]]
+id = "sost-labeled-hex-key"
+description = "64-hex value labelled as a key in prose (e.g. '- Founder key: `<hex>`'); public keys and hashes excluded"
+regex = '''(?i)\b(?:[a-z]+[ _-])?key\b["'`]?\s*[:=]\s*["'`]?(?:0x)?([0-9a-f]{64})\b'''
+secretGroup = 1
+entropy = 3.0
+keywords = ["key"]
+  [[rules.allowlists]]
+  regexTarget = "line"
+  regexes = ['''(?i)(pub(lic)?[ _-]?key|x-only|hash|txid|merkle|block ?id)''']
+
+[[rules]]
+id = "sost-wallet-file"
+description = "wallet / key / credential file committed"
+path = '''(?i)(^|/)(wallet\.json(\..*)?|w\.json|wa\.json|wb\.json|[^/]*wallet\.dat|[^/]*\.key|[^/]*\.pem|rpc\.pass|rpc\.env|[^/]*\.pass|id_(rsa|ed25519|ecdsa)[^/]*)$'''
+
+[allowlist]
+description = "public-by-design values and vendored code"
+paths = [
+  '''website/js/vendor/''',
+  '''tools/aegis/denylist\.sha256''',
+  '''tests/aegis/test_secret_scan\.py''',            # synthetic samples generated at run time
+  '''tests/test_atomic_swap_btc_test_vectors\.cpp''', # published BIP-143 reference key
+]

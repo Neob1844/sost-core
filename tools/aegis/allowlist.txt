@@ -1,0 +1,3 @@
+# AEGIS secret-scan allowlist: fingerprint<TAB>path-glob<TAB>reason. '*' = any fingerprint in that path.
+# Every entry must name why the value is public or fake. Reviewed in PRs like code.
+239f00608927	tests/test_atomic_swap_btc_test_vectors.cpp	published BIP-143 reference key (worked example), used as a determinism anchor; public by design
