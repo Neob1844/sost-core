@@ -39,13 +39,31 @@ Fee logic:
 """
 
 import argparse
+import re
 import json
 import os
 import sys
 import time
 
 # Foundation fee wallet — receives protocol fees
-FOUNDATION_FEE_ADDRESS = "sost13a22c277b5d5cbdc17ecc6c7bc33a9755b88d429"
+# AEGIS H11-g (29-Nov-2026): the previous hard-coded fee address had its private key published in the
+# public repository, so it is permanently compromised. The fee address now comes from the environment and
+# addresses with published keys are refused (fail closed: no fee is sent anywhere until one is configured).
+COMPROMISED_ADDRESSES = {
+    "sost13a22c277b5d5cbdc17ecc6c7bc33a9755b88d429",  # key published in docs/WEB_WALLET_AUDIT.md (Mar 2026)
+    "sost1f559e05f39486582231179a4985366961d8f8313",  # V1 pre-regenesis, key in historical wallet.json
+    "sost1be2302d89daef55af4162127b9656f7604948efa",  # V1 pre-regenesis, key in historical wallet.json
+    "sost18a222922bba5ac84979a74d76c392fdeaa59f505",  # V1 pre-regenesis, key in historical wallet.json
+}
+FOUNDATION_FEE_ADDRESS = os.environ.get("SOST_POPC_FEE_ADDRESS", "").strip()
+
+
+def require_fee_address():
+    if not re.fullmatch(r"sost1[0-9a-f]{40}", FOUNDATION_FEE_ADDRESS or ""):
+        sys.exit("refusing to send: set SOST_POPC_FEE_ADDRESS to the foundation fee address")
+    if FOUNDATION_FEE_ADDRESS in COMPROMISED_ADDRESSES:
+        sys.exit("refusing to send: SOST_POPC_FEE_ADDRESS has a published private key (AEGIS H11)")
+    return FOUNDATION_FEE_ADDRESS
 
 # PoPC Pool address — source of rewards
 POPC_POOL_ADDRESS = "sost144cc82d3c711b5a9322640c66b94a520497ac40d"
@@ -136,7 +154,7 @@ def main():
         print("COMMAND TO EXECUTE (review before running):")
         print("-" * 60)
 
-        cmd_fee = f"{cli_base} send {FOUNDATION_FEE_ADDRESS} {fee_sost}"
+        cmd_fee = f"{cli_base} send {require_fee_address()} {fee_sost}"
         print(f"\n# Upfront fee to Foundation ({fee_sost} SOST = {fee_rate*100:.0f}% of gross reward)")
         print(cmd_fee)
 
