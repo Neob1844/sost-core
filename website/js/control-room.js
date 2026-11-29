@@ -35,7 +35,13 @@
     for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
     return ((h % 360) + 360) % 360;
   }
-  window.sostProducerColor = function (addr, l) { return 'hsl(' + hashHue(addr) + ',66%,' + (l || 54) + '%)'; };
+  // fixed colours (see js/network-mosaic.js PINNED): fluorescent red for the owner-requested address
+  var PINNED = { 'sost1e70e97c6dc74a11fd4008cf1dd8b418596ac945d': 352 };
+  window.sostProducerColor = function (addr, l) {
+    var ph = PINNED[addr];
+    if (ph != null) return 'hsl(' + ph + ',100%,' + Math.max(50, Math.min(62, l || 54)) + '%)';
+    return 'hsl(' + hashHue(addr) + ',66%,' + (l || 54) + '%)';
+  };
   function profName(p) { return p == null ? '—' : (p < 0 ? 'E' + (-p) : (p === 0 ? 'B0' : 'H' + p)); }
   function profColor(p, l) {
     p = p || 0;

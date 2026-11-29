@@ -107,6 +107,15 @@
     for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
     return ((h % 360) + 360) % 360;
   }
+  // Producers with a fixed colour instead of the hashed hue (owner request 29-11-2026: this address
+  // hashed to a magenta indistinguishable from another producer). Fluorescent red, high saturation.
+  var PINNED = { 'sost1e70e97c6dc74a11fd4008cf1dd8b418596ac945d': 352 };
+  window.SOST_PRODUCER_PINNED = window.SOST_PRODUCER_PINNED || PINNED;
+  function prodHsl(m, s, l) {
+    var ph = PINNED[m];
+    return ph != null ? 'hsl(' + ph + ',100%,' + Math.max(50, Math.min(62, l)).toFixed(1) + '%)'
+                      : 'hsl(' + hashHue(m) + ',' + s + '%,' + l + '%)';
+  }
   function shortHash(h) {
     return h && h.length >= 16 ? h.slice(0, 8) + '…' + h.slice(-6) : (h || '');
   }
@@ -353,7 +362,7 @@
       } else if (colorMode === 'timing') {
         fill = timingColor(dtByH[b.h]);
       } else {
-        fill = 'hsl(' + hashHue(b.miner) + ',' + (56 + recency * 16).toFixed(1) + '%,' + (30 + recency * 26).toFixed(1) + '%)';
+        fill = prodHsl(b.miner, (56 + recency * 16).toFixed(1), +(30 + recency * 26).toFixed(1));
       }
       offCtx.fillStyle = fill;
       roundRect(offCtx, x, y, L.tile, L.tile, rr);
@@ -597,13 +606,13 @@
     var blocks = lastBlocks, n = blocks.length, mine = 0, last = 0;
     for (var i = 0; i < n; i++) if ((blocks[i].miner || '') === m) { mine++; if (blocks[i].h > last) last = blocks[i].h; }
     var share = n ? (100 * mine / n) : 0, segs = 20, full = Math.round(share / 100 * segs);
-    var bar = '<span style="color:hsl(' + hashHue(m) + ',70%,60%)">' + new Array(full + 1).join('\u2588') + '</span><span style="color:var(--text3)">' + new Array(segs - full + 1).join('\u2591') + '</span>';
+    var bar = '<span style="color:' + prodHsl(m, 70, 60) + '">' + new Array(full + 1).join('\u2588') + '</span><span style="color:var(--text3)">' + new Array(segs - full + 1).join('\u2591') + '</span>';
     var mob = (mount.clientWidth || 400) < 520;
     panelEl = el('div', 'position:absolute;z-index:320;top:' + (mob ? '58px' : '46px') + ';' + (mob ? 'left:8px;right:8px;' : 'right:12px;width:300px;') +
-      'background:#08080a;isolation:isolate;opacity:1;border:1px solid hsl(' + hashHue(m) + ',60%,45%);border-radius:4px;padding:11px 13px;font-family:var(--code);font-size:10px;line-height:1.75;color:#e2e8f0;box-shadow:0 0 18px rgba(0,0,0,.6)');
+      'background:#08080a;isolation:isolate;opacity:1;border:1px solid ' + prodHsl(m, 60, 45) + ';border-radius:4px;padding:11px 13px;font-family:var(--code);font-size:10px;line-height:1.75;color:#e2e8f0;box-shadow:0 0 18px rgba(0,0,0,.6)');
     var dtx = dtByH[b.h];
     panelEl.innerHTML =
-      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="color:hsl(' + hashHue(m) + ',70%,62%);word-break:break-all">' + esc(m ? (m.slice(0, 12) + '\u2026' + m.slice(-6)) : 'unknown') + '</b>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="color:' + prodHsl(m, 70, 62) + ';word-break:break-all">' + esc(m ? (m.slice(0, 12) + '\u2026' + m.slice(-6)) : 'unknown') + '</b>' +
       '<span data-x style="cursor:pointer;color:var(--text3);font-size:13px;padding:0 4px">\u00D7</span></div>' +
       '<div style="color:var(--text3);font-size:9px;letter-spacing:1px;margin-top:4px">LAST ' + n + ' BLOCKS</div>' +
       '<div style="letter-spacing:0;font-size:11px">' + bar + '</div>' +
@@ -803,7 +812,7 @@
       var row = el('div', 'display:flex;align-items:center;gap:8px;');
       var swatch = el('div',
         'width:10px;height:10px;border-radius:2px;flex:0 0 auto;' +
-        'background:hsl(' + hue + ',62%,52%);');
+        'background:' + prodHsl(p.m, 62, 52) + ';');
       var label = el('div',
         'flex:0 0 130px;font-size:9.5px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;',
         p.m === 'unknown' ? 'unknown' : shortAddr(p.m));

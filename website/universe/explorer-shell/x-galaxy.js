@@ -29,7 +29,7 @@
   var short = function (a) { return a ? a.slice(0, 9) + '…' + a.slice(-6) : '—'; };
   function hue(s) { s = s || 'unknown'; var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return ((h % 360) + 360) % 360; }
   // same producer colour as the Network Mosaic and the Equalizer card (js/control-room.js window.sostProducerColor)
-  function col(a, l) { return root.sostProducerColor ? root.sostProducerColor(a, l || 58) : 'hsl(' + hue(a) + ',66%,' + (l || 58) + '%)'; }
+  function col(a, l) { return root.sostProducerColor ? root.sostProducerColor(a, l || 58) : (a === 'sost1e70e97c6dc74a11fd4008cf1dd8b418596ac945d' ? 'hsl(352,100%,' + Math.max(50, Math.min(62, l || 58)) + '%)' : 'hsl(' + hue(a) + ',66%,' + (l || 58) + '%)'); }
   function rnd(h, k) { var x = Math.sin(h * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); }
   function find(q) { if (U.explorerShell && U.explorerShell.find) U.explorerShell.find(String(q)); }
 
