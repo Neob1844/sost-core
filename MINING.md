@@ -24,6 +24,13 @@ bash start-mining.sh bind --broadcast --wallet ~/.sost/mining.json --label MY_LA
 bash start-mining.sh heartbeat --loop --broadcast --address sost1... --label MY_LABEL --rpc-user USER
 ```
 
+> **10 minutes is the time to get the miner running, not to find a block.** The network makes a block about every 10 minutes; your first block depends on your share of the network hashrate and can take hours or days, with no guarantee. Rewards can be spent after 1,000 confirmations.
+
+## Stop and resume
+
+- Stop the miner with `Ctrl-C`. A node started by `start-mining.sh --local` keeps running in the background: `bash start-mining.sh stop`. A heartbeat sender (`heartbeat --loop`) stops with `Ctrl-C`.
+- Resume by running the same command again. The node continues from the chain saved on disk (`--chain`) and downloads only the missing blocks; the miner starts from the current tip. Stopping never loses mined coins.
+
 ## Requirements
 
 - **OS:** Ubuntu 22.04 or 24.04 (other Debian-family distros likely work; Windows via WSL2)

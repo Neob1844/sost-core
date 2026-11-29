@@ -221,6 +221,7 @@ nav .nav-links { width: 100%; }
   </div>
 </header>
 
+<div style="max-width:960px;margin:14px auto;padding:10px 16px;border:1px solid rgba(255,255,255,.16);border-left:3px solid #39ff14;border-radius:8px;background:rgba(57,255,20,.05);font-size:14px;line-height:1.6"><b style="color:#39ff14">10 minutes is the time to get the miner running, not to find a block.</b> Each block takes about 10 minutes for the whole network. Your own first block depends on your share of the network hashrate: it can take hours or days, and nothing guarantees it (<a href="#first-block" style="color:#39ff14">why</a>, <a href="sost-mining-calculator.html" style="color:#39ff14">calculator</a>). Block rewards can be spent after 1,000 confirmations.<details style="margin-top:4px"><summary style="cursor:pointer;color:#9aa">Español</summary>10 minutos es lo que tarda el minero en arrancar, no lo que tarda en encontrar un bloque. La red produce un bloque cada ~10 minutos; tu primer bloque depende de tu parte del hashrate total y puede tardar horas o días, sin garantía. La recompensa se puede gastar tras 1.000 confirmaciones.</details></div>
 <div style="max-width:960px;margin:14px auto;padding:12px 16px;border:1px solid #ffd166;border-radius:8px;background:rgba(255,209,102,.08);font-size:14px;line-height:1.6">
 <b style="color:#ffd166">Already running a node or a miner?</b> <b>SOST V30000</b> (V16 rules) has been <b>active since block #30,000</b> &mdash; run the V30000 FINAL.1 node, miner and CLI (<a href="sost-upgrade.html" style="color:#39ff14;font-weight:700">upgrade guide</a>). <b>V17 (target #45,000) is in development, not released and not active</b>: there is nothing to install for it yet (<a href="sost-v17.html" style="color:#39ff14;font-weight:700">V17 status</a>).
 </div>
@@ -666,7 +667,7 @@ bash start-mining.sh heartbeat --loop --broadcast --address sost1... --label MY_
       </div>
     </details>
 
-    <details>
+    <details id="first-block">
       <summary>Long pause before first block</summary>
       <div>
         <p>Solo mining variance. The expected time to your first block is <code>1 / miner_share</code> blocks &times; 10&nbsp;min. With ~5% network share that is on the order of 200 minutes; you will sometimes wait 3-4&times; that just from variance. The <a href="sost-mining-calculator.html">calculator</a> shows the probabilities for your hashrate.</p>
@@ -691,6 +692,9 @@ cp ../genesis_block.json .
       <summary>How do I stop safely?</summary>
       <div>
         <p>In each terminal: <code>Ctrl-C</code>. The node flushes its state to disk before exiting. The miner aborts its current attempt; nothing is lost &mdash; it just doesn't finish that nonce sweep.</p>
+        <p><b>With start-mining.sh:</b> stop the miner with <code>Ctrl-C</code>. A node started with <code>--local</code> keeps running in the background; stop it with <code>bash start-mining.sh stop</code>. A heartbeat sender started with <code>--loop</code> also stops with <code>Ctrl-C</code> (keep it running if you want Jackpot V2).</p>
+        <p><b>To resume:</b> run the same command again (<code>bash start-mining.sh --wallet ... --label ... --address ...</code>, plus <code>--local</code> if you use a local node). The node continues from the chain it saved on disk and only downloads the blocks it missed; the miner starts from the current tip. Mined coins are never lost by stopping.</p>
+        <p lang="es"><i>Español:</i> para parar, <code>Ctrl-C</code> en el minero; el nodo de <code>--local</code> se para con <code>bash start-mining.sh stop</code>. Para reanudar, repite la misma orden: el nodo sigue desde la cadena guardada en disco y el minero desde el último bloque.</p>
       </div>
     </details>
   </div>
