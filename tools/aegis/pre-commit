@@ -1,13 +1,14 @@
 #!/bin/sh
 # SOST AEGIS pre-commit hook: blocks commits that stage secrets, wallet/key files or operational identifiers.
 # Install: sh tools/aegis/install-hooks.sh (hooks are shared by all worktrees of a clone).
-# Policy: do not bypass with --no-verify. Branches older than AEGIS (no scanner) are skipped with a warning.
+# Policy: do not bypass with --no-verify. Branches older than AEGIS (no scanner) skip only the AEGIS scan;
+# any hook installed before AEGIS (pre-commit.before-aegis) always runs.
 top=$(git rev-parse --show-toplevel) || exit 1
-if [ ! -f "$top/tools/aegis/secret_scan.py" ]; then
-  echo "AEGIS: scanner not present in this branch; pre-commit scan skipped" >&2; exit 0
+if [ -f "$top/tools/aegis/secret_scan.py" ]; then
+  python3 -I "$top/tools/aegis/secret_scan.py" --staged || exit 1
+else
+  echo "AEGIS: scanner not present in this branch; AEGIS scan skipped" >&2
 fi
-python3 -I "$top/tools/aegis/secret_scan.py" --staged || exit 1
-# keep any hook that was installed before AEGIS (e.g. scripts/hooks/secret-scan.sh) in the chain
 prev="$(git rev-parse --git-path hooks)/pre-commit.before-aegis"
 [ -x "$prev" ] && exec "$prev" "$@"
 exit 0
