@@ -10,6 +10,11 @@ Public (read):
 Signed submissions (no account, no password — the signer proves control of the registry's signing address):
   POST /challenge   {"purpose":"submit","txid":…} | {"purpose":"login","address":…}   -> nonce + exact message
   POST /submit      {"txid","nonce","pubkey","signature","payload", "document_b64"?}  -> PENDING (moderated)
+Pilot access (phase 1: anyone may ask; an admin approves; the on-chain registry itself never needs permission):
+  POST /challenge {"purpose":"pilot","address":…} -> nonce + exact message
+  POST /pilot/request {"address","nonce","pubkey","signature","note"?}      -> PENDING
+  GET  /pilot/status?address=      pilot status + review status of that address's card submissions (no content)
+  GET  /admin/pilot?status=        POST /admin/pilot/decide {"address","action":"approve|reject|revoke","note"}  (admin)
 Moderation (session from a signed login of an address listed in `moderators`):
   POST /admin/login {"address","nonce","pubkey","signature"} -> token (Authorization: Bearer …)
   GET  /admin/queue?status=   GET /admin/submission/<id>   GET /admin/doc/<id>.pdf   GET /admin/audit
@@ -32,6 +37,8 @@ import reglib as R
 
 ALLOWED_ORIGINS = {"https://sostcore.com", "https://www.sostcore.com", "https://wallet.sostcore.com",
                    "https://explorer.sostcore.com"}
+NOT_ALLOWED = ("public cards and documents are in the pilot phase: this address needs approved pilot access "
+               "(Request Pilot Access in SOST Wallet → Protocol Registry). The on-chain registration itself needs no permission.")
 MAX_BODY = R.CFG["max_pdf_bytes"] * 4 // 3 + 64 * 1024
 
 
@@ -200,6 +207,7 @@ class Handler(BaseHTTPRequestHandler):
                 except Exception:
                     pass
                 return self._send(200, {"ok": True, "indexer": st, "submissions_open": R.CFG["submissions_open"],
+                                        "phase": R.phase(), "pilot_requests_open": R.CFG["pilot_requests_open"],
                                         "indexed_height": idx.execute("SELECT MAX(height) h FROM blocks").fetchone()["h"]})
             if path == "/stats":
                 return self._send(200, self._stats(idx, meta))
@@ -214,6 +222,8 @@ class Handler(BaseHTTPRequestHandler):
             m = re.fullmatch(r"/doc/([0-9a-f]{64})\.pdf", path)
             if m:
                 return self._public_doc(m.group(1), meta)
+            if path == "/pilot/status":
+                return self._send(200, self._pilot_status(q, meta))
             if path.startswith("/admin/"):
                 return self._admin_get(path, q, meta)
         if method == "POST":
@@ -221,6 +231,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, self._challenge(self._body(), idx, meta))
             if path == "/submit":
                 return self._send(200, self._submit(self._body(), idx, meta))
+            if path == "/pilot/request":
+                return self._send(200, self._pilot_request(self._body(), meta))
+            if path == "/admin/pilot/decide":
+                return self._send(200, self._pilot_decide(self._body(), meta))
             if path == "/admin/login":
                 return self._send(200, self._login(self._body(), meta))
             if path.startswith("/admin/"):
@@ -320,16 +334,18 @@ class Handler(BaseHTTPRequestHandler):
             e = idx.execute("SELECT signer,status FROM entries WHERE txid=?", (txid,)).fetchone()
             if not e or e["status"] != "CONFIRMED":
                 raise ApiError(409, "the registry transaction must be confirmed and indexed before its public card can be submitted")
-            if not R.submissions_allowed(e["signer"]):
-                raise ApiError(503, "public card submissions are not open yet")
+            if not R.submissions_allowed(e["signer"], meta):
+                raise ApiError(503, NOT_ALLOWED)
             subject, signer = txid, e["signer"]
-        elif purpose == "login":
+        elif purpose in ("login", "pilot"):
             addr = b.get("address") or ""
             if not R.ADDR_RE.match(addr):
                 raise ApiError(400, "bad address")
+            if purpose == "pilot" and not R.CFG["pilot_requests_open"]:
+                raise ApiError(503, "pilot access requests are closed")
             subject, signer = addr, addr
         else:
-            raise ApiError(400, "purpose must be submit or login")
+            raise ApiError(400, "purpose must be submit, login or pilot")
         ts = R.now()
         meta.execute("BEGIN IMMEDIATE")
         meta.execute("DELETE FROM challenges WHERE expires<?", (ts - 3600,))
@@ -339,6 +355,8 @@ class Handler(BaseHTTPRequestHandler):
         out = {"nonce": nonce, "expires": ts + R.CFG["challenge_ttl"], "signer": signer}
         if purpose == "login":
             out["message"] = R.login_message(signer, nonce)
+        elif purpose == "pilot":
+            out["message"] = R.pilot_message(signer, nonce)
         else:
             out["message_template"] = R.submission_message(subject, signer, nonce, "<sha256 of the exact payload string>")
         return out
@@ -357,8 +375,8 @@ class Handler(BaseHTTPRequestHandler):
         e = idx.execute("SELECT * FROM entries WHERE txid=? AND status='CONFIRMED'", (txid,)).fetchone()
         if not e:
             raise ApiError(409, "not a confirmed Protocol Registry transaction")
-        if not R.submissions_allowed(e["signer"]):
-            raise ApiError(503, "public card submissions are not open yet")
+        if not R.submissions_allowed(e["signer"], meta):
+            raise ApiError(503, NOT_ALLOWED)
         pub, sig, payload_s = b.get("pubkey") or "", (b.get("signature") or "").lower(), b.get("payload")
         if not isinstance(payload_s, str) or len(payload_s.encode()) > 16384:
             raise ApiError(400, "payload must be the exact signed JSON string (max 16 KB)")
@@ -430,6 +448,89 @@ class Handler(BaseHTTPRequestHandler):
                 "note": "Received. A moderator reviews public cards and documents before they appear. "
                         "The on-chain registry entry is already public and is not affected by moderation."}
 
+    # ----------------------------------------------------------------------------------------- pilot access
+    def _pilot_status(self, q, meta):
+        a = q.get("address") or ""
+        if not R.ADDR_RE.match(a):
+            raise ApiError(400, "bad address")
+        r = meta.execute("SELECT status,requested_at,decided_at FROM pilot_access WHERE address=?", (a,)).fetchone()
+        subs = [{"id": s["id"], "txid": s["txid"], "status": s["status"], "submitted_at": s["created"],
+                 "decided_at": s["decided_at"], "has_document": bool(s["doc_sha256"])}
+                for s in meta.execute("SELECT id,txid,status,created,decided_at,doc_sha256 FROM submissions WHERE signer=? "
+                                      "AND pubkey<>'' ORDER BY created DESC LIMIT 50", (a,))]
+        allowed = R.submissions_allowed(a, meta)
+        return {"address": a, "phase": R.phase(), "pilot_requests_open": R.CFG["pilot_requests_open"],
+                "pilot": r["status"] if r else "NONE", "requested_at": r["requested_at"] if r else None,
+                "decided_at": r["decided_at"] if r else None, "may_submit": allowed, "submissions": subs}
+
+    def _pilot_request(self, b, meta):
+        if not R.CFG["pilot_requests_open"]:
+            raise ApiError(503, "pilot access requests are closed")
+        addr, pub, sig = b.get("address") or "", b.get("pubkey") or "", (b.get("signature") or "").lower()
+        if not R.ADDR_RE.match(addr):
+            raise ApiError(400, "bad address")
+        if not re.fullmatch(r"0[23][0-9a-f]{64}", pub) or R.pubkey_to_address(pub) != addr:
+            raise ApiError(403, "public key does not match the address")
+        msg = R.pilot_message(addr, b.get("nonce") or "")
+        if not R.verify_signature(pub, msg, sig):
+            raise ApiError(403, "signature does not verify")
+        self._use_challenge(meta, b.get("nonce"), "pilot", addr)
+        try:
+            note = R.clean_text(b.get("note") or "", 500, multiline=True)
+        except ValueError as ex:
+            raise ApiError(400, str(ex))
+        ip = hashlib.sha256((self.headers.get("X-Real-IP") or "").encode() + b"|sost-registry").hexdigest()[:16]
+        meta.execute("BEGIN IMMEDIATE")
+        try:
+            cur = meta.execute("SELECT status FROM pilot_access WHERE address=?", (addr,)).fetchone()
+            if cur and cur["status"] in ("APPROVED", "PENDING"):
+                meta.execute("COMMIT")
+                return {"ok": True, "address": addr, "status": cur["status"],
+                        "note": "Already %s." % ("approved" if cur["status"] == "APPROVED" else "requested, waiting for review")}
+            n = meta.execute("SELECT COUNT(*) c FROM pilot_access WHERE status='PENDING'").fetchone()["c"]
+            if n >= R.CFG["max_pilot_pending"]:
+                raise ApiError(429, "too many pilot requests are waiting for review; try again later")
+            meta.execute("INSERT INTO pilot_access(address,pubkey,status,note,message,signature,requested_at,ip_hash) "
+                         "VALUES(?,?,'PENDING',?,?,?,?,?) ON CONFLICT(address) DO UPDATE SET pubkey=excluded.pubkey,"
+                         "status='PENDING',note=excluded.note,message=excluded.message,signature=excluded.signature,"
+                         "requested_at=excluded.requested_at,ip_hash=excluded.ip_hash,decided_by=NULL,decided_at=NULL,"
+                         "decision_note=NULL", (addr, pub, note, msg, sig, R.now(), ip))
+            R.audit(meta, addr, "PILOT_REQUEST", addr, {"previous": cur["status"] if cur else None})
+            meta.execute("COMMIT")
+        except Exception:
+            meta.execute("ROLLBACK")
+            raise
+        return {"ok": True, "address": addr, "status": "PENDING",
+                "note": "Pilot access requested. An administrator reviews it; check the status in Protocol Registry."}
+
+    def _pilot_decide(self, b, meta):
+        who = self._moderator(meta, roles=("admin",))
+        addr, act = b.get("address") or "", b.get("action")
+        new = {"approve": "APPROVED", "reject": "REJECTED", "revoke": "REVOKED"}.get(act)
+        if not new:
+            raise ApiError(400, "action must be approve, reject or revoke")
+        try:
+            note = R.clean_text(b.get("note") or "", 1000, multiline=True)
+        except ValueError as ex:
+            raise ApiError(400, str(ex))
+        meta.execute("BEGIN IMMEDIATE")
+        try:
+            cur = meta.execute("SELECT status FROM pilot_access WHERE address=?", (addr,)).fetchone()
+            if not cur:
+                raise ApiError(404, "no pilot request from this address")
+            if act in ("approve", "reject") and cur["status"] != "PENDING":
+                raise ApiError(409, "only PENDING requests can be approved or rejected")
+            if act == "revoke" and cur["status"] != "APPROVED":
+                raise ApiError(409, "only APPROVED access can be revoked")
+            meta.execute("UPDATE pilot_access SET status=?,decided_by=?,decided_at=?,decision_note=? WHERE address=?",
+                         (new, who, R.now(), note, addr))
+            R.audit(meta, who, "PILOT_" + act.upper(), addr, {"note": note})
+            meta.execute("COMMIT")
+        except Exception:
+            meta.execute("ROLLBACK")
+            raise
+        return {"ok": True, "address": addr, "status": new}
+
     # ----------------------------------------------------------------------------------------- moderation
     def _login(self, b, meta):
         addr, pub = b.get("address") or "", b.get("pubkey") or ""
@@ -494,6 +595,11 @@ class Handler(BaseHTTPRequestHandler):
                         "Content-Disposition": 'attachment; filename="review-%s.pdf"' % m.group(1),
                         "Content-Security-Policy": "sandbox; default-src 'none'"})
             raise ApiError(410, "document file no longer stored")
+        if path == "/admin/pilot":
+            st = q.get("status", "PENDING")
+            rows = meta.execute("SELECT address,status,note,requested_at,decided_by,decided_at,decision_note FROM pilot_access "
+                                "WHERE (?='all' OR status=?) ORDER BY requested_at DESC LIMIT 500", (st, st)).fetchall()
+            return self._send(200, {"moderator": who, "requests": [dict(r) for r in rows]})
         if path == "/admin/audit":
             rows = meta.execute("SELECT * FROM audit ORDER BY id DESC LIMIT 500").fetchall()
             return self._send(200, {"audit": [dict(r) for r in rows]})

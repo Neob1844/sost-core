@@ -219,6 +219,94 @@ s4, _, _ = call("POST", "/challenge", {"purpose": "submit", "txid": tA["txid"]})
 s5, _, _ = call("POST", "/challenge", {"purpose": "submit", "txid": tB["txid"]})
 check("gate: pilot address may submit while closed, others still 503", (s4, s5) == (200, 503), (s4, s5))
 R.CFG["submit_pilot"] = set()
+
+# ------------------------------------------------------------------ pilot access (phase 1: open requests, admin approval)
+ADM, MODR = Key(), Key()
+_m = R.connect("meta")
+_m.execute("INSERT INTO moderators(address,role,added_at,added_by,active) VALUES(?,?,?,?,1)", (ADM.addr, "admin", R.now(), "test"))
+_m.execute("INSERT INTO moderators(address,role,added_at,added_by,active) VALUES(?,?,?,?,1)", (MODR.addr, "moderator", R.now(), "test"))
+_m.close()
+
+
+def pilot_req(key, note="I want to test the registry", sign_with=None, nonce=None, pub=None, addr=None):
+    a = addr or key.addr
+    if nonce is None:
+        s, c, _ = call("POST", "/challenge", {"purpose": "pilot", "address": a})
+        if s != 200:
+            return s, c, None
+        nonce = c["nonce"]
+        check_msg = c["message"] == R.pilot_message(a, nonce)
+    else:
+        check_msg = True
+    sig = (sign_with or key).sign(R.pilot_message(a, nonce))
+    s, c, _ = call("POST", "/pilot/request", {"address": a, "nonce": nonce, "pubkey": pub or key.pub, "signature": sig, "note": note})
+    return s, c, (nonce, check_msg)
+
+
+s, st0, _ = call("GET", "/pilot/status?address=" + BOB.addr)
+check("pilot: status NONE before request, may_submit false", s == 200 and st0["pilot"] == "NONE" and not st0["may_submit"]
+      and st0["phase"] == "pilot", st0)
+s, c, _ = call("POST", "/pilot/request", {"address": BOB.addr, "nonce": "x" * 32, "pubkey": BOB.pub, "signature": "00" * 40})
+check("pilot: unsigned / invalid signature refused (403)", s == 403, (s, c))
+s, c, _ = pilot_req(BOB, sign_with=EVE)
+check("pilot: signature by another key refused (403)", s == 403, (s, c))
+s, c, _ = pilot_req(BOB, pub=EVE.pub, sign_with=EVE)
+check("pilot: pubkey of another address refused (403)", s == 403, (s, c))
+s, c, info = pilot_req(BOB)
+check("pilot: signed request accepted -> PENDING, exact challenge message", s == 200 and c["status"] == "PENDING" and info[1], (s, c))
+s, c, _ = call("POST", "/pilot/request", {"address": BOB.addr, "nonce": info[0], "pubkey": BOB.pub,
+                                          "signature": BOB.sign(R.pilot_message(BOB.addr, info[0]))})
+check("pilot: replayed nonce refused (403)", s == 403, (s, c))
+s, st1, _ = call("GET", "/pilot/status?address=" + BOB.addr)
+check("pilot: PENDING access does not allow submissions", st1["pilot"] == "PENDING" and not st1["may_submit"], st1)
+s1, _, _ = call("POST", "/challenge", {"purpose": "submit", "txid": tB["txid"]})
+check("pilot: pending address still 503 on submit challenge", s1 == 503, s1)
+s, c, _ = call("GET", "/admin/pilot")
+check("pilot admin: list without session -> 401", s == 401, s)
+s, lm = login(MODR)
+s, c, _ = call("POST", "/admin/pilot/decide", {"address": BOB.addr, "action": "approve"}, token=lm["token"])
+check("pilot admin: plain moderator cannot approve access (401)", s == 401, (s, c))
+s, la = login(ADM)
+s, c, _ = call("GET", "/admin/pilot", token=la["token"])
+check("pilot admin: admin sees the pending request with its note",
+      s == 200 and [r["address"] for r in c["requests"]] == [BOB.addr] and c["requests"][0]["note"] == "I want to test the registry", c)
+s, c, _ = call("POST", "/admin/pilot/decide", {"address": BOB.addr, "action": "approve", "note": "welcome"}, token=la["token"])
+check("pilot admin: approve -> APPROVED", s == 200 and c["status"] == "APPROVED", (s, c))
+s, st2, _ = call("GET", "/pilot/status?address=" + BOB.addr)
+check("pilot: approved address may submit", st2["pilot"] == "APPROVED" and st2["may_submit"], st2)
+s1, _, _ = call("POST", "/challenge", {"purpose": "submit", "txid": tB["txid"]})
+s2, _, _ = call("POST", "/challenge", {"purpose": "submit", "txid": tA["txid"]})
+check("pilot: approved signer gets submit challenge, unapproved signer still 503", (s1, s2) == (200, 503), (s1, s2))
+s, c, _ = pilot_req(BOB)
+check("pilot: re-request of approved address keeps APPROVED", s == 200 and c["status"] == "APPROVED", c)
+s, c, _ = call("POST", "/admin/pilot/decide", {"address": BOB.addr, "action": "approve"}, token=la["token"])
+check("pilot admin: approving twice -> 409", s == 409, s)
+s, c, _ = pilot_req(EVE, note="spam\x00")
+check("pilot: control characters in note refused (400)", s == 400, (s, c))
+s, c, _ = pilot_req(EVE, note="<img src=x onerror=alert(1)>")
+s, c, _ = call("POST", "/admin/pilot/decide", {"address": EVE.addr, "action": "reject", "note": "no"}, token=la["token"])
+s, st3, _ = call("GET", "/pilot/status?address=" + EVE.addr)
+check("pilot admin: reject -> REJECTED, may_submit false", st3["pilot"] == "REJECTED" and not st3["may_submit"], st3)
+s, c, _ = call("POST", "/admin/pilot/decide", {"address": BOB.addr, "action": "revoke", "note": "test"}, token=la["token"])
+s1, _, _ = call("POST", "/challenge", {"purpose": "submit", "txid": tB["txid"]})
+check("pilot admin: revoke -> submissions refused again", s == 200 and s1 == 503, (s, s1))
+s, c, _ = call("POST", "/admin/pilot/decide", {"address": BOB.addr, "action": "revoke"}, token=la["token"])
+check("pilot admin: revoking non-approved -> 409", s == 409, s)
+s, c, _ = pilot_req(BOB, note="again please")
+call("POST", "/admin/pilot/decide", {"address": BOB.addr, "action": "approve"}, token=la["token"])
+s1, _, _ = call("POST", "/challenge", {"purpose": "submit", "txid": tB["txid"]})
+check("pilot: revoked address may request again and be re-approved", c["status"] == "PENDING" and s1 == 200, (c, s1))
+R.CFG["pilot_requests_open"] = False
+s, c, _ = call("POST", "/challenge", {"purpose": "pilot", "address": ALICE.addr})
+check("pilot: requests can be closed (503)", s == 503, s)
+R.CFG["pilot_requests_open"] = True
+_m = R.connect("meta")
+acts = [r["action"] for r in _m.execute("SELECT action FROM audit WHERE action LIKE 'PILOT_%' ORDER BY id")]
+_m.close()
+check("pilot: every request/decision audited", acts.count("PILOT_REQUEST") == 3 and "PILOT_APPROVE" in acts and
+      "PILOT_REJECT" in acts and "PILOT_REVOKE" in acts, acts)
+s, h, _ = call("GET", "/health")
+check("health: reports phase pilot + requests open", h["phase"] == "pilot" and h["pilot_requests_open"] is True, h)
 R.CFG["submissions_open"] = True
 s, lst, _ = call("GET", "/entries?limit=100")
 ids = {e["txid"] for e in lst["entries"]}

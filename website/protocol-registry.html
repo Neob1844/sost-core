@@ -363,6 +363,7 @@
       <p class="lead">A public, verifiable library of research, inventions, software and documents. Your file's SHA-256 fingerprint is anchored in a block of the <b>Sovereign Stock Token - SOST</b> blockchain. Your document can stay private, and anyone can check the date.</p>
       <div class="pr2-cta">
         <a class="pr2-btn main" href="sost-wallet.html#registry">◆ Register a Document</a>
+        <a class="pr2-btn" href="#pr2-pilot" style="border-color:#ff7ad966">Request Pilot Access</a>
         <a class="pr2-btn" href="#pr2-verify">Verify a document</a>
         <a class="pr2-btn" href="#pr2-archive">Browse the archive</a>
       </div>
@@ -385,6 +386,29 @@
         <div class="pr2-layer" style="--lc:var(--g)"><div class="n">LAYER 1 · ON-CHAIN</div><h3>Blockchain evidence</h3><p>A signed transaction carries <code>sost-protocol &lt;name&gt; &lt;16 hex&gt;</code>. Its block time is the registry date. Immutable, public and checkable by anyone.</p></div>
         <div class="pr2-layer" style="--lc:var(--p)"><div class="n">LAYER 2 · OFF-CHAIN, SIGNED</div><h3>Public card</h3><p>A title, category and public description written by the holder, signed with the same key that made the registration and reviewed by a moderator. It is not stored on the blockchain.</p></div>
         <div class="pr2-layer" style="--lc:var(--c)"><div class="n">LAYER 3 · OPTIONAL</div><h3>Published documents</h3><p>The holder publishes a document only by explicit choice: the registered file itself or a public summary. Confidential work stays on the holder's computer and is never uploaded.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILOT -->
+  <section class="pr2-sec" id="pr2-pilot">
+    <div class="wrap">
+      <h2 class="pr2-h2">Pilot program <span class="pr2-badge" id="pl-phase" style="vertical-align:middle">PHASE 1 · PILOT</span></h2>
+      <p class="pr2-sub">Registering on the blockchain is open to everyone and needs no permission. Publishing a public card or a PDF on this website is in a supervised pilot: any SOST address can ask to take part. You prove that you control the address by signing a one-time message in your own wallet, and an administrator approves the request. Every card and document is still reviewed by a moderator before it is published.</p>
+      <div class="pr2-layers">
+        <div class="pr2-layer" style="--lc:var(--g)"><div class="n">1 · REQUEST</div><h3>Request Pilot Access</h3><p>Open SOST Wallet → Protocol Registry → <b>Request Pilot Access</b> and sign the challenge. No password, no e-mail, no private key ever leaves your wallet.</p></div>
+        <div class="pr2-layer" style="--lc:var(--p)"><div class="n">2 · APPROVAL</div><h3>Pilot access approved</h3><p>An administrator reviews the request. Once approved, the address can sign and submit public cards, PDFs and summaries.</p></div>
+        <div class="pr2-layer" style="--lc:var(--c)"><div class="n">3 · MODERATION</div><h3>Pending → published</h3><p>Each card or document waits <b>in moderation</b> and is not reachable until a moderator approves it. Then it is <b>published</b> in the archive, the Explorer and the certificate.</p></div>
+      </div>
+      <div class="pr2-cta" style="margin-top:18px">
+        <a class="pr2-btn main" href="sost-wallet.html#registry">◆ Request Pilot Access</a>
+      </div>
+      <div class="pr2-tool" style="margin-top:6px">
+        <div class="pr2-search">
+          <input id="pl-addr" type="search" placeholder="Check an address: sost1…" aria-label="Check pilot status of an address" autocomplete="off" spellcheck="false" maxlength="45">
+          <button class="pr2-btn small" id="pl-go" type="button">Check status</button>
+        </div>
+        <div class="pr2-info" id="pl-out" aria-live="polite">Phase 2 (general opening, still moderated) starts only after the pilot has been verified.</div>
       </div>
     </div>
   </section>
@@ -446,7 +470,7 @@
           <li>Choose your file. The wallet computes its SHA-256 locally and fills the anchor.</li>
           <li>Pick what becomes public: only the fingerprint, the document, or a separate public summary.</li>
           <li>Sign and broadcast. Only the normal SOST network fee applies; there is no platform fee.</li>
-          <li>After the first confirmation, sign your public card in the wallet. A moderator publishes it here.</li>
+          <li>After the first confirmation, sign your public card in the wallet (pilot phase: <a href="#pr2-pilot">request pilot access</a> first). A moderator publishes it here.</li>
         </ol>
         <p class="pr2-note" style="margin-top:12px">The certificate PDF is available as soon as the transaction is confirmed, even if no card is published.</p>
       </div>
@@ -892,6 +916,25 @@
   function short(h){ return h ? h.slice(0,10)+'…'+h.slice(-8) : ''; }
   function toast(m){ var t=$('pr2-toast'); t.textContent=m; t.style.display='block'; clearTimeout(toast._t); toast._t=setTimeout(function(){ t.style.display='none'; },2200); }
   async function get(path){ var r = await fetch(API+path,{cache:'no-store'}); var j = await r.json().catch(function(){return {};}); if(!r.ok) throw new Error(j.error||('HTTP '+r.status)); return j; }
+
+  // ---------- pilot status (read-only; requesting access happens in the wallet, signed)
+  var PL = {NONE:['NO REQUEST','var(--t3)'],PENDING:['ACCESS REQUESTED · WAITING FOR REVIEW','var(--g)'],APPROVED:['PILOT ACCESS APPROVED','#39ff14'],
+            REJECTED:['REQUEST NOT APPROVED','#fb7185'],REVOKED:['ACCESS REVOKED','#fb7185']};
+  var SUBL = {PENDING:'IN MODERATION',APPROVED:'PUBLISHED',CHANGES_REQUESTED:'CHANGES REQUESTED',REJECTED:'NOT PUBLISHED',WITHDRAWN:'WITHDRAWN',SUPERSEDED:'REPLACED BY A NEWER CARD'};
+  async function pilot(){
+    var a=$('pl-addr').value.trim().toLowerCase(), out=$('pl-out');
+    if(!/^sost1[0-9a-f]{40}$/.test(a)){ out.textContent='Enter a SOST address (sost1 followed by 40 hex characters).'; return; }
+    out.textContent='Checking…';
+    try{
+      var r=await get('/pilot/status?address='+a), p=PL[r.pilot]||[r.pilot,'var(--t2)'];
+      var h='<b style="color:'+p[1]+'">'+esc(p[0])+'</b>'+(r.may_submit?' · this address may submit public cards and documents':' · this address cannot submit public cards yet');
+      if(r.submissions.length) h+='<br>'+r.submissions.map(function(x){ return '<a href="?tx='+esc(x.txid)+'#pr2-archive">'+esc(short(x.txid))+'</a> · card'+(x.has_document?' + document':'')+': <b>'+esc(SUBL[x.status]||x.status)+'</b> · '+utc(x.submitted_at); }).join('<br>');
+      out.innerHTML=h;
+    }catch(e){ out.textContent='Status not available: '+e.message; }
+  }
+  $('pl-go').addEventListener('click',pilot);
+  $('pl-addr').addEventListener('keydown',function(ev){ if(ev.key==='Enter') pilot(); });
+  get('/health').then(function(h){ if(h.phase==='open'){ $('pl-phase').textContent='PHASE 2 · OPEN, MODERATED'; } }).catch(function(){});
 
   // ---------- stats
   async function stats(){

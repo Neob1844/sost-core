@@ -1904,6 +1904,19 @@ document.addEventListener('DOMContentLoaded', () => {
       <p class="subtitle">Anchor a document's SHA-256 on the SOST blockchain, then publish a public card for it. Your file is hashed in this browser and is uploaded only if you explicitly choose to publish it.</p>
       <div id="regNoWallet" class="card" style="display:none;border-color:#ff7ad966">Unlock or open your wallet first: registrations and cards are signed with your own key.</div>
 
+      <!-- PILOT ACCESS (phase 1) -->
+      <div class="card rg-card" id="rgPilot">
+        <div class="rg-step">PILOT ACCESS · PHASE 1</div>
+        <p class="rg-hint">The on-chain registration (Steps A–C) is open to everyone and needs no permission. Publishing a public card or PDF on sostcore.com is in a supervised pilot: request access once, signed with this wallet, and an administrator approves it. Approved cards and documents are still moderated before publication.</p>
+        <div id="rgPilotState" class="rg-hint" aria-live="polite">Unlock your wallet to see its pilot status.</div>
+        <label style="margin-top:8px">Note for the administrator <span class="rg-hint">optional · max 500 · not public</span><textarea id="rgPilotNote" class="form-input" maxlength="500" rows="2" placeholder="What would you like to register? (no personal data needed)"></textarea></label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px">
+          <button type="button" class="btn" id="rgPilotReq" style="border-color:#ff7ad9;color:#ffd166">Request Pilot Access</button>
+          <button type="button" class="btn btn-small" id="rgPilotRefresh">Refresh status</button>
+        </div>
+        <div id="rgPilotOut" style="margin-top:8px"></div>
+      </div>
+
       <!-- STEP A -->
       <div class="card rg-card" id="rgStepA">
         <div class="rg-step">STEP A · IDENTIFICATION</div>
@@ -1969,7 +1982,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <!-- MODERATION -->
       <details class="card rg-card" id="rgMod">
         <summary style="cursor:pointer;color:var(--text-secondary)">Moderator access</summary>
-        <p class="rg-hint">Only for addresses listed as moderators. You sign a one-time login challenge; no password is used.</p>
+        <p class="rg-hint">Only for addresses listed as moderators. You sign a one-time login challenge; no password is used. Pilot access requests can be decided by the administrator role only.</p>
         <button type="button" class="btn btn-small" id="rgModLogin">Sign in as moderator</button>
         <div id="rgModOut" style="margin-top:12px"></div>
       </details>
@@ -7410,13 +7423,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     box.textContent='Loading…';
     try{
       var r=await api('/entries?status=all&limit=100&signer='+a);
+      await pilotStatus();
       if(!r.entries.length){ box.textContent='No registrations from '+a+' yet (new ones appear within a minute of confirmation).'; return; }
       box.innerHTML=r.entries.map(row).join('');
     }catch(e){ box.textContent='Archive not reachable: '+e.message; }
   }
   function row(e){
     var st = e.status==='CONFIRMED' ? '<span class="rg-pill rg-ok">CONFIRMED · #'+e.height+'</span>' : e.status==='MEMPOOL' ? '<span class="rg-pill rg-wait">PENDING</span>' : '<span class="rg-pill rg-bad">'+esc(e.status)+'</span>';
-    var cs = e.card ? '<span class="rg-pill rg-ok">CARD PUBLISHED</span>' : e.card_pending ? '<span class="rg-pill rg-wait">CARD IN REVIEW</span>' : '<span class="rg-pill" style="color:var(--text-dim);border-color:var(--border-dim)">NO CARD</span>';
+    var cs = e.card ? '<span class="rg-pill rg-ok">CARD PUBLISHED</span>'+(e.card.documents&&e.card.documents.length?'<span class="rg-pill rg-ok">DOCUMENT PUBLISHED</span>':'') : e.card_pending ? '' : '<span class="rg-pill" style="color:var(--text-dim);border-color:var(--border-dim)">NO CARD</span>';
+    var last = pilotInfo ? pilotInfo.submissions.filter(function(x){ return x.txid===e.txid; })[0] : null;
+    if(last && last.status!=='APPROVED' && last.status!=='SUPERSEDED'){ var L=SUBL[last.status]||[last.status,'rg-wait']; cs+='<span class="rg-pill '+L[1]+'">'+(last.has_document?'CARD + DOCUMENT ':'CARD ')+esc(L[0])+'</span>'; }
+    else if(e.card_pending) cs+='<span class="rg-pill rg-wait">CARD IN MODERATION</span>';
     return '<div class="rg-row"><div><b style="color:#ffd166">'+esc(e.record)+'</b> <code style="font-size:10px">'+esc(e.anchor)+'</code><br><span class="rg-hint">'+esc(e.txid)+'</span></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">'+st+cs+
       (e.status==='CONFIRMED'?'<button type="button" class="btn btn-small" data-card="'+esc(e.txid)+'">'+(e.card?'Update public card':'Sign &amp; submit public card')+'</button><a class="btn btn-small" href="'+API+'/certificate/'+esc(e.txid)+'.pdf">Certificate</a>':'')+'</div></div>';
   }
@@ -7445,6 +7462,38 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     }catch(err){ out.innerHTML='<div style="color:#fb7185">✗ '+esc(err.message||err)+'</div>'; }
   }
 
+  // ---------- pilot access
+  var PLS={NONE:['NO REQUEST YET','var(--text-dim)'],PENDING:['ACCESS REQUESTED · WAITING FOR REVIEW','#ffd166'],APPROVED:['PILOT ACCESS APPROVED','#39ff14'],
+           REJECTED:['REQUEST NOT APPROVED','#fb7185'],REVOKED:['ACCESS REVOKED','#fb7185']};
+  var SUBL={PENDING:['IN MODERATION','rg-wait'],APPROVED:['PUBLISHED','rg-ok'],CHANGES_REQUESTED:['CHANGES REQUESTED','rg-wait'],REJECTED:['NOT PUBLISHED','rg-bad'],
+            WITHDRAWN:['WITHDRAWN','rg-bad'],SUPERSEDED:['REPLACED','rg-bad']};
+  var pilotInfo=null;
+  async function pilotStatus(){
+    var a=addr(), box=$('rgPilotState');
+    if(!a){ box.textContent='Unlock your wallet to see its pilot status.'; pilotInfo=null; return null; }
+    try{
+      var r=await api('/pilot/status?address='+a); pilotInfo=r;
+      var p=PLS[r.pilot]||[r.pilot,'var(--text-secondary)'];
+      box.innerHTML='Address <code>'+esc(a)+'</code><br>Pilot: <b style="color:'+p[1]+'">'+esc(p[0])+'</b> · '+
+        (r.may_submit?'<span style="color:#39ff14">this address may submit public cards and documents (moderated)</span>':'public cards and documents: not yet')+
+        (r.phase==='open'?' · <b>general opening active</b>':'');
+      var can=(r.phase!=='open' && r.pilot_requests_open && (r.pilot==='NONE'||r.pilot==='REJECTED'||r.pilot==='REVOKED'));
+      $('rgPilotReq').disabled=!can; $('rgPilotReq').style.opacity=can?'1':'.5';
+      return r;
+    }catch(e){ box.textContent='Pilot status not available: '+e.message; return null; }
+  }
+  async function pilotRequest(){
+    var out=$('rgPilotOut'), a=addr();
+    try{
+      if(!a) throw new Error('Unlock your wallet first.');
+      var ch=await api('/challenge',{purpose:'pilot',address:a});
+      var s=await window.sostRegistrySign(ch.message, a);
+      var r=await api('/pilot/request',{address:a,nonce:ch.nonce,pubkey:s.pubkey,signature:s.signature,note:$('rgPilotNote').value.trim()});
+      out.innerHTML='<div style="color:#39ff14">✓ '+esc(r.note)+'</div>';
+      pilotStatus();
+    }catch(e){ out.innerHTML='<div style="color:#fb7185">✗ '+esc(e.message||e)+'</div>'; }
+  }
+
   // ---------- moderation
   var tok=null;
   async function modLogin(){
@@ -7463,6 +7512,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       var r=await api('/admin/queue?status='+st,null,tok);
       var h='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">'+['PENDING','APPROVED','CHANGES_REQUESTED','REJECTED','WITHDRAWN','all'].map(function(x){
         return '<button type="button" class="btn btn-small" data-q="'+x+'"'+(x===st?' style="border-color:#ff7ad9"':'')+'>'+x+'</button>'; }).join('')+
+        '<button type="button" class="btn btn-small" data-pq="PENDING" style="border-color:#ffd16688">Pilot requests</button>'+
         '<button type="button" class="btn btn-small" data-audit="1">Audit log</button></div>';
       h+= r.submissions.length ? r.submissions.map(function(s){
         var p=s.payload;
@@ -7479,10 +7529,31 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       out.innerHTML=h;
     }catch(e){ out.innerHTML='<div style="color:#fb7185">✗ '+esc(e.message)+'</div>'; if(/session/.test(e.message)) tok=null; }
   }
+  async function pilotQueue(st){
+    var out=$('rgModOut');
+    try{
+      var r=await api('/admin/pilot?status='+st,null,tok);
+      var h='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"><button type="button" class="btn btn-small" data-q="PENDING">← Card queue</button>'+
+        ['PENDING','APPROVED','REJECTED','REVOKED','all'].map(function(x){ return '<button type="button" class="btn btn-small" data-pq="'+x+'"'+(x===st?' style="border-color:#ff7ad9"':'')+'>'+x+'</button>'; }).join('')+'</div>';
+      h+= r.requests.length ? r.requests.map(function(q){
+        var cl=q.status==='APPROVED'?'rg-ok':q.status==='PENDING'?'rg-wait':'rg-bad';
+        return '<div class="rg-sub"><code style="color:#ffd166">'+esc(q.address)+'</code> <span class="rg-pill '+cl+'">'+esc(q.status)+'</span>'+
+          '<div class="rg-hint">requested '+new Date(q.requested_at*1000).toISOString()+' · signature verified by the server'+(q.decided_by?' · decided by '+esc(q.decided_by)+(q.decision_note?' ('+esc(q.decision_note)+')':''):'')+'</div>'+
+          (q.note?'<pre>'+esc(q.note)+'</pre>':'')+
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'+
+          (q.status==='PENDING'?'<button type="button" class="btn btn-small" data-pd="approve" data-pa="'+esc(q.address)+'" style="border-color:#39ff14">Approve access</button><button type="button" class="btn btn-small" data-pd="reject" data-pa="'+esc(q.address)+'" style="border-color:#fb7185">Reject</button>':'')+
+          (q.status==='APPROVED'?'<button type="button" class="btn btn-small" data-pd="revoke" data-pa="'+esc(q.address)+'" style="border-color:#fb7185">Revoke access</button>':'')+'</div></div>'; }).join('')
+        : '<div class="rg-hint">No pilot requests with status '+esc(st)+'.</div>';
+      out.innerHTML=h;
+    }catch(e){ out.innerHTML='<div style="color:#fb7185">✗ '+esc(e.message)+'</div>'; if(/session/.test(e.message)) tok=null; }
+  }
   async function modClick(ev){
     var b=ev.target.closest('button'); if(!b||!tok) return;
     try{
       if(b.dataset.q) return modQueue(b.dataset.q);
+      if(b.dataset.pq) return pilotQueue(b.dataset.pq);
+      if(b.dataset.pd){ var pn=prompt('Note for the record ('+b.dataset.pd+' pilot access for '+b.dataset.pa+'):',''); if(pn===null) return;
+        await api('/admin/pilot/decide',{address:b.dataset.pa,action:b.dataset.pd,note:pn},tok); return pilotQueue(b.dataset.pd==='revoke'?'APPROVED':'PENDING'); }
       if(b.dataset.audit){ var r=await api('/admin/audit',null,tok); $('rgModOut').innerHTML='<button type="button" class="btn btn-small" data-q="PENDING">← Queue</button><pre class="rg-hint" style="white-space:pre-wrap">'+esc(r.audit.map(function(a){return new Date(a.ts*1000).toISOString()+'  '+a.actor+'  '+a.action+'  '+a.target+(a.detail?'  '+a.detail:'');}).join('\n'))+'</pre>'; return; }
       if(b.dataset.doc){ var res=await fetch(API+'/admin/doc/'+b.dataset.doc+'.pdf',{headers:{Authorization:'Bearer '+tok}}); if(!res.ok) throw new Error('HTTP '+res.status);
         var bl=await res.blob(), u=URL.createObjectURL(bl), a=document.createElement('a'); a.href=u; a.download='review-'+b.dataset.doc+'.pdf'; a.click(); setTimeout(function(){URL.revokeObjectURL(u);},5000); return; }
@@ -7510,6 +7581,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     $('rgLoadTx').addEventListener('click',function(){ var t=$('rgTxManual').value.trim().toLowerCase(); if(/^[0-9a-f]{64}$/.test(t)) submitCardPrompt(t); else alert('Paste a 64-hex TXID.'); });
     $('rgMine').addEventListener('click',function(ev){ var b=ev.target.closest('[data-card]'); if(b) submitCardPrompt(b.dataset.card); });
     $('rgModLogin').addEventListener('click',modLogin);
+    $('rgPilotReq').addEventListener('click',pilotRequest);
+    $('rgPilotRefresh').addEventListener('click',function(){ $('rgPilotOut').innerHTML=''; pilotStatus(); });
     $('rgModOut').addEventListener('click',modClick);
     preview();
     var sb=document.querySelector('.sidebar-btn[data-view="registry"]');

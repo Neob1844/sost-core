@@ -35,6 +35,9 @@ CFG = {
     "submissions_open": os.environ.get("REG_SUBMISSIONS_OPEN", "0") == "1",
     # Pilot: while closed, only these registering addresses may submit cards (comma separated; empty = nobody).
     "submit_pilot": {x.strip() for x in os.environ.get("REG_SUBMIT_PILOT", "").split(",") if x.strip()},
+    # Pilot phase: anyone may REQUEST pilot access (signed); an admin approves it. Approved addresses may then submit.
+    "pilot_requests_open": os.environ.get("REG_PILOT_REQUESTS", "1") == "1",
+    "max_pilot_pending": int(os.environ.get("REG_MAX_PILOT_PENDING", "500")),
     "challenge_ttl": 600,
     "session_ttl": 1800,
 }
@@ -105,6 +108,12 @@ CREATE INDEX IF NOT EXISTS sub_status ON submissions(status);
 CREATE TABLE IF NOT EXISTS moderators(address TEXT PRIMARY KEY, role TEXT NOT NULL, added_at INTEGER,
   added_by TEXT, active INTEGER DEFAULT 1);
 CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY, address TEXT, created INTEGER, expires INTEGER);
+CREATE TABLE IF NOT EXISTS pilot_access(
+  address TEXT PRIMARY KEY, pubkey TEXT NOT NULL,
+  status TEXT NOT NULL,       -- PENDING | APPROVED | REJECTED | REVOKED
+  note TEXT, message TEXT NOT NULL, signature TEXT NOT NULL, requested_at INTEGER, ip_hash TEXT,
+  decided_by TEXT, decided_at INTEGER, decision_note TEXT);
+CREATE INDEX IF NOT EXISTS pilot_status ON pilot_access(status);
 CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER, actor TEXT, action TEXT,
   target TEXT, detail TEXT);
 CREATE TRIGGER IF NOT EXISTS audit_no_update BEFORE UPDATE ON audit BEGIN SELECT RAISE(ABORT,'audit is append-only'); END;
@@ -249,8 +258,25 @@ def login_message(address, nonce):
             "address: %s\nnonce: %s\norigin: sostcore.com" % (address, nonce))
 
 
-def submissions_allowed(signer):
-    return CFG["submissions_open"] or signer in CFG["submit_pilot"]
+def pilot_message(address, nonce):
+    return ("SOST Protocol Registry - pilot access request v1\n"
+            "address: %s\nnonce: %s\norigin: sostcore.com" % (address, nonce))
+
+
+def pilot_status(meta, address):
+    r = meta.execute("SELECT status FROM pilot_access WHERE address=?", (address,)).fetchone()
+    return r["status"] if r else None
+
+
+def phase():
+    return "open" if CFG["submissions_open"] else "pilot"
+
+
+def submissions_allowed(signer, meta=None):
+    """General opening (flag), the static pilot list, or an address whose signed pilot request an admin approved."""
+    if CFG["submissions_open"] or signer in CFG["submit_pilot"]:
+        return True
+    return meta is not None and pilot_status(meta, signer) == "APPROVED"
 
 
 def new_token():
