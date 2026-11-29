@@ -369,6 +369,33 @@
 .pr2-code{background:#05060a;border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font:12px/1.6 'JetBrains Mono',monospace;color:var(--g);overflow-x:auto;white-space:pre}
 .pr2-tag.full{color:#39ff14;border-color:#39ff1455}.pr2-tag.pre{color:var(--t3)}
 .pr2-rep{display:grid;gap:8px;margin-top:8px}.pr2-rep select,.pr2-rep textarea{width:100%;background:#05060a;border:1px solid var(--ln);border-radius:10px;color:var(--tx);padding:8px;font:13px Inter,sans-serif}
+.pr2-h3{font:700 17px 'Space Grotesk',sans-serif;color:#fff;margin:22px 0 10px}
+.pr2-lang{display:inline-flex;border:1px solid var(--ln);border-radius:12px;overflow:hidden;margin:0 0 16px}
+.pr2-lang button{background:transparent;border:0;color:var(--t2);font:700 12px 'JetBrains Mono',monospace;padding:8px 14px;cursor:pointer}
+.pr2-lang button[aria-pressed="true"]{background:linear-gradient(135deg,var(--g),var(--p));color:#0a0a0c}
+.pr2-guide [lang]{display:none}.pr2-guide[data-lang="en"] [lang="en"],.pr2-guide[data-lang="es"] [lang="es"]{display:block}
+.pr2-quick{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;counter-reset:q}
+.pr2-quick li{counter-increment:q;position:relative;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 14px 12px 46px;font-size:12.5px;line-height:1.55;color:var(--t2)}
+.pr2-quick li b{display:block;color:#fff;font:700 14px 'Space Grotesk',sans-serif;margin-bottom:2px}
+.pr2-quick li:before{content:counter(q);position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 12px 'JetBrains Mono',monospace;color:#0a0a0c;background:linear-gradient(135deg,var(--g),var(--p))}
+.pr2-acc details{background:var(--card);border:1px solid var(--ln);border-radius:12px;margin-bottom:8px}
+.pr2-acc summary{cursor:pointer;padding:12px 14px;font:700 14px 'Space Grotesk',sans-serif;color:#fff;list-style:none}
+.pr2-acc summary::-webkit-details-marker{display:none}
+.pr2-acc summary:before{content:"＋ ";color:var(--g)}.pr2-acc details[open] summary:before{content:"－ "}
+.pr2-acc .b{padding:0 14px 12px;font-size:13px;line-height:1.7;color:var(--t2)}
+.pr2-acc .b ul,.pr2-acc .b ol{margin:4px 0;padding-left:18px}
+.pr2-cmpt{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0 12px}
+.pr2-cmpt th,.pr2-cmpt td{border:1px solid var(--ln);padding:8px 10px;text-align:left;vertical-align:top}
+.pr2-cmpt th{color:var(--g);background:#ffd1660a}
+.pr2-cmpt .y{color:#39ff14}.pr2-cmpt .n{color:#fb7185}.pr2-cmpt .m{color:var(--g)}
+.pr2-alert{border:1px solid #fb718566;border-left:3px solid #fb7185;background:#fb71850d;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.65;color:var(--t2);margin:10px 0}
+.pr2-alert b{color:#fb7185}
+.pr2-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:10px 0}
+.pr2-modes>div{background:var(--card);border:1px solid var(--ln);border-top:2px solid var(--lc);border-radius:14px;padding:14px}
+.pr2-modes h3{margin:0 0 2px;font:700 15px 'Space Grotesk',sans-serif;color:#fff}
+.pr2-modes .k{font:800 10px 'JetBrains Mono',monospace;letter-spacing:1px;color:var(--lc);margin-bottom:6px}
+.pr2-modes p{margin:0;font-size:12.5px;line-height:1.55;color:var(--t2)}
+.pr2-tblw{overflow-x:auto}
 @media (max-width:640px){.pr2-hero{padding:40px 0 28px}.pr2-grid{grid-template-columns:1fr}.pr2-stat b{font-size:22px}.pr2-search{flex-direction:column}}
 @media (prefers-reduced-motion:reduce){.pr2-hero canvas{display:none}.pr2-btn,.pr2-card{transition:none}}
 </style>
@@ -387,6 +414,7 @@
         <a class="pr2-btn" href="#pr2-verify">Verify</a>
         <a class="pr2-btn" href="#pr2-archive">Explore Records</a>
         <a class="pr2-btn" href="#pr2-cert">⤓ Download Certificate</a>
+        <a class="pr2-btn" href="#pr2-guide">ⓘ Guide · Guía</a>
       </div>
       <ol class="pr2-minute" aria-label="How it works in one minute">
         <li><b>Hash it locally</b>Your wallet computes the file's SHA-256 in your browser. A private document never leaves your device.</li>
@@ -410,7 +438,7 @@
       <h2 class="pr2-h2">Three separate layers</h2>
       <p class="pr2-sub">The registry keeps what the blockchain proves apart from what people add later. Even if this website disappeared, every registration would still exist on the SOST chain.</p>
       <div class="pr2-layers">
-        <div class="pr2-layer" style="--lc:var(--g)"><div class="n">LAYER 1 · ON-CHAIN</div><h3>Blockchain evidence</h3><p>A signed transaction carries <code>sost-protocol &lt;name&gt; &lt;fingerprint&gt;</code>: the <b>full SHA-256</b> (256 bits, base64url form) since capsule v2, or its first 16 hex (64 bits) in older v1 records. Its block time is the registry date. Immutable, public and checkable by anyone.</p></div>
+        <div class="pr2-layer" style="--lc:var(--g)"><div class="n">LAYER 1 · ON-CHAIN</div><h3>Blockchain evidence</h3><p>A signed transaction carries <code>sost &lt;name&gt; &lt;fingerprint&gt;</code>: the <b>full SHA-256</b> (256 bits, base64url form). Earlier records use the longer identifier <code>sost-protocol</code> (v2, also 256 bits; v1, first 16 hex = 64 bits). All remain valid. Its block time is the registry date. Immutable, public and checkable by anyone.</p></div>
         <div class="pr2-layer" style="--lc:var(--p)"><div class="n">LAYER 2 · OFF-CHAIN, SIGNED</div><h3>Public card</h3><p>A title, category and public description written by the holder and signed with the same key that made the registration. It is published automatically after the automatic checks. It is not stored on the blockchain.</p></div>
         <div class="pr2-layer" style="--lc:var(--c)"><div class="n">LAYER 3 · OPTIONAL</div><h3>Published documents</h3><p>The holder publishes a document only by explicit choice: the registered file itself or a public summary. Confidential work stays on the holder's computer and is never uploaded.</p></div>
       </div>
@@ -517,6 +545,112 @@
           <li>After the first confirmation, sign the public card in the wallet. It is published here automatically: at once, or after the security scan when a PDF is attached.</li>
         </ol>
         <p class="pr2-note" style="margin-top:12px">The certificate PDF is available as soon as the transaction is confirmed, even if no card is published.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDE (EN / ES) -->
+  <section class="pr2-sec" id="pr2-guide">
+    <div class="wrap">
+      <h2 class="pr2-h2">Guide · Guía</h2>
+      <div class="pr2-lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="es" aria-pressed="false">Español</button>
+      </div>
+      <div class="pr2-guide" id="pr2-guide-body" data-lang="en">
+      <div lang="en">
+        <h3 class="pr2-h3">Quick start (beginners)</h3>
+        <ol class="pr2-quick">
+          <li><b>Open your wallet</b>Go to <a href="sost-wallet.html#registry">SOST Wallet → Protocol Registry</a> and unlock (or create) your wallet. Your key and passphrase never leave your device.</li>
+          <li><b>Choose the document</b>Fill the record name and the public card, then pick the file. The wallet computes its SHA-256 locally. Keep mode 1 (fingerprint only) unless you really want to publish it.</li>
+          <li><b>Sign &amp; broadcast</b>Continue to Send: the transaction goes to your own address (0.01 SOST that comes back to you). You pay only the network fee shown before signing.</li>
+          <li><b>Publish the card</b>After the first confirmation (about 10 minutes), press Refresh my registrations → Sign &amp; submit public card. No approval needed.</li>
+          <li><b>Certificate &amp; verify</b>Download the certificate. Anyone can verify the document here, or with any SOST node, without our website.</li>
+        </ol>
+        <h3 class="pr2-h3">Registering is not disclosing</h3>
+        <div class="pr2-tblw"><table class="pr2-cmpt"><tr><th>Feature</th><th>Fingerprint only (SHA-256)</th><th>Publish the PDF</th></tr><tr><td>Cryptographic evidence of existence</td><td class="y">Yes</td><td class="y">Yes</td></tr><tr><td>Technology stays confidential</td><td class="y">Yes, if not disclosed by other means</td><td class="n">No</td></tr><tr><td>Anyone can download the PDF</td><td class="y">No</td><td class="n">Yes</td></tr><tr><td>Risk for a future patent</td><td class="y">Lower</td><td class="n">High</td></tr><tr><td>Grants patent rights</td><td class="n">No</td><td class="n">No</td></tr><tr><td>Proves authorship on its own</td><td class="n">No</td><td class="n">No</td></tr></table></div>
+        <div class="pr2-alert"><b>Before publishing an invention:</b> publishing it before filing a patent application can damage or destroy its novelty, <b>even when the inventor publishes it</b>. Once a document is public, copies made by others cannot be withdrawn. Consult an industrial-property (patent) professional before disclosing confidential technical documents. A fingerprint alone does not reveal the content.</div>
+        <h3 class="pr2-h3">The three modes</h3>
+        <div class="pr2-modes"><div style="--lc:var(--ok)"><div class="k">RECOMMENDED FOR CONFIDENTIAL INVENTIONS</div><h3>1 · Fingerprint only</h3><p>Registers only the cryptographic fingerprint. The document stays on your computer and is never sent to any server.</p></div><div style="--lc:var(--g)"><div class="k">FOR PUBLIC DISCLOSURE</div><h3>2 · Fingerprint + publish document</h3><p>Registers the fingerprint and publishes the complete PDF so that anyone can download it.</p></div><div style="--lc:var(--p)"><div class="k">FOR RESERVED TECHNICAL INFORMATION</div><h3>3 · Private document + public summary</h3><p>Keeps the original document private and publishes only a separate, independent summary.</p></div></div>
+        <h3 class="pr2-h3">Step-by-step guide</h3>
+        <div class="pr2-acc">
+          <details><summary>1. Create or unlock a wallet</summary><div class="b">Open <a href="sost-wallet.html">SOST Wallet</a>. Create a new wallet (write down its backup and keep it offline) or import yours, then unlock it with your passphrase. The wallet runs in your browser: no account and no server ever receives your key. The registry uses the key of the address you unlock: the record and its card will belong to that address.</div></details>
+          <details><summary>2. Select the document</summary><div class="b">In <b>Protocol Registry → Step B</b>, press <i>Choose the document to register</i>. Any file type can be registered; only PDFs can be published. The file is read and hashed <b>inside your browser</b>. In mode 1 it is never uploaded. If the exact document is already registered, the wallet tells you so.</div></details>
+          <details><summary>3. Fill each field</summary><div class="b"><ul>
+            <li><b>Record name</b> (on-chain, permanent, public): lowercase a–z, 0–9 and hyphen, 1–31 characters. Never put confidential words in it.</li>
+            <li><b>Category, title, version, descriptions, author, tags, references</b>: the public card. It is stored off-chain, signed by your key, and can be replaced later. Describe <i>what</i> is registered, not <i>how</i> it works.</li>
+            <li><b>Declared author</b>: optional and not verified by anyone.</li></ul>
+            The ⓘ icons in the wallet explain each field.</div></details>
+          <details><summary>4. Choose the privacy mode</summary><div class="b">Mode 1 is selected by default and is the safe choice. Mode 2 needs two separate authorisations that are never pre-ticked, and a final warning. Mode 3 publishes only a separate summary PDF that you choose. Switching back to mode 1 clears every authorisation and every file waiting to be uploaded.</div></details>
+          <details><summary>5. What SHA-256 is and why it is used</summary><div class="b">SHA-256 is a cryptographic hash: a 256-bit fingerprint (64 hexadecimal characters) computed from the exact bytes of a file. Changing one byte changes the fingerprint completely, and the file cannot be reconstructed from it. If someone later presents a file with the same SHA-256, it is the same file that existed when the fingerprint was registered.</div></details>
+          <details><summary>6. What is written permanently on the blockchain</summary><div class="b">Only the capsule text <code>sost &lt;record name&gt; &lt;fingerprint&gt;</code>, your address (signer), the transaction, its block and the block time. It is public, permanent and cannot be modified or deleted by anyone, including the operator.</div></details>
+          <details><summary>7. What is published on the website</summary><div class="b">The public card you sign (title, category, descriptions, optional author, tags, references) and, only in modes 2 or 3 and only with your explicit authorisation, a PDF. These are hosted off-chain: they can be updated by you, withdrawn exceptionally after a report, and they are not needed to verify the on-chain record.</div></details>
+          <details><summary>8. Sign and broadcast the transaction</summary><div class="b">Press <i>Continue to Send →</i>. The Send form is pre-filled: recipient = your own address, 0.01 SOST, and the capsule. The counter shows its size in bytes (maximum 80) and the wallet refuses to sign an invalid capsule. Check recipient, amount and fee, then <i>Sign &amp; Broadcast</i>. Keep the TXID.</div></details>
+          <details><summary>9. Amount and fee actually paid</summary><div class="b">The 0.01 SOST goes to your own address, so it comes back to you. What you really pay is the <b>network fee</b> shown by the wallet before you sign. Protocol Registry charges no platform fee.</div></details>
+          <details><summary>10. Check the confirmations</summary><div class="b">The registration counts from its first block confirmation (about 10 minutes). Open the TXID in the <a href="sost-explorer.html">Explorer</a>, or press <i>Refresh my registrations</i> in Step D: the row shows CONFIRMED and the block number.</div></details>
+          <details><summary>11. Publish the card</summary><div class="b">In Step D, press <i>Sign &amp; submit public card</i> on the new row. The wallet shows a <b>final review</b> of everything that will be public; then you sign a one-time challenge (it moves no funds). Without a PDF the card is published at once; with a PDF, after the automatic security checks. If the document selected in Step B is not the registered one, the button is disabled.</div></details>
+          <details><summary>12. Download the certificate</summary><div class="b">Press <i>Certificate</i> in Step D, or use <a href="#pr2-cert">Download Certificate</a> with the TXID. The PDF certificate is generated from the on-chain record and re-checked against the chain on every download.</div></details>
+          <details><summary>13. Verify a document independently</summary><div class="b">Use <a href="#pr2-verify">Verify</a>: drop the file and your browser computes its SHA-256 (nothing is uploaded). A <b>full 256-bit match</b> means the whole SHA-256 is in the transaction. Older records match on a 64-bit prefix.</div></details>
+          <details><summary>14. New versions and translations</summary><div class="b">Every version and every translation is a different file with a different SHA-256, so each needs its <b>own registration</b>, with its own record name (for example <code>my-invention-v2</code>, <code>my-invention-en</code>). Never attach a different document to an existing record: the wallet blocks it. Keep every original file unchanged; one changed byte breaks the match.</div></details>
+          <details><summary>15. Verify without this website</summary><div class="b">The proof lives on the blockchain. With any SOST node, the <a href="downloads/sost-registry-verify.py" download>independent verifier</a> finds and checks a document from the chain alone: <code>python3 sost-registry-verify.py --rpc &lt;node&gt; --file document.pdf</code>. See <a href="#pr2-indep">Independent by design</a>.</div></details>
+        </div>
+        <h3 class="pr2-h3">What the registry proves, and what it does not</h3>
+        <p class="pr2-sub">Protocol Registry gives <b>cryptographic evidence of existence and integrity</b>: that a document with exactly this content existed no later than the time of its block. It <b>does not grant patents</b>, does not certify the content and does not, on its own, prove authorship or intellectual ownership. The on-chain evidence (capsule, signer, block, time) is separate from the off-chain metadata published on this website (cards and PDFs).</p>
+        <details class="pr2-acc"><summary>Advanced: technical details for professionals</summary><div class="b">
+          <ul>
+            <li><b>Capsule formats</b> (Open Note, 80-byte policy cap, consensus unchanged): v3 <code>sost &lt;name 1-31&gt; &lt;43-char base64url SHA-256&gt;</code> (current); v2 <code>sost-protocol &lt;name 1-22&gt; &lt;43-char base64url&gt;</code>; v1 <code>sost-protocol &lt;name 1-30&gt; &lt;16 hex&gt;</code> (64-bit prefix). <code>sost</code> and <code>sost-protocol</code> are internal technical identifiers, not product names. All versions are indexed and verified forever.</li>
+            <li><b>Base64url</b>: unpadded, canonical only; decode with <code>echo &lt;43 chars&gt;= | basenc --base64url -d | xxd -p -c 32</code>.</li>
+            <li><b>Cards</b>: JSON payload signed with ECDSA secp256k1 over SHA-256 of a message that names the TXID, the signer, a one-time nonce and the payload SHA-256; the public key must hash to the registering address.</li>
+            <li><b>Documents</b>: PDF only, size limits, structural parse, no scripts, attachments or executables, antivirus in quarantine; served under their own SHA-256.</li>
+            <li><b>Independence</b>: export manifest + SHA-256, chain-only rebuild (<code>--scan-chain</code>), mirrors with checksum lists.</li>
+          </ul></div></details>
+      </div>
+      <div lang="es">
+        <h3 class="pr2-h3">Inicio rápido (principiantes)</h3>
+        <ol class="pr2-quick">
+          <li><b>Abre tu cartera</b>Entra en <a href="sost-wallet.html#registry">SOST Wallet → Protocol Registry</a> y desbloquea (o crea) tu cartera. Tu clave y tu contraseña nunca salen de tu dispositivo.</li>
+          <li><b>Elige el documento</b>Rellena el nombre del registro y la ficha pública y selecciona el archivo. La cartera calcula su SHA-256 en tu equipo. Mantén el modo 1 (solo huella) salvo que de verdad quieras publicarlo.</li>
+          <li><b>Firma y emite</b>Continúa al envío: la transacción va a tu propia dirección (0,01 SOST que vuelven a ti). Solo pagas la comisión de red que se muestra antes de firmar.</li>
+          <li><b>Publica la ficha</b>Tras la primera confirmación (unos 10 minutos), pulsa Refresh my registrations → Sign &amp; submit public card. No hace falta aprobación.</li>
+          <li><b>Certificado y verificación</b>Descarga el certificado. Cualquiera puede verificar el documento aquí, o con cualquier nodo SOST, sin nuestra web.</li>
+        </ol>
+        <h3 class="pr2-h3">Registrar no es divulgar</h3>
+        <div class="pr2-tblw"><table class="pr2-cmpt"><tr><th>Característica</th><th>Solo huella SHA-256</th><th>Publicación del PDF</th></tr><tr><td>Evidencia criptográfica de existencia</td><td class="y">Sí</td><td class="y">Sí</td></tr><tr><td>Tecnología confidencial</td><td class="y">Sí, si no se divulga por otros medios</td><td class="n">No</td></tr><tr><td>Cualquiera puede descargar el PDF</td><td class="y">No</td><td class="n">Sí</td></tr><tr><td>Riesgo para una futura patente</td><td class="y">Menor</td><td class="n">Elevado</td></tr><tr><td>Concede derechos de patente</td><td class="n">No</td><td class="n">No</td></tr><tr><td>Demuestra por sí solo la autoría</td><td class="n">No</td><td class="n">No</td></tr></table></div>
+        <div class="pr2-alert"><b>Antes de publicar una invención:</b> publicarla antes de solicitar una patente puede perjudicar o destruir su novedad, <b>incluso si la publica el propio inventor</b>. Una vez público, nadie puede retirar las copias que hagan terceros. Consulta a un especialista en propiedad industrial antes de divulgar documentación técnica confidencial. La huella por sí sola no revela el contenido.</div>
+        <h3 class="pr2-h3">Los tres modos</h3>
+        <div class="pr2-modes"><div style="--lc:var(--ok)"><div class="k">RECOMENDADO PARA INVENCIONES CONFIDENCIALES</div><h3>1 · Solo huella</h3><p>Registra únicamente la huella criptográfica. El documento permanece en tu ordenador y nunca se envía a ningún servidor.</p></div><div style="--lc:var(--g)"><div class="k">PARA DOCUMENTOS DESTINADOS A DIVULGACIÓN PÚBLICA</div><h3>2 · Huella + publicar documento</h3><p>Registra la huella y publica el PDF completo para que cualquiera pueda descargarlo.</p></div><div style="--lc:var(--p)"><div class="k">PARA PROYECTOS CON INFORMACIÓN TÉCNICA RESERVADA</div><h3>3 · Documento privado + resumen público</h3><p>Conserva el documento original en privado y publica únicamente un resumen independiente.</p></div></div>
+        <h3 class="pr2-h3">Guía paso a paso</h3>
+        <div class="pr2-acc">
+          <details><summary>1. Crear o desbloquear una cartera</summary><div class="b">Abre <a href="sost-wallet.html">SOST Wallet</a>. Crea una cartera nueva (anota su copia de seguridad y guárdala sin conexión) o importa la tuya, y desbloquéala con tu contraseña. La cartera funciona en tu navegador: ninguna cuenta ni servidor recibe tu clave. El registro usa la clave de la dirección que desbloqueas: el registro y su ficha pertenecerán a esa dirección.</div></details>
+          <details><summary>2. Seleccionar el documento</summary><div class="b">En <b>Protocol Registry → Step B</b>, pulsa <i>Choose the document to register</i>. Se puede registrar cualquier tipo de archivo; solo los PDF se pueden publicar. El archivo se lee y se calcula su huella <b>dentro de tu navegador</b>. En el modo 1 nunca se sube. Si ese documento exacto ya está registrado, la cartera te lo indica.</div></details>
+          <details><summary>3. Rellenar cada campo</summary><div class="b"><ul>
+            <li><b>Record name</b> (en la blockchain, permanente y público): minúsculas a–z, 0–9 y guion, de 1 a 31 caracteres. No pongas nunca palabras confidenciales.</li>
+            <li><b>Categoría, título, versión, descripciones, autor, etiquetas, referencias</b>: la ficha pública. Se guarda fuera de la cadena, firmada con tu clave, y puedes sustituirla más adelante. Describe <i>qué</i> registras, no <i>cómo</i> funciona.</li>
+            <li><b>Autor declarado</b>: opcional y nadie lo verifica.</li></ul>
+            Los iconos ⓘ de la cartera explican cada campo.</div></details>
+          <details><summary>4. Elegir el modo de privacidad</summary><div class="b">El modo 1 viene seleccionado por defecto y es la opción segura. El modo 2 exige dos autorizaciones separadas, nunca premarcadas, y una advertencia final. El modo 3 publica solo un PDF de resumen independiente que tú eliges. Al volver al modo 1 se borran todas las autorizaciones y cualquier archivo pendiente de subida.</div></details>
+          <details><summary>5. Qué es SHA-256 y para qué sirve</summary><div class="b">SHA-256 es una función hash criptográfica: una huella de 256 bits (64 caracteres hexadecimales) calculada a partir de los bytes exactos de un archivo. Cambiar un solo byte cambia la huella por completo, y a partir de la huella no se puede reconstruir el archivo. Si alguien presenta después un archivo con el mismo SHA-256, es el mismo archivo que existía cuando se registró la huella.</div></details>
+          <details><summary>6. Qué queda registrado para siempre en la blockchain</summary><div class="b">Solo el texto de la cápsula <code>sost &lt;nombre&gt; &lt;huella&gt;</code>, tu dirección (firmante), la transacción, su bloque y la hora del bloque. Es público y permanente, y nadie, tampoco el operador, puede modificarlo ni borrarlo.</div></details>
+          <details><summary>7. Qué se publica en la web</summary><div class="b">La ficha pública que firmas (título, categoría, descripciones, autor opcional, etiquetas, referencias) y, solo en los modos 2 o 3 y solo con tu autorización expresa, un PDF. Se alojan fuera de la cadena: puedes actualizarlos, pueden retirarse de forma excepcional tras una denuncia, y no hacen falta para verificar el registro en la cadena.</div></details>
+          <details><summary>8. Firmar y emitir la transacción</summary><div class="b">Pulsa <i>Continue to Send →</i>. El formulario de envío queda relleno: destinatario = tu propia dirección, 0,01 SOST y la cápsula. El contador muestra su tamaño en bytes (máximo 80) y la cartera se niega a firmar una cápsula no válida. Revisa destinatario, importe y comisión y pulsa <i>Sign &amp; Broadcast</i>. Guarda el TXID.</div></details>
+          <details><summary>9. Importe y comisión que se pagan de verdad</summary><div class="b">Los 0,01 SOST van a tu propia dirección, así que vuelven a ti. Lo que pagas realmente es la <b>comisión de red</b> que la cartera muestra antes de firmar. Protocol Registry no cobra ninguna tarifa.</div></details>
+          <details><summary>10. Comprobar las confirmaciones</summary><div class="b">El registro cuenta desde su primera confirmación en un bloque (unos 10 minutos). Abre el TXID en el <a href="sost-explorer.html">Explorer</a> o pulsa <i>Refresh my registrations</i> en el Step D: la fila muestra CONFIRMED y el número de bloque.</div></details>
+          <details><summary>11. Publicar la ficha</summary><div class="b">En el Step D, pulsa <i>Sign &amp; submit public card</i> en la fila nueva. La cartera muestra una <b>revisión final</b> de todo lo que será público y después firmas un reto de un solo uso (no mueve fondos). Sin PDF, la ficha se publica al momento; con PDF, tras las comprobaciones automáticas de seguridad. Si el documento elegido en el Step B no es el registrado, el botón queda desactivado.</div></details>
+          <details><summary>12. Descargar el certificado</summary><div class="b">Pulsa <i>Certificate</i> en el Step D, o usa <a href="#pr2-cert">Download Certificate</a> con el TXID. El certificado PDF se genera a partir del registro en la cadena y se vuelve a comprobar contra ella en cada descarga.</div></details>
+          <details><summary>13. Verificar un documento de forma independiente</summary><div class="b">Usa <a href="#pr2-verify">Verify</a>: arrastra el archivo y tu navegador calcula su SHA-256 (no se sube nada). Una <b>coincidencia completa de 256 bits</b> significa que todo el SHA-256 está en la transacción. Los registros antiguos coinciden por un prefijo de 64 bits.</div></details>
+          <details><summary>14. Nuevas versiones y traducciones</summary><div class="b">Cada versión y cada traducción es un archivo distinto con un SHA-256 distinto, así que cada una necesita su <b>propio registro</b>, con su propio nombre (por ejemplo <code>mi-invento-v2</code>, <code>mi-invento-en</code>). No vincules nunca un documento diferente a un registro existente: la cartera lo impide. Conserva cada archivo original sin cambios; un solo byte modificado rompe la coincidencia.</div></details>
+          <details><summary>15. Verificar sin esta web</summary><div class="b">La prueba está en la blockchain. Con cualquier nodo SOST, el <a href="downloads/sost-registry-verify.py" download>verificador independiente</a> encuentra y comprueba un documento solo a partir de la cadena: <code>python3 sost-registry-verify.py --rpc &lt;nodo&gt; --file documento.pdf</code>. Consulta <a href="#pr2-indep">Independent by design</a>.</div></details>
+        </div>
+        <h3 class="pr2-h3">Qué prueba el registro y qué no</h3>
+        <p class="pr2-sub">Protocol Registry aporta <b>evidencia criptográfica de existencia e integridad</b>: que un documento con exactamente este contenido existía como muy tarde en la hora de su bloque. <b>No concede patentes</b>, no certifica el contenido y no acredita por sí solo la autoría ni la titularidad intelectual. La evidencia en la cadena (cápsula, firmante, bloque, hora) es distinta de los metadatos publicados fuera de ella en esta web (fichas y PDF).</p>
+        <details class="pr2-acc"><summary>Avanzado: detalles técnicos para profesionales</summary><div class="b">
+          <ul>
+            <li><b>Formatos de cápsula</b> (Open Note, límite de 80 bytes, sin cambios de consenso): v3 <code>sost &lt;nombre 1-31&gt; &lt;SHA-256 en base64url, 43 caracteres&gt;</code> (actual); v2 <code>sost-protocol &lt;nombre 1-22&gt; &lt;base64url de 43&gt;</code>; v1 <code>sost-protocol &lt;nombre 1-30&gt; &lt;16 hex&gt;</code> (prefijo de 64 bits). <code>sost</code> y <code>sost-protocol</code> son identificadores técnicos internos, no nombres del producto. Todas las versiones se indexan y verifican siempre.</li>
+            <li><b>Base64url</b>: sin relleno y solo en forma canónica; se decodifica con <code>echo &lt;43 caracteres&gt;= | basenc --base64url -d | xxd -p -c 32</code>.</li>
+            <li><b>Fichas</b>: JSON firmado con ECDSA secp256k1 sobre el SHA-256 de un mensaje que nombra el TXID, el firmante, un nonce de un solo uso y el SHA-256 del contenido; la clave pública debe corresponder a la dirección que registró.</li>
+            <li><b>Documentos</b>: solo PDF, límites de tamaño, análisis estructural, sin scripts, adjuntos ni ejecutables, antivirus en cuarentena; se sirven bajo su propio SHA-256.</li>
+            <li><b>Independencia</b>: manifiesto de exportación + SHA-256, reconstrucción solo desde la cadena (<code>--scan-chain</code>), espejos con listas de sumas de control.</li>
+          </ul></div></details>
+      </div>
       </div>
     </div>
   </section>
@@ -1022,6 +1156,16 @@ python3 sost-registry-verify.py --rpc http://127.0.0.1:18232 --rpc-user USER --r
   $('pl-go').addEventListener('click',addrState);
   $('pl-addr').addEventListener('keydown',function(ev){ if(ev.key==='Enter') addrState(); });
   sys();
+
+  // ---------- guide language (EN / ES); Spanish browsers start in Spanish
+  (function(){
+    var body=$('pr2-guide-body'); if(!body) return;
+    function set(l){ body.dataset.lang=l; document.querySelectorAll('.pr2-lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lang===l?'true':'false'); });
+      try{ localStorage.setItem('pr2-guide-lang',l); }catch(e){} }
+    document.querySelectorAll('.pr2-lang button').forEach(function(b){ b.addEventListener('click',function(){ set(b.dataset.lang); }); });
+    var saved=null; try{ saved=localStorage.getItem('pr2-guide-lang'); }catch(e){}
+    set(saved || (/^es\b/i.test(navigator.language||'')?'es':'en'));
+  })();
 
   // ---------- certificate by TXID
   async function cert(){

@@ -143,7 +143,7 @@ def entry_json(e, tip, meta, mem=False):
     else:
         d.update({"height": None, "time": e["first_seen"]})
     a = e["anchor"] or ""
-    d["capsule_version"] = 2 if len(a) == 64 else 1
+    d["capsule_version"] = R.capsule_version(e["capsule_text"]) or (2 if len(a) == 64 else 1)
     d["anchor_bits"] = R.anchor_bits(a)
     d["anchor_scope"] = ("full SHA-256 (256 bits) anchored on-chain" if len(a) == 64 else
                          "first 16 hex (64 bits) of a SHA-256 anchored on-chain; any full hash shown is off-chain")
@@ -477,8 +477,9 @@ class Handler(BaseHTTPRequestHandler):
             raise ApiError(400, "payload must be the exact signed JSON string (max 16 KB)")
         if not re.fullmatch(r"0[23][0-9a-f]{64}", pub) or R.pubkey_to_address(pub) != e["signer"]:
             raise ApiError(403, "this public key is not the key that signed the registry transaction")
-        msg = R.submission_message(txid, e["signer"], b.get("nonce") or "", R.sha256_hex(payload_s.encode("utf-8")))
-        if not R.verify_signature(pub, msg, sig):
+        psha = R.sha256_hex(payload_s.encode("utf-8"))
+        msg = R.verify_any(pub, lambda lg: R.submission_message(txid, e["signer"], b.get("nonce") or "", psha, lg), sig)
+        if not msg:
             raise ApiError(403, "signature does not verify")
         self._use_challenge(meta, b.get("nonce"), "submit", txid)      # after the signature: no nonce burning by others
         try:
@@ -709,6 +710,7 @@ class Handler(BaseHTTPRequestHandler):
         if not re.fullmatch(r"0[23][0-9a-f]{64}", pub) or R.pubkey_to_address(pub) != addr:
             raise ApiError(403, "public key does not match the address")
         msg = R.pilot_message(addr, b.get("nonce") or "")
+        msg = R.verify_any(pub, lambda lg: R.pilot_message(addr, b.get("nonce") or "", lg), (b.get("signature") or "").lower()) or msg
         if not R.verify_signature(pub, msg, sig):
             raise ApiError(403, "signature does not verify")
         self._use_challenge(meta, b.get("nonce"), "pilot", addr)
@@ -776,7 +778,7 @@ class Handler(BaseHTTPRequestHandler):
             raise ApiError(403, "not a moderator address")
         if not re.fullmatch(r"0[23][0-9a-f]{64}", pub) or R.pubkey_to_address(pub) != addr:
             raise ApiError(403, "public key does not match the address")
-        if not R.verify_signature(pub, R.login_message(addr, b.get("nonce") or ""), (b.get("signature") or "").lower()):
+        if not R.verify_any(pub, lambda lg: R.login_message(addr, b.get("nonce") or "", lg), (b.get("signature") or "").lower()):
             raise ApiError(403, "signature does not verify")
         self._use_challenge(meta, b.get("nonce"), "login", addr)
         tok = R.new_token()

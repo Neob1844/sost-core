@@ -173,7 +173,7 @@ def render(d, tip=None):
     for part in _wrap(c, disc, "Helvetica", 7.8, x1 - x0):
         c.setFont("Helvetica", 7.8); c.setFillColor(MUTED); c.drawString(x0, y, part); y -= 3.8 * mm
     c.setFont("Helvetica", 6.5); c.setFillColor(MUTED)
-    c.drawString(x0, 15 * mm, "Generated %s from the SOST Protocol Registry index (chain tip #%s). Status is re-checked "
+    c.drawString(x0, 15 * mm, "Generated %s from the Protocol Registry index of Sovereign Stock Token - SOST (chain tip #%s). Status is re-checked "
                  "against the chain on every download." % (_utc(int(time.time())), tip if tip else "-"))
     c.showPage()
     c.save()

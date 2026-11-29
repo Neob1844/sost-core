@@ -68,6 +68,9 @@ OFFICIAL_SIGNERS = {
 }
 CAPSULE_RE = re.compile(r"^sost-protocol ([a-z0-9-]{1,30}) ([0-9a-f]{16})$")                 # v1: 64-bit prefix
 CAPSULE_V2_RE = re.compile(r"^sost-protocol ([a-z0-9-]{1,22}) ([A-Za-z0-9_-]{43})$")        # v2: full SHA-256
+# v3 (29-11-2026): same full SHA-256, shorter technical prefix "sost" -> record names up to 31 characters.
+# "sost-protocol" and "sost" are internal on-chain identifiers, not product names; all three versions stay valid forever.
+CAPSULE_V3_RE = re.compile(r"^sost ([a-z0-9-]{1,31}) ([A-Za-z0-9_-]{43})$")
 TXID_RE = re.compile(r"^[0-9a-f]{64}$")
 ADDR_RE = re.compile(r"^sost1[0-9a-f]{40}$")
 SHA_RE = re.compile(r"^[0-9a-f]{64}$")
@@ -255,6 +258,15 @@ def capsule_v2(record, sha_hex):
     return "sost-protocol %s %s" % (record, hex_to_b64url(sha_hex))
 
 
+def capsule_v3(record, sha_hex):
+    return "sost %s %s" % (record, hex_to_b64url(sha_hex))
+
+
+def capsule_version(capsule_text):
+    p = parse_registry(capsule_text)
+    return p["v"] if p else None
+
+
 def parse_registry(text):
     """v1 -> anchor = 16 hex (64-bit prefix); v2 -> anchor = 64 hex (the whole SHA-256 is on-chain)."""
     if not isinstance(text, str):
@@ -262,11 +274,12 @@ def parse_registry(text):
     m = CAPSULE_RE.match(text)
     if m:
         return {"record": m.group(1), "anchor": m.group(2), "v": 1}
-    m = CAPSULE_V2_RE.match(text)
-    if m:
-        h = b64url_to_hex(m.group(2))
-        if h:
-            return {"record": m.group(1), "anchor": h, "v": 2}
+    for rx, v in ((CAPSULE_V2_RE, 2), (CAPSULE_V3_RE, 3)):
+        m = rx.match(text)
+        if m:
+            h = b64url_to_hex(m.group(2))
+            if h:
+                return {"record": m.group(1), "anchor": h, "v": v}
     return None
 
 
@@ -312,19 +325,38 @@ def verify_signature(pub_hex, message, sig_der_hex):
         return False
 
 
-def submission_message(txid, signer, nonce, payload_sha):
-    return ("SOST Protocol Registry - metadata submission v1\n"
+# Domain-separation headers of the signed messages. v2 uses the official name; the v1 header (used until 29-11-2026)
+# is still ACCEPTED so that earlier wallets keep working, but it is never offered any more.
+MSG_HEAD = {"submit": ("Sovereign Stock Token - SOST · Protocol Registry - metadata submission v2",
+                       "SOST Protocol Registry - metadata submission v1"),
+            "login": ("Sovereign Stock Token - SOST · Protocol Registry - moderator login v2",
+                      "SOST Protocol Registry - moderator login v1"),
+            "pilot": ("Sovereign Stock Token - SOST · Protocol Registry - pilot access request v2",
+                      "SOST Protocol Registry - pilot access request v1")}
+
+
+def submission_message(txid, signer, nonce, payload_sha, legacy=False):
+    return (MSG_HEAD["submit"][1 if legacy else 0] + "\n"
             "txid: %s\nsigner: %s\nnonce: %s\npayload-sha256: %s" % (txid, signer, nonce, payload_sha))
 
 
-def login_message(address, nonce):
-    return ("SOST Protocol Registry - moderator login v1\n"
+def login_message(address, nonce, legacy=False):
+    return (MSG_HEAD["login"][1 if legacy else 0] + "\n"
             "address: %s\nnonce: %s\norigin: sostcore.com" % (address, nonce))
 
 
-def pilot_message(address, nonce):
-    return ("SOST Protocol Registry - pilot access request v1\n"
+def pilot_message(address, nonce, legacy=False):
+    return (MSG_HEAD["pilot"][1 if legacy else 0] + "\n"
             "address: %s\nnonce: %s\norigin: sostcore.com" % (address, nonce))
+
+
+def verify_any(pub_hex, builder, sig_der_hex):
+    """Verify against the current header, then the legacy one. Returns the message that verified, or None."""
+    for legacy in (False, True):
+        m = builder(legacy)
+        if verify_signature(pub_hex, m, sig_der_hex):
+            return m
+    return None
 
 
 def pilot_status(meta, address):

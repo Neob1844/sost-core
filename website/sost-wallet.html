@@ -950,8 +950,8 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <div id="regModeFields" style="display:none;margin-top:10px">
               <div style="margin-bottom:8px">
-                <label style="display:block;font-size:10.5px;color:var(--text-muted);margin-bottom:3px">Record name <span style="color:var(--text-dim)">(a&ndash;z, 0&ndash;9, hyphen &middot; max 22 with a full SHA-256, 30 with a 16-hex prefix)</span></label>
-                <input id="regRecordName" type="text" maxlength="30" autocomplete="off" spellcheck="false"
+                <label style="display:block;font-size:10.5px;color:var(--text-muted);margin-bottom:3px">Record name <span style="color:var(--text-dim)">(a&ndash;z, 0&ndash;9, hyphen &middot; max 31 with a full SHA-256, 30 with a legacy 16-hex prefix)</span></label>
+                <input id="regRecordName" type="text" maxlength="40" autocomplete="off" spellcheck="false"
                        placeholder="beacon-iia-v13-fingerprint" oninput="onRegistryInput()"
                        style="width:100%;background:rgba(0,0,0,.4);border:1px solid var(--border-dim);border-radius:4px;color:var(--text-primary);font-size:12px;padding:6px 8px" />
               </div>
@@ -1928,15 +1928,15 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="card rg-card" id="rgStepA">
         <div class="rg-step">STEP A · IDENTIFICATION</div>
         <div class="rg-grid">
-          <label>Record name <span class="rg-hint">on-chain · a–z, 0–9, hyphen · max 22</span><input id="rgName" class="form-input" maxlength="22" placeholder="my-invention-v1" autocomplete="off" spellcheck="false"></label>
-          <label>Category<select id="rgCat" class="form-input"><option value="research">Research</option><option value="invention">Invention</option><option value="technology">Technology</option><option value="software">Software</option><option value="documentation">Documentation</option><option value="publication">Publication</option><option value="protocol">Protocol</option><option value="other">Other</option></select></label>
-          <label>Title <span class="rg-hint">public card</span><input id="rgTitle" class="form-input" maxlength="120" placeholder="Short public title"></label>
-          <label>Version <span class="rg-hint">optional</span><input id="rgVer" class="form-input" maxlength="30" placeholder="1.0"></label>
+          <label>Record name <span class="rg-i" tabindex="0" data-tip="A short label written ON-CHAIN, permanent and public. Lowercase a–z, 0–9 and hyphen, 1–31 characters. Do not put confidential words in it. For a new version or a translation use a new name, e.g. my-invention-v2 or my-invention-en.">i</span> <span class="rg-hint">on-chain · permanent · a–z, 0–9, hyphen · <span id="rgNameCount">0/31</span></span><input id="rgName" class="form-input" maxlength="40" placeholder="my-invention-v1" autocomplete="off" spellcheck="false"></label>
+          <label>Category <span class="rg-i" tabindex="0" data-tip="Public card only (off-chain). Helps people browse the archive. It has no legal meaning.">i</span><select id="rgCat" class="form-input"><option value="research">Research</option><option value="invention">Invention</option><option value="technology">Technology</option><option value="software">Software</option><option value="documentation">Documentation</option><option value="publication">Publication</option><option value="protocol">Protocol</option><option value="other">Other</option></select></label>
+          <label>Title <span class="rg-i" tabindex="0" data-tip="Shown on the public card (off-chain, signed by your key). Keep confidential technical details out of it.">i</span> <span class="rg-hint">public card</span><input id="rgTitle" class="form-input" maxlength="120" placeholder="Short public title"></label>
+          <label>Version <span class="rg-i" tabindex="0" data-tip="Free text on the card, e.g. 1.0 or EN translation. Each version of a document has a different SHA-256 and needs its own registration.">i</span> <span class="rg-hint">optional</span><input id="rgVer" class="form-input" maxlength="30" placeholder="1.0"></label>
         </div>
-        <label>Short public description <span class="rg-hint">required · max 300 · public</span><textarea id="rgShort" class="form-input" maxlength="300" rows="2" placeholder="What is registered, without confidential detail."></textarea></label>
+        <label>Short public description <span class="rg-i" tabindex="0" data-tip="Public. Say WHAT is registered, never HOW it works. For an invention you may want to patent, describe it in general terms only.">i</span> <span class="rg-hint">required · max 300 · public</span><textarea id="rgShort" class="form-input" maxlength="300" rows="2" placeholder="What is registered, without confidential detail."></textarea></label>
         <label>Detailed public description <span class="rg-hint">optional · max 6000 · public</span><textarea id="rgLong" class="form-input" maxlength="6000" rows="4"></textarea></label>
         <div class="rg-grid">
-          <label>Declared author or entity <span class="rg-hint">optional · public · not verified</span><input id="rgAuthor" class="form-input" maxlength="120"></label>
+          <label>Declared author or entity <span class="rg-i" tabindex="0" data-tip="Optional and NOT verified by anyone. The registry proves that the document existed at a date; it does not prove authorship or ownership.">i</span> <span class="rg-hint">optional · public · not verified</span><input id="rgAuthor" class="form-input" maxlength="120"></label>
           <label>Tags <span class="rg-hint">optional · comma separated</span><input id="rgTags" class="form-input" maxlength="300" placeholder="energy, prototype"></label>
         </div>
         <label>References <span class="rg-hint">optional · https:// links or doi:/isbn:/arxiv: · one per line</span><textarea id="rgRefs" class="form-input" rows="2"></textarea></label>
@@ -1944,19 +1944,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
       <!-- STEP B -->
       <div class="card rg-card" id="rgStepB">
-        <div class="rg-step">STEP B · DOCUMENT</div>
+        <div class="rg-step">STEP B · DOCUMENT AND PRIVACY</div>
+        <details class="rg-warn" id="rgDisclose" open>
+          <summary style="cursor:pointer"><b>Registering is not disclosing.</b> Read this before choosing a mode <span class="rg-hint">(<a href="protocol-registry.html#pr2-guide" target="_blank" rel="noopener" style="color:#ffd166">full guide · guía en español</a>)</span></summary>
+          <div class="rg-scroll"><table class="rg-cmp">
+            <tr><th></th><th>1 · Fingerprint only</th><th>2 · Publish the PDF</th><th>3 · Private + public summary</th></tr>
+            <tr><td>Cryptographic evidence that the document existed</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+            <tr><td>Technology stays confidential</td><td class="y">Yes, if you do not disclose it elsewhere</td><td class="n">No</td><td class="m">Yes, if the summary reveals nothing confidential</td></tr>
+            <tr><td>Anyone can download the registered document</td><td class="y">No</td><td class="n">Yes</td><td class="y">No (only the summary)</td></tr>
+            <tr><td>Risk for a future patent</td><td class="y">Lower</td><td class="n">High</td><td class="m">Depends on the summary</td></tr>
+            <tr><td>Grants patent rights</td><td class="n">No</td><td class="n">No</td><td class="n">No</td></tr>
+            <tr><td>Proves authorship on its own</td><td class="n">No</td><td class="n">No</td><td class="n">No</td></tr>
+          </table></div>
+          <b>Patents:</b> publishing an invention before filing a patent application can damage or destroy its novelty, <b>even when the inventor publishes it</b>, and a publication cannot be undone once others have copied it. Before disclosing confidential technical documents, consult an industrial-property (patent) professional. The SHA-256 fingerprint alone does not reveal the content.
+        </details>
         <div class="rg-opts" role="radiogroup" aria-label="What becomes public">
-          <label class="rg-opt"><input type="radio" name="rgMode" value="1" checked><b>1 · Fingerprint only</b><span>Only the SHA-256 is registered. The document stays on your computer.</span></label>
-          <label class="rg-opt"><input type="radio" name="rgMode" value="2"><b>2 · Fingerprint + publish the document</b><span>The registered PDF itself is published automatically after the security checks, so anyone can download it and check its hash.</span></label>
-          <label class="rg-opt"><input type="radio" name="rgMode" value="3"><b>3 · Private document + public summary</b><span>The registered document stays private; you may publish a separate PDF summary.</span></label>
+          <label class="rg-opt"><input type="radio" name="rgMode" value="1" checked><b>1 · Fingerprint only <span class="rg-tag">RECOMMENDED FOR CONFIDENTIAL INVENTIONS</span></b><span>Registers only the cryptographic fingerprint. The document stays on your computer and is never sent to any server.</span></label>
+          <label class="rg-opt"><input type="radio" name="rgMode" value="2"><b>2 · Fingerprint + publish the document <span class="rg-tag w">PUBLIC DISCLOSURE</span></b><span>For documents meant to be public. Registers the fingerprint and publishes the whole PDF, so anyone can download it.</span></label>
+          <label class="rg-opt"><input type="radio" name="rgMode" value="3"><b>3 · Private document + public summary <span class="rg-tag b">RESERVED TECHNICAL INFORMATION</span></b><span>Keeps the original document private and publishes only a separate, independent summary PDF that you choose.</span></label>
         </div>
         <div class="rg-file">
           <button type="button" class="btn btn-small" onclick="document.getElementById('rgDoc').click()">Choose the document to register</button>
           <input type="file" id="rgDoc" hidden>
           <div id="rgDocInfo" class="rg-hint">No file chosen. It is hashed locally; nothing is sent.</div>
+          <div id="rgDocKnown" class="rg-hint" aria-live="polite"></div>
         </div>
-        <label class="rg-consent" id="rgConsent2" style="display:none"><input type="checkbox" id="rgPub2"> I authorise publishing <b>this exact file</b> on sostcore.com once it passes the automatic checks. I have the right to publish it.</label>
-        <div id="rgSumWrap" style="display:none">
+        <div id="rgPubBox" hidden>
+          <div class="rg-warn"><b>Irreversible public disclosure.</b> In mode 2 the complete PDF becomes downloadable by anyone, and copies made by third parties cannot be withdrawn. If the document describes an invention you may want to patent, publishing it can destroy its novelty. If in doubt, choose mode 1.</div>
+          <label class="rg-consent" id="rgConsent2" hidden><input type="checkbox" id="rgPub2" disabled> I authorise publishing <b>this exact file</b> on sostcore.com once it passes the automatic checks. I have the right to publish it.</label>
+          <label class="rg-consent" id="rgConsent2b" hidden><input type="checkbox" id="rgAck2" disabled> I understand that this is a public disclosure that cannot be undone and may affect a future patent.</label>
+        </div>
+        <div id="rgSumWrap" hidden>
           <button type="button" class="btn btn-small" onclick="document.getElementById('rgSum').click()">Choose a public summary PDF (optional)</button>
           <input type="file" id="rgSum" hidden accept="application/pdf,.pdf">
           <div id="rgSumInfo" class="rg-hint">No summary chosen.</div>
@@ -3387,6 +3405,8 @@ async function buildCapsulePayloadFromForm() {
   const text = (document.getElementById('capsuleText') || {}).value || '';
 
   if (mode === 'none') return new Uint8Array(0);
+  const regOn = document.getElementById('regModeToggle') && document.getElementById('regModeToggle').checked;
+  if (regOn && !window.sostRegCapsuleOk) throw new Error('Protocol Registry: the record name or the SHA-256 is not valid (see the red message under the registry fields). Nothing was signed.');
 
   // Per-mode policy cap (matches CAPSULE_MAX above). Refuse before signing
   // so the user gets a clear inline error instead of a confusing node
@@ -4326,6 +4346,7 @@ let capsuleBlockHeight = 0;
 // red when the user overflows. Also kept in sync when the mode changes
 // (the previous behaviour reset the counter to "0 / max" even when the
 // textarea already held content from the previous mode — confusing).
+window.refreshCapsuleCounter = function () { refreshCapsuleCounter(); };
 function refreshCapsuleCounter() {
   const ta = document.getElementById('capsuleText');
   const counter = document.getElementById('capsuleCharCount');
@@ -4337,8 +4358,8 @@ function refreshCapsuleCounter() {
     return;
   }
   const max = CAPSULE_MAX[type] || 80;
-  const len = ta.value.length;
-  counter.textContent = len + ' / ' + max;
+  const len = new TextEncoder().encode(ta.value).length;      // the policy limit is in bytes, not characters
+  counter.textContent = len + ' / ' + max + ' bytes';
   counter.style.color = (len > max) ? '#fb010d'
                        : (len > max * 0.9 ? '#fbbf24' : 'var(--text-dim)');
   counter.style.fontWeight = (len > max) ? '700' : 'normal';
@@ -6662,7 +6683,7 @@ initExtensions();
 window.sostWalletAddress = function () { return (wallet && wallet.address && !wallet.watchOnly) ? wallet.address : null; };
 window.sostRegistrySign = async function (message, expectedAddress) {
   if (!wallet || !wallet.privKey || wallet.watchOnly) throw new Error('Unlock your wallet first.');
-  if (typeof message !== 'string' || message.indexOf('SOST Protocol Registry - ') !== 0) throw new Error('Refusing to sign a non-registry message.');
+  if (typeof message !== 'string' || (message.indexOf('Sovereign Stock Token - SOST · Protocol Registry - ') !== 0 && message.indexOf('SOST Protocol Registry - ') !== 0)) throw new Error('Refusing to sign a non-registry message.');
   if (expectedAddress && expectedAddress !== wallet.address) throw new Error('This needs the key of ' + expectedAddress + ', but the open wallet is ' + wallet.address + '.');
   if (!confirm('Sign this Protocol Registry message with your SOST key?\n\n' + message +
                '\n\nIt only proves you control this address. It moves no funds and signs no transaction.')) throw new Error('Signature cancelled.');
@@ -7253,13 +7274,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     }
   };
 
-  // Capsule v2: the full SHA-256 as unpadded base64url (43 chars) so it fits the 80-byte Open Note with a 22-char name.
+  // Capsule v3 (29-11-2026): "sost <name 1-31> <full SHA-256 as 43-char unpadded base64url>" — at most 80 bytes.
+  // "sost" (and "sost-protocol" in v1/v2 records, still valid) is an internal on-chain identifier, not the product name.
   window.sostRegHexToB64url = function(hex){
     var s=''; for(var i=0;i<hex.length;i+=2) s+=String.fromCharCode(parseInt(hex.substr(i,2),16));
     return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   };
   window.sostRegCapsule = function(name, hex){
-    return 'sost-protocol ' + name + ' ' + (/^[0-9a-f]{64}$/.test(hex) ? window.sostRegHexToB64url(hex) : hex);
+    return /^[0-9a-f]{64}$/.test(hex) ? 'sost ' + name + ' ' + window.sostRegHexToB64url(hex) : 'sost-protocol ' + name + ' ' + hex;
   };
   window.onRegistryInput = function(){
     var nameRaw = ($('regRecordName') && $('regRecordName').value || '');
@@ -7267,12 +7289,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     var name = nameRaw.trim().toLowerCase();
     var anchor = anchorRaw.trim().toLowerCase();
     var full = /^[0-9a-f]{64}$/.test(anchor);
-    var nameOk = full ? /^[a-z0-9-]{1,22}$/.test(name) : /^[a-z0-9-]{1,30}$/.test(name);
+    var nameOk = full ? /^[a-z0-9-]{1,31}$/.test(name) : /^[a-z0-9-]{1,30}$/.test(name);
     var anchorOk = full || /^[0-9a-f]{16}$/.test(anchor);
-    var capsule = anchorOk ? window.sostRegCapsule(name, anchor) : 'sost-protocol ' + name + ' ' + anchor;
+    var capsule = anchorOk ? window.sostRegCapsule(name, anchor) : 'sost ' + name + ' ' + anchor;
     var bytes = new TextEncoder().encode(capsule).length;
     var ta = $('capsuleText');
-    if(ta){ ta.value = capsule; if(typeof refreshCapsuleCounter === 'function') refreshCapsuleCounter(); }
+    if(ta){ ta.value = capsule; if(typeof window.refreshCapsuleCounter === 'function') window.refreshCapsuleCounter(); }
+    window.sostRegCapsuleOk = nameOk && anchorOk && bytes <= 80;
     var preview = $('regPreview');
     if(preview){
       preview.innerHTML = 'Capsule text: <code style="color:var(--text-primary)">' +
@@ -7281,7 +7304,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     }
     var valid = $('regValid'); if(!valid) return;
     var msgs = [];
-    if(!nameOk) msgs.push('record name: 1–' + (full ? 22 : 30) + ' chars of a–z, 0–9, hyphen');
+    if(!nameOk) msgs.push('record name: 1–' + (full ? 31 : 30) + ' chars of a–z, 0–9, hyphen (now ' + name.length + ')');
     if(!anchorOk) msgs.push('anchor: a full SHA-256 (64 hex) or a legacy 16-hex prefix');
     if(bytes > 80) msgs.push('capsule exceeds 80 bytes');
     if(msgs.length){ valid.style.color = '#fb010d'; valid.textContent = '✗ ' + msgs.join(' · '); }
@@ -7345,7 +7368,23 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .rg-opt input{grid-row:span 2;margin-top:3px}
 .rg-opt span{font-size:11px;color:var(--text-dim)}
 .rg-opt:has(input:checked){border-color:#ff7ad9;background:rgba(255,122,217,.06)}
-.rg-consent{display:flex!important;gap:8px;align-items:flex-start;padding:8px 10px;border:1px dashed #ffd16666;border-radius:6px;margin-top:8px;color:var(--text-primary)!important}
+.rg-consent{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px dashed #ffd16666;border-radius:6px;margin-top:8px;color:var(--text-primary)!important}
+.rg-consent[hidden],#rgSumWrap[hidden],#rgPubBox[hidden]{display:none!important}
+.rg-i{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1px solid #ffd16688;color:#ffd166;font:700 10px/1 var(--font-mono,monospace);cursor:help;position:relative;vertical-align:1px;margin-left:3px}
+.rg-i:hover::after,.rg-i:focus::after{content:attr(data-tip);position:absolute;left:50%;bottom:130%;transform:translateX(-50%);width:min(280px,72vw);background:#0b0d12;border:1px solid #ffd16655;color:var(--text-secondary);font:400 11px/1.5 var(--font-body,Inter,sans-serif);padding:8px 10px;border-radius:8px;z-index:50;white-space:normal;text-align:left;box-shadow:0 8px 24px #000a}
+.rg-cmp{width:100%;min-width:560px;border-collapse:collapse;font-size:11.5px;margin:6px 0 10px;word-break:normal;overflow-wrap:normal}
+.rg-cmp td,.rg-cmp th{word-break:normal;overflow-wrap:normal;hyphens:none}
+.rg-cmp th,.rg-cmp td{border:1px solid var(--border-dim);padding:6px 8px;text-align:left;vertical-align:top}
+.rg-cmp th{color:#ffd166;font-weight:700;background:rgba(255,209,102,.05)}
+.rg-cmp td.y{color:#39ff14}.rg-cmp td.n{color:#fb7185}.rg-cmp td.m{color:#ffd166}
+.rg-warn{border:1px solid #fb718566;border-left:3px solid #fb7185;background:rgba(251,113,133,.06);border-radius:8px;padding:10px 12px;font-size:11.5px;line-height:1.6;color:var(--text-secondary);margin:8px 0}
+.rg-warn b{color:#fb7185}
+.rg-tag{display:inline-block;font:800 9px var(--font-mono,monospace);letter-spacing:.8px;padding:2px 6px;border-radius:4px;border:1px solid #39ff1455;color:#39ff14;margin-left:6px;vertical-align:2px}
+.rg-tag.w{border-color:#ffd16655;color:#ffd166}.rg-tag.b{border-color:#c084fc55;color:#c084fc}
+.rg-review{border:1px solid #ff7ad966;border-radius:10px;padding:12px 14px;background:rgba(255,122,217,.04);font-size:12px;line-height:1.6}
+.rg-review dl{display:grid;grid-template-columns:minmax(110px,30%) 1fr;gap:4px 10px;margin:6px 0}
+.rg-review dt{color:var(--text-dim)}.rg-review dd{margin:0;overflow-wrap:anywhere;color:var(--text-primary)}
+.rg-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
 .rg-preview{margin-top:12px;padding:10px 12px;border-radius:8px;background:rgba(0,0,0,.35);border:1px solid var(--border-dim);font-size:11.5px;line-height:1.6}
 .rg-preview b{color:#ffd166}
 .rg-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border-dim);font-size:12px}
@@ -7376,7 +7415,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var FIELDS=['rgName','rgCat','rgTitle','rgVer','rgShort','rgLong','rgAuthor','rgTags','rgRefs'];
   function saveDraft(){ try{ var d={}; FIELDS.forEach(function(k){ d[k]=$(k).value; }); d.mode=mode(); sessionStorage.setItem(DRAFT,JSON.stringify(d)); }catch(e){} }
   function loadDraft(){ try{ var d=JSON.parse(sessionStorage.getItem(DRAFT)||'null'); if(!d) return; FIELDS.forEach(function(k){ if(d[k]!=null) $(k).value=d[k]; });
-    if(d.mode){ var r=document.querySelector('input[name=rgMode][value="'+d.mode+'"]'); if(r) r.checked=true; } }catch(e){} }
+    /* the privacy mode is never restored: every visit starts in mode 1 (fingerprint only) */ }catch(e){} }
   function mode(){ var r=document.querySelector('input[name=rgMode]:checked'); return r?r.value:'1'; }
 
   // ---------- files
@@ -7391,30 +7430,50 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       short_description:$('rgShort').value.trim(),long_description:$('rgLong').value.trim(),author:$('rgAuthor').value.trim(),
       tags:tags,references:refs,full_sha256:doc?doc.sha:null,document:null};
     var m=mode(), file=null;
-    if(m==='2' && doc && $('rgPub2').checked){ p.document={sha256:doc.sha,size:doc.size,name:doc.name,role:'registered_document',publish:true}; file=doc; }
+    if(m==='2' && doc && $('rgPub2').checked && $('rgAck2').checked){ p.document={sha256:doc.sha,size:doc.size,name:doc.name,role:'registered_document',publish:true}; file=doc; }
     if(m==='3' && sum && $('rgPub3').checked){ p.document={sha256:sum.sha,size:sum.size,name:sum.name,role:'public_summary',publish:true}; file=sum; }
     return {payload:p,file:file};
   }
 
+  var lastMode=null;
+  function setMode(m){
+    // Privacy by default: leaving a mode clears its authorisations and any file waiting to be uploaded.
+    var two=m==='2', three=m==='3';
+    $('rgPubBox').hidden=!two; $('rgConsent2').hidden=!two; $('rgConsent2b').hidden=!two;
+    ['rgPub2','rgAck2'].forEach(function(k){ $(k).disabled=!two; if(!two||lastMode!=='2') $(k).checked=false; });
+    $('rgSumWrap').hidden=!three; $('rgPub3').disabled=!three;
+    if(!three){ $('rgPub3').checked=false; if(sum){ sum=null; $('rgSumInfo').textContent='No summary chosen.'; } }
+    lastMode=m;
+  }
   function preview(){
     var m=mode(), name=$('rgName').value.trim().toLowerCase();
-    $('rgConsent2').style.display = m==='2' ? 'flex' : 'none';
-    $('rgSumWrap').style.display = m==='3' ? 'block' : 'none';
+    if(m!==lastMode) setMode(m);
     var anchor = doc ? doc.sha : '';
-    var cap = anchor ? window.sostRegCapsule(name||'<name>', anchor) : 'sost-protocol '+(name||'<name>')+' <full SHA-256 of your file>';
-    var okName=/^[a-z0-9-]{1,22}$/.test(name);
-    $('rgCapsule').innerHTML='Exact capsule text that will be signed into the transaction (the last field is your file\'s full SHA-256 in base64url form):<br><code style="color:#ffd166;font-size:13px;overflow-wrap:anywhere">'+esc(cap)+'</code> '+
-      (okName&&anchor?'<span style="color:#39ff14">✓ valid · 256-bit anchor</span>':'<span style="color:#fb7185">'+(!okName?'record name: a–z, 0–9, hyphen, 1–22':'choose the document')+'</span>');
-    $('rgToSend').disabled = !(okName && anchor);
+    var cap = anchor ? window.sostRegCapsule(name||'<name>', anchor) : 'sost '+(name||'<name>')+' <full SHA-256 of your file>';
+    var okName=/^[a-z0-9-]{1,31}$/.test(name), capBytes=new TextEncoder().encode(cap).length;
+    var nc=$('rgNameCount'); if(nc){ nc.textContent=name.length+'/31'; nc.style.color=name.length>31?'#fb7185':''; }
+    $('rgCapsule').innerHTML='Exact capsule text that will be signed into the transaction. <span class="rg-i" tabindex="0" data-tip="Written on-chain, permanent and public. sost = technical identifier of the registry format (not a product name; the project is Sovereign Stock Token - SOST). Then your record name, then your file\'s full SHA-256 (256 bits) in base64url form: 43 characters that decode to the 64-hex hash.">i</span><br><code style="color:#ffd166;font-size:13px;overflow-wrap:anywhere">'+esc(cap)+'</code> <span class="rg-hint">('+capBytes+'/80 bytes)</span> '+
+      (okName&&anchor&&capBytes<=80?'<span style="color:#39ff14">✓ valid · 256-bit anchor</span>':'<span style="color:#fb7185">'+(!okName?(name.length>31?'record name too long: '+name.length+'/31 characters':'record name: a–z, 0–9, hyphen, 1–31'):!anchor?'choose the document':'capsule exceeds 80 bytes')+'</span>');
+    $('rgToSend').disabled = !(okName && anchor && capBytes<=80);
     var pub=[];
     pub.push('<b>On the blockchain (permanent, public):</b> the capsule above, your address, the block date.');
     pub.push('<b>Public card (published automatically):</b> title, category, version, descriptions, author, tags, references.');
-    if(m==='1') pub.push('<b>Document:</b> not uploaded. It stays on this computer.');
-    if(m==='2') pub.push('<b>Document:</b> '+($('rgPub2').checked&&doc?'<span style="color:#ffd166">'+esc(doc.name)+' will be uploaded, scanned in quarantine and published automatically when clean.</span>':'not uploaded until you tick the authorisation.'));
+    if(m==='1') pub.push('<b>Document:</b> <span style="color:#39ff14">never uploaded.</span> It stays on this computer; only its fingerprint goes on-chain.');
+    if(m==='2') pub.push('<b>Document:</b> '+($('rgPub2').checked&&$('rgAck2').checked&&doc?'<span style="color:#ffd166">'+esc(doc.name)+' will be uploaded, scanned in quarantine and published automatically when clean: a public disclosure.</span>':'not uploaded until you tick BOTH authorisations.'));
     if(m==='3') pub.push('<b>Registered document:</b> not uploaded. <b>Summary:</b> '+(sum&&$('rgPub3').checked?esc(sum.name)+' will be uploaded, scanned and published automatically when clean.':'none.'));
     $('rgPreview').innerHTML=pub.join('<br>');
     saveDraft();
   }
+
+  // Is this exact document already registered? (only its hash is sent; the file never leaves the browser)
+  async function knownDoc(sha){
+    var box=$('rgDocKnown'); box.textContent='';
+    try{ var r=await api('/verify/'+sha); if(!doc||doc.sha!==sha) return;
+      if(r.matches&&r.matches.length) box.innerHTML='<span style="color:#ffd166">ⓘ This exact document is already registered: </span>'+r.matches.map(function(x){ return '<b>'+esc(x.record)+'</b> ('+(x.match==='full-256'?'256-bit':'64-bit prefix')+', '+(x.height!=null?'block #'+x.height:'pending')+')'; }).join(', ')+'. A new registration adds a new date; to add a public card to an existing one use Step D.';
+      else box.innerHTML='<span style="color:#39ff14">Not registered yet.</span> Each version or translation has its own fingerprint and needs its own registration.';
+    }catch(e){}
+  }
+  function mineRefreshMarks(){ var b=$('rgMine'); if(b && b.dataset.loaded) mine(); }
 
   // ---------- step C: hand over to the normal Send form
   function toSend(){
@@ -7441,7 +7500,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       var r=await api('/entries?status=all&limit=100&signer='+a);
       await pilotStatus(); autoStatus();
       if(!r.entries.length){ box.textContent='No registrations from '+a+' yet (new ones appear within a minute of confirmation).'; return; }
-      box.innerHTML=r.entries.map(row).join('');
+      box.innerHTML=r.entries.map(row).join(''); box.dataset.loaded='1';
     }catch(e){ box.textContent='Archive not reachable: '+e.message; }
   }
   function row(e){
@@ -7452,7 +7511,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     else if(e.card_pending) cs+='<span class="rg-pill rg-wait">'+(autoMode?'DOCUMENT IN SECURITY SCAN':'CARD IN MODERATION')+'</span>';
     var scope = e.anchor_bits===256 ? '<span class="rg-pill rg-ok" title="the whole SHA-256 is written in the transaction">256-BIT ANCHOR</span>' : '<span class="rg-pill" style="color:var(--text-dim);border-color:var(--border-dim)" title="legacy v1: only the first 16 hex are on-chain">64-BIT PREFIX</span>';
     return '<div class="rg-row"><div><b style="color:#ffd166">'+esc(e.record)+'</b> <code style="font-size:10px;overflow-wrap:anywhere">'+esc(e.anchor)+'</code> '+scope+'<br><span class="rg-hint">'+esc(e.txid)+'</span></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">'+st+cs+
-      (e.status==='CONFIRMED'?'<button type="button" class="btn btn-small" data-card="'+esc(e.txid)+'">'+(e.card?'Update public card':'Sign &amp; submit public card')+'</button><a class="btn btn-small" href="'+API+'/certificate/'+esc(e.txid)+'.pdf">Certificate</a>':'')+'</div></div>';
+      (doc ? (doc.sha.indexOf(e.anchor)===0 ? '<span class="rg-pill rg-ok" title="the document chosen in Step B is this registered document">MATCHES STEP B DOCUMENT</span>' : '<span class="rg-pill rg-bad" title="the document chosen in Step B has a different SHA-256">DIFFERENT DOCUMENT IN STEP B</span>') : '')+
+      (e.status==='CONFIRMED'?'<button type="button" class="btn btn-small" data-card="'+esc(e.txid)+'"'+(doc&&doc.sha.indexOf(e.anchor)!==0?' disabled title="The document chosen in Step B is not this registered document. Choose the registered document, or reload the page to clear it."':'')+'>'+(e.card?'Update public card':'Sign &amp; submit public card')+'</button><a class="btn btn-small" href="'+API+'/certificate/'+esc(e.txid)+'.pdf">Certificate</a>':'')+'</div></div>';
   }
   async function submitCard(txid){
     var out=$('rgSubmitOut');
@@ -7466,8 +7526,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       if(built.file && !isPdf(built.file)) throw new Error('Only PDF files can be published.');
       if(built.file && built.file.size>10*1024*1024) throw new Error('The PDF is larger than 10 MB.');
       var ps=JSON.stringify(p);
+      if(!(await finalReview(e,p,built.file))) { out.innerHTML='<div class="rg-hint">Cancelled. Nothing was signed or sent.</div>'; return; }
+      if(built.file && !confirm('PUBLIC DISCLOSURE\n\nThe complete file '+built.file.name+' will be published and anyone will be able to download it. This cannot be undone and may destroy the novelty of an invention you want to patent.\n\nPublish it?')) { out.innerHTML='<div class="rg-hint">Cancelled. Nothing was signed or sent.</div>'; return; }
       var ch=await api('/challenge',{purpose:'submit',txid:txid});
-      var msg='SOST Protocol Registry - metadata submission v1\ntxid: '+txid+'\nsigner: '+e.signer+'\nnonce: '+ch.nonce+'\npayload-sha256: '+(await hex256(new TextEncoder().encode(ps)));
+      var msg='Sovereign Stock Token - SOST · Protocol Registry - metadata submission v2\ntxid: '+txid+'\nsigner: '+e.signer+'\nnonce: '+ch.nonce+'\npayload-sha256: '+(await hex256(new TextEncoder().encode(ps)));
       out.innerHTML='<div class="rg-hint">Public content to sign:</div><pre class="rg-hint" style="white-space:pre-wrap;word-break:break-word">'+esc(JSON.stringify(p,null,2))+'</pre>'+
         (built.file?'<div class="rg-hint" style="color:#ffd166">The file '+esc(built.file.name)+' ('+built.file.size+' bytes) will be uploaded, scanned in quarantine and published automatically when clean.</div>':'<div class="rg-hint">No file will be uploaded.</div>');
       var s=await window.sostRegistrySign(msg, e.signer);
@@ -7479,6 +7541,28 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         (r.url?'<div class="rg-hint"><a href="'+esc(r.url)+'" target="_blank" rel="noopener" style="color:#ff7ad9">Open the published record →</a> · <a href="'+API+'/certificate/'+esc(txid)+'.pdf" style="color:#ff7ad9">Download Certificate</a></div>':'');
       mine();
     }catch(err){ out.innerHTML='<div style="color:#fb7185">✗ '+esc(err.message||err)+'</div>'; }
+  }
+
+  // Final review of everything that will be public, before any signature (resolves true = sign, false = cancel).
+  function finalReview(e,p,file){
+    return new Promise(function(res){
+      var out=$('rgSubmitOut'), m=mode();
+      var docTxt = file ? '<span style="color:#fb7185">'+esc(file.name)+' ('+file.size+' bytes) WILL BE PUBLISHED: public disclosure</span>'
+                        : (m==='1'||!doc ? '<span style="color:#39ff14">No document is uploaded.</span>' : '<span style="color:#39ff14">No document is uploaded (no authorisation given).</span>');
+      out.innerHTML='<div class="rg-review"><b style="color:#ffd166">Final review · what will be public</b>'+
+        '<dl><dt>On-chain (already permanent)</dt><dd>record <b>'+esc(e.record)+'</b> · '+(e.anchor_bits===256?'full SHA-256 (256 bits)':'64-bit prefix')+' · block #'+esc(e.height)+' · signer '+esc(e.signer)+'</dd>'+
+        '<dt>Public card (off-chain)</dt><dd><b>'+esc(p.title)+'</b> · '+esc(p.category)+(p.version?' · v'+esc(p.version):'')+'<br>'+esc(p.short_description)+(p.long_description?'<br><span class="rg-hint">+ detailed description ('+p.long_description.length+' characters)</span>':'')+'</dd>'+
+        (p.author?'<dt>Declared author</dt><dd>'+esc(p.author)+' <span class="rg-hint">(not verified)</span></dd>':'')+
+        (p.tags.length?'<dt>Tags</dt><dd>'+esc(p.tags.join(', '))+'</dd>':'')+
+        (p.references.length?'<dt>References</dt><dd>'+esc(p.references.join(' · '))+'</dd>':'')+
+        (p.full_sha256?'<dt>Full SHA-256</dt><dd><code>'+esc(p.full_sha256)+'</code></dd>':'')+
+        '<dt>Document</dt><dd>'+docTxt+'</dd></dl>'+
+        '<div class="rg-hint">The card is signed with your key and published automatically. It can be replaced by a newer card later; the on-chain record can never be changed or deleted.</div>'+
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn btn-small" id="rgRevOk" style="border-color:#ff7ad9;color:#ffd166">Confirm and sign</button><button type="button" class="btn btn-small" id="rgRevNo">Cancel</button></div></div>';
+      $('rgRevOk').addEventListener('click',function(){ res(true); });
+      $('rgRevNo').addEventListener('click',function(){ res(false); });
+      out.scrollIntoView({behavior:'smooth',block:'center'});
+    });
   }
 
   // ---------- pilot access
@@ -7624,11 +7708,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     api('/health').then(applyMode).catch(function(){});
     FIELDS.forEach(function(k){ $(k).addEventListener('input',preview); $(k).addEventListener('change',preview); });
     document.querySelectorAll('input[name=rgMode]').forEach(function(r){ r.addEventListener('change',preview); });
-    ['rgPub2','rgPub3'].forEach(function(k){ $(k).addEventListener('change',preview); });
+    ['rgPub2','rgAck2','rgPub3'].forEach(function(k){ $(k).addEventListener('change',preview); });
     $('rgDoc').addEventListener('change',async function(){ var f=this.files[0]; this.value=''; if(!f) return;
       $('rgDocInfo').textContent='Hashing '+f.name+' locally…'; doc=await readFile(f);
-      $('rgDocInfo').innerHTML='<b>'+esc(doc.name)+'</b> · '+doc.size+' bytes<br>SHA-256 <code style="word-break:break-all">'+doc.sha+'</code><br>anchor <code style="color:#ffd166">'+doc.sha.slice(0,16)+'</code> · computed locally, not uploaded'+(isPdf(doc)?'':' · (not a PDF: it can be registered but not published)');
-      preview(); });
+      $('rgDocInfo').innerHTML='<b>'+esc(doc.name)+'</b> · '+doc.size+' bytes<br>SHA-256 <code style="word-break:break-all">'+doc.sha+'</code><br>computed locally in this browser · the file is not uploaded'+(isPdf(doc)?'':' · (not a PDF: it can be registered but not published)');
+      knownDoc(doc.sha); preview(); mineRefreshMarks(); });
     $('rgSum').addEventListener('change',async function(){ var f=this.files[0]; this.value=''; if(!f) return; sum=await readFile(f);
       $('rgSumInfo').innerHTML='<b>'+esc(sum.name)+'</b> · '+sum.size+' bytes'+(isPdf(sum)?'':' · <span style="color:#fb7185">not a PDF</span>'); preview(); });
     $('rgToSend').addEventListener('click',toSend);

@@ -77,7 +77,8 @@ def anchor_of(capsule):
     m = re.fullmatch(r"sost-protocol ([a-z0-9-]{1,30}) ([0-9a-f]{16})", capsule or "")
     if m:
         return m.group(2)
-    m = re.fullmatch(r"sost-protocol ([a-z0-9-]{1,22}) ([A-Za-z0-9_-]{43})", capsule or "")
+    m = (re.fullmatch(r"sost-protocol ([a-z0-9-]{1,22}) ([A-Za-z0-9_-]{43})", capsule or "")       # v2
+         or re.fullmatch(r"sost ([a-z0-9-]{1,31}) ([A-Za-z0-9_-]{43})", capsule or ""))               # v3
     if m:
         raw = base64.urlsafe_b64decode(m.group(2) + "=")
         if len(raw) == 32 and base64.urlsafe_b64encode(raw).decode().rstrip("=") == m.group(2):
@@ -118,6 +119,7 @@ def scan_chain(node, rng, want_sha=None, out=None):
                 continue
             recs.append({"txid": tid, "capsule": cap, "record": cap.split(" ")[1], "anchor_hex": anc,
                          "anchor_bits": 256 if len(anc) == 64 else 64,
+                         "capsule_version": 1 if len(anc) == 16 else (3 if cap.startswith("sost ") else 2),
                          "signer": tx.get("source_address") or ((tx.get("vin") or [{}])[0].get("address")),
                          "height": h, "block_hash": bh, "time": blk.get("time"), "confirmations": tip - h + 1})
         if (h - lo) % 2000 == 0 and h != lo:

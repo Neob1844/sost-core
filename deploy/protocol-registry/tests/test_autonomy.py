@@ -55,6 +55,7 @@ import reglib as R  # noqa: E402
 import indexer  # noqa: E402
 import api  # noqa: E402
 import scanworker  # noqa: E402
+import export  # noqa: E402
 import pdfgen as G  # noqa: E402
 from cryptography.hazmat.primitives import hashes, serialization  # noqa: E402
 from cryptography.hazmat.primitives.asymmetric import ec, utils  # noqa: E402
@@ -80,7 +81,7 @@ class Key:
         return self.k.sign(hashlib.sha256(msg.encode()).digest(), ec.ECDSA(utils.Prehashed(hashes.SHA256()))).hex()
 
 
-ALICE, BOB, EVE, ADM = Key(), Key(), Key(), Key()     # two independent users, an attacker, an exceptional-takedown admin
+ALICE, BOB, EVE, ADM, CAROL = Key(), Key(), Key(), Key(), Key()     # two independent users, an attacker, an exceptional-takedown admin
 
 
 def note_hex(text):
@@ -105,7 +106,7 @@ class Chain:
 
     def tx(self, signer, text, salt=""):
         tid = hashlib.sha256((signer + text + salt).encode()).hexdigest()
-        return {"txid": tid, "source_address": signer, "vin": [{"address": signer}],
+        return {"txid": tid, "text": text, "source_address": signer, "vin": [{"address": signer}],
                 "vout": [{"address": signer, "amount": 0.01, "type": 0, "payload_hex": note_hex(text)}]}
 
 
@@ -476,6 +477,36 @@ CH.add([tR], salt="fork"); sync()
 eR = entry(tR["txid"])
 check("reorg: re-mined transaction RECONFIRMED, its signed card still attached",
       eR["status"] == "CONFIRMED" and eR["card"]["title"] == "reorg card" and "RECONFIRMED" in [x["event"] for x in eR["events"]])
+
+# ---- capsule v3 (short technical prefix "sost") + backward compatibility with v1/v2 and the legacy signed header
+sha3 = hashlib.sha256(b"carol v3 document").hexdigest()
+t3 = CH.tx(CAROL.addr, R.capsule_v3("carol-a-very-long-record-name-31"[:31], sha3))
+t3bad = CH.tx(EVE.addr, "sost " + "y" * 32 + " " + R.hex_to_b64url(sha3))            # 32-char name -> 81 bytes, ignored
+t3hex = CH.tx(EVE.addr, "sost eve-hex " + sha3[:16])                                     # v3 never carries a 16-hex prefix
+CH.add([t3, t3bad, t3hex]); CH.add([]); sync()
+e3 = entry(t3["txid"])
+check("capsule v3 at the maximum 31-char name is exactly 80 bytes", len(R.capsule_v3("a" * 31, sha3).encode()) == 80)
+check("index: v3 entry -> full 256-bit anchor, capsule_version 3, 31-char record name",
+      e3.get("anchor") == sha3 and e3.get("anchor_bits") == 256 and e3.get("capsule_version") == 3 and len(e3.get("record", "")) == 31, e3)
+check("index: v3 with a 32-char name or a hex prefix is not a registry entry",
+      (call("GET", "/entry/" + t3bad["txid"])[0], call("GET", "/entry/" + t3hex["txid"])[0]) == (404, 404))
+check("parser: the three versions coexist (v1, v2, v3) and v2/v3 decode to the same SHA-256",
+      [R.parse_registry(x)["v"] for x in (tB["text"], tA["text"], t3["text"])] == [1, 2, 3]
+      and R.parse_registry(R.capsule_v2("same", sha3))["anchor"] == R.parse_registry(R.capsule_v3("same", sha3))["anchor"])
+sys.path.insert(0, os.path.join(HERE, "..", "tools")); import registry_verify as RV  # noqa: E402
+check("independent verifier recognises v1, v2 and v3 capsules",
+      [RV.anchor_of(x) for x in (tB["text"], tA["text"], t3["text"])] == [tB["text"].split()[-1], shaA, sha3])
+s3, c3 = submit(CAROL, t3["txid"], card(t3["txid"], title="Carol v3"))
+check("card for a v3 record signed with the CURRENT header (official name) is published", s3 == 200 and c3.get("status") == "APPROVED", c3)
+check("current signed header uses the official name, never 'SOST Protocol'",
+      R.submission_message("t", "s", "n", "p").startswith("Sovereign Stock Token - SOST") and "SOST Protocol" not in R.submission_message("t", "s", "n", "p"))
+_c = call("POST", "/challenge", {"purpose": "submit", "txid": t3["txid"]})[1]
+_ps = json.dumps(card(t3["txid"], title="Carol legacy header"), sort_keys=True, separators=(",", ":"))
+_lm = R.submission_message(t3["txid"], CAROL.addr, _c["nonce"], hashlib.sha256(_ps.encode()).hexdigest(), legacy=True)
+sL, cL, _ = call("POST", "/submit", {"txid": t3["txid"], "nonce": _c["nonce"], "pubkey": CAROL.pub, "signature": CAROL.sign(_lm), "payload": _ps})
+check("backward compatibility: a card signed with the legacy v1 header is still accepted", sL == 200, cL)
+check("export manifest carries capsule_version 3 for v3 entries",
+      [x["capsule_version"] for x in export.build(R.connect("index"), R.connect("meta"))["entries"] if x["txid"] == t3["txid"]] == [3])
 
 # ---- loss of connection to the node
 CH.down = True

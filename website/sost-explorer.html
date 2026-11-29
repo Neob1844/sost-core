@@ -61,7 +61,7 @@
      NOT match this value, the browser holds stale cached HTML and
      is force-reloaded immediately. Bump this value alongside
      api/explorer_version.json on every visible-change deploy. -->
-<meta name="explorer-html-version" content="2026-11-29-registry-auto">
+<meta name="explorer-html-version" content="2026-11-29-registry-v3">
 <style id="preg-style">
 .preg-chip{display:inline-block;font:800 9px/1 ui-monospace,Menlo,monospace;letter-spacing:1.2px;color:#0a0a0c;white-space:nowrap;
   background:linear-gradient(90deg,#ffd166,#ff7ad9);padding:4px 8px;border-radius:12px;box-shadow:0 0 10px rgba(255,122,217,.35);vertical-align:middle}
@@ -8696,6 +8696,7 @@ function shortTemplateLabel(name){
 // Protocol Registry capsules get their own badge, like the DTD Jackpot one, so registry anchors stand out:
 //   v1  sost-protocol <record 1-30> <16 hex>        first 64 bits of a SHA-256 (legacy)
 //   v2  sost-protocol <record 1-22> <43 base64url>  the FULL 256-bit SHA-256, shown here as 64 hex
+//   v3  sost <record 1-31> <43 base64url>           same full SHA-256, shorter technical prefix (29-11-2026)
 function pregB64urlHex(s){
   try{ var b=atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='); if(b.length!==32)return null;
     var h=''; for(var i=0;i<32;i++)h+=('0'+b.charCodeAt(i).toString(16)).slice(-2);
@@ -8705,7 +8706,7 @@ function registryInfo(cap){
   if(!cap||cap.type!=='open_note'||cap.text==null)return null;
   var t=String(cap.text), m=/^sost-protocol ([a-z0-9-]{1,30}) ([0-9a-f]{16})$/.exec(t);
   if(m)return {name:m[1],anchor:m[2],full:false};
-  m=/^sost-protocol ([a-z0-9-]{1,22}) ([A-Za-z0-9_-]{43})$/.exec(t);
+  m=/^sost-protocol ([a-z0-9-]{1,22}) ([A-Za-z0-9_-]{43})$/.exec(t)||/^sost ([a-z0-9-]{1,31}) ([A-Za-z0-9_-]{43})$/.exec(t);
   var h=m&&pregB64urlHex(m[2]);
   return h?{name:m[1],anchor:h,full:true}:null;
 }

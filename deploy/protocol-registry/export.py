@@ -26,7 +26,7 @@ def build(idx, meta):
         entries.append({"txid": e["txid"], "height": e["height"], "block_hash": e["block_hash"], "time": e["time"],
                         "position": e["position"], "signer": e["signer"], "capsule": e["capsule_text"],
                         "record": e["record"], "anchor_hex": a, "anchor_bits": R.anchor_bits(a),
-                        "capsule_version": 2 if len(a) == 64 else 1,
+                        "capsule_version": R.capsule_version(e["capsule_text"]) or (2 if len(a) == 64 else 1),
                         "class": "official" if e["signer"] in R.OFFICIAL_SIGNERS else "community"})
     cards, withdrawn = [], []
     for s in meta.execute("SELECT * FROM submissions WHERE status IN ('APPROVED','WITHDRAWN') ORDER BY created"):
