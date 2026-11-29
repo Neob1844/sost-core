@@ -319,6 +319,15 @@ cp ../genesis_block.json .</div>
     <div class="section-id">FIRST RUN</div>
     <h2 class="section-title">Wallet, node, miner</h2>
 
+    <div class="note" style="border-color:#58d68d;margin-bottom:22px"><b>Easiest way: one helper script.</b> After the build, <code>start-mining.sh</code> does steps 2&ndash;4 for you: creates your private RPC password, starts your node in the background, waits until it has caught up with the network and then starts the miner. You only need a mining wallet (step 1, or a key exported from the web wallet: <i>Settings &rarr; Export Private Key (Advanced) &rarr; label <code>mining</code> &rarr; Download CLI wallet JSON</i>).
+      <div class="code">curl -fsSL https://sostcore.com/start-mining.sh -o start-mining.sh
+less start-mining.sh                                   <span class="c"># short; read it first</span>
+bash start-mining.sh --wallet ~/.sost/miner-wallet.json --label mining
+bash start-mining.sh status --wallet ~/.sost/miner-wallet.json --label mining   <span class="c"># height + Jackpot V2</span>
+bash start-mining.sh bind   --wallet ~/.sost/miner-wallet.json --label mining   <span class="c"># optional: NODE_BIND + heartbeats</span>
+bash start-mining.sh stop</div>
+      The manual steps below do exactly the same, one command at a time.</div>
+
     <div class="step">
       <div class="step-num">1</div>
       <div class="step-body">

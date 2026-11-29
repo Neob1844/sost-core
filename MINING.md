@@ -4,6 +4,18 @@ Production release: **V30000 FINAL.1** (tag `v30000-final.1`, commit `59a4e666`)
 tag, not from `main` (`main` is the development branch). The step-by-step web version of this guide is
 <https://sostcore.com/sost-mine.html>.
 
+## Easiest way
+
+After building (step 1), the helper script does the rest: private RPC password, node in the background, waits for
+sync, then mines. Optional `bind` does NODE_BIND + heartbeats.
+
+```bash
+curl -fsSL https://sostcore.com/start-mining.sh -o start-mining.sh && less start-mining.sh
+bash start-mining.sh --wallet ~/.sost/miner-wallet.json --label mining
+bash start-mining.sh status --wallet ~/.sost/miner-wallet.json --label mining
+bash start-mining.sh bind   --wallet ~/.sost/miner-wallet.json --label mining   # Jackpot V2 (optional)
+```
+
 ## Requirements
 
 - **OS:** Ubuntu 22.04 or 24.04 (other Debian-family distros likely work; Windows via WSL2)
