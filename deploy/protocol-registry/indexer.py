@@ -108,6 +108,7 @@ def sync(db, rpc, max_blocks=None, log=print):
         cur = common
     nxt = (cur + 1) if cur is not None else R.CFG["start_height"]
     done = found = 0
+    db.execute("BEGIN IMMEDIATE"); kv_set(db, "chain_tip", tip); db.execute("COMMIT")   # visible progress during long syncs
     while nxt <= tip and not STOP:
         found += index_block(db, rpc, nxt)
         nxt += 1

@@ -936,7 +936,10 @@
       var r = await get(qs());
       st.total=r.total; st.items = append ? st.items.concat(r.entries) : r.entries;
       render();
-      $('pr2-info').textContent = r.total+' record'+(r.total===1?'':'s')+(st.q?' matching “'+st.q+'”':'')+' · indexed to chain tip #'+n(r.chain_tip);
+      var syncing = r.chain_tip && r.indexed_height!=null && r.indexed_height < r.chain_tip-3;
+      $('pr2-info').textContent = r.total+' record'+(r.total===1?'':'s')+(st.q?' matching “'+st.q+'”':'')+
+        (syncing ? ' · the archive is still indexing the chain history: block #'+n(r.indexed_height)+' of #'+n(r.chain_tip)+'. Older records appear as it advances.'
+                 : ' · indexed to chain tip #'+n(r.chain_tip));
       $('pr2-moreb').hidden = st.items.length >= r.total;
     }catch(e){
       $('pr2-info').textContent='The archive service is not reachable right now ('+e.message+'). The registrations remain on the blockchain and you can see them in the Explorer.';

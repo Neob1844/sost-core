@@ -263,6 +263,7 @@ class Handler(BaseHTTPRequestHandler):
         limit = max(1, min(100, int(q["limit"]) if q.get("limit", "").isdigit() else 24))
         page = max(1, int(q["page"]) if q.get("page", "").isdigit() else 1)
         return {"total": len(rows), "page": page, "limit": limit, "chain_tip": tip,
+                "indexed_height": idx.execute("SELECT MAX(height) h FROM blocks").fetchone()["h"],
                 "entries": rows[(page - 1) * limit: page * limit]}
 
     def _entry(self, txid, idx, meta):
