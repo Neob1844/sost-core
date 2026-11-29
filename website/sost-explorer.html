@@ -61,7 +61,7 @@
      NOT match this value, the browser holds stale cached HTML and
      is force-reloaded immediately. Bump this value alongside
      api/explorer_version.json on every visible-change deploy. -->
-<meta name="explorer-html-version" content="2026-11-29-registry-v2">
+<meta name="explorer-html-version" content="2026-11-29-registry-auto">
 <style id="preg-style">
 .preg-chip{display:inline-block;font:800 9px/1 ui-monospace,Menlo,monospace;letter-spacing:1.2px;color:#0a0a0c;white-space:nowrap;
   background:linear-gradient(90deg,#ffd166,#ff7ad9);padding:4px 8px;border-radius:12px;box-shadow:0 0 10px rgba(255,122,217,.35);vertical-align:middle}
@@ -8693,12 +8693,21 @@ function shortTemplateLabel(name){
   return name.replace(/_v\d+$/,'').replace(/^payment_/,'').replace(/^contract_/,'').replace(/_v\d+/,'');
 }
 // Protocol Registry (owner 29-Nov-2026): an Open Note whose text is exactly the wallet's
-// "Mark as Protocol Registry entry" form  sost-protocol <record-name> <16-hex anchor>
-// gets its own badge, like the DTD Jackpot one, so registry anchors stand out from normal txs.
+// Protocol Registry capsules get their own badge, like the DTD Jackpot one, so registry anchors stand out:
+//   v1  sost-protocol <record 1-30> <16 hex>        first 64 bits of a SHA-256 (legacy)
+//   v2  sost-protocol <record 1-22> <43 base64url>  the FULL 256-bit SHA-256, shown here as 64 hex
+function pregB64urlHex(s){
+  try{ var b=atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='); if(b.length!==32)return null;
+    var h=''; for(var i=0;i<32;i++)h+=('0'+b.charCodeAt(i).toString(16)).slice(-2);
+    var back=btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); return back===s?h:null; }catch(e){ return null; }
+}
 function registryInfo(cap){
   if(!cap||cap.type!=='open_note'||cap.text==null)return null;
-  var m=/^sost-protocol ([a-z0-9-]{1,30}) ([0-9a-f]{16})$/.exec(String(cap.text));
-  return m?{name:m[1],anchor:m[2]}:null;
+  var t=String(cap.text), m=/^sost-protocol ([a-z0-9-]{1,30}) ([0-9a-f]{16})$/.exec(t);
+  if(m)return {name:m[1],anchor:m[2],full:false};
+  m=/^sost-protocol ([a-z0-9-]{1,22}) ([A-Za-z0-9_-]{43})$/.exec(t);
+  var h=m&&pregB64urlHex(m[2]);
+  return h?{name:m[1],anchor:h,full:true}:null;
 }
 function registryChip(ri){
   return '<span class="preg-chip" title="Protocol Registry entry \u00b7 '+ri.name+' \u00b7 anchor '+ri.anchor+'">&#9670; PROTOCOL REGISTRY</span>';
@@ -8706,7 +8715,7 @@ function registryChip(ri){
 function registryBanner(ri,pending){
   return '<div class="preg-banner" style="grid-column:1/-1"><span class="preg-badge">&#9670; PROTOCOL REGISTRY</span>'
     +'<div class="preg-name">'+ri.name+'</div>'
-    +'<div class="preg-meta">anchor <code>'+ri.anchor+'</code> &middot; first 16 hex of the SHA-256 of the registered document</div>'
+    +'<div class="preg-meta">anchor <code style="overflow-wrap:anywhere">'+ri.anchor+'</code> &middot; '+(ri.full?'<b style="color:#39ff14">full SHA-256 (256 bits) on-chain</b>':'first 16 hex (64 bits) of the SHA-256 of the registered document')+'</div>'
     +'<div class="preg-meta">'+(pending?'&#9203; waiting for its first block \u2014 the registry date is the block time once confirmed'
         :'&#10003; anchored on-chain \u2014 the block time is the registry date')+'</div>'
     +'<div class="preg-ext" data-tx="'+(ri.txid||'')+'"></div>'
@@ -8730,10 +8739,10 @@ function pregEnrich(){
         h+='<div class="preg-card"><div class="preg-ct">'+pregEsc(c.title)+'</div>'
           +'<div class="preg-meta">'+pregEsc(c.category)+(c.version?' &middot; '+pregEsc(c.version):'')+(c.author?' &middot; '+pregEsc(c.author)+' (declared)':'')+'</div>'
           +'<div class="preg-desc">'+pregEsc(c.short_description)+'</div>'
-          +(c.full_sha256?'<div class="preg-meta">full SHA-256 <code>'+pregEsc(c.full_sha256)+'</code> ('+(c.full_sha256_verified?'verified':'declared')+')</div>':'')
+          +(c.full_sha256&&!c.full_sha256_onchain?'<div class="preg-meta">full SHA-256 <code>'+pregEsc(c.full_sha256)+'</code> ('+(c.full_sha256_verified?'verified from the supplied document':'declared, off-chain')+')</div>':'')
           +'<div class="preg-note">'+pregEsc(c.provenance)+'</div></div>';
       } else {
-        h+='<div class="preg-meta">'+(e.card_pending?'Public card submitted, waiting for moderation.':'No public card yet: only the on-chain evidence is shown.')+'</div>';
+        h+='<div class="preg-meta">'+(e.card_pending?'Public card received: its document is in the automatic security scan and is published automatically when clean.':'No public card yet: only the on-chain evidence is shown.')+'</div>';
       }
       h+='<div class="preg-btns">';
       if(c&&c.documents)c.documents.forEach(function(d){h+='<a class="preg-btn" target="_blank" rel="noopener" href="'+PREG_API.replace(/\/registry-api$/,'')+pregEsc(d.url)+'">View public document</a>';});

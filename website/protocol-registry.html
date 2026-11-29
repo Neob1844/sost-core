@@ -246,7 +246,7 @@
 
 
 <!-- ═══════════════ PROTOCOL REGISTRY 2.0 (owner order 29-Nov-2026) ═══════════════
-     Data: /registry-api/ (server index rebuilt from the chain + moderated public cards). Every value from the API is
+     Data: /registry-api/ (server index rebuilt from the chain + signed public cards published automatically). Every value from the API is
      rendered with textContent or esc(); nothing from a card is ever inserted as HTML. -->
 <style id="pr2-style">
 .pr2{--g:#ffd166;--p:#ff7ad9;--c:#22d3ee;--ok:#39ff14;--tx:#e8edf5;--t2:#a3b1c6;--t3:#64748b;--ln:#ffffff14;--card:#0a0b10;font-family:Inter,system-ui,sans-serif;color:var(--tx)}
@@ -349,6 +349,26 @@
 .pr2 details.pr2-g .gbody .section{padding:10px 0!important;border:0!important}
 .pr2-note{font-size:12px;color:var(--t3);line-height:1.6;overflow-wrap:anywhere}
 .pr2-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#111;border:1px solid var(--p);color:#fff;padding:9px 16px;border-radius:10px;font-size:13px;z-index:9999;display:none}
+.pr2-hero p.lead.es{font-size:clamp(13.5px,1.9vw,16px);color:var(--t3);margin-top:-16px;font-style:italic}
+.pr2-minute{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;counter-reset:m}
+.pr2-minute li{counter-increment:m;position:relative;background:#07080cdd;border:1px solid var(--ln);border-radius:14px;padding:12px 14px 12px 46px;font-size:12.5px;line-height:1.5;color:var(--t2)}
+.pr2-minute li b{display:block;color:#fff;font:700 14px 'Space Grotesk',sans-serif;margin-bottom:2px}
+.pr2-minute li:before{content:counter(m);position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 12px 'JetBrains Mono',monospace;color:#0a0a0c;background:linear-gradient(135deg,var(--g),var(--p))}
+.pr2-pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:6px 0 18px}
+.pr2-pipe>div{background:var(--card);border:1px solid var(--ln);border-top:2px solid var(--lc,var(--p));border-radius:14px;padding:14px}
+.pr2-pipe .n{font:800 10px 'JetBrains Mono',monospace;letter-spacing:1.6px;color:var(--lc,var(--p));margin-bottom:6px}
+.pr2-pipe h3{margin:0 0 6px;font:700 15px 'Space Grotesk',sans-serif;color:#fff}
+.pr2-pipe p{margin:0;font-size:12.5px;line-height:1.55;color:var(--t2)}
+.pr2-sys{display:flex;flex-wrap:wrap;gap:8px}
+.pr2-sys span{font:700 10.5px 'JetBrains Mono',monospace;letter-spacing:.6px;padding:6px 10px;border-radius:10px;border:1px solid var(--ln);background:#07080c;color:var(--t2)}
+.pr2-sys span.on{color:#39ff14;border-color:#39ff1444}.pr2-sys span.warn{color:var(--g);border-color:#ffd16644}
+.pr2-split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.pr2-split>div{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px 18px}
+.pr2-split h3{margin:0 0 8px;font:700 16px 'Space Grotesk',sans-serif}
+.pr2-split ul{margin:0;padding-left:18px;font-size:13px;line-height:1.7;color:var(--t2)}
+.pr2-code{background:#05060a;border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font:12px/1.6 'JetBrains Mono',monospace;color:var(--g);overflow-x:auto;white-space:pre}
+.pr2-tag.full{color:#39ff14;border-color:#39ff1455}.pr2-tag.pre{color:var(--t3)}
+.pr2-rep{display:grid;gap:8px;margin-top:8px}.pr2-rep select,.pr2-rep textarea{width:100%;background:#05060a;border:1px solid var(--ln);border-radius:10px;color:var(--tx);padding:8px;font:13px Inter,sans-serif}
 @media (max-width:640px){.pr2-hero{padding:40px 0 28px}.pr2-grid{grid-template-columns:1fr}.pr2-stat b{font-size:22px}.pr2-search{flex-direction:column}}
 @media (prefers-reduced-motion:reduce){.pr2-hero canvas{display:none}.pr2-btn,.pr2-card{transition:none}}
 </style>
@@ -358,15 +378,22 @@
   <section class="pr2-hero" aria-labelledby="pr2-title">
     <canvas id="pr2-sky" aria-hidden="true"></canvas>
     <div class="wrap">
-      <span class="pr2-kicker">◆ PROTOCOL REGISTRY · SOST MAINNET</span>
+      <span class="pr2-kicker">◆ PROTOCOL REGISTRY · SOST MAINNET · AUTONOMOUS</span>
       <h1 id="pr2-title">Proof that your work existed.<br>Anchored forever.</h1>
-      <p class="lead">A public, verifiable library of research, inventions, software and documents. Your file's SHA-256 fingerprint is anchored in a block of the <b>Sovereign Stock Token - SOST</b> blockchain. Your document can stay private, and anyone can check the date.</p>
+      <p class="lead">Protocol Registry is a blockchain-based record for documents, work and projects on SOST, allowing you to demonstrate that a document existed at a particular point in time.</p>
+      <p class="lead es" lang="es">Protocol Registry funciona como un registro de documentos, trabajo y proyectos en la blockchain SOST, donde puedes demostrar que un documento existía en una fecha determinada.</p>
       <div class="pr2-cta">
-        <a class="pr2-btn main" href="sost-wallet.html#registry">◆ Register a Document</a>
-        <a class="pr2-btn" href="#pr2-pilot" style="border-color:#ff7ad966">Request Pilot Access</a>
-        <a class="pr2-btn" href="#pr2-verify">Verify a document</a>
-        <a class="pr2-btn" href="#pr2-archive">Browse the archive</a>
+        <a class="pr2-btn main" href="sost-wallet.html#registry">◆ Register</a>
+        <a class="pr2-btn" href="#pr2-verify">Verify</a>
+        <a class="pr2-btn" href="#pr2-archive">Explore Records</a>
+        <a class="pr2-btn" href="#pr2-cert">⤓ Download Certificate</a>
       </div>
+      <ol class="pr2-minute" aria-label="How it works in one minute">
+        <li><b>Hash it locally</b>Your wallet computes the file's SHA-256 in your browser. A private document never leaves your device.</li>
+        <li><b>Sign &amp; send</b>A normal SOST transaction from your own wallet writes the full 256-bit fingerprint on-chain. Only the network fee applies.</li>
+        <li><b>Published automatically</b>No account and no approval. Your signed card appears once the automatic checks pass.</li>
+        <li><b>Certificate &amp; verify</b>Download the certificate. Anyone can check the date against any SOST node.</li>
+      </ol>
       <div class="pr2-stats" aria-live="polite">
         <div class="pr2-stat g"><b id="st-conf">–</b><span>confirmed records</span></div>
         <div class="pr2-stat"><b id="st-off">–</b><span>official</span></div>
@@ -383,33 +410,35 @@
       <h2 class="pr2-h2">Three separate layers</h2>
       <p class="pr2-sub">The registry keeps what the blockchain proves apart from what people add later. Even if this website disappeared, every registration would still exist on the SOST chain.</p>
       <div class="pr2-layers">
-        <div class="pr2-layer" style="--lc:var(--g)"><div class="n">LAYER 1 · ON-CHAIN</div><h3>Blockchain evidence</h3><p>A signed transaction carries <code>sost-protocol &lt;name&gt; &lt;16 hex&gt;</code>. Its block time is the registry date. Immutable, public and checkable by anyone.</p></div>
-        <div class="pr2-layer" style="--lc:var(--p)"><div class="n">LAYER 2 · OFF-CHAIN, SIGNED</div><h3>Public card</h3><p>A title, category and public description written by the holder, signed with the same key that made the registration and reviewed by a moderator. It is not stored on the blockchain.</p></div>
+        <div class="pr2-layer" style="--lc:var(--g)"><div class="n">LAYER 1 · ON-CHAIN</div><h3>Blockchain evidence</h3><p>A signed transaction carries <code>sost-protocol &lt;name&gt; &lt;fingerprint&gt;</code>: the <b>full SHA-256</b> (256 bits, base64url form) since capsule v2, or its first 16 hex (64 bits) in older v1 records. Its block time is the registry date. Immutable, public and checkable by anyone.</p></div>
+        <div class="pr2-layer" style="--lc:var(--p)"><div class="n">LAYER 2 · OFF-CHAIN, SIGNED</div><h3>Public card</h3><p>A title, category and public description written by the holder and signed with the same key that made the registration. It is published automatically after the automatic checks. It is not stored on the blockchain.</p></div>
         <div class="pr2-layer" style="--lc:var(--c)"><div class="n">LAYER 3 · OPTIONAL</div><h3>Published documents</h3><p>The holder publishes a document only by explicit choice: the registered file itself or a public summary. Confidential work stays on the holder's computer and is never uploaded.</p></div>
       </div>
     </div>
   </section>
 
   <!-- PILOT -->
-  <section class="pr2-sec" id="pr2-pilot">
+  <section class="pr2-sec" id="pr2-auto">
     <div class="wrap">
-      <h2 class="pr2-h2">Pilot program <span class="pr2-badge" id="pl-phase" style="vertical-align:middle">PHASE 1 · PILOT</span></h2>
-      <p class="pr2-sub">Registering on the blockchain is open to everyone and needs no permission. Publishing a public card or a PDF on this website is in a supervised pilot: any SOST address can ask to take part. You prove that you control the address by signing a one-time message in your own wallet, and an administrator approves the request. Every card and document is still reviewed by a moderator before it is published.</p>
-      <div class="pr2-layers">
-        <div class="pr2-layer" style="--lc:var(--g)"><div class="n">1 · REQUEST</div><h3>Request Pilot Access</h3><p>Open SOST Wallet → Protocol Registry → <b>Request Pilot Access</b> and sign the challenge. No password, no e-mail, no private key ever leaves your wallet.</p></div>
-        <div class="pr2-layer" style="--lc:var(--p)"><div class="n">2 · APPROVAL</div><h3>Pilot access approved</h3><p>An administrator reviews the request. Once approved, the address can sign and submit public cards, PDFs and summaries.</p></div>
-        <div class="pr2-layer" style="--lc:var(--c)"><div class="n">3 · MODERATION</div><h3>Pending → published</h3><p>Each card or document waits <b>in moderation</b> and is not reachable until a moderator approves it. Then it is <b>published</b> in the archive, the Explorer and the certificate.</p></div>
+      <h2 class="pr2-h2">Automatic publication <span class="pr2-badge" id="pl-phase" style="vertical-align:middle">AUTONOMOUS · NO APPROVALS</span></h2>
+      <p class="pr2-sub">No account, no subscription and no administrator in the loop. Any SOST address can take part: it proves, with a signature made in its own wallet, that it controls the address that made the registration. The pipeline runs 24 hours a day.</p>
+      <div class="pr2-pipe">
+        <div style="--lc:var(--g)"><div class="n">1 · LOCAL</div><h3>Hash on your device</h3><p>The wallet computes the SHA-256. Choose what becomes public: only the fingerprint, the document itself, or a separate summary.</p></div>
+        <div style="--lc:var(--g)"><div class="n">2 · ON-CHAIN</div><h3>Sign &amp; broadcast</h3><p>Your wallet signs a SOST transaction that carries the record name and the full fingerprint. Keys never leave your wallet.</p></div>
+        <div style="--lc:var(--c)"><div class="n">3 · INDEXED</div><h3>Detected &amp; confirmed</h3><p>The indexer follows the chain, waits for the block and links TXID, signing address and capsule. It handles reorganisations automatically.</p></div>
+        <div style="--lc:var(--p)"><div class="n">4 · SIGNED CARD</div><h3>Proof of control</h3><p>A one-time challenge (nonce, replay protected). The signature must come from the key that made the registration.</p></div>
+        <div style="--lc:var(--p)"><div class="n">5 · AUTOMATIC CHECKS</div><h3>Security gate</h3><p>Text rules, real PDF type, full structure parse, no scripts, attachments or executables, size, quotas and rate limits. Then an antivirus scan in quarantine.</p></div>
+        <div style="--lc:var(--ok)"><div class="n">6 · PUBLISHED</div><h3>Live everywhere</h3><p>Card, PDF, certificate and Explorer links appear automatically. A suspicious file stays isolated in quarantine and is never served.</p></div>
       </div>
-      <div class="pr2-cta" style="margin-top:18px">
-        <a class="pr2-btn main" href="sost-wallet.html#registry">◆ Request Pilot Access</a>
-      </div>
-      <div class="pr2-tool" style="margin-top:6px">
+      <div class="pr2-tool">
+        <div class="pr2-sys" id="pl-sys" aria-live="polite"><span>checking the service…</span></div>
         <div class="pr2-search">
-          <input id="pl-addr" type="search" placeholder="Check an address: sost1…" aria-label="Check pilot status of an address" autocomplete="off" spellcheck="false" maxlength="45">
-          <button class="pr2-btn small" id="pl-go" type="button">Check status</button>
+          <input id="pl-addr" type="search" placeholder="Publication state of an address: sost1…" aria-label="Publication state of an address" autocomplete="off" spellcheck="false" maxlength="45">
+          <button class="pr2-btn small" id="pl-go" type="button">Check</button>
         </div>
-        <div class="pr2-info" id="pl-out" aria-live="polite">Phase 2 (general opening, still moderated) starts only after the pilot has been verified.</div>
+        <div class="pr2-info" id="pl-out" aria-live="polite">States: <b>published</b> · <b>in security scan</b> · <b>refused by the automatic checks</b> · <b>quarantined</b> · <b>withdrawn</b>.</div>
       </div>
+      <p class="pr2-note">Abuse and unlawful content: every record has a <b>Report</b> button. Hosted content (card text and PDFs) can be withdrawn exceptionally after a report; such interventions are logged and are not part of ordinary operation. Nobody, including the operator, can alter or delete the blockchain record.</p>
     </div>
   </section>
 
@@ -445,7 +474,7 @@
   <section class="pr2-sec" id="pr2-verify">
     <div class="wrap">
       <h2 class="pr2-h2">Verify a document</h2>
-      <p class="pr2-sub">Drop a file to compute its SHA-256 in your browser. The file is never uploaded. The registry is then searched for an anchor matching its first 16 hex characters.</p>
+      <p class="pr2-sub">Drop a file to compute its SHA-256 in your browser. The file is never uploaded. The registry is searched for a record anchoring this exact hash: a <b>full 256-bit match</b> (capsule v2) or a <b>64-bit prefix match</b> (older v1 records).</p>
       <label class="pr2-drop" id="pr2-drop" tabindex="0">
         <input type="file" id="pr2-file" hidden>
         <span style="font-size:30px">◆</span>
@@ -453,6 +482,21 @@
         <span class="pr2-note">Hashed locally with SubtleCrypto · nothing leaves your device</span>
       </label>
       <div class="pr2-res" id="pr2-vres" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATE -->
+  <section class="pr2-sec" id="pr2-cert">
+    <div class="wrap">
+      <h2 class="pr2-h2">Download Certificate</h2>
+      <p class="pr2-sub">Every confirmed registration has a Blockchain Timestamp Certificate (PDF). It is generated from the on-chain record and re-checked against the chain at every download. Paste the TXID of the registration, or find it with Verify or Explore Records.</p>
+      <div class="pr2-tool">
+        <div class="pr2-search">
+          <input id="ct-tx" type="search" placeholder="TXID of the registration (64 hex)" aria-label="TXID" autocomplete="off" spellcheck="false" maxlength="64">
+          <button class="pr2-btn small" id="ct-go" type="button">⤓ Download Certificate</button>
+        </div>
+        <div class="pr2-info" id="ct-out" aria-live="polite">The certificate proves that the fingerprint was in a block at that time. It is not a patent and does not establish authorship, ownership or intellectual property.</div>
+      </div>
     </div>
   </section>
 
@@ -466,14 +510,40 @@
       <div>
         <h2 class="pr2-h2">How to register</h2>
         <ol class="pr2-sub" style="padding-left:18px;margin:0">
-          <li>Open <a href="sost-wallet.html#registry">SOST Wallet</a> → <b>Send</b> → tick <b>Mark as Protocol Registry entry</b>.</li>
-          <li>Choose your file. The wallet computes its SHA-256 locally and fills the anchor.</li>
+          <li>Open <a href="sost-wallet.html#registry">SOST Wallet → Protocol Registry</a> and fill in the record name and the public card.</li>
+          <li>Choose your file. The wallet computes its full SHA-256 locally.</li>
           <li>Pick what becomes public: only the fingerprint, the document, or a separate public summary.</li>
           <li>Sign and broadcast. Only the normal SOST network fee applies; there is no platform fee.</li>
-          <li>After the first confirmation, sign your public card in the wallet (pilot phase: <a href="#pr2-pilot">request pilot access</a> first). A moderator publishes it here.</li>
+          <li>After the first confirmation, sign the public card in the wallet. It is published here automatically: at once, or after the security scan when a PDF is attached.</li>
         </ol>
         <p class="pr2-note" style="margin-top:12px">The certificate PDF is available as soon as the transaction is confirmed, even if no card is published.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- INDEPENDENCE -->
+  <section class="pr2-sec" id="pr2-indep">
+    <div class="wrap">
+      <h2 class="pr2-h2">Independent by design</h2>
+      <p class="pr2-sub">The registry's validity does not depend on this website, its server or its database. Keep in mind which part lives where:</p>
+      <div class="pr2-split">
+        <div style="border-top:2px solid var(--g)"><h3 style="color:var(--g)">Immutable · on the SOST blockchain</h3><ul>
+          <li>The capsule text: record name and fingerprint. The full SHA-256 for v2 records, the first 64 bits for v1.</li>
+          <li>The signing address, the block, its hash and its time (the registry date).</li>
+          <li>Verifiable from any SOST node, even if this site disappears.</li></ul></div>
+        <div style="border-top:2px solid var(--p)"><h3 style="color:var(--p)">Hosted · off-chain, verifiable</h3><ul>
+          <li>Public cards: signed by the registering key, so anyone can re-check the signature.</li>
+          <li>PDFs the holder chose to publish, served under their own SHA-256.</li>
+          <li>The index: rebuilt automatically from the chain if it is lost or damaged.</li></ul></div>
+      </div>
+      <div class="pr2-cta" style="margin:18px 0 10px">
+        <a class="pr2-btn" href="/registry-api/export/manifest.json" download>⤓ Export the whole registry (JSON)</a>
+        <a class="pr2-btn" href="/registry-api/export/manifest.json.sha256">Manifest SHA-256</a>
+        <a class="pr2-btn" href="downloads/sost-registry-verify.py" download>⤓ Independent verifier &amp; mirror tool</a>
+      </div>
+      <div class="pr2-code">python3 sost-registry-verify.py --rpc http://127.0.0.1:18232 --rpc-user USER --rpc-pass-file FILE \
+    --mirror ./sost-registry-mirror        # checks every entry on your own node, every signature, every PDF</div>
+      <p class="pr2-note" style="margin-top:10px">The verifier compares each record with what a SOST node returns, checks each card's ECDSA signature against the registering address and each PDF against its SHA-256. It then writes an independent mirror with its own checksum list. It needs only Python and the <code>cryptography</code> package; no paid service and no account.</p>
     </div>
   </section>
 
@@ -649,9 +719,10 @@
       <pre style="background:rgba(0,0,0,0.4);padding:10px 14px;border-radius:4px;color:var(--text-primary);font-size:12px;line-height:1.6;margin:8px 0;overflow-x:auto">sha256sum website/api/sost-protocol-popc-manifesto-v1.json</pre>
       <p>Full 64-hex SHA-256 of the manifesto at the time this guide was generated:</p>
       <div style="background:rgba(217,70,239,0.06);border:1px solid rgba(217,70,239,0.35);border-radius:4px;padding:10px 14px;margin:8px 0;font-family:monospace;font-size:12px;color:#d946ef;word-break:break-all;line-height:1.5">3bed02e2f5c589e494b8e4db99200dc0ae7aa96fe5b8d87167799c51726870f4</div>
-      <p>First 16 hex chars (used as the on-chain prefix, fits comfortably under the 80-byte open-note cap):</p>
-      <div style="font-family:monospace;color:#d946ef;font-weight:700;font-size:13px;margin:4px 0 12px">3bed02e2f5c589e4</div>
-      <p>The capsule body string (max 80 bytes, three space-separated fields = namespace + record name + first 16 hex):</p>
+      <p><b>Capsule v2 (current):</b> the whole SHA-256, written as 43 base64url characters, so that it fits the 80-byte Open Note cap with a record name of up to 22 characters:</p>
+      <pre style="background:rgba(0,0,0,0.4);padding:10px 14px;border-radius:4px;color:var(--text-primary);font-size:12px;line-height:1.6;margin:8px 0;overflow-x:auto">sost-protocol popc-manifesto O-0C4vXFieSUuOTbmSANwK56qW_luNhxZ3mcUXJocPQ
+# convert back:  echo O-0C4vXFieSUuOTbmSANwK56qW_luNhxZ3mcUXJocPQ= | basenc --base64url -d | xxd -p -c 32</pre>
+      <p><b>Capsule v1 (legacy, still valid):</b> only the first 16 hex characters (64 bits) are on-chain:</p>
       <pre style="background:rgba(0,0,0,0.4);padding:10px 14px;border-radius:4px;color:var(--text-primary);font-size:12px;line-height:1.6;margin:8px 0;overflow-x:auto">sost-protocol popc-manifesto 3bed02e2f5c589e4</pre>
       <p style="color:var(--text-secondary);font-size:12.5px;margin:10px 0 0">Now pick Method A (Wallet UI &mdash; easiest) or Method B (sost-cli) below. Either produces the exact same on-chain record.</p>
     </div>
@@ -670,10 +741,10 @@
         <b style="color:#d946ef">A.1 &mdash; Quick registry button (NEW)</b>
         <p style="margin:6px 0 0">In the wallet&apos;s Compose form, tick <b>&ldquo;Mark as Protocol Registry entry&rdquo;</b>. The Message Type locks to <b>Open Note</b> and two fields appear:</p>
         <ul style="margin:6px 0 0;padding-left:22px">
-          <li><b>Record name</b> &mdash; a short label (a&ndash;z, 0&ndash;9, hyphen; max 30 chars), e.g. <code>beacon-iia-v13-fingerprint</code>.</li>
-          <li><b>Anchor hash</b> &mdash; the first 16 hex of your document&apos;s SHA-256. Use <b>Calculate from file</b> to hash a local file in your browser (nothing is uploaded), or paste the 16 hex yourself.</li>
+          <li><b>Record name</b> &mdash; a short label (a&ndash;z, 0&ndash;9, hyphen; max 22 chars with a full hash), e.g. <code>beacon-iia-v13</code>.</li>
+          <li><b>Anchor hash</b> &mdash; your document&apos;s full SHA-256 (64 hex). Use <b>Calculate from file</b> to hash a local file in your browser (nothing is uploaded).</li>
         </ul>
-        <p style="margin:6px 0 0">The wallet builds <code>sost-protocol &lt;record-name&gt; &lt;16-hex&gt;</code> automatically, validates it (&le;&nbsp;80 bytes), and shows a live preview. Click <b>Sign &amp; Broadcast</b> &mdash; the capsule is published. After confirmation it appears in the live Registry tables below. <b>Using the Registry is free</b> &mdash; you only pay the standard network fee for the transaction.</p>
+        <p style="margin:6px 0 0">The wallet builds <code>sost-protocol &lt;record-name&gt; &lt;fingerprint&gt;</code> automatically, validates it (&le;&nbsp;80 bytes), and shows a live preview. Click <b>Sign &amp; Broadcast</b> &mdash; the capsule is published. After confirmation it appears in the live Registry tables below. <b>Using the Registry is free</b> &mdash; you only pay the standard network fee for the transaction.</p>
       </div>
 
       <p style="font-size:12.5px;color:var(--text-secondary);margin:10px 0 0"><b>Prefer full control?</b> The manual steps below (<b>A.2</b>) build the exact same capsule by hand &mdash; pick the <b>Open Note</b> dropdown and type the <code>sost-protocol &hellip;</code> line yourself.</p>
@@ -782,7 +853,7 @@
       <ol style="color:var(--text-primary);font-size:13.5px;line-height:1.85;margin:8px 0 0;padding-left:22px">
         <li>Take the manifesto JSON file (or whatever content was anchored).</li>
         <li>Run <code>sha256sum</code> on it locally.</li>
-        <li>Compare the first 16 hex of that SHA-256 against the on-chain capsule text in the txid&apos;s output payload (via <a href="sost-explorer.html" style="color:#d946ef">sost-explorer.html</a> or any SOST node RPC).</li>
+        <li>Compare that SHA-256 with the fingerprint in the on-chain capsule text (v2: decode the base64url field to hex and compare all 64 characters; v1: compare the first 16 hex) in the txid&apos;s output payload (via <a href="sost-explorer.html" style="color:#d946ef">sost-explorer.html</a> or any SOST node RPC).</li>
         <li>Verify the transaction signature against the publishing pubkey using standard SOST node tooling.</li>
       </ol>
       <p style="color:var(--text-secondary);font-size:12.5px;margin-top:12px">Match means the capsule, the file, and the signing key all line up &mdash; the timestamp + author + content tuple is cryptographically proven. No trust in this page required.</p>
@@ -893,7 +964,7 @@
     <div class="info-card">
       <p>A public registry that anyone can append to without cost is exposed to spam &mdash; thousands of trivial records flooding the chain. SOST already requires a normal network transaction fee for every transaction (paid in SOST), which is the primary anti-spam mechanism on the base layer.</p>
       <p>For a future iteration, a small application-level fee (also paid in SOST) could be required for registry records, in addition to the normal network fee. This would be enforced at the indexer / surface layer (not at consensus), so a misconfigured indexer cannot censor records. <b>No such fee is active</b>, and no current iteration of this page enforces or collects any payment.</p>
-      <p style="color:var(--text-secondary);font-size:12px;font-style:italic;margin-top:10px">The registry is read-only documentation in this iteration. Records are published manually by the operator via a normal SOST transaction with an attached capsule. Third parties are not invited to submit registry records yet &mdash; that pathway is reserved for a future design after the anti-spam, identity-attribution and dispute-handling models are settled.</p>
+      <p style="color:var(--text-secondary);font-size:12px;font-style:italic;margin-top:10px">Current model (autonomous registry): anyone may register. Spam is limited by the network fee of each registration, per-address daily quotas, per-client rate limits, size and storage limits, and the automatic checks on cards and documents. Disputes about hosted content go through the Report button.</p>
     </div>
   </div>
 </section>
@@ -917,24 +988,51 @@
   function toast(m){ var t=$('pr2-toast'); t.textContent=m; t.style.display='block'; clearTimeout(toast._t); toast._t=setTimeout(function(){ t.style.display='none'; },2200); }
   async function get(path){ var r = await fetch(API+path,{cache:'no-store'}); var j = await r.json().catch(function(){return {};}); if(!r.ok) throw new Error(j.error||('HTTP '+r.status)); return j; }
 
-  // ---------- pilot status (read-only; requesting access happens in the wallet, signed)
-  var PL = {NONE:['NO REQUEST','var(--t3)'],PENDING:['ACCESS REQUESTED · WAITING FOR REVIEW','var(--g)'],APPROVED:['PILOT ACCESS APPROVED','#39ff14'],
-            REJECTED:['REQUEST NOT APPROVED','#fb7185'],REVOKED:['ACCESS REVOKED','#fb7185']};
-  var SUBL = {PENDING:'IN MODERATION',APPROVED:'PUBLISHED',CHANGES_REQUESTED:'CHANGES REQUESTED',REJECTED:'NOT PUBLISHED',WITHDRAWN:'WITHDRAWN',SUPERSEDED:'REPLACED BY A NEWER CARD'};
-  async function pilot(){
+  // ---------- service status + publication state of an address (read-only)
+  var SUBL = {APPROVED:'PUBLISHED',SCANNING:'IN SECURITY SCAN',QUARANTINED:'QUARANTINED',REJECTED:'REFUSED BY THE AUTOMATIC CHECKS',
+              PENDING:'IN MODERATION',CHANGES_REQUESTED:'CHANGES REQUESTED',WITHDRAWN:'WITHDRAWN',SUPERSEDED:'REPLACED BY A NEWER CARD'};
+  async function sys(){
+    var box=$('pl-sys');
+    try{
+      var h=await get('/health'), auto=h.mode==='auto', av=h.antivirus||{}, ix=h.indexer||{};
+      $('pl-phase').textContent = auto ? 'AUTONOMOUS · NO APPROVALS' : (h.phase==='open'?'OPEN · MODERATED':'PILOT · MODERATED');
+      var it=[[auto?'● automatic publication':'● moderated publication',auto?'on':'warn'],
+              [h.doc_uploads?'● public PDF uploads on':'● PDF uploads off (fingerprint cards only)',h.doc_uploads?'on':'warn'],
+              [av.antivirus?'● antivirus '+String(av.antivirus).split('/')[0].replace('ClamAV','ClamAV'):'● antivirus not reported',av.antivirus?'on':'warn'],
+              ['● indexed to #'+n(h.indexed_height),ix.ok===false?'warn':'on']];
+      box.innerHTML=it.map(function(x){ return '<span class="'+x[1]+'">'+esc(x[0])+'</span>'; }).join('');
+    }catch(e){ box.innerHTML='<span class="warn">service status not reachable: the on-chain registry is unaffected</span>'; }
+  }
+  async function addrState(){
     var a=$('pl-addr').value.trim().toLowerCase(), out=$('pl-out');
     if(!/^sost1[0-9a-f]{40}$/.test(a)){ out.textContent='Enter a SOST address (sost1 followed by 40 hex characters).'; return; }
     out.textContent='Checking…';
     try{
-      var r=await get('/pilot/status?address='+a), p=PL[r.pilot]||[r.pilot,'var(--t2)'];
-      var h='<b style="color:'+p[1]+'">'+esc(p[0])+'</b>'+(r.may_submit?' · this address may submit public cards and documents':' · this address cannot submit public cards yet');
-      if(r.submissions.length) h+='<br>'+r.submissions.map(function(x){ return '<a href="?tx='+esc(x.txid)+'#pr2-archive">'+esc(short(x.txid))+'</a> · card'+(x.has_document?' + document':'')+': <b>'+esc(SUBL[x.status]||x.status)+'</b> · '+utc(x.submitted_at); }).join('<br>');
+      var r=await get('/signer/status?address='+a);
+      var h='<b style="color:#39ff14">'+(r.may_submit?'This address may register and publish (no approval needed)':'This address cannot publish cards right now')+'</b>';
+      if(r.submissions.length) h+='<br>'+r.submissions.map(function(x){ return '<a href="?tx='+esc(x.txid)+'#pr2-archive">'+esc(short(x.txid))+'</a> · card'+(x.has_document?' + document':'')+': <b>'+esc(SUBL[x.status]||x.status)+'</b>'+(x.reason?' ('+esc(x.reason)+')':'')+' · '+utc(x.submitted_at); }).join('<br>');
+      else h+=' · no cards yet';
       out.innerHTML=h;
-    }catch(e){ out.textContent='Status not available: '+e.message; }
+    }catch(e){ out.textContent='State not available: '+e.message; }
   }
-  $('pl-go').addEventListener('click',pilot);
-  $('pl-addr').addEventListener('keydown',function(ev){ if(ev.key==='Enter') pilot(); });
-  get('/health').then(function(h){ if(h.phase==='open'){ $('pl-phase').textContent='PHASE 2 · OPEN, MODERATED'; } }).catch(function(){});
+  $('pl-go').addEventListener('click',addrState);
+  $('pl-addr').addEventListener('keydown',function(ev){ if(ev.key==='Enter') addrState(); });
+  sys();
+
+  // ---------- certificate by TXID
+  async function cert(){
+    var t=$('ct-tx').value.trim().toLowerCase(), out=$('ct-out');
+    if(!/^[0-9a-f]{64}$/.test(t)){ out.textContent='Paste the 64-hex TXID of a registry transaction.'; return; }
+    out.textContent='Looking up the record…';
+    try{
+      var e=await get('/entry/'+t);
+      if(e.status!=='CONFIRMED'){ out.textContent='This registration is '+e.status+': the certificate is issued after its first confirmation.'; return; }
+      out.innerHTML='✓ <b>'+esc(e.card?e.card.title:e.record)+'</b> · block #'+n(e.height)+' · '+esc(utc(e.time))+' — <a href="'+API+'/certificate/'+esc(t)+'.pdf">downloading the certificate…</a>';
+      location.href=API+'/certificate/'+t+'.pdf';
+    }catch(err){ out.textContent='Not a Protocol Registry record (or not indexed yet): '+err.message; }
+  }
+  $('ct-go').addEventListener('click',cert);
+  $('ct-tx').addEventListener('keydown',function(ev){ if(ev.key==='Enter') cert(); });
 
   // ---------- stats
   async function stats(){
@@ -994,7 +1092,8 @@
   function statusTag(e){
     if(e.status==='MEMPOOL') return '<span class="pr2-tag mem">PENDING · MEMPOOL</span>';
     if(e.status==='REORGED') return '<span class="pr2-tag rg">REORGANIZED</span>';
-    return '<span class="pr2-tag '+(e['class']==='official'?'off':'com')+'">'+(e['class']==='official'?'OFFICIAL':'COMMUNITY')+'</span>';
+    return '<span class="pr2-tag '+(e['class']==='official'?'off':'com')+'">'+(e['class']==='official'?'OFFICIAL':'COMMUNITY')+'</span>'+
+      (e.anchor_bits===256?'<span class="pr2-tag full" title="the whole SHA-256 is written on-chain">256-BIT</span>':'<span class="pr2-tag pre" title="legacy v1: only the first 16 hex are on-chain">64-BIT</span>');
   }
   function cardHtml(e){
     var c=e.card, conf=e.status==='CONFIRMED';
@@ -1002,9 +1101,9 @@
     h+='<div class="top"><span class="pr2-badge">◆ PROTOCOL REGISTRY</span>'+statusTag(e)+'</div>';
     h+='<div><h3>'+esc(c?c.title:e.record)+'</h3><div class="rec">'+esc(e.record)+(c&&c.version?' · '+(/^[0-9]/.test(c.version)?'v':'')+esc(c.version):'')+(c?' · '+esc(c.category):'')+'</div></div>';
     h+= c ? '<p class="desc">'+esc(c.short_description)+'</p>'
-          : '<p class="desc none">'+(e.card_pending?'Public card submitted, waiting for moderation.':'No public card yet. Only the on-chain evidence is shown.')+'</p>';
+          : '<p class="desc none">'+(e.card_pending?'Public card received: its document is in the automatic security scan and is published automatically when clean.':'No public card yet. Only the on-chain evidence is shown.')+'</p>';
     h+='<dl class="pr2-meta"><dt>Block</dt><dd>'+(e.height!=null?'#'+n(e.height)+' · '+n(e.confirmations)+' conf.':'waiting for a block')+'</dd>'+
-       '<dt>Date</dt><dd>'+esc(utc(e.time))+'</dd><dt>Anchor</dt><dd class="mono" style="color:var(--p)">'+esc(e.anchor)+'</dd></dl>';
+       '<dt>Date</dt><dd>'+esc(utc(e.time))+'</dd><dt>'+(e.anchor_bits===256?'SHA-256':'Anchor')+'</dt><dd class="mono" style="color:var(--p);overflow-wrap:anywhere">'+esc(e.anchor_bits===256?short(e.anchor):e.anchor)+'</dd></dl>';
     h+='<div class="pr2-actions">'+
        '<button class="pr2-btn small" type="button" data-act="more" aria-expanded="false">Details</button>'+
        (conf?'<a class="pr2-btn small" href="'+API+'/certificate/'+esc(e.txid)+'.pdf">⤓ Certificate PDF</a>':'<button class="pr2-btn small" type="button" disabled title="Available after confirmation">⤓ Certificate PDF</button>')+
@@ -1016,25 +1115,26 @@
        (e.block_hash?'<dt>Block hash</dt><dd class="mono">'+esc(e.block_hash)+'</dd>':'')+
        '<dt>Signer</dt><dd class="mono">'+esc(e.signer)+(e.official_label?' <span style="color:var(--ok)">· '+esc(e.official_label)+'</span>':'')+'</dd>'+
        '<dt>Capsule</dt><dd class="mono" style="color:var(--g)">'+esc(e.capsule)+'</dd>'+
-       '<dt>Anchor</dt><dd class="mono">'+esc(e.anchor)+' <span class="pr2-note">(first 16 hex of a SHA-256)</span></dd></dl>';
+       '<dt>Anchor</dt><dd class="mono" style="overflow-wrap:anywhere">'+esc(e.anchor)+' <span class="pr2-note">('+esc(e.anchor_scope||'')+')</span></dd></dl>';
     if(c){
       h+='<div class="pr2-layerlbl">LAYER 2 · PUBLIC CARD (OFF-CHAIN, '+(c.curated?'CURATED BY THE REGISTRY OPERATOR':'SIGNED BY THE REGISTERING ADDRESS')+')</div>';
       if(c.long_description) h+='<p class="pr2-long">'+esc(c.long_description)+'</p>';
       h+='<dl class="pr2-meta">'+(c.author?'<dt>Author</dt><dd>'+esc(c.author)+' <span class="pr2-note">(declared)</span></dd>':'')+
-         (c.full_sha256?'<dt>Full SHA-256</dt><dd class="mono">'+esc(c.full_sha256)+' <span class="pr2-note">('+(c.full_sha256_verified?'verified from the supplied document':'declared by the signer')+')</span></dd>':'')+'</dl>';
+         (c.full_sha256&&!c.full_sha256_onchain?'<dt>Full SHA-256</dt><dd class="mono" style="overflow-wrap:anywhere">'+esc(c.full_sha256)+' <span class="pr2-note">(off-chain, '+(c.full_sha256_verified?'verified from the supplied document':'declared by the signer')+')</span></dd>':'')+'</dl>';
       if(c.tags&&c.tags.length) h+='<div class="pr2-tags">'+c.tags.map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+'</div>';
       if(c.references&&c.references.length) h+='<div class="pr2-note">References: '+c.references.map(function(r){ return /^https:\/\//.test(r)?'<a href="'+esc(r)+'" rel="noopener nofollow ugc" target="_blank">'+esc(r)+'</a>':esc(r); }).join(' · ')+'</div>';
-      h+='<div class="pr2-prov">'+esc(c.provenance)+' Signed '+esc(utc(c.signed_at))+' · approved '+esc(utc(c.approved_at))+'.</div>';
+      h+='<div class="pr2-prov">'+esc(c.provenance)+' Signed '+esc(utc(c.signed_at))+' · '+(c.published_automatically?'published automatically':'published')+' '+esc(utc(c.approved_at))+'.</div>';
       if(c.documents&&c.documents.length){
         h+='<div class="pr2-layerlbl">LAYER 3 · PUBLISHED DOCUMENTS</div><div class="pr2-actions">'+c.documents.map(function(d){
           return '<a class="pr2-btn small" href="'+esc(d.url)+'" target="_blank" rel="noopener">View public document · '+esc(d.name)+'</a>';}).join('')+'</div>'+
-          c.documents.map(function(d){ return '<div class="pr2-note">'+esc(d.role==='registered_document'?'The registered document itself (its hash matches the anchor).':'A public summary supplied by the holder (not the registered document).')+' SHA-256 <span class="mono">'+esc(d.sha256)+'</span></div>'; }).join('');
+          c.documents.map(function(d){ return '<div class="pr2-note">'+esc(d.role==='registered_document'?'The registered document itself (its hash matches the anchor).':'A public summary supplied by the holder (not the registered document).')+' SHA-256 <span class="mono" style="overflow-wrap:anywhere">'+esc(d.sha256)+'</span></div>'; }).join('');
       } else {
         h+='<div class="pr2-note">No document published: the registered file stays with its holder.</div>';
       }
     }
     h+='<div class="pr2-actions"><label class="pr2-btn small" style="cursor:pointer">Check a file against this record<input type="file" hidden data-act="checkfile"></label>'+
-       '<button class="pr2-btn small" type="button" data-act="link">Copy link</button></div><div class="pr2-vbox" hidden></div>';
+       '<button class="pr2-btn small" type="button" data-act="link">Copy link</button>'+
+       '<button class="pr2-btn small" type="button" data-act="report" title="Report abusive or unlawful hosted content">⚑ Report</button></div><div class="pr2-vbox" hidden></div>';
     h+='</div></article>';
     return h;
   }
@@ -1047,14 +1147,25 @@
     var card=b.closest('.pr2-card'), tx=card.dataset.tx;
     if(b.dataset.act==='more'){ var o=card.classList.toggle('open'); b.setAttribute('aria-expanded',String(o)); b.textContent=o?'Hide details':'Details'; }
     if(b.dataset.act==='link'){ var u=location.origin+location.pathname+'?tx='+tx; try{ await navigator.clipboard.writeText(u); toast('Link copied'); }catch(_){ prompt('Link',u); } }
+    if(b.dataset.act==='report'){ var box=card.querySelector('.pr2-vbox'); box.hidden=false;
+      box.innerHTML='<b>Report this record\'s hosted content</b><div class="pr2-note">For abusive, unlawful or infringing card text or PDFs. The blockchain record itself cannot be removed by anyone.</div>'+
+        '<div class="pr2-rep"><select data-r="reason" aria-label="Reason"><option value="illegal">Unlawful content</option><option value="malware">Malware or a dangerous file</option><option value="personal_data">Personal data published without consent</option><option value="copyright">Copyright or IP infringement</option><option value="spam">Spam</option><option value="other">Other</option></select>'+
+        '<textarea data-r="details" rows="3" maxlength="1000" placeholder="What is wrong (optional, max 1000 characters)"></textarea>'+
+        '<input data-r="contact" maxlength="200" placeholder="Contact (optional)" style="background:#05060a;border:1px solid var(--ln);border-radius:10px;color:var(--tx);padding:8px">'+
+        '<button class="pr2-btn small" type="button" data-act="sendreport">Send report</button></div>'; }
+    if(b.dataset.act==='sendreport'){ var bx=card.querySelector('.pr2-vbox');
+      try{ var rr=await fetch(API+'/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({txid:tx,reason:bx.querySelector('[data-r=reason]').value,details:bx.querySelector('[data-r=details]').value,contact:bx.querySelector('[data-r=contact]').value})});
+        var jj=await rr.json().catch(function(){return {};}); if(!rr.ok) throw new Error(jj.error||('HTTP '+rr.status));
+        bx.innerHTML='<b style="color:var(--ok)">✓ Report received</b> ('+esc(jj.id)+'). '+esc(jj.note); }
+      catch(err){ toast('Report not sent: '+err.message); } }
   });
   $('pr2-grid') && $('pr2-grid').addEventListener('change',async function(e){
     var inp=e.target; if(inp.dataset.act!=='checkfile' || !inp.files[0]) return;
     var card=inp.closest('.pr2-card'), box=card.querySelector('.pr2-vbox'), it=st.items.filter(function(x){return x.txid===card.dataset.tx;})[0];
     box.hidden=false; box.textContent='Hashing locally…';
     var hex=await sha256(inp.files[0]); inp.value='';
-    var ok = hex.slice(0,16)===it.anchor;
-    box.innerHTML = (ok?'<b style="color:var(--ok)">✓ MATCH</b> — this file\'s SHA-256 starts with the on-chain anchor.':'<b style="color:#fb7185">✗ NO MATCH</b> — this is not the registered file.')+
+    var ok = hex.indexOf(it.anchor)===0;
+    box.innerHTML = (ok?'<b style="color:var(--ok)">✓ MATCH</b> — '+(it.anchor_bits===256?'this file\'s full SHA-256 is the one written on-chain.':'this file\'s SHA-256 starts with the 64-bit on-chain anchor.'):'<b style="color:#fb7185">✗ NO MATCH</b> — this is not the registered file.')+
       '<div class="mono" style="margin-top:6px;overflow-wrap:anywhere">'+esc(hex)+'</div>';
   });
 
@@ -1067,17 +1178,16 @@
     var box=$('pr2-vres'); box.innerHTML='<div class="pr2-note">Hashing <b>'+esc(file.name)+'</b> locally…</div>';
     var hex=await sha256(file);
     try{
-      var r=await get('/entries?status=all&limit=100&q='+hex.slice(0,16));
-      var hits=r.entries.filter(function(x){return x.anchor===hex.slice(0,16);});
+      var r=await get('/verify/'+hex), hits=r.matches;
       if(hits.length){
         box.innerHTML='<div class="pr2-ok"><b style="color:var(--ok);font-size:16px">✓ Registered</b><div class="pr2-note" style="margin:6px 0">SHA-256 <span class="mono">'+esc(hex)+'</span></div>'+
-          hits.map(function(x){ return '<div>◆ <b>'+esc(x.card?x.card.title:x.record)+'</b> · '+(x.height!=null?'block #'+n(x.height)+' · '+esc(utc(x.time)):'pending')+' · '+esc(x.status)+
+          hits.map(function(x){ return '<div>◆ <b>'+esc(x.card?x.card.title:x.record)+'</b> · '+(x.match==='full-256'?'<b style="color:var(--ok)">FULL 256-BIT MATCH</b>':'<b style="color:var(--g)">64-BIT PREFIX MATCH</b>')+' · '+(x.height!=null?'block #'+n(x.height)+' · '+esc(utc(x.time)):'pending')+' · '+esc(x.status)+
             ' — <a href="?tx='+esc(x.txid)+'#pr2-archive">open record</a>'+(x.status==='CONFIRMED'?' · <a href="'+API+'/certificate/'+esc(x.txid)+'.pdf">certificate</a>':'')+'</div>'; }).join('')+
-          '<div class="pr2-note" style="margin-top:8px">The match covers the 64-bit anchor anchored on-chain (the first 16 hex characters of the SHA-256).</div></div>';
+          '<div class="pr2-note" style="margin-top:8px">A full 256-bit match means the whole SHA-256 of this file is written in the transaction. A 64-bit prefix match (older v1 records) is strong evidence, but weaker.</div></div>';
       } else {
         box.innerHTML='<div class="pr2-no"><b>No registration found</b> for this file.<div class="pr2-note mono" style="margin-top:6px;overflow-wrap:anywhere">SHA-256 '+esc(hex)+'</div></div>';
       }
-    }catch(e){ box.innerHTML='<div class="pr2-no">Archive not reachable ('+esc(e.message)+'). Your SHA-256 is <span class="mono">'+esc(hex)+'</span>; its first 16 characters can be searched in the Explorer.</div>'; }
+    }catch(e){ box.innerHTML='<div class="pr2-no">Archive not reachable ('+esc(e.message)+'). Your SHA-256 is <span class="mono" style="overflow-wrap:anywhere">'+esc(hex)+'</span>; you can compare it with the capsule of the transaction in the Explorer or on any SOST node.</div>'; }
   }
   (function(){
     var d=$('pr2-drop'), f=$('pr2-file'); if(!d) return;
