@@ -144,6 +144,8 @@ need to mine it yourself.
 
 ## Step 7 (optional): NODE_BIND and heartbeats — Jackpot V2 only
 
+Step by step for both setups (own node, or remote node / VPS): <https://sostcore.com/sost-mine.html#node-bind>.
+
 Not needed to mine or for the normal DTD. The Jackpot V2 draw requires **all** of: at least 3 blocks mined by
 your address in the last 2,016 blocks, an active NODE_BIND, and heartbeats in 3 of the last 4 epochs
 (epoch = 288 blocks, about 48 h).
@@ -161,6 +163,50 @@ One node sends heartbeats for **one** node key, and a node key can be bound to *
 miners sharing one node (for example over an SSH tunnel) need two node keys and two heartbeat senders —
 normally each machine runs its own node with its own `--node-key-file`. A bind without heartbeats is useless.
 Details: <https://sostcore.com/sost-upgrade.html> (section 7).
+
+## Wallet encryption, decryption & secure mining
+
+v1 wallet files (`newwallet`, the web wallet's *Download CLI wallet JSON*) hold the private keys **in clear**:
+never send them to anyone, never put them in a repository, chat, e-mail, cloud or server. Encrypted (v2) files
+use scrypt (N=32768, r=8, p=1) + AES-256-GCM, and `sost-miner` of v30000-final.1 mines from them directly.
+
+```bash
+# 1) encrypt (asks for a new passphrase twice), keep a copy on a second device
+./sost-cli --wallet mining.json wallet-export --encrypted --output mining.v2.json && chmod 600 mining.v2.json
+
+# 2) restore / test the backup. wallet-import AND newwallet OVERWRITE the --wallet file without asking:
+#    always restore into a new empty folder, then destroy the decrypted result
+D=$(mktemp -d ~/.sost/restore.XXXXXX)
+./sost-cli --wallet "$D/w.json" newwallet
+./sost-cli --wallet "$D/w.json" wallet-import --encrypted --input mining.v2.json
+./sost-cli --wallet "$D/w.json" listaddresses
+shred -u "$D/w.json"; rmdir "$D"
+
+# 3) mine from the encrypted file (asks for the passphrase; key only in memory)
+./sost-miner --wallet mining.v2.json --mining-key-label MY_LABEL --address sost1... ...
+```
+
+Unattended starts: `--wallet-passphrase-fd N` or `--wallet-passphrase-file F` (mode 600); never the passphrase
+as an argument. The label must match the file exactly. Signing with `sost-cli` (`send`, `createnodebind`) needs
+a temporary restore as in step 2 (`start-mining.sh bind` does it and shreds the copy).
+
+## RPC credentials vs. wallet passphrase
+
+| | What it is | Where |
+|---|---|---|
+| RPC username | who may talk to the node | `--rpc-user` of the node |
+| RPC password | authenticates miner/CLI to the node | mode-600 file, `--rpc-pass-file` |
+| Wallet passphrase | decrypts your key to sign SbPoW blocks | only in your head / password manager |
+
+RPC credentials cannot decrypt a wallet or sign blocks. `sost-miner` never creates them. `start-mining.sh --local`
+creates `~/.sost/rpc.pass` (openssl rand, mode 600, user `sostminer`) only if missing and reuses it afterwards.
+With a remote node / VPS nothing is generated: use that node's user and password over an SSH tunnel
+(`ssh -N -L 18232:127.0.0.1:18232 you@vps`). Read-only RPC calls work without a password, so use
+`start-mining.sh check` to prove the credentials. Only an encrypted wallet asks for something at each start.
+
+*Resumen en español:* el usuario y la contraseña RPC sirven para hablar con el nodo; la contraseña de la cartera
+descifra la clave para firmar bloques. Son secretos distintos. `wallet-import` y `newwallet` sobrescriben sin
+preguntar: restaura siempre en una carpeta nueva y destruye el resultado. Mina con el fichero cifrado.
 
 ## Network parameters
 

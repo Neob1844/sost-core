@@ -36,6 +36,12 @@
 #   --broadcast          really send bind / heartbeat transactions (without it: build and verify only)
 #   --loop               heartbeat: keep running
 #   --profile P          mainnet (default). Test networks only for developers
+#   --wallet-passphrase-fd N   encrypted (v2) wallet: read the passphrase from an open descriptor instead of
+#                        the terminal prompt (e.g. a password manager pipe). Never pass the passphrase itself.
+#
+# Encrypted (v2) wallets (sost-cli wallet-export --encrypted) are supported: the miner asks for the
+# passphrase and keeps the key only in memory. 'bind' restores the key to a temporary private file for
+# a few seconds (sost-cli cannot sign with a v2 file) and shreds it right after.
 #
 # It never prints private keys or passwords, never puts them on a command line, never creates or
 # changes your wallet, and never touches other identities: everything it creates is named after
@@ -48,7 +54,7 @@ case "${1:-}" in mine|check|status|bind|heartbeat|stop) CMD="$1"; shift;; esac
 
 WALLET=""; LABEL=""; EXPECT=""; MODE="remote"; RPC="127.0.0.1:18232"; RPC_USER="${SOST_RPC_USER:-}"
 PASSFILE="$HOME/.sost/rpc.pass"; NODEKEY=""; THREADS=4; DIR="$HOME/sost-core/build"
-BROADCAST=0; LOOP=0; PROFILE="mainnet"
+BROADCAST=0; LOOP=0; PROFILE="mainnet"; PASSFD=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --wallet)        WALLET="$2"; shift 2;;
@@ -64,6 +70,7 @@ while [ $# -gt 0 ]; do
     --broadcast)     BROADCAST=1; shift;;
     --loop)          LOOP=1; shift;;
     --profile)       PROFILE="$2"; shift 2;;
+    --wallet-passphrase-fd) PASSFD="$2"; shift 2;;
     -h|--help)       sed -n '2,46p' "$0"; exit 0;;
     *) echo "unknown option: $1 (see --help)"; exit 2;;
   esac
@@ -118,6 +125,20 @@ case "$LABEL" in *[!A-Za-z0-9_.-]*) die "the label may contain only letters, dig
 [ -n "$NODEKEY" ] || NODEKEY="$SOSTDIR/node-$LABEL.key"
 HBSTATE="$SOSTDIR/heartbeat-$LABEL.state"
 
+ENC=$(python3 -I -c 'import json,sys
+try: d=json.load(open(sys.argv[1]))
+except Exception: print("bad"); sys.exit()
+print("v2" if d.get("encrypted") else "v1")' "$WALLET")
+[ "$ENC" != bad ] || die "cannot read $WALLET as a CLI wallet JSON"
+if [ "$ENC" = v2 ]; then
+  # encrypted: only the address list is public; the key and its label are checked by sost-miner itself
+  # when it decrypts the file (wrong label or a different address -> it refuses to start)
+  [[ "$EXPECT" =~ ^sost1[0-9a-f]{40}$ ]] || die "with an encrypted wallet give the address you expect: --address sost1..."
+  python3 -I -c 'import json,sys; sys.exit(0 if sys.argv[2] in json.load(open(sys.argv[1])).get("addresses",[]) else 1)' "$WALLET" "$EXPECT" \
+    || die "$EXPECT is not one of the addresses in this encrypted wallet"
+  ADDR="$EXPECT"
+  say "encrypted wallet (v2): contains $ADDR. The miner will ask for the passphrase and check the label '$LABEL'"
+else
 # 1) public fields stored in the file (the private key is never read into this shell)
 read -r NLAB STORED_ADDR STORED_PUB < <(python3 -I - "$WALLET" "$LABEL" <<'PY'
 import json, sys
@@ -143,6 +164,8 @@ if [ "$STORED_PUB" != - ]; then
 fi
 [ -z "$EXPECT" ] || [ "$EXPECT" = "$ADDR" ] || die "this key mines to $ADDR, not to $EXPECT"
 say "wallet OK: label '$LABEL' -> $ADDR (key, public key and address match)"
+warn "this wallet file is NOT encrypted. Recommended: sost-cli --wallet $WALLET wallet-export --encrypted --output <file.v2.json>, test the restore, then mine with the encrypted file"
+fi
 fi
 [ -n "$NODEKEY" ] || NODEKEY="$SOSTDIR/node-$LABEL.key"
 HBSTATE="$SOSTDIR/heartbeat-$LABEL.state"
@@ -228,8 +251,17 @@ bind)
     say "created a NEW node key for '$LABEL': $NODEKEY (secret, back it up; it is not your wallet key)"
   fi
   [ "$(stat -c %a "$NODEKEY")" = 600 ] || chmod 600 "$NODEKEY"
-  HEX=$("$CLI" --wallet "$WALLET" --mining-key-label "$LABEL" createnodebind 1 --node-key-file "$NODEKEY" 2>/dev/null) \
-    || die "createnodebind failed"
+  SIGNW="$WALLET"; TMPW=""
+  if [ "$ENC" = v2 ]; then   # sost-cli signs only with a v1 file: restore to a private temp file, shred after
+    TMPD=$(mktemp -d "$SOSTDIR/bind.XXXXXX"); TMPW="$TMPD/w.json"; trap 'shred -u "$TMPW" 2>/dev/null; rmdir "$TMPD" 2>/dev/null' EXIT
+    "$CLI" --wallet "$TMPW" --rpc 127.0.0.1:9 newwallet >/dev/null 2>&1 || die "cannot create the temporary wallet"
+    if [ -n "$PASSFD" ]; then "$CLI" --wallet "$TMPW" --rpc 127.0.0.1:9 wallet-import --encrypted --input "$WALLET" --passphrase-fd "$PASSFD" >/dev/null 2>&1
+    else "$CLI" --wallet "$TMPW" --rpc 127.0.0.1:9 wallet-import --encrypted --input "$WALLET" > /dev/null; fi || die "cannot decrypt $WALLET (wrong passphrase?)"
+    SIGNW="$TMPW"
+  fi
+  HEX=$("$CLI" --wallet "$SIGNW" --rpc 127.0.0.1:9 --mining-key-label "$LABEL" createnodebind 1 --node-key-file "$NODEKEY" 2>/dev/null) \
+    || die "createnodebind failed (is the label '$LABEL' exactly right?)"
+  [ -z "$TMPW" ] || { shred -u "$TMPW"; rmdir "$TMPD"; TMPW=""; say "temporary decrypted copy shredded"; }
   say "NODE_BIND built for $ADDR with node key $NODEKEY (${#HEX} hex chars)"
   if [ "$(rpc checkhistoricaljackpoteligibility "[\"$ADDR\"]" | res | field node_bound)" = True ]; then
     warn "$ADDR already has an active NODE_BIND. A new one needs a higher sequence number; nothing sent."; exit 0
@@ -292,6 +324,7 @@ if [ "$MODE" = local ]; then
   done
 fi
 say "mining to $ADDR with $THREADS threads through $RPC (Ctrl+C stops the miner only)"
-exec "$DIR/sost-miner" --wallet "$WALLET" --mining-key-label "$LABEL" --address "$ADDR" --genesis "$GENESIS" \
+PFD=(); [ -z "$PASSFD" ] || PFD=(--wallet-passphrase-fd "$PASSFD")
+exec "$DIR/sost-miner" --wallet "$WALLET" "${PFD[@]}" --mining-key-label "$LABEL" --address "$ADDR" --genesis "$GENESIS" \
     --rpc "$RPC" --rpc-user "$RPC_USER" --rpc-pass-file "$PASSFILE" \
     --blocks 999999 --realtime --profile "$PROFILE" --threads "$THREADS"

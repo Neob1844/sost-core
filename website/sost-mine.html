@@ -98,6 +98,8 @@
   table.spec td{padding:10px 14px;border-bottom:1px solid var(--border-dim);color:var(--text-secondary)}
   table.spec td:first-child{color:var(--text-dim);width:30%;font-size:11px;text-transform:uppercase;letter-spacing:1px}
   table.spec tr:last-child td{border-bottom:none}
+  table.faq td:first-child{text-transform:none;letter-spacing:0;font-size:13px;color:var(--text-primary);width:36%;vertical-align:top}
+  table.faq td{vertical-align:top}
   details{margin:14px 0;border:1px solid var(--border-dim);border-radius:6px;background:var(--bg-card)}
   details summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--text-primary)}
   details[open] summary{border-bottom:1px solid var(--border-dim)}
@@ -430,29 +432,145 @@ Miner address: sost1...   (derived from wallet key)</div>
       <div class="step-num">6</div>
       <div class="step-body">
         <h3>Optional: NODE_BIND and heartbeats (Jackpot V2)</h3>
-        <p>You do <b>not</b> need this to mine or for the normal DTD. It is only for the <b>Jackpot V2</b> draw, which requires all three: at least <b>3 blocks</b> mined by your address in the last 2,016 blocks, an active <b>NODE_BIND</b>, and heartbeats in <b>3 of the last 4 epochs</b> (an epoch is 288 blocks, about 48&nbsp;h).</p>
-        <div class="code"><span class="c"># a) node key (a different secret from your wallet; it cannot move coins)</span>
-umask 077
-openssl rand -hex 32 &gt; ~/.sost/node.key
-chmod 600 ~/.sost/node.key
-
-<span class="c"># b) the bind, signed by your MINING key (same label as the miner) and by the node key</span>
-./sost-cli --wallet phase2-miner-wallet.json --mining-key-label phase2-miner \
-  createnodebind 1 --node-key-file ~/.sost/node.key &gt; bind.hex
-
-<span class="c"># c) broadcast it through your node</span>
-./sost-cli --rpc 127.0.0.1:18232 --rpc-user "$SOST_RPC_USER" --rpc-pass-file ~/.sost/rpc.pass \
-  sendrawtransaction "$(cat bind.hex)"
-
-<span class="c"># d) restart the node with the key, so it sends one heartbeat per epoch by itself</span>
-./sost-node --genesis genesis_block.json --chain chain.json \
-  --rpc-user "$SOST_RPC_USER" --rpc-pass-file ~/.sost/rpc.pass \
-  --profile mainnet --p2p-enc on --node-key-file ~/.sost/node.key</div>
-        <p><b>With the helper script</b> (same result, fewer steps): <code>bash start-mining.sh bind ... --broadcast</code> creates a node key for this identity (<code>~/.sost/node-&lt;label&gt;.key</code>), signs and sends the bind. Without <code>--broadcast</code> it only builds and checks it. Heartbeats then come from: your own node in <code>--local</code> mode (automatic), or in remote mode from <code>bash start-mining.sh heartbeat --loop --broadcast --address sost1... --label MY_LABEL --rpc-user USER</code>, which sends one heartbeat per epoch for this identity only, needs <b>no wallet</b> (node key + address), and can run on the VPS itself so it does not depend on your PC being on.</p>
-        <p>Check it with <code>checkhistoricaljackpoteligibility &lt;your address&gt;</code>: you want <code>"node_bound": true</code> and the heartbeats climbing to the required number. The node must stay up: one missed epoch is survivable, two in a row are not.</p>
-        <div class="note" style="border-color:#ffd166"><b>Two miners, one node?</b> A node sends heartbeats for <b>one</b> node key only, and a node key can be bound to <b>one</b> mining address only. If a second machine mines through the same node (for example over an SSH tunnel), it needs its <b>own</b> node key <b>and</b> its own heartbeat sender &mdash; normally a second node of its own started with <code>--node-key-file</code>. A bind with no heartbeats behind it is useless: the public node list shows it as <i>LAPSED</i>. Full details and backups: <a href="sost-upgrade.html">upgrade guide, section 7</a>.</div>
+        <p>Not needed to mine or for the normal DTD. Only for the Jackpot V2 draw. Clear step-by-step instructions for both setups (own node, or remote node / VPS) are in <a href="#node-bind" style="color:var(--green-primary)">NODE_BIND &amp; heartbeats</a> below.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="wallet-encryption">
+  <div class="container">
+    <div class="section-id">SECURITY</div>
+    <h2 class="section-title">Wallet encryption, decryption <span class="accent">&amp; secure mining</span></h2>
+    <div class="note" style="border-color:#ff6b6b"><b>A v1 wallet file holds your private keys in clear.</b> The files made by <code>sost-cli newwallet</code> and by the web wallet&rsquo;s <i>Download CLI wallet JSON</i> are v1: anyone who can read the file can spend everything its keys control. Never send one to anybody, never put it in a repository, a chat, an e-mail, cloud storage or a server. Encrypt it, keep an encrypted copy on a second device, test that you can restore it, and mine from the encrypted file.</div>
+    <p>Encrypted (v2) files use <b>scrypt</b> (N=32768, r=8, p=1) to derive the key from your passphrase and <b>AES-256-GCM</b> to encrypt the keys. <code>sost-miner</code> of release <code>v30000-final.1</code> opens them directly: it asks for the passphrase (no echo) and keeps the key only in memory while it mines.</p>
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>Encrypt a wallet</h3>
+        <div class="code">umask 077
+./sost-cli --wallet mining.json wallet-export --encrypted --output mining.v2.json
+<span class="c"># asks for a new passphrase twice (nothing is shown while you type)</span>
+chmod 600 mining.v2.json</div>
+        <p>Copy <code>mining.v2.json</code> to a second device (USB stick, password-manager attachment). It is useless without the passphrase, and the passphrase cannot be recovered.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>Restore (decrypt) safely &mdash; and test it</h3>
+        <div class="note" style="border-color:#ff6b6b"><b>Both <code>wallet-import</code> and <code>newwallet</code> overwrite the file given in <code>--wallet</code> without asking.</b> Importing into, or creating over, a wallet that holds funds destroys its keys. Always restore into a brand-new empty folder, as below. (Verified against the v30000-final.1 code and in a test.)</div>
+        <div class="code">umask 077
+D=$(mktemp -d ~/.sost/restore.XXXXXX)                 <span class="c"># new, private, empty folder</span>
+./sost-cli --wallet "$D/w.json" newwallet               <span class="c"># placeholder, replaced by the import</span>
+./sost-cli --wallet "$D/w.json" wallet-import --encrypted --input mining.v2.json
+./sost-cli --wallet "$D/w.json" listaddresses           <span class="c"># your address and label must appear</span>
+shred -u "$D/w.json"; rmdir "$D"                        <span class="c"># the restored file is v1 (clear): destroy it</span></div>
+        <p>Do this once right after encrypting, to prove the backup and the passphrase work. A restored file is decrypted on disk: keep it only as long as you need it.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>Mine directly from the encrypted wallet</h3>
+        <div class="code">./sost-miner --wallet mining.v2.json --mining-key-label MY_LABEL --address sost1... \
+  --genesis genesis_block.json --rpc 127.0.0.1:18232 \
+  --rpc-user "$SOST_RPC_USER" --rpc-pass-file ~/.sost/rpc.pass \
+  --blocks 999999 --realtime --profile mainnet --threads 4
+<span class="c"># Passphrase for mining.v2.json:   &lt;- typed once, not shown</span>
+<span class="c"># SbPoW signing key: label='MY_LABEL' (loaded from mining.v2.json)</span></div>
+        <p>The file stays encrypted on disk. For unattended starts the miner also accepts <code>--wallet-passphrase-fd N</code> (from a descriptor, e.g. a password-manager pipe) or <code>--wallet-passphrase-file F</code> (a private, mode-600 file). <b>Never pass the passphrase itself as an argument</b>: anything on a command line is visible through <code>ps</code>. Encryption protects the file at rest; it does not protect a running miner on a machine somebody else controls.</p>
+        <p><code>--mining-key-label</code> must match the label inside the file <b>exactly</b> (case and <code>_</code>/<code>-</code> included); with <code>--address</code> the miner refuses to start if the key mines to a different address. <code>sost-cli</code> commands that sign (<code>send</code>, <code>createnodebind</code>) need a v1 file: restore temporarily as in step 2, run the command, then <code>shred</code> it. <code>start-mining.sh bind</code> does exactly that for you.</p>
+      </div>
+    </div>
+
+    <details lang="es"><summary>Versión en español</summary><div style="padding:0 16px 12px">
+      <p><b>Un fichero v1 guarda las claves privadas en claro.</b> Los de <code>sost-cli newwallet</code> y los de <i>Download CLI wallet JSON</i> de la cartera web son v1: quien lea el fichero puede gastar todo lo que controlan. No lo envíes a nadie ni lo subas a repositorios, chats, correo, nubes o servidores. Cífralo, guarda una copia cifrada en otro dispositivo, prueba que se restaura y mina con el fichero cifrado.</p>
+      <p>El formato cifrado (v2) usa <b>scrypt</b> (N=32768, r=8, p=1) y <b>AES-256-GCM</b>. El <code>sost-miner</code> de la release <code>v30000-final.1</code> lo abre directamente: pide la contraseña sin mostrarla y mantiene la clave solo en memoria.</p>
+      <p><b>1. Cifrar:</b> <code>./sost-cli --wallet mining.json wallet-export --encrypted --output mining.v2.json</code> y <code>chmod 600</code>. Copia el fichero cifrado a otro dispositivo; la contraseña no se puede recuperar.</p>
+      <p><b>2. Restaurar y probar:</b> <code>wallet-import</code> y <code>newwallet</code> <b>sobrescriben sin preguntar</b> el fichero de <code>--wallet</code>; si tenía fondos, sus claves se pierden. Restaura siempre en una carpeta nueva y vacía (<code>mktemp -d</code>), con <code>newwallet</code> como marcador, <code>wallet-import --encrypted --input</code>, comprueba con <code>listaddresses</code> y destruye el resultado con <code>shred -u</code>, porque queda descifrado.</p>
+      <p><b>3. Minar con la cartera cifrada:</b> <code>./sost-miner --wallet mining.v2.json --mining-key-label TU_ETIQUETA --address sost1... ...</code>. Pide la contraseña una vez. Para arranques sin teclado existen <code>--wallet-passphrase-fd</code> y <code>--wallet-passphrase-file</code>; nunca pongas la contraseña como argumento. La etiqueta debe coincidir exactamente con la del fichero. Para firmar con <code>sost-cli</code> (envíos, NODE_BIND) hay que restaurar temporalmente y destruir después; <code>start-mining.sh bind</code> lo hace solo.</p>
+    </div></details>
+  </div>
+</section>
+
+<section id="rpc-vs-passphrase">
+  <div class="container">
+    <div class="section-id">CREDENTIALS</div>
+    <h2 class="section-title">RPC credentials vs. <span class="accent">wallet passphrase</span></h2>
+    <table class="spec">
+      <tr><td>RPC username</td><td>Identifies who may talk to the node. Set when the node is started (<code>--rpc-user</code>).</td></tr>
+      <tr><td>RPC password</td><td>Authenticates the connection between miner/CLI and node. Lives in a mode-600 file (<code>--rpc-pass-file</code>).</td></tr>
+      <tr><td>Wallet passphrase</td><td>Decrypts your encrypted wallet so the miner can sign SbPoW blocks. Only you know it.</td></tr>
+    </table>
+    <p><b>The RPC credentials only let a program talk to the node. They cannot decrypt a wallet or sign a block, and the wallet passphrase is not an RPC password.</b> <code>sost-miner</code> never creates RPC credentials itself: the node&rsquo;s configuration (or an installer) does.</p>
+    <h3 style="margin-top:22px">A. Own node with <code>start-mining.sh --local</code></h3>
+    <p>If <code>~/.sost/rpc.pass</code> does not exist, the script creates it with <code>openssl rand -base64 30</code> (cryptographically secure), mode 600, and uses the user name <code>sostminer</code> (saved in <code>~/.sost/rpc.user</code>). The node and the miner get the same credentials through <code>--rpc-user</code> and <code>--rpc-pass-file</code>: the password is never printed, logged or put on a command line. Later runs reuse the existing files; nothing is regenerated. With the manual steps above you choose them yourself (step 2).</p>
+    <h3 style="margin-top:22px">B. Remote node / VPS you already run</h3>
+    <p>Nothing is generated or changed and no node is started. Open a tunnel (for example <code>ssh -N -L 18232:127.0.0.1:18232 you@your-vps</code>), then give the miner the user and password <b>of that node</b>: <code>--rpc-user</code> (or <code>SOST_RPC_USER</code>, or <code>~/.sost/rpc.user</code>) and the password file (default <code>~/.sost/rpc.pass</code>). Paths are examples, not universal values: use wherever your node&rsquo;s configuration keeps them. Some operators fetch the user name from their VPS with their own script (for example over SSH); that is a personal setup, not a feature of <code>sost-miner</code> or <code>start-mining.sh</code>. Note: read-only RPC calls answer without a password, so a working <code>getblockcount</code> does not prove the password is right &mdash; <code>start-mining.sh check</code> tests it with an authenticated call.</p>
+    <table class="spec faq">
+      <tr><td>Do I have to create an RPC user and password?</td><td>For your own node, yes &mdash; or let <code>start-mining.sh --local</code> create them. For a remote node, no: use that node&rsquo;s existing ones.</td></tr>
+      <tr><td>Does the installer create them automatically?</td><td><code>install-sost.sh</code> only builds. <code>start-mining.sh --local</code> creates them if missing. <code>sost-miner</code> never does.</td></tr>
+      <tr><td>Where are they stored?</td><td>By default <code>~/.sost/rpc.pass</code> (mode 600) and <code>~/.sost/rpc.user</code>. A remote node keeps its own, wherever its operator configured them.</td></tr>
+      <tr><td>Do I type them every time?</td><td>No. The miner reads the password file at every start. Only an encrypted wallet asks for its passphrase.</td></tr>
+      <tr><td>RPC password vs. wallet passphrase?</td><td>The RPC password connects to the node. The wallet passphrase decrypts your key to sign blocks. Different secrets, different purposes; never reuse one as the other.</td></tr>
+      <tr><td>Can I use the credentials of my existing VPS?</td><td>Yes, through an SSH tunnel to <code>127.0.0.1:18232</code>. Several machines can share one VPS node, each with its own wallet. Rotating that password stops every miner using it until its file is updated.</td></tr>
+      <tr><td>What happens if I close the terminal?</td><td>A miner running in the foreground stops. A node started by <code>start-mining.sh --local</code> keeps running in the background (<code>start-mining.sh stop</code> stops it). The SSH tunnel is independent of both.</td></tr>
+      <tr><td>Can I mine from an encrypted wallet without decrypting it on disk?</td><td>Yes. <code>sost-miner --wallet file.v2.json</code> asks for the passphrase and keeps the key only in memory.</td></tr>
+    </table>
+    <details lang="es"><summary>Versión en español</summary><div style="padding:0 16px 12px">
+      <p>Hay tres datos distintos: el <b>usuario RPC</b> (quién puede hablar con el nodo), la <b>contraseña RPC</b> (autentica la conexión minero/CLI &harr; nodo, en un fichero 600) y la <b>contraseña de la cartera</b> (descifra la clave para firmar los bloques SbPoW). Las credenciales RPC no descifran carteras ni firman bloques. <code>sost-miner</code> no crea credenciales RPC: lo hace la configuración del nodo o un instalador.</p>
+      <p><b>A. Nodo propio con <code>start-mining.sh --local</code>:</b> si no existe <code>~/.sost/rpc.pass</code>, lo crea con <code>openssl rand -base64 30</code>, modo 600, usuario <code>sostminer</code>; nodo y minero usan las mismas mediante fichero; nunca se muestran ni van en argumentos ni logs; en reinicios se reutilizan.</p>
+      <p><b>B. Nodo remoto / VPS:</b> no se generan ni cambian credenciales ni se arranca otro nodo. Túnel SSH a <code>127.0.0.1:18232</code> y las credenciales de ese nodo (<code>--rpc-user</code> y el fichero de contraseña). Las rutas son ejemplos. Recuperar el usuario del VPS por SSH es un script personal, no una función de <code>sost-miner</code>.</p>
+      <p><b>Preguntas:</b> ¿Hay que crearlas? Para nodo propio sí (o <code>--local</code> las crea); para un VPS, se usan las suyas. ¿Se piden cada vez? No; solo la cartera cifrada pide su contraseña. ¿Si cierro la terminal? El minero en primer plano se detiene; el nodo de <code>--local</code> sigue; el túnel es independiente. ¿Minar con cartera cifrada sin descifrarla en disco? Sí.</p>
+    </div></details>
+  </div>
+</section>
+
+<section id="node-bind">
+  <div class="container">
+    <div class="section-id">JACKPOT V2 &middot; OPTIONAL</div>
+    <h2 class="section-title">NODE_BIND <span class="accent">&amp; heartbeats</span></h2>
+    <p>Not needed to mine or for the normal DTD. The <b>Jackpot V2</b> draw counts an address only if <b>all three</b> hold:</p>
+    <table class="spec">
+      <tr><td>Blocks</td><td>at least <b>3 blocks</b> mined by the address in the last 2,016 blocks</td></tr>
+      <tr><td>NODE_BIND</td><td>an active link between the mining key and a <b>node key</b> (a second secret that can only sign heartbeats; it cannot move coins)</td></tr>
+      <tr><td>Heartbeats</td><td>one signed heartbeat per epoch (288 blocks, about 48 h) in <b>3 of the last 4 epochs</b>. A new bind therefore needs a few epochs (several days) before it counts</td></tr>
+    </table>
+    <div class="note"><b>Rules that catch people.</b> One node key belongs to <b>one</b> mining address. A node sends heartbeats for <b>one</b> node key. So every mining identity needs its <b>own</b> node key and its <b>own</b> heartbeat sender &mdash; two machines sharing one VPS need two of each. Never reuse another identity&rsquo;s node key. A bind with no heartbeats behind it does nothing: the public node list shows it as <i>LAPSED</i>.</div>
+
+    <h3 style="margin-top:22px">Setup 1 &mdash; you run your own node (<code>--local</code>)</h3>
+    <div class="code"><span class="c"># builds the bind; nothing is sent without --broadcast</span>
+bash start-mining.sh bind --local --wallet ~/.sost/mining.v2.json --label MY_LABEL --address sost1...
+<span class="c"># send it (one real transaction, no fee):</span>
+bash start-mining.sh bind --local --broadcast --wallet ~/.sost/mining.v2.json --label MY_LABEL --address sost1...</div>
+    <p>The script creates <code>~/.sost/node-MY_LABEL.key</code> (mode 600; back it up), signs the bind with your mining key and the node key, sends it and restarts your node with <code>--node-key-file</code>. From then on <b>your node sends the heartbeats by itself</b>. Keep it running.</p>
+
+    <h3 style="margin-top:22px">Setup 2 &mdash; you mine through a remote node / VPS</h3>
+    <div class="code"><span class="c"># a) on the mining machine: bind (built first, sent only with --broadcast)</span>
+bash start-mining.sh bind --broadcast --wallet ~/.sost/mining.v2.json --label MY_LABEL --address sost1... --rpc-user USER
+
+<span class="c"># b) heartbeat sender for THIS identity. Needs no wallet: only the node key and the address.</span>
+<span class="c">#    Best on the machine that is always on (the VPS): copy there only start-mining.sh and node-MY_LABEL.key</span>
+<span class="c">#    (mode 600; never the wallet) and add --dir with the folder of that machine's sost-cli.</span>
+bash start-mining.sh heartbeat --loop --broadcast --address sost1... --label MY_LABEL \
+  --node-key-file ~/.sost/node-MY_LABEL.key --rpc-user USER</div>
+    <p>The sender checks once a minute, sends one heartbeat per epoch only when it is missing, does nothing more until the next epoch, and resends if a heartbeat disappears in a reorganisation. It never touches the node&rsquo;s own <code>--node-key-file</code> or other identities. Run it under <code>systemd</code> or <code>tmux</code> so it survives logouts; if it runs on a PC, that PC must be on in 3 of every 4 epochs.</p>
+
+    <h3 style="margin-top:22px">Check</h3>
+    <div class="code">bash start-mining.sh status --address sost1... --label MY_LABEL --rpc-user USER
+<span class="c">#   NODE_BIND active : True     heartbeats : 3 (need 3)     Jackpot V2 eligible : True</span></div>
+    <p>The <a href="sost-explorer.html" style="color:var(--green-primary)">Explorer</a> node list shows every bind, its node key and its heartbeats publicly. Manual commands and backups: <a href="sost-upgrade.html#s8" style="color:var(--green-primary)">upgrade guide, section 7</a>.</p>
+
+    <details lang="es"><summary>Versión en español</summary><div style="padding:0 16px 12px">
+      <p>No hace falta para minar ni para el DTD normal. Para el <b>Jackpot V2</b> se necesitan las tres cosas: <b>3 bloques</b> minados por la dirección en los últimos 2.016, un <b>NODE_BIND</b> activo (enlace entre la clave minera y una <b>clave de nodo</b>, que solo firma heartbeats y no mueve fondos) y <b>heartbeats en 3 de las últimas 4 épocas</b> (época = 288 bloques, unas 48 h). Un bind nuevo tarda unos días en contar.</p>
+      <p><b>Reglas:</b> una clave de nodo pertenece a una sola dirección minera y un nodo envía heartbeats para una sola clave de nodo. Cada identidad necesita su propia clave de nodo y su propio emisor. Nunca reutilices la clave de nodo de otra identidad. Un bind sin heartbeats no sirve (aparece como <i>LAPSED</i>).</p>
+      <p><b>Con nodo propio (<code>--local</code>):</b> <code>start-mining.sh bind --local</code> construye el bind; con <code>--broadcast</code> lo envía y reinicia tu nodo con la clave, que desde entonces envía los heartbeats solo.</p>
+      <p><b>Con VPS/nodo remoto:</b> <code>start-mining.sh bind --broadcast</code> en el equipo minero y un emisor <code>start-mining.sh heartbeat --loop --broadcast --address ... --label ...</code>, que no necesita la cartera (solo la clave de nodo y la dirección); mejor en el VPS, siempre encendido. Comprueba con <code>start-mining.sh status</code> o en la lista de nodos del Explorer.</p>
+    </div></details>
   </div>
 </section>
 
