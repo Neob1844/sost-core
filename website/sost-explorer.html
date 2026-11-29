@@ -61,7 +61,19 @@
      NOT match this value, the browser holds stale cached HTML and
      is force-reloaded immediately. Bump this value alongside
      api/explorer_version.json on every visible-change deploy. -->
-<meta name="explorer-html-version" content="2026-11-29-att-measured">
+<meta name="explorer-html-version" content="2026-11-29-protocol-registry">
+<style id="preg-style">
+.preg-chip{display:inline-block;font:800 9px/1 ui-monospace,Menlo,monospace;letter-spacing:1.2px;color:#0a0a0c;white-space:nowrap;
+  background:linear-gradient(90deg,#ffd166,#ff7ad9);padding:4px 8px;border-radius:12px;box-shadow:0 0 10px rgba(255,122,217,.35);vertical-align:middle}
+.preg-banner{margin:4px 0 8px;padding:12px 14px;border-radius:10px;border:1px solid #ff7ad9;
+  background:linear-gradient(135deg,rgba(255,209,102,.12),rgba(255,122,217,.12));box-shadow:0 0 22px rgba(255,122,217,.18)}
+.preg-badge{display:inline-block;font:800 11px/1 ui-monospace,Menlo,monospace;letter-spacing:2px;color:#0a0a0c;
+  background:linear-gradient(90deg,#ffd166,#ff7ad9);padding:5px 12px;border-radius:20px;margin-bottom:8px}
+.preg-name{font:800 18px/1.2 'Space Grotesk',sans-serif;color:#ffd166;overflow-wrap:anywhere;text-shadow:0 0 14px rgba(255,209,102,.35)}
+.preg-meta{font-size:11px;color:var(--text2);margin-top:4px;overflow-wrap:anywhere}
+.preg-meta code{color:#ff7ad9;font-size:12px}
+.preg-note{font-size:10px;color:var(--text3);margin-top:6px;line-height:1.45}
+</style>
 <!-- M26 favicon + icon pack -->
 <link rel="icon" href="/favicon.ico?v=fv20261117" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=fv20261117">
@@ -4013,7 +4025,8 @@ async function updateDashboard(info){
   // V5 activation banner removed after successful fork activation at block 4,300.
   // Network confirmed on V5: all connected peers on V5 chain, no split observed.
   document.getElementById('dMempool').textContent=info.mempool_size;
-  document.getElementById('dMempoolSub').textContent=info.mempool_size===1?'pending tx':'pending txs';
+  if(!(info.mempool_size>0))window._mpRegCount=0;
+  setMempoolCardSub(info.mempool_size);
   (async function(){ if(window.__sostScanRunning)return; window.__sostScanRunning=true;   try{var times=[];var times600=[];var times1000=[];var diffs=[];var minerSet=new Set();var AVG_WINDOW=288;var AVG_WINDOW_LONG=1000;var fetchDepth=Math.max(AVG_WINDOW,50); /* v487: was AVG_WINDOW_LONG(1000); 1000-block (~2000 RPC) per-refresh scan starved the dashboard */
     // v36 — parallel block fetch in chunks of 50. Cuts initial load from ~5min
     // to a few seconds. Order is preserved by processing chunk results in the
@@ -7060,6 +7073,7 @@ function renderIndexedTx(tx,c){
     var typeColMap={open_note:'var(--green)',structured:'var(--cyan)',cert:'#ff00ff',doc_ref:'var(--yellow)'};
     var col=typeColMap[capObj.type]||'var(--cyan)';
     var pretty=typeLabelMap[capObj.type]||capObj.type;
+    var _ri=registryInfo(capObj); if(_ri)capHtml+=registryBanner(_ri,false);
     capHtml+='<div class="k">capsule</div><div class="v"><span style="color:'+col+';font-weight:600">'+pretty+'</span> <span style="color:var(--text3);font-size:10px">('+capObj.body_len+' B body)</span></div>';
     if(capObj.template&&capObj.template!=='none'){
       capHtml+='<div class="k">template</div><div class="v"><code style="background:var(--bg2);padding:2px 6px;border:1px solid var(--border);font-size:11px">'+capObj.template+'</code></div>';
@@ -7173,6 +7187,7 @@ function renderMempoolTx(tx,c){
     var typeColMap={open_note:'var(--green)',structured:'var(--cyan)',cert:'#ff00ff',doc_ref:'var(--yellow)'};
     var col=typeColMap[capObj.type]||'var(--cyan)';
     var pretty=typeLabelMap[capObj.type]||capObj.type;
+    var _ri=registryInfo(capObj); if(_ri)capHtml+=registryBanner(_ri,true);
     capHtml+='<div class="k">capsule</div><div class="v"><span style="color:'+col+';font-weight:600">'+pretty+'</span> <span style="color:var(--text3);font-size:10px">('+capObj.body_len+' B body)</span></div>';
     if(capObj.template&&capObj.template!=='none'){
       capHtml+='<div class="k">template</div><div class="v"><code style="background:var(--bg2);padding:2px 6px;border:1px solid var(--border);font-size:11px">'+capObj.template+'</code></div>';
@@ -8144,6 +8159,11 @@ function renderAddrCharts(utxos){
   }
 }
 
+function setMempoolCardSub(n){
+  var el=document.getElementById('dMempoolSub'); if(!el)return;
+  var r=window._mpRegCount||0;
+  el.innerHTML=(n===1?'pending tx':'pending txs')+(r>0&&n>0?'<br><span class="preg-chip" style="margin-top:6px;white-space:normal;max-width:100%;box-sizing:border-box;line-height:1.35">&#9670; '+r+' PROTOCOL REGISTRY</span>':'');
+}
 async function loadMempool(){
   try{
     var info=await rpc('getmempoolinfo');
@@ -8152,6 +8172,7 @@ async function loadMempool(){
     var tb=document.getElementById('mpBody');
 
     if(!txids.length){
+      window._mpRegCount=0; setMempoolCardSub(0);
       tb.innerHTML='<tr><td colspan="4" style="text-align:center;color:var(--text3);padding:20px">No pending transactions \u2014 solo mining</td></tr>';
       renderMpEmpty();
       return;
@@ -8163,14 +8184,20 @@ async function loadMempool(){
     var _details=await Promise.all(_mids.map(function(_id){
       return rpc('getrawtransaction',[_id,'true']).catch(function(){return null;});
     }));
+    // capsule (Protocol Registry badge): getrawtransaction carries only hex, gettransaction carries "capsule"
+    var _caps=await Promise.all(_mids.map(function(_id){
+      return rpc('gettransaction',[_id]).then(function(g){return (g&&(g.capsule||(g.vout&&g.vout[0]&&g.vout[0].payload_hex?parseCapsuleHexJS(g.vout[0].payload_hex):null)))||null;}).catch(function(){return null;});
+    }));
     var txs=[];
     for(var mi=0;mi<_details.length;mi++){
       var tx=_details[mi];if(!tx)continue;
       var fee=typeof tx.fee==='number'?tx.fee:0;
       var rate=tx.size>0?Math.floor(fee/tx.size):0;
-      txs.push({txid:tx.txid,size:tx.size,fee:fee,rate:rate});
+      txs.push({txid:tx.txid,size:tx.size,fee:fee,rate:rate,reg:registryInfo(_caps[mi])});
     }
     txs.sort(function(a,b){return b.rate-a.rate;});
+    window._mpRegCount=txs.filter(function(x){return x.reg;}).length;
+    setMempoolCardSub(txids.length);
 
     // Fee rate display
     renderMpFees(txs);
@@ -8186,7 +8213,7 @@ async function loadMempool(){
     for(var ti=0;ti<Math.min(txs.length,20);ti++){
       var t=txs[ti];
       var tr=document.createElement('tr');
-      tr.innerHTML='<td><span class="td-link" onclick="showTxDetail(\''+t.txid+'\')">'+sH(t.txid)+'</span>'+cpBtn(t.txid)+'</td><td>'+t.size+' B</td><td><span class="td-amt">'+fS(t.fee)+' SOST</span></td><td><span style="color:var(--cyan)">'+t.rate+' st/B</span></td>';
+      tr.innerHTML='<td><span class="td-link" onclick="showTxDetail(\''+t.txid+'\')">'+sH(t.txid)+'</span>'+cpBtn(t.txid)+(t.reg?' '+registryChip(t.reg)+' <span style="font-size:9px;color:#e9c46a">'+t.reg.name+'</span>':'')+'</td><td>'+t.size+' B</td><td><span class="td-amt">'+fS(t.fee)+' SOST</span></td><td><span style="color:var(--cyan)">'+t.rate+' st/B</span></td>';
       tb.appendChild(tr);
     }
   }catch(e){}
@@ -8659,8 +8686,30 @@ function shortTemplateLabel(name){
   if(!name||name==='none')return '';
   return name.replace(/_v\d+$/,'').replace(/^payment_/,'').replace(/^contract_/,'').replace(/_v\d+/,'');
 }
+// Protocol Registry (owner 29-Nov-2026): an Open Note whose text is exactly the wallet's
+// "Mark as Protocol Registry entry" form  sost-protocol <record-name> <16-hex anchor>
+// gets its own badge, like the DTD Jackpot one, so registry anchors stand out from normal txs.
+function registryInfo(cap){
+  if(!cap||cap.type!=='open_note'||cap.text==null)return null;
+  var m=/^sost-protocol ([a-z0-9-]{1,30}) ([0-9a-f]{16})$/.exec(String(cap.text));
+  return m?{name:m[1],anchor:m[2]}:null;
+}
+function registryChip(ri){
+  return '<span class="preg-chip" title="Protocol Registry entry \u00b7 '+ri.name+' \u00b7 anchor '+ri.anchor+'">&#9670; PROTOCOL REGISTRY</span>';
+}
+function registryBanner(ri,pending){
+  return '<div class="preg-banner" style="grid-column:1/-1"><span class="preg-badge">&#9670; PROTOCOL REGISTRY</span>'
+    +'<div class="preg-name">'+ri.name+'</div>'
+    +'<div class="preg-meta">anchor <code>'+ri.anchor+'</code> &middot; first 16 hex of the SHA-256 of the registered document</div>'
+    +'<div class="preg-meta">'+(pending?'&#9203; waiting for its first block \u2014 the registry date is the block time once confirmed'
+        :'&#10003; anchored on-chain \u2014 the block time is the registry date')+'</div>'
+    +'<div class="preg-note">Proof that a document with this hash existed at that date. Not a patent and not a title of ownership. '
+    +'<a href="protocol-registry.html" style="color:#22d3ee">Protocol Registry &rarr;</a></div></div>';
+}
 function formatCapsuleCell(cap){
   if(!cap||!cap.type||cap.type==='unknown')return '\u2014';
+  var _ri=registryInfo(cap);
+  if(_ri)return registryChip(_ri)+'<div style="font-size:9px;color:#e9c46a;margin-top:2px;letter-spacing:.3px">'+_ri.name+'</div>';
   var col='var(--cyan)';
   if(cap.type==='open_note')col='var(--green)';
   else if(cap.type==='structured')col='var(--cyan)';
