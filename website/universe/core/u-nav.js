@@ -109,7 +109,9 @@
   ];
   // owner GO definitivo 14-Nov-2026: ONE public Explorer, sostcore.com/sost-explorer.html (the classic one: Control Room, Mining
   // Observatory, Galaxy, DTD, Jackpot). Explorer 2.0 and /sost-app/ are retired (301 to it). One «Explorer» button.
-  var TOOLS = [['Wallet', P + 'sost-wallet.html'], ['Explorer', P + 'sost-explorer.html'], ['Install App', P + 'universe/install.html']];
+  // owner 29-Nov-2026: «◆ Protocol Registry» is a tool of its own, at the same level as Wallet and Explorer.
+  var TOOLS = [['Wallet', P + 'sost-wallet.html'], ['Protocol Registry', P + 'protocol-registry.html'], ['Explorer', P + 'sost-explorer.html'], ['Install App', P + 'universe/install.html']];
+  var RGL = '<span class="rg-p">Protocol </span><span class="rg-t">Registry</span>';
   // owner 13-Nov-2026 (P0): «Install App» opens universe/install.html, which installs the main SOST app (/site.webmanifest, name SOST)
   // (Chrome/Edge/Android) or Add-to-Home-Screen steps (iPhone/iPad). No .exe/.apk. Digital Vault (self-custody wallet) is NOT part of it.
   var APPT = ' title="Install the SOST Explorer app (read-only). The Digital Vault wallet is separate."', DLI = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v8.2M4.6 6.6 8 10l3.4-3.4M2.5 11.5v2h11v-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -144,8 +146,8 @@
         }).join('') + '</ul></div></li>';
     });
     // phones / tablets: the header has room only for the brand and ☰ Menu, so the tools are the last row of the open menu
-    h += '<li class="nv-tools-m">' + TOOLS.map(function (t) { return '<a href="' + lk(t[1]) + '"' + (here(t[1]) ? ' aria-current="page"' : '') + (t[0] === 'Install App' ? APPT + ' class="app">' + DLI + t[0] : '>' + t[0]) + '</a>'; }).join('') + '<button type="button" class="nv-k-m">Search</button></li>';
-    h += '</ul><div class="tools">' + TOOLS.map(function (t) { return '<a class="btn small' + (t[0] === 'Explorer' && !here(t[1]) ? ' primary' : '') + '' + (t[0] === 'Wallet' ? ' wallet' : '') + (t[0] === 'Install App' ? ' app' : '') + (here(t[1]) ? ' on' : '') + '" href="' + lk(t[1]) + '"' + (t[0] === 'Install App' ? APPT + ' aria-label="Install App">' + DLI + '<span class="lb">' + t[0] + '</span>' : '>' + t[0]) + '</a>'; }).join('') +
+    h += '<li class="nv-tools-m">' + TOOLS.map(function (t) { return '<a href="' + lk(t[1]) + '"' + (here(t[1]) ? ' aria-current="page"' : '') + (t[0] === 'Install App' ? APPT + ' class="app">' + DLI + t[0] : t[0] === 'Protocol Registry' ? ' class="registry">◆ ' + t[0] : '>' + t[0]) + '</a>'; }).join('') + '<button type="button" class="nv-k-m">Search</button></li>';
+    h += '</ul><div class="tools">' + TOOLS.map(function (t) { return '<a class="btn small' + (t[0] === 'Explorer' && !here(t[1]) ? ' primary' : '') + '' + (t[0] === 'Wallet' ? ' wallet' : '') + (t[0] === 'Protocol Registry' ? ' registry' : '') + (t[0] === 'Install App' ? ' app' : '') + (here(t[1]) ? ' on' : '') + '" href="' + lk(t[1]) + '"' + (t[0] === 'Install App' ? APPT + ' aria-label="Install App">' + DLI + '<span class="lb">' + t[0] + '</span>' : t[0] === 'Protocol Registry' ? ' aria-label="Protocol Registry">' + RGL : '>' + t[0]) + '</a>'; }).join('') +
       // 981–1099 px: Explorer and Install App share one dropdown
       '<span class="xg"><button class="btn small xg-b" type="button" aria-expanded="false" aria-haspopup="true">Explorer ▾</button><span class="xg-m" hidden>' +
         TOOLS.filter(function (t) { return /^(Explorer|Install App)/.test(t[0]); }).map(function (t) { return '<a href="' + lk(t[1]) + '"' + (here(t[1]) ? ' aria-current="page"' : '') + '>' + t[0] + '</a>'; }).join('') + '</span></span>' +
@@ -207,6 +209,13 @@
       'nav.u-nav .tools .btn.app svg' + x + ',nav.u-nav .nv-tools-m a.app svg' + x + '{width:13px;height:13px;flex:0 0 auto}nav.u-nav .nv-tools-m a.app' + x + '{gap:7px}' +
       '@media (min-width:981px) and (max-width:1599px){nav.u-nav .tools .btn.app .lb' + x + '{display:none}nav.u-nav .tools .btn.app' + x + '{gap:0;padding-left:8px!important;padding-right:8px!important}}' +
       'nav.u-nav .xg' + x + '{display:none;position:relative}' +
+      // «◆ Protocol Registry»: own pill (gold diamond, pink edge); «Protocol» drops where the header is tight
+      'nav.u-nav .tools .btn.registry' + x + '{display:inline-flex;align-items:center;gap:6px;border-color:#ff7ad966;background:#0c0509}' +
+      'nav.u-nav .tools .btn.registry' + x + ':before{content:"◆";color:#ffd166;font-size:11px}' +
+      'nav.u-nav .tools .btn.registry' + x + ':hover{border-color:#ff7ad9;box-shadow:0 0 14px #ff7ad933}' +
+      'nav.u-nav .nv-tools-m a.registry' + x + '{color:#ffd166}' +
+      '@media (max-width:1599px){nav.u-nav .tools .btn.registry .rg-p' + x + '{display:none}}' +
+      '@media (min-width:981px) and (max-width:1099px){nav.u-nav .tools .btn.registry .rg-t' + x + '{display:none}nav.u-nav .tools .btn.registry' + x + '{gap:0}}' +
       // pages whose old js/nav-toggle.js?v=rs20261112g puts its own buttons into this header (e.g. Wallet security): the tools tighten so nothing overflows
       '@media (min-width:981px) and (max-width:1599px){nav.u-nav.has-foreign .kbtn kbd' + x + '{display:none}nav.u-nav.has-foreign .tools .btn' + x + '{padding-left:8px!important;padding-right:8px!important}nav.u-nav.has-foreign .tools' + x + '{gap:4px!important}}' +
       '@media (min-width:981px) and (max-width:1099px){nav.u-nav .xg' + x + '{display:inline-flex}nav.u-nav .tools .btn.primary' + x + ',nav.u-nav .tools .btn.legacy' + x + ',nav.u-nav .tools a.btn[href$="explorer.html"]' + x + '{display:none!important}}' +

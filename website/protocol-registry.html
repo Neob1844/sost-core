@@ -17,19 +17,19 @@
 <meta charset="UTF-8">
 <link rel="canonical" href="https://sostcore.com/protocol-registry.html">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Protocol Registry — Capsule Provenance Records</title>
+<title>Protocol Registry — Sovereign Stock Token - SOST</title>
 <meta name="description" content="Protocol Registry — public on-chain timestamp and provenance records via signed capsules. Demonstrates that a concept, document hash, protocol term, or specification existed at a specific block height and was published by a specific address. Not a patent or trademark registry — evidentiary record only.">
 <meta name="keywords" content="SOST protocol registry, capsule provenance, document anchoring, on-chain attestation, PoPC, SOST">
 <meta name="author" content="SOST">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Protocol Registry — Capsule Provenance Records">
+<meta property="og:title" content="Protocol Registry — Sovereign Stock Token - SOST">
 <meta property="og:description" content="Public on-chain timestamp and provenance records via signed SOST capsules. Evidentiary record only — not a patent or trademark registry.">
 <meta property="og:url" content="https://sostcore.com/protocol-registry.html">
 <meta property="og:site_name" content="SOST">
 <meta property="og:image" content="https://sostcore.com/og-sost-logo.png?v=sl20261113">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Protocol Registry — Capsule Provenance Records">
+<meta name="twitter:title" content="Protocol Registry — Sovereign Stock Token - SOST">
 <meta name="twitter:description" content="Public on-chain timestamp and provenance records via signed SOST capsules. Evidentiary record only.">
 <meta name="twitter:image" content="https://sostcore.com/og-sost-logo.png?v=sl20261113">
 <style>
@@ -245,16 +245,220 @@
 </nav>
 
 
+<!-- ═══════════════ PROTOCOL REGISTRY 2.0 (owner order 29-Nov-2026) ═══════════════
+     Data: /registry-api/ (server index rebuilt from the chain + moderated public cards). Every value from the API is
+     rendered with textContent or esc(); nothing from a card is ever inserted as HTML. -->
+<style id="pr2-style">
+.pr2{--g:#ffd166;--p:#ff7ad9;--c:#22d3ee;--ok:#39ff14;--tx:#e8edf5;--t2:#a3b1c6;--t3:#64748b;--ln:#ffffff14;--card:#0a0b10;font-family:Inter,system-ui,sans-serif;color:var(--tx)}
+.pr2 *{box-sizing:border-box}
+.pr2 [hidden]{display:none!important}
+.pr2 a{color:var(--c)}
+.pr2 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.pr2 code,.pr2 .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+/* hero */
+.pr2-hero{position:relative;overflow:hidden;padding:64px 0 40px;border-bottom:1px solid var(--ln);background:radial-gradient(90% 120% at 50% -10%,#2a0f2a 0%,#0a0710 45%,#000 80%)}
+.pr2-hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.75;pointer-events:none}
+.pr2-hero .wrap{position:relative}
+.pr2-kicker{display:inline-flex;align-items:center;gap:8px;font:800 11px/1 'JetBrains Mono',monospace;letter-spacing:3px;color:#0a0a0c;background:linear-gradient(90deg,var(--g),var(--p));padding:7px 14px;border-radius:20px;box-shadow:0 0 24px #ff7ad955}
+.pr2-hero h1{font:800 clamp(38px,7vw,78px)/1.02 'Space Grotesk',sans-serif;margin:18px 0 12px;letter-spacing:-.02em;background:linear-gradient(92deg,#fff 0%,var(--g) 45%,var(--p) 80%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pr2-hero p.lead{max-width:760px;font-size:clamp(15px,2.2vw,19px);line-height:1.6;color:var(--t2);margin:0 0 26px}
+.pr2-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:30px}
+.pr2-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font:700 14px 'Space Grotesk',sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--ln);background:#0d0e14;color:var(--tx);transition:transform .15s,box-shadow .15s,border-color .15s}
+.pr2-btn:hover{transform:translateY(-2px);border-color:#ffffff33}
+.pr2-btn.main{color:#0a0a0c;background:linear-gradient(90deg,var(--g),var(--p));border:0;box-shadow:0 8px 30px #ff7ad944}
+.pr2-btn.small{padding:8px 13px;font-size:12.5px;border-radius:10px}
+.pr2-btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.pr2-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.pr2-stat{background:#ffffff08;border:1px solid var(--ln);border-radius:14px;padding:14px 16px;backdrop-filter:blur(6px)}
+.pr2-stat b{display:block;font:800 26px/1.1 'Space Grotesk',sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.pr2-stat span{font:600 10px/1.3 'JetBrains Mono',monospace;letter-spacing:1.6px;color:var(--t3);text-transform:uppercase}
+.pr2-stat.g b{color:var(--g)}.pr2-stat.p b{color:var(--p)}.pr2-stat.c b{color:var(--c)}
+/* layers */
+.pr2-sec{padding:44px 0;border-bottom:1px solid var(--ln)}
+.pr2-h2{font:800 clamp(22px,3.4vw,32px)/1.15 'Space Grotesk',sans-serif;margin:0 0 8px}
+.pr2-sub{color:var(--t2);font-size:14.5px;line-height:1.6;margin:0 0 22px;max-width:820px}
+.pr2-layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.pr2-layer{position:relative;background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:18px 18px 16px;overflow:hidden}
+.pr2-layer:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--lc,var(--g))}
+.pr2-layer .n{font:800 11px 'JetBrains Mono',monospace;letter-spacing:2px;color:var(--lc,var(--g))}
+.pr2-layer h3{font:700 18px 'Space Grotesk',sans-serif;margin:6px 0 6px}
+.pr2-layer p{margin:0;color:var(--t2);font-size:13.5px;line-height:1.55}
+/* toolbar */
+.pr2-tool{position:relative;z-index:2;background:#05060aee;backdrop-filter:blur(10px);border:1px solid var(--ln);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.pr2-search{display:flex;gap:8px}
+.pr2-search input{flex:1;min-width:0;background:#000;border:1px solid #ffffff22;border-radius:12px;color:#fff;font:500 15px Inter,sans-serif;padding:12px 14px}
+.pr2-search input:focus{outline:2px solid #ff7ad966;border-color:transparent}
+.pr2-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pr2-seg{display:inline-flex;border:1px solid #ffffff22;border-radius:10px;overflow:hidden}
+.pr2-seg button{background:transparent;border:0;color:var(--t2);font:600 12.5px Inter,sans-serif;padding:7px 12px;cursor:pointer}
+.pr2-seg button[aria-pressed=true]{background:linear-gradient(90deg,#ffd16622,#ff7ad922);color:#fff}
+.pr2-filters select,.pr2-filters input[type=date]{background:#000;border:1px solid #ffffff22;border-radius:10px;color:var(--tx);font:500 12.5px Inter,sans-serif;padding:7px 9px;color-scheme:dark}
+.pr2-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pr2-chip{border:1px solid #ffffff22;background:transparent;color:var(--t2);border-radius:20px;padding:5px 11px;font:600 11.5px Inter,sans-serif;cursor:pointer}
+.pr2-chip[aria-pressed=true]{border-color:var(--p);color:#fff;background:#ff7ad91a}
+.pr2-info{font-size:12px;color:var(--t3);min-height:16px}
+/* cards */
+.pr2-grid{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.pr2-card{position:relative;background:linear-gradient(160deg,#0d0e15,#07080c);border:1px solid var(--ln);border-radius:18px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,box-shadow .2s}
+.pr2-card:hover{border-color:#ff7ad955;box-shadow:0 10px 40px #ff7ad914}
+.pr2-card.off{border-color:#39ff1433}
+.pr2-card.focus{border-color:var(--p);box-shadow:0 0 0 1px var(--p),0 0 40px #ff7ad944}
+.pr2-card .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.pr2-badge{display:inline-flex;align-items:center;gap:6px;font:800 9px/1 'JetBrains Mono',monospace;letter-spacing:1.4px;color:#0a0a0c;background:linear-gradient(90deg,var(--g),var(--p));padding:4px 8px;border-radius:12px;white-space:nowrap}
+.pr2-tag{font:800 9px/1 'JetBrains Mono',monospace;letter-spacing:1.2px;padding:4px 8px;border-radius:6px;white-space:nowrap}
+.pr2-tag.off{color:var(--ok);background:#39ff1414;border:1px solid #39ff1440}
+.pr2-tag.com{color:#cbd5e1;background:#94a3b814;border:1px solid #94a3b840}
+.pr2-tag.mem{color:#c084fc;background:#c084fc14;border:1px solid #c084fc40}
+.pr2-tag.rg{color:#fb7185;background:#fb718514;border:1px solid #fb718540}
+.pr2-card h3{font:700 19px/1.2 'Space Grotesk',sans-serif;margin:0;overflow-wrap:anywhere}
+.pr2-card .rec{font:600 12.5px 'JetBrains Mono',monospace;color:var(--g);overflow-wrap:anywhere}
+.pr2-card .desc{color:var(--t2);font-size:13.5px;line-height:1.55;margin:0;overflow-wrap:anywhere}
+.pr2-card .desc.none{color:var(--t3);font-style:italic}
+.pr2-meta{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:12px}
+.pr2-meta dt{color:var(--t3)}
+.pr2-meta dd{margin:0;color:var(--tx);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.pr2-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.pr2-more{border-top:1px dashed #ffffff1c;padding-top:10px;display:none;flex-direction:column;gap:10px}
+.pr2-card.open .pr2-more{display:flex}
+.pr2-long{white-space:pre-wrap;color:var(--t2);font-size:13px;line-height:1.6;margin:0}
+.pr2-prov{font-size:11px;color:var(--t3);border-left:2px solid var(--p);padding-left:8px;line-height:1.5}
+.pr2-layerlbl{font:800 9.5px 'JetBrains Mono',monospace;letter-spacing:1.6px;color:var(--t3)}
+.pr2-tags{display:flex;flex-wrap:wrap;gap:5px}
+.pr2-tags span{font-size:11px;color:#e9d5ff;background:#a855f71a;border-radius:6px;padding:2px 7px}
+.pr2-empty{grid-column:1/-1;text-align:center;color:var(--t3);padding:40px 10px;border:1px dashed #ffffff1f;border-radius:16px}
+.pr2-vbox{margin-top:4px;padding:10px;border-radius:10px;background:#000;border:1px solid #ffffff1a;font-size:12px}
+/* verify */
+.pr2-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:170px;border:2px dashed #ff7ad955;border-radius:18px;background:radial-gradient(60% 80% at 50% 0%,#ff7ad912,transparent);cursor:pointer;text-align:center;padding:20px;transition:border-color .2s,background .2s}
+.pr2-drop.over{border-color:var(--g);background:#ffd16610}
+.pr2-drop b{font:700 18px 'Space Grotesk',sans-serif}
+.pr2-res{margin-top:14px}
+.pr2-ok{border:1px solid #39ff1466;background:#39ff140f;border-radius:14px;padding:14px}
+.pr2-no{border:1px solid #fb718566;background:#fb71850d;border-radius:14px;padding:14px}
+/* timeline */
+.pr2-tl{list-style:none;margin:0;padding:0;border-left:2px solid #ff7ad944}
+.pr2-tl li{position:relative;padding:4px 0 14px 18px;font-size:13px;color:var(--t2)}
+.pr2-tl li:before{content:"◆";position:absolute;left:-8px;top:3px;color:var(--g);font-size:12px;background:#000}
+.pr2-tl b{color:#fff}
+/* guides */
+.pr2 details.pr2-g{border:1px solid var(--ln);border-radius:14px;background:#07080c;margin-bottom:10px}
+.pr2 details.pr2-g>summary{cursor:pointer;list-style:none;padding:15px 18px;font:700 15.5px 'Space Grotesk',sans-serif;display:flex;justify-content:space-between;gap:10px}
+.pr2 details.pr2-g>summary::-webkit-details-marker{display:none}
+.pr2 details.pr2-g>summary:after{content:"＋";color:var(--p)}
+.pr2 details.pr2-g[open]>summary:after{content:"－"}
+.pr2 details.pr2-g .gbody{padding:0 6px 10px}
+.pr2 details.pr2-g .gbody .section{padding:10px 0!important;border:0!important}
+.pr2-note{font-size:12px;color:var(--t3);line-height:1.6;overflow-wrap:anywhere}
+.pr2-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#111;border:1px solid var(--p);color:#fff;padding:9px 16px;border-radius:10px;font-size:13px;z-index:9999;display:none}
+@media (max-width:640px){.pr2-hero{padding:40px 0 28px}.pr2-grid{grid-template-columns:1fr}.pr2-stat b{font-size:22px}.pr2-search{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){.pr2-hero canvas{display:none}.pr2-btn,.pr2-card{transition:none}}
+</style>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="container">
-    <div class="hero-label">PROTOCOL REGISTRY</div>
-    <h1>Protocol <span style="color:#d946ef">Registry</span></h1>
-    <p class="hero-sub">On-chain capsule records for public timestamping, provenance and protocol-use evidence. Signed, block-anchored, verifiable by anyone &mdash; an evidentiary record, <b>not</b> a patent, trademark, copyright or legal-ownership registry.</p>
-    <p style="margin-top:14px;font-size:12px;"><a href="sost-gold-reserve.html" style="color:#FFD700;font-weight:600;">→ Gold model (discarded)</a> &mdash; historical record of the discarded gold-reserve model (no reserve exists and none is planned).</p>
-  </div>
-</section>
+<main class="pr2" id="pr2">
+  <!-- HERO -->
+  <section class="pr2-hero" aria-labelledby="pr2-title">
+    <canvas id="pr2-sky" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <span class="pr2-kicker">◆ PROTOCOL REGISTRY · SOST MAINNET</span>
+      <h1 id="pr2-title">Proof that your work existed.<br>Anchored forever.</h1>
+      <p class="lead">A public, verifiable library of research, inventions, software and documents. Your file's SHA-256 fingerprint is anchored in a block of the <b>Sovereign Stock Token - SOST</b> blockchain. Your document can stay private, and anyone can check the date.</p>
+      <div class="pr2-cta">
+        <a class="pr2-btn main" href="sost-wallet.html#registry">◆ Register a Document</a>
+        <a class="pr2-btn" href="#pr2-verify">Verify a document</a>
+        <a class="pr2-btn" href="#pr2-archive">Browse the archive</a>
+      </div>
+      <div class="pr2-stats" aria-live="polite">
+        <div class="pr2-stat g"><b id="st-conf">–</b><span>confirmed records</span></div>
+        <div class="pr2-stat"><b id="st-off">–</b><span>official</span></div>
+        <div class="pr2-stat"><b id="st-com">–</b><span>community</span></div>
+        <div class="pr2-stat p"><b id="st-card">–</b><span>public cards</span></div>
+        <div class="pr2-stat c"><b id="st-last">–</b><span id="st-last-l">latest anchor</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THREE LAYERS -->
+  <section class="pr2-sec">
+    <div class="wrap">
+      <h2 class="pr2-h2">Three separate layers</h2>
+      <p class="pr2-sub">The registry keeps what the blockchain proves apart from what people add later. Even if this website disappeared, every registration would still exist on the SOST chain.</p>
+      <div class="pr2-layers">
+        <div class="pr2-layer" style="--lc:var(--g)"><div class="n">LAYER 1 · ON-CHAIN</div><h3>Blockchain evidence</h3><p>A signed transaction carries <code>sost-protocol &lt;name&gt; &lt;16 hex&gt;</code>. Its block time is the registry date. Immutable, public and checkable by anyone.</p></div>
+        <div class="pr2-layer" style="--lc:var(--p)"><div class="n">LAYER 2 · OFF-CHAIN, SIGNED</div><h3>Public card</h3><p>A title, category and public description written by the holder, signed with the same key that made the registration and reviewed by a moderator. It is not stored on the blockchain.</p></div>
+        <div class="pr2-layer" style="--lc:var(--c)"><div class="n">LAYER 3 · OPTIONAL</div><h3>Published documents</h3><p>The holder publishes a document only by explicit choice: the registered file itself or a public summary. Confidential work stays on the holder's computer and is never uploaded.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHIVE -->
+  <section class="pr2-sec" id="pr2-archive">
+    <div class="wrap">
+      <h2 class="pr2-h2">The archive</h2>
+      <p class="pr2-sub">Every <code>sost-protocol</code> registration found on the chain appears here automatically, with or without a public card. A server indexer follows the chain, and you can rebuild and check every entry from the blockchain yourself.</p>
+      <div class="pr2-tool" role="search">
+        <div class="pr2-search">
+          <input id="pr2-q" type="search" placeholder="Search name, keyword, address, TXID or hash…" aria-label="Search the registry" autocomplete="off" spellcheck="false">
+          <button class="pr2-btn small" id="pr2-go" type="button">Search</button>
+        </div>
+        <div class="pr2-filters">
+          <div class="pr2-seg" role="group" aria-label="Issuer">
+            <button type="button" data-cls="" aria-pressed="true">All</button>
+            <button type="button" data-cls="official" aria-pressed="false">Official</button>
+            <button type="button" data-cls="community" aria-pressed="false">Community</button>
+          </div>
+          <select id="pr2-status" aria-label="Status"><option value="">Confirmed + pending</option><option value="CONFIRMED">Confirmed</option><option value="MEMPOOL">Pending (mempool)</option><option value="REORGED">Reorganized</option><option value="all">All, incl. reorganized</option></select>
+          <label class="pr2-note">from <input type="date" id="pr2-from" aria-label="From date"></label>
+          <label class="pr2-note">to <input type="date" id="pr2-to" aria-label="To date"></label>
+        </div>
+        <div class="pr2-chips" id="pr2-cats" role="group" aria-label="Category"></div>
+        <div class="pr2-info" id="pr2-info" aria-live="polite">Loading the archive…</div>
+      </div>
+      <div class="pr2-grid" id="pr2-grid"></div>
+      <div style="text-align:center;margin-top:16px"><button class="pr2-btn" id="pr2-moreb" type="button" hidden>Load more</button></div>
+    </div>
+  </section>
+
+  <!-- VERIFY -->
+  <section class="pr2-sec" id="pr2-verify">
+    <div class="wrap">
+      <h2 class="pr2-h2">Verify a document</h2>
+      <p class="pr2-sub">Drop a file to compute its SHA-256 in your browser. The file is never uploaded. The registry is then searched for an anchor matching its first 16 hex characters.</p>
+      <label class="pr2-drop" id="pr2-drop" tabindex="0">
+        <input type="file" id="pr2-file" hidden>
+        <span style="font-size:30px">◆</span>
+        <b>Drop a file here or click to choose</b>
+        <span class="pr2-note">Hashed locally with SubtleCrypto · nothing leaves your device</span>
+      </label>
+      <div class="pr2-res" id="pr2-vres" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- RECENT -->
+  <section class="pr2-sec">
+    <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px">
+      <div>
+        <h2 class="pr2-h2">Recent anchors</h2>
+        <ul class="pr2-tl" id="pr2-tl"><li>Loading…</li></ul>
+      </div>
+      <div>
+        <h2 class="pr2-h2">How to register</h2>
+        <ol class="pr2-sub" style="padding-left:18px;margin:0">
+          <li>Open <a href="sost-wallet.html#registry">SOST Wallet</a> → <b>Send</b> → tick <b>Mark as Protocol Registry entry</b>.</li>
+          <li>Choose your file. The wallet computes its SHA-256 locally and fills the anchor.</li>
+          <li>Pick what becomes public: only the fingerprint, the document, or a separate public summary.</li>
+          <li>Sign and broadcast. Only the normal SOST network fee applies; there is no platform fee.</li>
+          <li>After the first confirmation, sign your public card in the wallet. A moderator publishes it here.</li>
+        </ol>
+        <p class="pr2-note" style="margin-top:12px">The certificate PDF is available as soon as the transaction is confirmed, even if no card is published.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDES (previous reference content, kept) -->
+  <section class="pr2-sec" id="pr2-guides">
+    <div class="wrap">
+      <h2 class="pr2-h2">Reference</h2>
+      <p class="pr2-sub">The technical detail: capsule format, command-line registration, independent verification and scope.</p>
+      <details class="pr2-g"><summary>What the registry proves, and what it does not</summary><div class="gbody">
 
 <!-- THE LINE -->
 <section style="border-bottom:1px solid var(--border-dim);background:rgba(217,70,239,0.05)">
@@ -276,7 +480,7 @@
       <h2 class="section-title">What it <span style="color:#22c55e">proves</span> &nbsp;/&nbsp; What it <span style="color:#fb010d">does not</span></h2>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:0;border:1px solid var(--border-bright);border-radius:4px;overflow:hidden">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:0;border:1px solid var(--border-bright);border-radius:4px;overflow:hidden">
       <div style="background:rgba(34,197,94,0.06);padding:16px 18px;border-right:1px solid var(--border-bright)">
         <div style="color:#22c55e;font-weight:900;font-size:12px;letter-spacing:1px;margin-bottom:10px">&#10003; WHAT A CAPSULE RECORD PROVES</div>
         <ul style="color:var(--text-primary);font-size:13px;line-height:1.75;margin:0;padding-left:20px">
@@ -308,6 +512,8 @@
 </section>
 
 <!-- HOW A REGISTRY CAPSULE WORKS -->
+</div></details>
+<details class="pr2-g"><summary>How a registry capsule works</summary><div class="gbody">
 <section class="section">
   <div class="container">
     <div class="section-header">
@@ -329,49 +535,8 @@
 </section>
 
 <!-- EXAMPLE: PoPC RECORD -->
-<section class="section">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-id">// EXAMPLE</div>
-      <h2 class="section-title">Example record: <span style="color:var(--gold-primary)">PoPC</span> &mdash; Proof of Personal Custody</h2>
-      <p class="section-sub">This is the schema of an example registry capsule documenting that SOST publicly records &quot;PoPC&quot; as SOST term used for its custody-verification mechanism. <b>Marked as example schema.</b> The PoPC term is now <b>anchored on-chain</b> at block&nbsp;#15,439 &mdash; see the resolved record in the <a href="#registered-capsules" style="color:var(--gold-primary)">Registered capsules</a> list below.</p>
-    </div>
-
-    <div style="background:var(--bg-card);border:1px solid var(--border-bright);border-radius:6px;padding:18px 22px">
-      <div style="color:var(--gold-primary);font-weight:900;font-size:12px;letter-spacing:1px;margin-bottom:12px">EXAMPLE SCHEMA &mdash; capsule payload (JSON)</div>
-<pre style="background:rgba(0,0,0,0.4);padding:16px 18px;border-radius:4px;color:var(--text-primary);font-size:12.5px;line-height:1.7;overflow-x:auto;margin:0">{
-  "registry_type":  "protocol_term",
-  "name":           "Proof of Personal Custody",
-  "acronym":        "PoPC",
-  "project":        "SOST",
-  "scope":          "protocol mechanism + custody-verification roadmap",
-  "statement":      "SOST publicly records PoPC as SOST term used for its Proof of Personal Custody mechanism and the related reserve / custody-verification pathway.",
-  "evidence_links": [
-    "https://sostcore.com/sost-whitepaper.html",
-    "https://sostcore.com/sost-protocol-spec.html",
-    "https://sostcore.com/sost-popc.html",
-    "https://github.com/Neob1844/sost-core/blob/main/docs/POPC_MODEL_A_SPECIFICATION.md"
-  ],
-  "legal_notice":   "This is a public timestamp and provenance record. It is not a patent, trademark, or legal ownership registration. Legal rights, if any, depend on applicable law and formal filings where required."
-}</pre>
-    </div>
-
-    <div style="margin-top:16px;background:var(--bg-card);border:1px solid var(--border-bright);border-radius:6px;padding:18px 22px">
-      <div style="color:var(--text-muted);font-size:11px;letter-spacing:1.5px;margin-bottom:10px">// WHEN PUBLISHED, THE EXPECTED RESOLVED RECORD WILL CONTAIN</div>
-<pre style="background:rgba(0,0,0,0.4);padding:16px 18px;border-radius:4px;color:var(--text-secondary);font-size:12px;line-height:1.7;overflow-x:auto;margin:0">{
-  "txid":              "&lt;to be filled in when broadcast&gt;",
-  "block_height":      "&lt;block height at confirmation&gt;",
-  "block_timestamp":   "&lt;UTC, from the block header&gt;",
-  "signer_address":    "sost1...&lt;SOST constitutional genesis address&gt;",
-  "capsule_type":      "0x05 (TEMPLATE_FIELDS_OPEN)",
-  "capsule_hash":      "&lt;sha256 of the canonicalized JSON above&gt;",
-  "verification_status": "anyone can verify by querying the txid and replaying the capsule decode + signature check"
-}</pre>
-    </div>
-  </div>
-</section>
-
-<!-- VERIFICATION STEPS -->
+</div></details>
+<details class="pr2-g"><summary>How to verify a record independently</summary><div class="gbody">
 <section class="section">
   <div class="container">
     <div class="section-header">
@@ -392,26 +557,8 @@
 </section>
 
 <!-- PROPOSED FUTURE EXTENSION -->
-<section class="section">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-id">// PROPOSED FUTURE EXTENSION</div>
-      <h2 class="section-title">Proposed: <span style="color:#d946ef">PROTOCOL_CLAIM_V1</span> template id</h2>
-      <p class="section-sub">A dedicated template id would let nodes and indexers surface registry records as a first-class type without parsing the open template fields. <b>Not implemented in this commit.</b> Documented here as a proposal for a future protocol extension &mdash; no consensus change is being made now.</p>
-    </div>
-
-    <div class="info-card">
-      <p>Proposed addition to <code>enum class TemplateId : uint8_t</code> in <code>include/sost/capsule.h</code>:</p>
-<pre style="background:rgba(0,0,0,0.4);padding:14px 16px;border-radius:4px;color:var(--text-primary);font-size:12.5px;line-height:1.7;overflow-x:auto">PROTOCOL_CLAIM_V1   = 0x0B,   // public timestamp / provenance record
-                              // for protocol terms, document hashes,
-                              // release statements; payload schema
-                              // defined in this page.</pre>
-      <p style="margin-top:10px">Until that template id is added at consensus level, the same record is published using the existing <code>TEMPLATE_FIELDS_OPEN</code> (0x05) capsule type with the schema fields above. Existing capsule-aware tooling already decodes 0x05, so no new tooling is required to read these records today.</p>
-    </div>
-  </div>
-</section>
-
-<!-- HOW TO REGISTER A SOST CAPSULE -->
+</div></details>
+<details class="pr2-g"><summary>Register from the command line (sost-cli) and the wallet: full guide</summary><div class="gbody">
 <section class="section" id="how-to-register">
   <div class="container">
     <div class="section-header">
@@ -686,323 +833,30 @@
 </section>
 
 <!-- REGISTERED CAPSULES (PUBLIC LIST) -->
-<section class="section" id="registered-capsules">
+</div></details>
+<details class="pr2-g"><summary>Proposed: PROTOCOL_CLAIM_V1 template and future full-hash anchoring</summary><div class="gbody">
+<section class="section">
   <div class="container">
     <div class="section-header">
-      <div class="section-id">// PUBLIC LIST</div>
-      <h2 class="section-title">Registered <span style="color:#d946ef">capsules</span></h2>
-      <p class="section-sub">Public on-chain capsule records published by SOST-Protocol-associated infrastructure. Each row is independently verifiable from the SOST Explorer and from the linked off-chain document. SOST does not endorse the truth of off-chain content beyond what the manifest itself says; SOST&apos;s role is to anchor the timestamp and the signature on-chain.</p>
+      <div class="section-id">// PROPOSED FUTURE EXTENSION</div>
+      <h2 class="section-title">Proposed: <span style="color:#d946ef">PROTOCOL_CLAIM_V1</span> template id</h2>
+      <p class="section-sub">A dedicated template id would let nodes and indexers surface registry records as a first-class type without parsing the open template fields. <b>Not implemented in this commit.</b> Documented here as a proposal for a future protocol extension &mdash; no consensus change is being made now.</p>
     </div>
 
-    <!-- Beacon II-A operator key anchor (ON-CHAIN, OFFICIAL) -->
-    <div class="info-card" style="margin-bottom:18px">
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
-        <span style="background:rgba(34,197,94,0.15);color:#22c55e;font-size:10px;font-weight:900;letter-spacing:1.2px;padding:4px 10px;border-radius:3px">ON-CHAIN</span>
-        <span style="background:rgba(217,70,239,0.15);color:#d946ef;font-size:10px;font-weight:900;letter-spacing:1.2px;padding:4px 10px;border-radius:3px">OFFICIAL &mdash; V13 BEACON II-A OPERATOR KEY ANCHOR</span>
-        <span style="color:var(--text-muted);font-size:11px;letter-spacing:1px">block #11,034</span>
-      </div>
-      <h3 style="font-family:var(--font-display);font-size:18px;font-weight:600;color:var(--text-primary);margin:0 0 10px">SOST &mdash; Beacon Phase II-A Operator Key (anchored on-chain)</h3>
-      <table style="width:100%;border-collapse:collapse;font-size:12.5px;color:var(--text-primary)">
-        <tbody>
-          <tr><td style="padding:5px 0;color:var(--text-muted);white-space:nowrap;vertical-align:top;width:30%">Block</td><td style="padding:5px 0"><a href="sost-explorer.html?search=11034" style="color:#d946ef">#11,034</a> &middot; 2026-05-31 06:17:21 UTC</td></tr>
-          <tr><td style="padding:5px 0;color:var(--text-muted);vertical-align:top">Txid</td><td style="padding:5px 0"><a href="sost-explorer.html?search=c6ade3c635d0e5f8814e3512db7974d70908d6bf5000ddc7aafa708452f810a1" style="color:#d946ef;word-break:break-all">c6ade3c635d0e5f8814e3512db7974d70908d6bf5000ddc7aafa708452f810a1</a></td></tr>
-          <tr><td style="padding:5px 0;color:var(--text-muted);vertical-align:top">Signer</td><td style="padding:5px 0"><b>OFFICIAL</b> &mdash; developer <code style="word-break:break-all"><a class="u-cl" href="sost-explorer.html?search=sost1a8eae8f80fedd8d86187db628a0d81e0367f76de" title="Open address sost1a8eae8f80fedd8d86187db628a0d81e0367f76de in the Explorer">sost1a8eae8f80fedd8d86187db628a0d81e0367f76de</a></code> (whitelisted)</td></tr>
-          <tr><td style="padding:5px 0;color:var(--text-muted);vertical-align:top">Capsule text</td><td style="padding:5px 0"><code style="word-break:break-all">sost-protocol beacon-iia-v13 ceb19dd6b5fd676f</code></td></tr>
-          <tr><td style="padding:5px 0;color:var(--text-muted);vertical-align:top">Manifesto file</td><td style="padding:5px 0"><a href="api/sost-protocol-beacon-iia-v13-fingerprint-v1.json" style="color:#d946ef">api/sost-protocol-beacon-iia-v13-fingerprint-v1.json</a></td></tr>
-          <tr><td style="padding:5px 0;color:var(--text-muted);vertical-align:top">Manifesto SHA-256</td><td style="padding:5px 0;word-break:break-all"><code>ceb19dd6b5fd676f0ec8aa97d1514f09b01a8b000f183afa9a8a0aaf9c135c48</code></td></tr>
-          <tr><td style="padding:5px 0;color:var(--text-muted);vertical-align:top">Key fingerprint</td><td style="padding:5px 0;word-break:break-all"><code style="color:#d946ef">bbb560e3ec86114a59762d467d645c88cfe0497a8f7ca542c973e2e0def8186b</code></td></tr>
-          <tr><td style="padding:5px 0;color:var(--text-muted);vertical-align:top">Status</td><td style="padding:5px 0"><code>registered=true</code> &middot; <code>capsule_mode=open-note</code> &middot; <code>advisory_only=true</code></td></tr>
-        </tbody>
-      </table>
-      <p style="color:var(--text-secondary);font-size:12px;line-height:1.7;margin:12px 0 0">
-        <b>First OFFICIAL Protocol Registry entry.</b> This anchors the canonical Beacon Phase II-A operator-key fingerprint on the SOST chain itself. The on-chain capsule carries the first 16 hex (<code>ceb19dd6b5fd676f</code>) of the manifesto&apos;s SHA-256; the manifesto publishes the full key fingerprint <code>bbb560e3&hellip;</code>. Anyone can verify independently: (1) download the manifesto JSON and confirm its SHA-256 starts with <code>ceb19dd6b5fd676f</code>; (2) recompute the key fingerprint from <code>BEACON_PUBKEY_HEX</code> in <code>src/beacon.cpp</code> and confirm it equals <code>bbb560e3&hellip;</code>. Advisory only &mdash; the Beacon key never affects consensus, mining, or block validity. &nbsp;<a href="beacon.html" style="color:#22d3ee;text-decoration:underline">&rarr; Beacon verification guide</a>
-      </p>
-    </div>
-
-    <!-- PoPC protocol term — manifesto v1 anchor (ON-CHAIN, OFFICIAL) -->
-    <div class="info-card" style="margin-bottom:18px">
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
-        <span style="background:rgba(34,197,94,0.15);color:#22c55e;font-size:10px;font-weight:900;letter-spacing:1.2px;padding:4px 10px;border-radius:3px">ON-CHAIN</span>
-        <span style="background:rgba(217,70,239,0.15);color:#d946ef;font-size:10px;font-weight:900;letter-spacing:1.2px;padding:4px 10px;border-radius:3px">OFFICIAL &mdash; PoPC PROTOCOL TERM (PROOF OF PERSONAL CUSTODY)</span>
-        <span style="color:var(--text-muted);font-size:11px;letter-spacing:1px">block #15,439</span>
-      </div>
-      <h3 style="font-family:var(--font-display);font-size:18px;font-weight:600;color:var(--text-primary);margin:0 0 10px">SOST &mdash; Proof of Personal Custody (PoPC) protocol term (anchored on-chain)</h3>
-      <table style="width:100%;border-collapse:collapse;font-size:12.5px;color:var(--text-primary)">
-        <tbody>
-          <tr><td style="padding:5px 0;color:var(--text-muted);white-space:nowrap;vertical-align:top;width:30%">Block</td><td style="padding:5px 0"><a href="sost-explorer.html?search=15439" style="color:#d946ef">#15,439</a> &middot; 2026-06-30 19:55:31 UTC</td></tr>
-          <tr><td style="padding:5px 0;color:var(--text-muted);vertical-align:top">Txid</td><td style="padding:5px 0"><a href="sost-explorer.html?search=6fa76c2a7a42f93de0f940aafffbbbc4cb0d11c3abd7dc513fad486085281dab" style="color:#d946ef;word-break:break-all">6fa76c2a7a42f93de0f940aafffbbbc4cb0d11c3abd7dc513fad486085281dab</a></td></tr>
-          <tr><td style="padding:5px 0;color:var(--text-muted);vertical-align:top">Signer</td><td style="padding:5px 0"><b>OFFICIAL</b> &mdash; Protocol Registry operator <code style="word-break:break-all"><a class="u-cl" href="sost-explorer.html?search=sost1ca9097d830b74495b95db9d779ad63c90579bc18" title="Open address sost1ca9097d830b74495b95db9d779ad63c90579bc18 in the Explorer">sost1ca9097d830b74495b95db9d779ad63c90579bc18</a></code> (whitelisted)</td></tr>
-          <tr><td style="padding:5px 0;color:var(--text-muted);vertical-align:top">Capsule text</td><td style="padding:5px 0"><code style="word-break:break-all">sost-protocol popc-manifesto 3bed02e2f5c589e4</code></td></tr>
-          <tr><td style="padding:5px 0;color:var(--text-muted);vertical-align:top">Manifesto file</td><td style="padding:5px 0"><a href="api/sost-protocol-popc-manifesto-v1.json" style="color:#d946ef">api/sost-protocol-popc-manifesto-v1.json</a></td></tr>
-          <tr><td style="padding:5px 0;color:var(--text-muted);vertical-align:top">Manifesto SHA-256</td><td style="padding:5px 0;word-break:break-all"><code>3bed02e2f5c589e494b8e4db99200dc0ae7aa96fe5b8d87167799c51726870f4</code></td></tr>
-          <tr><td style="padding:5px 0;color:var(--text-muted);vertical-align:top">Status</td><td style="padding:5px 0"><code>registered=true</code> &middot; <code>capsule_mode=open-note</code> &middot; <code>registry_type=protocol_term</code></td></tr>
-        </tbody>
-      </table>
-      <p style="color:var(--text-secondary);font-size:12px;line-height:1.7;margin:12px 0 0">
-        <b>What this is.</b> A signed, block-anchored timestamp recording that SOST publicly uses <b>&quot;Proof of Personal Custody&quot; (PoPC)</b> as a consensus term, binding it to the canonical PoPC manifesto (<code>api/sost-protocol-popc-manifesto-v1.json</code>). The on-chain capsule carries the first 16 hex (<code>3bed02e2f5c589e4</code>) of the manifesto&apos;s SHA-256.
-        <br><br>
-        <b>What it proves.</b> Precedence + integrity: the PoPC term and that exact manifesto existed, unchanged, no later than block&nbsp;#15,439, published by the operator address.
-        <br><br>
-        <b>What it does NOT prove.</b> It is <b>not</b> a patent, trademark or copyright, and it does not certify the truth of any claim in the manifesto. Verify independently: (1) fetch the manifesto JSON and confirm its SHA-256 starts with <code>3bed02e2f5c589e4</code> (the on-chain capsule prefix); (2) look up the txid in the explorer and confirm the Open Note capsule + signing address.
-      </p>
-    </div>
-
-    <!-- SOST PoPC manifesto (PENDING REGISTRATION) -->
-    <div class="info-card" style="margin-bottom:18px;border:1px dashed var(--border-bright)">
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
-        <span style="background:rgba(245,158,11,0.15);color:var(--amber-primary);font-size:10px;font-weight:900;letter-spacing:1.2px;padding:4px 10px;border-radius:3px">PENDING ON-CHAIN REGISTRATION</span>
-        <span style="background:rgba(217,70,239,0.15);color:#d946ef;font-size:10px;font-weight:900;letter-spacing:1.2px;padding:4px 10px;border-radius:3px">PROTOCOL TERM</span>
-      </div>
-      <h3 style="font-family:var(--font-display);font-size:18px;font-weight:600;color:var(--text-primary);margin:0 0 10px">SOST &mdash; PoPC (Proof of Personal Custody) manifesto v1</h3>
-      <table style="width:100%;border-collapse:collapse;font-size:12.5px;color:var(--text-primary)">
-        <tbody>
-          <tr><td style="padding:5px 0;color:var(--text-muted);white-space:nowrap;vertical-align:top;width:30%">Registry type</td><td style="padding:5px 0">protocol_term</td></tr>
-          <tr><td style="padding:5px 0;color:var(--text-muted);vertical-align:top">Term</td><td style="padding:5px 0"><b>Proof of Personal Custody (PoPC)</b></td></tr>
-          <tr><td style="padding:5px 0;color:var(--text-muted);vertical-align:top">Project</td><td style="padding:5px 0"><img src="assets/coins/sost.png?v=sl20261113" alt="" width="20" height="20" loading="lazy" decoding="async" style="width:20.24px;height:20.24px;vertical-align:-5px;margin-right:6px;display:inline-block;border-radius:3px;">SOST</td></tr>
-          <tr><td style="padding:5px 0;color:var(--text-muted);vertical-align:top">Manifesto file</td><td style="padding:5px 0"><a href="api/sost-protocol-popc-manifesto-v1.json" style="color:#d946ef">api/sost-protocol-popc-manifesto-v1.json</a></td></tr>
-          <tr><td style="padding:5px 0;color:var(--text-muted);vertical-align:top">Manifesto SHA-256</td><td style="padding:5px 0;word-break:break-all"><code style="color:#d946ef">3bed02e2f5c589e494b8e4db99200dc0ae7aa96fe5b8d87167799c51726870f4</code></td></tr>
-          <tr><td style="padding:5px 0;color:var(--text-muted);vertical-align:top">Capsule text (planned)</td><td style="padding:5px 0"><code style="word-break:break-all">sost-protocol popc-manifesto 3bed02e2f5c589e4</code></td></tr>
-          <tr><td style="padding:5px 0;color:var(--text-muted);vertical-align:top">Capsule mode</td><td style="padding:5px 0"><code>open-note</code></td></tr>
-          <tr><td style="padding:5px 0;color:var(--text-muted);vertical-align:top">Block</td><td style="padding:5px 0;color:var(--text-muted);font-style:italic">pending &mdash; populated after operator runs the registration command above</td></tr>
-          <tr><td style="padding:5px 0;color:var(--text-muted);vertical-align:top">Txid</td><td style="padding:5px 0;color:var(--text-muted);font-style:italic">pending</td></tr>
-        </tbody>
-      </table>
-      <p style="color:var(--text-secondary);font-size:12px;line-height:1.7;margin:12px 0 0">
-        This row will be promoted to full ON-CHAIN status once the SOST operator publishes the capsule on mainnet following the registration guide above. The manifesto SHA-256 above is the canonical hash of the committed JSON file; if the JSON is ever changed, the hash changes and a new manifesto version must be issued (v2, v3, etc.) and re-anchored on chain.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- LIVE REGISTERED CAPSULES (auto-scanned from chain) -->
-<section class="section" id="live-registered-capsules">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-id">// LIVE FROM CHAIN</div>
-      <h2 class="section-title">Live registered <span style="color:#d946ef">capsules</span></h2>
-      <p class="section-sub">Auto-scanned from the SOST chain. Any transaction carrying an <b>Open Note</b> capsule whose text begins with <code>sost-protocol&nbsp;</code> is listed here. Entries are classified by signer: addresses on the SOST whitelist appear as <b>Official</b>, everyone else as <b>Community</b>. Nothing is hidden or deleted &mdash; both tables read the same chain with the same parser; only the signer predicate differs.</p>
-    </div>
-
-    <!-- Controls -->
-    <div class="info-card" style="margin-bottom:18px">
-      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
-        <div style="flex:1;min-width:220px">
-          <label style="display:block;color:var(--text-muted);font-size:11px;margin-bottom:4px">Node RPC endpoint (read-only)</label>
-          <input id="reg-rpc" type="text" value="/rpc/public" spellcheck="false"
-                 style="width:100%;background:rgba(0,0,0,.4);border:1px solid var(--border-dim);border-radius:4px;color:var(--text-primary);font-size:12px;font-family:monospace;padding:7px 9px" />
-        </div>
-        <div style="width:150px">
-          <label style="display:block;color:var(--text-muted);font-size:11px;margin-bottom:4px">Scan depth (blocks)</label>
-          <input id="reg-depth" type="number" value="400" min="100" max="20000" step="100"
-                 style="width:100%;background:rgba(0,0,0,.4);border:1px solid var(--border-dim);border-radius:4px;color:var(--text-primary);font-size:12px;padding:7px 9px" />
-        </div>
-        <button id="reg-refresh" type="button" onclick="registryScan()"
-                style="background:rgba(217,70,239,0.15);color:#d946ef;border:1px solid rgba(217,70,239,0.4);border-radius:4px;font-size:12px;font-weight:700;letter-spacing:.5px;padding:8px 18px;cursor:pointer">Refresh</button>
-      </div>
-      <div style="margin-top:8px">
-        <button id="reg-scan-full" type="button" onclick="registryScanFull()"
-                aria-label="Scan entire SOST chain for capsules. May take several minutes."
-                style="background:transparent;color:var(--text-muted);border:1px solid var(--border-dim);border-radius:4px;font-size:11px;padding:6px 12px;cursor:pointer">Scan full chain (~11000 blocks &middot; 3&ndash;5 min)</button>
-      </div>
-      <div id="reg-status" style="margin-top:10px;font-size:11.5px;color:var(--text-muted);min-height:16px">Idle &mdash; click Refresh to scan the chain.</div>
-      <div style="margin-top:10px;padding:8px 11px;background:rgba(34,197,94,0.06);border-left:3px solid #22c55e;border-radius:3px;font-size:11.5px;color:var(--text-secondary);line-height:1.6">
-        <b style="color:#22c55e">Using the Registry is free.</b> You only pay the standard SOST network fee for the underlying transaction. No application-level fee, no subscription, no permission required. Anyone with SOST can publish a <code>sost-protocol</code> capsule via the wallet.
-      </div>
-    </div>
-
-    <!-- TABLE A — Official -->
-    <div class="info-card" style="margin-bottom:18px">
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px">
-        <span style="background:rgba(34,197,94,0.15);color:#22c55e;font-size:10px;font-weight:900;letter-spacing:1.2px;padding:4px 10px;border-radius:3px">OFFICIAL</span>
-        <h3 style="font-family:var(--font-display);font-size:18px;font-weight:600;color:var(--text-primary);margin:0">Official Protocol Registry</h3>
-      </div>
-      <p style="color:var(--text-secondary);font-size:12px;line-height:1.6;margin:0 0 12px">Verified entries signed by SOST constitutional addresses (genesis&nbsp;/&nbsp;developer whitelist). The whitelist is a frontend classifier only &mdash; it never hides or deletes anything on-chain. Future iterations may expand the whitelist or open additional submission paths.</p>
-      <div style="overflow-x:auto">
-        <table id="reg-table-official" style="width:100%;border-collapse:collapse;font-size:12px;color:var(--text-primary)">
-          <thead>
-            <tr style="color:var(--text-muted);text-align:left;border-bottom:1px solid var(--border-dim)">
-              <th style="padding:6px 8px">Block</th><th style="padding:6px 8px">Time (UTC)</th><th style="padding:6px 8px">Record</th><th style="padding:6px 8px">Anchor</th><th style="padding:6px 8px">Signer</th><th style="padding:6px 8px">Txid</th><th style="padding:6px 8px">Status</th>
-            </tr>
-          </thead>
-          <tbody><tr><td colspan="7" style="padding:10px;color:var(--text-muted)">Not scanned yet.</td></tr></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- TABLE B — Community -->
     <div class="info-card">
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px">
-        <span style="background:rgba(148,163,184,0.15);color:#94a3b8;font-size:10px;font-weight:900;letter-spacing:1.2px;padding:4px 10px;border-radius:3px">COMMUNITY</span>
-        <h3 style="font-family:var(--font-display);font-size:18px;font-weight:600;color:var(--text-primary);margin:0">Community Capsules</h3>
-      </div>
-      <p style="color:var(--text-secondary);font-size:12px;line-height:1.6;margin:0 0 12px;padding:8px 11px;background:rgba(148,163,184,0.06);border-left:3px solid #94a3b8;border-radius:3px">Community-submitted entries. <b>Not official SOST records.</b> Anyone with SOST can publish via the wallet. SOST does not endorse the truth of off-chain content beyond what each manifest itself says.</p>
-      <div style="overflow-x:auto">
-        <table id="reg-table-community" style="width:100%;border-collapse:collapse;font-size:12px;color:var(--text-primary)">
-          <thead>
-            <tr style="color:var(--text-muted);text-align:left;border-bottom:1px solid var(--border-dim)">
-              <th style="padding:6px 8px">Block</th><th style="padding:6px 8px">Time (UTC)</th><th style="padding:6px 8px">Record</th><th style="padding:6px 8px">Anchor</th><th style="padding:6px 8px">Signer</th><th style="padding:6px 8px">Txid</th><th style="padding:6px 8px">Status</th>
-            </tr>
-          </thead>
-          <tbody><tr><td colspan="7" style="padding:10px;color:var(--text-muted)">Not scanned yet.</td></tr></tbody>
-        </table>
-      </div>
+      <p>Proposed addition to <code>enum class TemplateId : uint8_t</code> in <code>include/sost/capsule.h</code>:</p>
+<pre style="background:rgba(0,0,0,0.4);padding:14px 16px;border-radius:4px;color:var(--text-primary);font-size:12.5px;line-height:1.7;overflow-x:auto">PROTOCOL_CLAIM_V1   = 0x0B,   // public timestamp / provenance record
+                              // for protocol terms, document hashes,
+                              // release statements; payload schema
+                              // defined in this page.</pre>
+      <p style="margin-top:10px">Until that template id is added at consensus level, the same record is published using the existing <code>TEMPLATE_FIELDS_OPEN</code> (0x05) capsule type with the schema fields above. Existing capsule-aware tooling already decodes 0x05, so no new tooling is required to read these records today.</p>
     </div>
   </div>
 </section>
 
-<script>
-/* ===== Live Protocol Registry scanner — frontend-only, no consensus =====
-   Scans recent blocks via the public node RPC, finds Open Note capsules whose
-   text starts with "sost-protocol ", classifies by signer into Official
-   (whitelist) vs Community. Reuses the same RPC methods as sost-explorer.html.
-   Nothing on-chain is changed; this is a read-only view. */
-(function(){
-  "use strict";
-  var SOST_OFFICIAL_WHITELIST = [
-    "sost1059d1ef8639bcf47ec35e9299c17dc0452c3df33", // genesis / SOST developer fee wallet
-    "sost1a8eae8f80fedd8d86187db628a0d81e0367f76de", // developer
-    "sost1ca9097d830b74495b95db9d779ad63c90579bc18"  // Protocol Registry operator
-  ].map(function(s){ return s.toLowerCase(); });
-  var NS = "sost-protocol ";
-  var MAX_ROWS = 100;
-  var CONC = 16;
-  var scanning = false, rows = [];
-
-  function $(id){ return document.getElementById(id); }
-  function ep(){ var v=($('reg-rpc')&&$('reg-rpc').value||'').trim(); return v||'/rpc/public'; }
-  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  function shortTxid(t){ return t ? (t.slice(0,10)+'…'+t.slice(-8)) : ''; }
-  function utc(ts){ if(!ts) return ''; try{ return new Date(ts*1000).toISOString().replace('T',' ').replace(/\.\d+Z$/,' UTC'); }catch(e){ return ''; } }
-
-  async function rpc(method, params){
-    var res = await fetch(ep(), { method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ jsonrpc:'2.0', id:1, method:method, params:params||[] }) });
-    if(!res.ok) throw new Error('HTTP '+res.status);
-    var j = await res.json();
-    if(j && j.error) throw new Error((j.error.message)||JSON.stringify(j.error));
-    return j ? j.result : null;
-  }
-
-  function hexToStr(h){ var s=''; for(var i=0;i+1<h.length;i+=2){ s+=String.fromCharCode(parseInt(h.substr(i,2),16)); } return s; }
-  // minimal open_note decoder — mirrors parseCapsuleHexJS() in sost-explorer.html
-  function decodeOpenNote(hex){
-    if(!hex||typeof hex!=='string') return null;
-    hex=hex.toLowerCase();
-    if(hex.substring(0,4)!=='5343') return null;       // magic "SC"
-    if(parseInt(hex.substring(6,8),16)!==1) return null; // type 1 = open_note
-    var body=hex.substring(24);
-    if(body.length<2) return null;
-    var tl=parseInt(body.substring(0,2),16);
-    return hexToStr(body.substring(2,2+tl*2));
-  }
-  function capsuleTextOf(tx){
-    if(tx && tx.capsule){
-      var c=tx.capsule;
-      if(typeof c==='string'){ var t=decodeOpenNote(c); if(t!=null) return t; }
-      else if(c.text!=null && (c.type==='open_note'||c.type===1||c.type==null)) return c.text;
-    }
-    if(tx && tx.vout && tx.vout[0] && tx.vout[0].payload_hex) return decodeOpenNote(tx.vout[0].payload_hex);
-    return null;
-  }
-  function signerOf(tx){ return (tx && (tx.source_address || (tx.vin&&tx.vin[0]&&tx.vin[0].address))) || ''; }
-  function parseCap(text){ var p=text.trim().split(/\s+/); return { record:p[1]||'', anchor:p[2]||'' }; }
-
-  async function mapLimit(items, limit, fn){
-    var out=new Array(items.length), i=0;
-    async function worker(){ while(i<items.length){ var idx=i++; try{ out[idx]=await fn(items[idx]); }catch(e){ out[idx]=null; } } }
-    var ws=[]; for(var w=0; w<Math.min(limit, items.length); w++) ws.push(worker());
-    await Promise.all(ws); return out;
-  }
-
-  function rowHtml(r){
-    return '<tr style="border-bottom:1px solid var(--border-dim)">'+
-      '<td style="padding:6px 8px"><a href="sost-explorer.html?search='+esc(r.height)+'" style="color:#d946ef">#'+esc(r.height)+'</a></td>'+
-      '<td style="padding:6px 8px;white-space:nowrap">'+esc(utc(r.time))+'</td>'+
-      '<td style="padding:6px 8px"><code>'+esc(r.record)+'</code></td>'+
-      '<td style="padding:6px 8px"><code style="word-break:break-all">'+esc(r.anchor)+'</code></td>'+
-      '<td style="padding:6px 8px"><code style="word-break:break-all">'+esc(r.signer)+'</code></td>'+
-      '<td style="padding:6px 8px"><a href="sost-explorer.html?search='+esc(r.txid)+'" title="'+esc(r.txid)+'" style="color:#d946ef">'+esc(shortTxid(r.txid))+'</a></td>'+
-      '<td style="padding:6px 8px"><span style="color:#22c55e">ON-CHAIN</span></td></tr>';
-  }
-  function renderTable(id, list, official){
-    var t=$(id); if(!t) return; var tb=t.querySelector('tbody');
-    tb.innerHTML = list.length ? list.map(rowHtml).join('')
-      : '<tr><td colspan="7" style="padding:10px;color:var(--text-muted)">No '+(official?'official':'community')+' entries in the scanned range.</td></tr>';
-  }
-  function render(){
-    var off=[], com=[];
-    rows.forEach(function(r){ (SOST_OFFICIAL_WHITELIST.indexOf((r.signer||'').toLowerCase())>=0 ? off : com).push(r); });
-    off.sort(function(a,b){ return b.height-a.height; });
-    com.sort(function(a,b){ return b.height-a.height; });
-    renderTable('reg-table-official', off.slice(0,MAX_ROWS), true);
-    renderTable('reg-table-community', com.slice(0,MAX_ROWS), false);
-  }
-
-  window.registryScan = async function(){
-    if(scanning) return; scanning=true;
-    var st=$('reg-status'); rows=[];
-    try{
-      var depth=Math.max(100, Math.min(20000, parseInt(($('reg-depth')&&$('reg-depth').value)||'400',10)||400));
-      st.textContent='Connecting to '+ep()+' …';
-      var tip=parseInt(await rpc('getblockcount',[]),10);
-      var to=Math.max(1, tip-depth+1), heights=[];
-      for(var h=tip; h>=to; h--) heights.push(h);
-      var scanned=0, found=0, BATCH=40, lastH=tip;
-      for(var o=0;o<heights.length;o+=BATCH){
-        var chunk=heights.slice(o,o+BATCH);
-        var hashes=await mapLimit(chunk, CONC, function(hh){ return rpc('getblockhash',[String(hh)]); });
-        var blocks=await mapLimit(hashes, CONC, function(hsh){ return hsh ? rpc('getblock',[hsh]) : null; });
-        for(var bi=0; bi<blocks.length; bi++){
-          var b=blocks[bi]; if(!b) continue;
-          var height=(b.height!=null)?b.height:chunk[bi];
-          var userTxids=(b.txids||[]).slice(1); // skip coinbase
-          if(!userTxids.length) continue;
-          var txs=await mapLimit(userTxids, CONC, function(tid){ return rpc('gettransaction',[tid]).catch(function(){return null;}); });
-          for(var ti=0; ti<txs.length; ti++){
-            var tx=txs[ti]; if(!tx) continue;
-            var text=capsuleTextOf(tx);
-            if(text && text.indexOf(NS)===0){
-              var p=parseCap(text);
-              rows.push({ height:height, time:b.time, record:p.record, anchor:p.anchor, signer:signerOf(tx), txid:userTxids[ti] });
-              found++;
-            }
-          }
-        }
-        scanned+=chunk.length; lastH=chunk[chunk.length-1];
-        var pct=Math.round(scanned/heights.length*100);
-        st.textContent='Scanning blocks… '+scanned+'/'+heights.length+' ('+pct+'%) · back to #'+lastH+' · '+found+' registry capsule'+(found===1?'':'s')+' found…';
-        render();
-        if(found>=MAX_ROWS){ break; }
-      }
-      render();
-      st.innerHTML='Done — scanned '+scanned+' blocks back to #'+lastH+'. '+rows.length+' <code>sost-protocol</code> capsule'+(rows.length===1?'':'s')+' found (Official + Community). Increase <b>scan depth</b> to look further back.';
-    }catch(e){
-      st.innerHTML='<span style="color:#fb010d">Scan failed: '+esc(e.message||e)+'.</span> Check the RPC endpoint (try <code>/rpc</code> or a full node URL).';
-    }finally{ scanning=false; }
-  };
-
-  // Full-chain scan — explicit, warned, operator-initiated only.
-  window.registryScanFull = async function(){
-    if(scanning) return;
-    var ok = confirm("Full chain scan: this will query approximately 11000 blocks from the SOST node. The scan typically takes 3-5 minutes and your browser may become unresponsive during this time.\n\nContinue?");
-    if(!ok) return;
-    var st=$('reg-status');
-    try{
-      st.textContent='Fetching chain tip…';
-      var tip=parseInt(await rpc('getblockcount',[]),10);
-      if($('reg-depth')) $('reg-depth').value=String(tip);
-      await window.registryScan();
-    }catch(e){
-      st.innerHTML='<span style="color:#fb010d">Full scan failed: '+esc(e.message||e)+'</span>';
-    }
-  };
-
-  function boot(){ setTimeout(function(){ window.registryScan(); }, 300); }
-  if(document.readyState!=='loading') boot(); else document.addEventListener('DOMContentLoaded', boot);
-  setInterval(function(){ if(!scanning) window.registryScan(); }, 10*60*1000); // auto-refresh ~10 min
-})();
-</script>
-
+<!-- HOW TO REGISTER A SOST CAPSULE -->
+</div></details>
+<details class="pr2-g"><summary>Anti-spam model</summary><div class="gbody">
 <!-- FUTURE ANTI-SPAM MODEL -->
 <section class="section">
   <div class="container">
@@ -1019,6 +873,216 @@
     </div>
   </div>
 </section>
+</div></details>
+    </div>
+  </section>
+  <div class="pr2-toast" id="pr2-toast" role="status"></div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var API = (location.hostname === 'sostcore.com' || location.hostname === 'www.sostcore.com' || location.hostname === '127.0.0.1') ? '/registry-api' : 'https://sostcore.com/registry-api';
+  var CATS = ['research','invention','technology','software','documentation','publication','protocol','other'];
+  var st = { q:'', cls:'', status:'', cat:'', from:'', to:'', page:1, total:0, items:[] };
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function n(x){ return (x==null?'–':Number(x).toLocaleString('en-US')); }
+  function utc(t){ return t ? new Date(t*1000).toISOString().replace('T',' ').slice(0,19)+' UTC' : '–'; }
+  function short(h){ return h ? h.slice(0,10)+'…'+h.slice(-8) : ''; }
+  function toast(m){ var t=$('pr2-toast'); t.textContent=m; t.style.display='block'; clearTimeout(toast._t); toast._t=setTimeout(function(){ t.style.display='none'; },2200); }
+  async function get(path){ var r = await fetch(API+path,{cache:'no-store'}); var j = await r.json().catch(function(){return {};}); if(!r.ok) throw new Error(j.error||('HTTP '+r.status)); return j; }
+
+  // ---------- stats
+  async function stats(){
+    try{
+      var s = await get('/stats');
+      $('st-conf').textContent=n(s.confirmed); $('st-off').textContent=n(s.official); $('st-com').textContent=n(s.community);
+      $('st-card').textContent=n(s.with_card);
+      if(s.last){ $('st-last').textContent='#'+n(s.last.height); $('st-last-l').textContent='latest · '+s.last.record; }
+    }catch(e){ $('st-conf').textContent='?'; }
+  }
+
+  // ---------- filters
+  function cats(){
+    var h='<button type="button" class="pr2-chip" data-cat="" aria-pressed="true">All categories</button>';
+    CATS.forEach(function(c){ h+='<button type="button" class="pr2-chip" data-cat="'+c+'" aria-pressed="false">'+c.charAt(0).toUpperCase()+c.slice(1)+'</button>'; });
+    $('pr2-cats').innerHTML=h;
+    $('pr2-cats').addEventListener('click',function(e){ var b=e.target.closest('[data-cat]'); if(!b) return;
+      [].forEach.call(this.children,function(x){ x.setAttribute('aria-pressed', String(x===b)); }); st.cat=b.dataset.cat; reload(); });
+    document.querySelector('.pr2-seg').addEventListener('click',function(e){ var b=e.target.closest('[data-cls]'); if(!b) return;
+      [].forEach.call(this.children,function(x){ x.setAttribute('aria-pressed', String(x===b)); }); st.cls=b.dataset.cls; reload(); });
+    $('pr2-status').addEventListener('change',function(){ st.status=this.value; reload(); });
+    $('pr2-from').addEventListener('change',function(){ st.from=this.value; reload(); });
+    $('pr2-to').addEventListener('change',function(){ st.to=this.value; reload(); });
+    $('pr2-go').addEventListener('click',function(){ st.q=$('pr2-q').value.trim(); reload(); });
+    var t; $('pr2-q').addEventListener('input',function(){ clearTimeout(t); var v=this.value; t=setTimeout(function(){ st.q=v.trim(); reload(); },300); });
+    $('pr2-moreb').addEventListener('click',function(){ st.page++; load(true); });
+  }
+  function qs(){
+    var p=['limit=24','page='+st.page];
+    if(st.q) p.push('q='+encodeURIComponent(st.q));
+    if(st.cls) p.push('class='+st.cls);
+    if(st.status) p.push('status='+st.status);
+    if(st.cat) p.push('category='+st.cat);
+    if(st.from) p.push('from='+Math.floor(Date.parse(st.from+'T00:00:00Z')/1000));
+    if(st.to) p.push('to='+Math.floor(Date.parse(st.to+'T23:59:59Z')/1000));
+    return '/entries?'+p.join('&');
+  }
+  function reload(){ st.page=1; st.items=[]; load(false); }
+  async function load(append){
+    $('pr2-info').textContent='Searching…';
+    try{
+      var r = await get(qs());
+      st.total=r.total; st.items = append ? st.items.concat(r.entries) : r.entries;
+      render();
+      $('pr2-info').textContent = r.total+' record'+(r.total===1?'':'s')+(st.q?' matching “'+st.q+'”':'')+' · indexed to chain tip #'+n(r.chain_tip);
+      $('pr2-moreb').hidden = st.items.length >= r.total;
+    }catch(e){
+      $('pr2-info').textContent='The archive service is not reachable right now ('+e.message+'). The registrations remain on the blockchain and you can see them in the Explorer.';
+      if(!append) $('pr2-grid').innerHTML='';
+    }
+  }
+
+  // ---------- cards
+  function statusTag(e){
+    if(e.status==='MEMPOOL') return '<span class="pr2-tag mem">PENDING · MEMPOOL</span>';
+    if(e.status==='REORGED') return '<span class="pr2-tag rg">REORGANIZED</span>';
+    return '<span class="pr2-tag '+(e['class']==='official'?'off':'com')+'">'+(e['class']==='official'?'OFFICIAL':'COMMUNITY')+'</span>';
+  }
+  function cardHtml(e){
+    var c=e.card, conf=e.status==='CONFIRMED';
+    var h='<article class="pr2-card'+(e['class']==='official'?' off':'')+'" id="tx-'+esc(e.txid)+'" data-tx="'+esc(e.txid)+'">';
+    h+='<div class="top"><span class="pr2-badge">◆ PROTOCOL REGISTRY</span>'+statusTag(e)+'</div>';
+    h+='<div><h3>'+esc(c?c.title:e.record)+'</h3><div class="rec">'+esc(e.record)+(c&&c.version?' · '+(/^[0-9]/.test(c.version)?'v':'')+esc(c.version):'')+(c?' · '+esc(c.category):'')+'</div></div>';
+    h+= c ? '<p class="desc">'+esc(c.short_description)+'</p>'
+          : '<p class="desc none">'+(e.card_pending?'Public card submitted, waiting for moderation.':'No public card yet. Only the on-chain evidence is shown.')+'</p>';
+    h+='<dl class="pr2-meta"><dt>Block</dt><dd>'+(e.height!=null?'#'+n(e.height)+' · '+n(e.confirmations)+' conf.':'waiting for a block')+'</dd>'+
+       '<dt>Date</dt><dd>'+esc(utc(e.time))+'</dd><dt>Anchor</dt><dd class="mono" style="color:var(--p)">'+esc(e.anchor)+'</dd></dl>';
+    h+='<div class="pr2-actions">'+
+       '<button class="pr2-btn small" type="button" data-act="more" aria-expanded="false">Details</button>'+
+       (conf?'<a class="pr2-btn small" href="'+API+'/certificate/'+esc(e.txid)+'.pdf">⤓ Certificate PDF</a>':'<button class="pr2-btn small" type="button" disabled title="Available after confirmation">⤓ Certificate PDF</button>')+
+       '<a class="pr2-btn small" href="sost-explorer.html?search='+esc(e.txid)+'">Explorer ↗</a></div>';
+    // expanded
+    h+='<div class="pr2-more">';
+    h+='<div class="pr2-layerlbl">LAYER 1 · ON-CHAIN EVIDENCE</div><dl class="pr2-meta">'+
+       '<dt>TXID</dt><dd class="mono">'+esc(e.txid)+'</dd>'+
+       (e.block_hash?'<dt>Block hash</dt><dd class="mono">'+esc(e.block_hash)+'</dd>':'')+
+       '<dt>Signer</dt><dd class="mono">'+esc(e.signer)+(e.official_label?' <span style="color:var(--ok)">· '+esc(e.official_label)+'</span>':'')+'</dd>'+
+       '<dt>Capsule</dt><dd class="mono" style="color:var(--g)">'+esc(e.capsule)+'</dd>'+
+       '<dt>Anchor</dt><dd class="mono">'+esc(e.anchor)+' <span class="pr2-note">(first 16 hex of a SHA-256)</span></dd></dl>';
+    if(c){
+      h+='<div class="pr2-layerlbl">LAYER 2 · PUBLIC CARD (OFF-CHAIN, SIGNED)</div>';
+      if(c.long_description) h+='<p class="pr2-long">'+esc(c.long_description)+'</p>';
+      h+='<dl class="pr2-meta">'+(c.author?'<dt>Author</dt><dd>'+esc(c.author)+' <span class="pr2-note">(declared)</span></dd>':'')+
+         (c.full_sha256?'<dt>Full SHA-256</dt><dd class="mono">'+esc(c.full_sha256)+' <span class="pr2-note">('+(c.full_sha256_verified?'verified from the supplied document':'declared by the signer')+')</span></dd>':'')+'</dl>';
+      if(c.tags&&c.tags.length) h+='<div class="pr2-tags">'+c.tags.map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+'</div>';
+      if(c.references&&c.references.length) h+='<div class="pr2-note">References: '+c.references.map(function(r){ return /^https:\/\//.test(r)?'<a href="'+esc(r)+'" rel="noopener nofollow ugc" target="_blank">'+esc(r)+'</a>':esc(r); }).join(' · ')+'</div>';
+      h+='<div class="pr2-prov">'+esc(c.provenance)+' Signed '+esc(utc(c.signed_at))+' · approved '+esc(utc(c.approved_at))+'.</div>';
+      if(c.documents&&c.documents.length){
+        h+='<div class="pr2-layerlbl">LAYER 3 · PUBLISHED DOCUMENTS</div><div class="pr2-actions">'+c.documents.map(function(d){
+          return '<a class="pr2-btn small" href="'+esc(d.url)+'" target="_blank" rel="noopener">View public document · '+esc(d.name)+'</a>';}).join('')+'</div>'+
+          c.documents.map(function(d){ return '<div class="pr2-note">'+esc(d.role==='registered_document'?'The registered document itself (its hash matches the anchor).':'A public summary supplied by the holder (not the registered document).')+' SHA-256 <span class="mono">'+esc(d.sha256)+'</span></div>'; }).join('');
+      } else {
+        h+='<div class="pr2-note">No document published: the registered file stays with its holder.</div>';
+      }
+    }
+    h+='<div class="pr2-actions"><label class="pr2-btn small" style="cursor:pointer">Check a file against this record<input type="file" hidden data-act="checkfile"></label>'+
+       '<button class="pr2-btn small" type="button" data-act="link">Copy link</button></div><div class="pr2-vbox" hidden></div>';
+    h+='</div></article>';
+    return h;
+  }
+  function render(){
+    var g=$('pr2-grid');
+    g.innerHTML = st.items.length ? st.items.map(cardHtml).join('') : '<div class="pr2-empty">No registry records match these filters.</div>';
+  }
+  $('pr2-grid') && $('pr2-grid').addEventListener('click',async function(e){
+    var b=e.target.closest('[data-act]'); if(!b) return;
+    var card=b.closest('.pr2-card'), tx=card.dataset.tx;
+    if(b.dataset.act==='more'){ var o=card.classList.toggle('open'); b.setAttribute('aria-expanded',String(o)); b.textContent=o?'Hide details':'Details'; }
+    if(b.dataset.act==='link'){ var u=location.origin+location.pathname+'?tx='+tx; try{ await navigator.clipboard.writeText(u); toast('Link copied'); }catch(_){ prompt('Link',u); } }
+  });
+  $('pr2-grid') && $('pr2-grid').addEventListener('change',async function(e){
+    var inp=e.target; if(inp.dataset.act!=='checkfile' || !inp.files[0]) return;
+    var card=inp.closest('.pr2-card'), box=card.querySelector('.pr2-vbox'), it=st.items.filter(function(x){return x.txid===card.dataset.tx;})[0];
+    box.hidden=false; box.textContent='Hashing locally…';
+    var hex=await sha256(inp.files[0]); inp.value='';
+    var ok = hex.slice(0,16)===it.anchor;
+    box.innerHTML = (ok?'<b style="color:var(--ok)">✓ MATCH</b> — this file\'s SHA-256 starts with the on-chain anchor.':'<b style="color:#fb7185">✗ NO MATCH</b> — this is not the registered file.')+
+      '<div class="mono" style="margin-top:6px;overflow-wrap:anywhere">'+esc(hex)+'</div>';
+  });
+
+  // ---------- verify
+  async function sha256(file){
+    var buf=await file.arrayBuffer(); var d=await crypto.subtle.digest('SHA-256',buf);
+    return Array.prototype.map.call(new Uint8Array(d),function(b){return b.toString(16).padStart(2,'0');}).join('');
+  }
+  async function verify(file){
+    var box=$('pr2-vres'); box.innerHTML='<div class="pr2-note">Hashing <b>'+esc(file.name)+'</b> locally…</div>';
+    var hex=await sha256(file);
+    try{
+      var r=await get('/entries?status=all&limit=100&q='+hex.slice(0,16));
+      var hits=r.entries.filter(function(x){return x.anchor===hex.slice(0,16);});
+      if(hits.length){
+        box.innerHTML='<div class="pr2-ok"><b style="color:var(--ok);font-size:16px">✓ Registered</b><div class="pr2-note" style="margin:6px 0">SHA-256 <span class="mono">'+esc(hex)+'</span></div>'+
+          hits.map(function(x){ return '<div>◆ <b>'+esc(x.card?x.card.title:x.record)+'</b> · '+(x.height!=null?'block #'+n(x.height)+' · '+esc(utc(x.time)):'pending')+' · '+esc(x.status)+
+            ' — <a href="?tx='+esc(x.txid)+'#pr2-archive">open record</a>'+(x.status==='CONFIRMED'?' · <a href="'+API+'/certificate/'+esc(x.txid)+'.pdf">certificate</a>':'')+'</div>'; }).join('')+
+          '<div class="pr2-note" style="margin-top:8px">The match covers the 64-bit anchor anchored on-chain (the first 16 hex characters of the SHA-256).</div></div>';
+      } else {
+        box.innerHTML='<div class="pr2-no"><b>No registration found</b> for this file.<div class="pr2-note mono" style="margin-top:6px;overflow-wrap:anywhere">SHA-256 '+esc(hex)+'</div></div>';
+      }
+    }catch(e){ box.innerHTML='<div class="pr2-no">Archive not reachable ('+esc(e.message)+'). Your SHA-256 is <span class="mono">'+esc(hex)+'</span>; its first 16 characters can be searched in the Explorer.</div>'; }
+  }
+  (function(){
+    var d=$('pr2-drop'), f=$('pr2-file'); if(!d) return;
+    f.addEventListener('change',function(){ if(f.files[0]) verify(f.files[0]); f.value=''; });
+    d.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); f.click(); } });
+    ['dragenter','dragover'].forEach(function(ev){ d.addEventListener(ev,function(e){ e.preventDefault(); d.classList.add('over'); }); });
+    ['dragleave','drop'].forEach(function(ev){ d.addEventListener(ev,function(e){ e.preventDefault(); d.classList.remove('over'); }); });
+    d.addEventListener('drop',function(e){ var x=e.dataTransfer.files[0]; if(x) verify(x); });
+  })();
+
+  // ---------- timeline
+  async function timeline(){
+    try{
+      var r=await get('/entries?limit=8');
+      $('pr2-tl').innerHTML = r.entries.length ? r.entries.map(function(x){
+        return '<li><b>'+esc(x.card?x.card.title:x.record)+'</b><br>'+(x.height!=null?'block #'+n(x.height)+' · '+esc(utc(x.time)):'pending in the mempool')+
+          ' · <a href="?tx='+esc(x.txid)+'#pr2-archive">open</a></li>'; }).join('') : '<li>No records yet.</li>';
+    }catch(e){ $('pr2-tl').innerHTML='<li>Not reachable.</li>'; }
+  }
+
+  // ---------- deep link ?tx=<txid>
+  async function deep(){
+    var m=/[?&]tx=([0-9a-f]{64})/.exec(location.search); if(!m) return;
+    try{
+      var e=await get('/entry/'+m[1]);
+      var ex=$('tx-'+m[1]);
+      if(!ex){ st.items=[e].concat(st.items.filter(function(x){return x.txid!==e.txid;})); render(); ex=$('tx-'+m[1]); }
+      ex.classList.add('open','focus'); var b=ex.querySelector('[data-act=more]'); if(b){ b.textContent='Hide details'; b.setAttribute('aria-expanded','true'); }
+      setTimeout(function(){ ex.scrollIntoView({behavior:'smooth',block:'center'}); },200);
+    }catch(err){ toast('Record not found: '+err.message); }
+  }
+
+  // ---------- hero sky: a slow chain of blocks with diamond anchors
+  (function(){
+    var c=$('pr2-sky'); if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var x=c.getContext('2d'), W,H,dpr=Math.min(2,devicePixelRatio||1), pts=[];
+    function size(){ W=c.clientWidth; H=c.clientHeight; c.width=W*dpr; c.height=H*dpr; x.setTransform(dpr,0,0,dpr,0,0);
+      pts=[]; var k=Math.max(10,Math.floor(W/90)); for(var i=0;i<k;i++) pts.push({x:Math.random()*W,y:Math.random()*H,v:.15+Math.random()*.35,s:6+Math.random()*10,d:Math.random()<.18}); }
+    size(); addEventListener('resize',size);
+    var vis=true; new IntersectionObserver(function(e){ vis=e[0].isIntersecting; }).observe(c);
+    (function f(){ requestAnimationFrame(f); if(!vis||document.hidden) return; x.clearRect(0,0,W,H);
+      for(var i=0;i<pts.length;i++){ var p=pts[i]; p.x+=p.v; if(p.x>W+20){ p.x=-20; p.y=Math.random()*H; }
+        var q=pts[(i+1)%pts.length]; if(Math.abs(q.x-p.x)<220&&Math.abs(q.y-p.y)<140){ x.strokeStyle='rgba(255,122,217,.10)'; x.beginPath(); x.moveTo(p.x,p.y); x.lineTo(q.x,q.y); x.stroke(); }
+        if(p.d){ x.save(); x.translate(p.x,p.y); x.rotate(Math.PI/4); x.fillStyle='rgba(255,209,102,.55)'; x.shadowColor='#ff7ad9'; x.shadowBlur=14; x.fillRect(-p.s/2,-p.s/2,p.s,p.s); x.restore(); }
+        else { x.strokeStyle='rgba(148,163,184,.22)'; x.strokeRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s); } } })();
+  })();
+
+  cats(); stats(); timeline(); load(false).then(deep);
+  setInterval(function(){ if(!document.hidden){ stats(); timeline(); } }, 60000);
+})();
+</script>
 
 <!-- LEGAL-SAFE FOOTER -->
 <section style="border-top:1px solid var(--border-dim);background:rgba(217,70,239,0.04)">
@@ -1185,7 +1249,7 @@
 <script src="sost-search.js?v=v553"></script>
 <!-- u-skin (DIRECTIVA 4D §5-E) -->
 <script>window.SOSTU_NAV_FROM_ROOT=true;window.SOSTU_SECTION='technology'</script>
-<script src="universe/core/u-nav.js?v=in20261127"></script>
+<script src="universe/core/u-nav.js?v=rg20261129"></script>
 <script src="universe/core/u-legacy-skin.js?v=rs20261112g"></script>
 <!-- site soundtrack player (owner order 4 Nov 2026): replaces the NES chiptune button, js/retro-sounds.js and js/sost-music.js -->
 <link rel="stylesheet" href="universe/core/u-audio.css?v=gm-20261104">

@@ -61,7 +61,7 @@
      NOT match this value, the browser holds stale cached HTML and
      is force-reloaded immediately. Bump this value alongside
      api/explorer_version.json on every visible-change deploy. -->
-<meta name="explorer-html-version" content="2026-11-29-protocol-registry">
+<meta name="explorer-html-version" content="2026-11-29-registry-v2">
 <style id="preg-style">
 .preg-chip{display:inline-block;font:800 9px/1 ui-monospace,Menlo,monospace;letter-spacing:1.2px;color:#0a0a0c;white-space:nowrap;
   background:linear-gradient(90deg,#ffd166,#ff7ad9);padding:4px 8px;border-radius:12px;box-shadow:0 0 10px rgba(255,122,217,.35);vertical-align:middle}
@@ -73,6 +73,12 @@
 .preg-meta{font-size:11px;color:var(--text2);margin-top:4px;overflow-wrap:anywhere}
 .preg-meta code{color:#ff7ad9;font-size:12px}
 .preg-note{font-size:10px;color:var(--text3);margin-top:6px;line-height:1.45}
+.preg-card{margin-top:8px;padding:10px 12px;border-radius:8px;background:rgba(0,0,0,.35);border:1px solid rgba(255,122,217,.35)}
+.preg-ct{font:700 15px/1.3 'Space Grotesk',sans-serif;color:#fff;overflow-wrap:anywhere}
+.preg-desc{font-size:12px;color:var(--text2);margin-top:4px;line-height:1.5;overflow-wrap:anywhere}
+.preg-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.preg-btn{display:inline-block;font:700 11px/1 'Space Grotesk',sans-serif;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,122,217,.5);color:#ffd166!important;text-decoration:none;background:#0c0509}
+.preg-btn:hover{border-color:#ff7ad9;box-shadow:0 0 10px rgba(255,122,217,.3)}
 </style>
 <!-- M26 favicon + icon pack -->
 <link rel="icon" href="/favicon.ico?v=fv20261117" sizes="16x16 32x32 48x48 64x64">
@@ -7073,7 +7079,7 @@ function renderIndexedTx(tx,c){
     var typeColMap={open_note:'var(--green)',structured:'var(--cyan)',cert:'#ff00ff',doc_ref:'var(--yellow)'};
     var col=typeColMap[capObj.type]||'var(--cyan)';
     var pretty=typeLabelMap[capObj.type]||capObj.type;
-    var _ri=registryInfo(capObj); if(_ri)capHtml+=registryBanner(_ri,false);
+    var _ri=registryInfo(capObj); if(_ri){_ri.txid=tx.txid;capHtml+=registryBanner(_ri,false);setTimeout(pregEnrich,0);}
     capHtml+='<div class="k">capsule</div><div class="v"><span style="color:'+col+';font-weight:600">'+pretty+'</span> <span style="color:var(--text3);font-size:10px">('+capObj.body_len+' B body)</span></div>';
     if(capObj.template&&capObj.template!=='none'){
       capHtml+='<div class="k">template</div><div class="v"><code style="background:var(--bg2);padding:2px 6px;border:1px solid var(--border);font-size:11px">'+capObj.template+'</code></div>';
@@ -7187,7 +7193,7 @@ function renderMempoolTx(tx,c){
     var typeColMap={open_note:'var(--green)',structured:'var(--cyan)',cert:'#ff00ff',doc_ref:'var(--yellow)'};
     var col=typeColMap[capObj.type]||'var(--cyan)';
     var pretty=typeLabelMap[capObj.type]||capObj.type;
-    var _ri=registryInfo(capObj); if(_ri)capHtml+=registryBanner(_ri,true);
+    var _ri=registryInfo(capObj); if(_ri){_ri.txid=tx.txid;capHtml+=registryBanner(_ri,true);setTimeout(pregEnrich,0);}
     capHtml+='<div class="k">capsule</div><div class="v"><span style="color:'+col+';font-weight:600">'+pretty+'</span> <span style="color:var(--text3);font-size:10px">('+capObj.body_len+' B body)</span></div>';
     if(capObj.template&&capObj.template!=='none'){
       capHtml+='<div class="k">template</div><div class="v"><code style="background:var(--bg2);padding:2px 6px;border:1px solid var(--border);font-size:11px">'+capObj.template+'</code></div>';
@@ -8703,8 +8709,39 @@ function registryBanner(ri,pending){
     +'<div class="preg-meta">anchor <code>'+ri.anchor+'</code> &middot; first 16 hex of the SHA-256 of the registered document</div>'
     +'<div class="preg-meta">'+(pending?'&#9203; waiting for its first block \u2014 the registry date is the block time once confirmed'
         :'&#10003; anchored on-chain \u2014 the block time is the registry date')+'</div>'
+    +'<div class="preg-ext" data-tx="'+(ri.txid||'')+'"></div>'
     +'<div class="preg-note">Proof that a document with this hash existed at that date. Not a patent and not a title of ownership. '
-    +'<a href="protocol-registry.html" style="color:#22d3ee">Protocol Registry &rarr;</a></div></div>';
+    +'<a href="protocol-registry.html'+(ri.txid?'?tx='+ri.txid:'')+'" style="color:#22d3ee">Open the full record in the Protocol Registry &rarr;</a></div></div>';
+}
+// Protocol Registry 2.0: enrich the banner with the archive record (public card, status, documents, certificate).
+// Everything from the API is inserted as text (pregEsc); the on-chain fields above stay as the Explorer read them.
+var PREG_API=(/^(www\.)?sostcore\.com$/.test(location.hostname)||location.hostname==='127.0.0.1')?'/registry-api':'https://sostcore.com/registry-api';
+function pregEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function pregEnrich(){
+  var els=document.querySelectorAll('.preg-ext[data-tx]:not([data-done])');
+  Array.prototype.forEach.call(els,function(el){
+    var tx=el.getAttribute('data-tx'); el.setAttribute('data-done','1'); if(!/^[0-9a-f]{64}$/.test(tx))return;
+    el.innerHTML='<div class="preg-meta">loading the registry record…</div>';
+    fetch(PREG_API+'/entry/'+tx,{cache:'no-store'}).then(function(r){return r.ok?r.json():Promise.reject(r.status);}).then(function(e){
+      var c=e.card, h='';
+      h+='<div class="preg-meta">status <b style="color:'+(e.status==='CONFIRMED'?'#39ff14':e.status==='MEMPOOL'?'#c084fc':'#fb7185')+'">'+pregEsc(e.status)+'</b>'
+        +' &middot; '+pregEsc(e['class']==='official'?'OFFICIAL':'COMMUNITY')+' &middot; signer <code>'+pregEsc(e.signer)+'</code></div>';
+      if(c){
+        h+='<div class="preg-card"><div class="preg-ct">'+pregEsc(c.title)+'</div>'
+          +'<div class="preg-meta">'+pregEsc(c.category)+(c.version?' &middot; '+pregEsc(c.version):'')+(c.author?' &middot; '+pregEsc(c.author)+' (declared)':'')+'</div>'
+          +'<div class="preg-desc">'+pregEsc(c.short_description)+'</div>'
+          +(c.full_sha256?'<div class="preg-meta">full SHA-256 <code>'+pregEsc(c.full_sha256)+'</code> ('+(c.full_sha256_verified?'verified':'declared')+')</div>':'')
+          +'<div class="preg-note">'+pregEsc(c.provenance)+'</div></div>';
+      } else {
+        h+='<div class="preg-meta">'+(e.card_pending?'Public card submitted, waiting for moderation.':'No public card yet: only the on-chain evidence is shown.')+'</div>';
+      }
+      h+='<div class="preg-btns">';
+      if(c&&c.documents)c.documents.forEach(function(d){h+='<a class="preg-btn" target="_blank" rel="noopener" href="'+PREG_API.replace(/\/registry-api$/,'')+pregEsc(d.url)+'">View public document</a>';});
+      if(e.status==='CONFIRMED')h+='<a class="preg-btn" href="'+PREG_API+'/certificate/'+tx+'.pdf">&#10515; Download Certificate PDF</a>';
+      h+='<a class="preg-btn" href="protocol-registry.html?tx='+tx+'">Full record &rarr;</a></div>';
+      el.innerHTML=h;
+    }).catch(function(){ el.innerHTML='<div class="preg-meta">The registry archive is not reachable right now; the on-chain record above is complete.</div>'; });
+  });
 }
 function formatCapsuleCell(cap){
   if(!cap||!cap.type||cap.type==='unknown')return '\u2014';
@@ -11700,7 +11737,7 @@ table.sjpa-t tr:hover td{background:rgba(57,255,20,.05)}
 </details>
 <footer class="xs-foot" aria-label="Site directory"><div class="row"><span>SOST Explorer · read-only public view</span><span id="xsVisits"></span></div><div class="dir" id="xsDir"></div><details class="u-legacy-links"><summary>Previous Explorer menu (42 links)</summary><ul><li><a href="index.html">SOST EXPLORER</a></li><li><a href="casert-spec.html">ConvergenceX — memory-hard PoW</a></li><li><a href="index.html#dtd">DTD DETERMINISTIC TOKEN DISTRIBUTION</a></li><li><a href="sost-dex.html">⚛ ATOMIC SWAP DEX</a></li><li><a href="#">▶ Watch</a></li><li><a href="index.html">Home</a></li><li><a href="sost-protocol-spec.html">Layer 1</a></li><li><a href="sost-genesis.html">Genesis</a></li><li><a href="sost-technology.html">Technology</a></li><li><a href="sost-transactions.html">Transactions</a></li><li><a href="sost-gold-reserve.html">Gold model (discarded)</a></li><li><a href="sost-reference.html">Gold reference (info only)</a></li><li><a href="sost-tokenomics.html">Tokenomics</a></li><li><a href="sost-roadmap.html">Roadmap</a></li><li><a href="sost-protocol-spec.html">Protocol Spec</a></li><li><a href="sost-whitepaper.html">Whitepaper</a></li><li><a href="sost-mine.html">Mine</a></li><li><a href="sost-network-status.html">Network</a></li><li><a href="sost-decentralization.html">Decentralization</a></li><li><a href="sost-mining-calculator.html">Calculator</a></li><li><a href="sost-why-no-pools.html">Why No Pools</a></li><li><a href="sost-getting-started.html">Getting Started</a></li><li><a href="sost-quickstart.html">Quick Start</a></li><li><a href="sost-community.html">Community</a></li><li><a href="sost-foundation.html">Governance</a></li><li><a href="sost-foundation-balances.html">Governance Balances</a></li><li><a href="sost-e2e.html">E2E Protocol</a></li><li><a href="sost-gold-dex.html">Atomic Swap DEX</a></li><li><a href="sost-security.html">Security</a></li><li><a href="sost-faq.html">FAQ</a></li><li><a href="protocol-registry.html">Protocol Registry</a></li><li><a href="casert-spec.html">cASERT</a></li><li><a href="sost-explorer.html">Explorer</a></li><li><a href="sost-help.html">Help</a></li><li><a href="sost-miner-troubleshooter.html">Troubleshooter</a></li><li><a href="sost-markets.html">Markets LIVE</a></li><li><a href="sost-infrastructure.html">Infrastructure</a></li><li><a href="sost-otc.html">OTC / P2P</a></li><li><a href="sost-wallet.html">Wallet</a></li><li><a href="universe/install.html">📱 App</a></li><li><a href="sost-talk.html">SOST Talk</a></li><li><a href="sost-contact.html">Contact</a></li></ul></details></footer>
 <script>window.SOSTU_NAV_FROM_ROOT=true;window.SOSTU_SECTION='explorer'</script>
-<script src="universe/core/u-nav.js?v=in20261127"></script>
+<script src="universe/core/u-nav.js?v=rg20261129"></script>
 <script src="universe/explorer-shell/x-shell.js?v=v17c-gxfx51"></script>
 <script src="/sw-register.js?v=pwa20261118" defer></script>
 </body>

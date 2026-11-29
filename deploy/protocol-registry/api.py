@@ -1,0 +1,572 @@
+#!/usr/bin/env python3
+"""Protocol Registry 2.0 — HTTP API (127.0.0.1 only; nginx publishes it at /registry-api/).
+
+Public (read):
+  GET  /entries?q=&category=&class=&status=&from=&to=&page=&limit=   list (on-chain entries + approved public cards)
+  GET  /entry/<txid>                                                 one entry, its card, documents, history
+  GET  /stats                     GET /health
+  GET  /certificate/<txid>.pdf    Blockchain Timestamp Certificate (generated from the on-chain index)
+  GET  /doc/<sha256>.pdf          a document the signer chose to publish AND a moderator approved
+Signed submissions (no account, no password — the signer proves control of the registry's signing address):
+  POST /challenge   {"purpose":"submit","txid":…} | {"purpose":"login","address":…}   -> nonce + exact message
+  POST /submit      {"txid","nonce","pubkey","signature","payload", "document_b64"?}  -> PENDING (moderated)
+Moderation (session from a signed login of an address listed in `moderators`):
+  POST /admin/login {"address","nonce","pubkey","signature"} -> token (Authorization: Bearer …)
+  GET  /admin/queue?status=   GET /admin/submission/<id>   GET /admin/doc/<id>.pdf   GET /admin/audit
+  POST /admin/decide {"id","action":"approve|reject|request_changes","note"}
+  POST /admin/withdraw {"id","reason"}       (removes hosted content; never touches the chain)
+"""
+import base64
+import hashlib
+import json
+import os
+import re
+import shutil
+import sys
+import time
+import traceback
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlparse
+
+import reglib as R
+
+ALLOWED_ORIGINS = {"https://sostcore.com", "https://www.sostcore.com", "https://wallet.sostcore.com",
+                   "https://explorer.sostcore.com"}
+MAX_BODY = R.CFG["max_pdf_bytes"] * 4 // 3 + 64 * 1024
+
+
+class ApiError(Exception):
+    def __init__(self, code, msg):
+        super().__init__(msg)
+        self.code = code
+        self.msg = msg
+
+
+def chain_tip(idx):
+    r = idx.execute("SELECT v FROM kv WHERE k='chain_tip'").fetchone()
+    return int(r["v"]) if r else None
+
+
+def entry_class(signer):
+    return "official" if signer in R.OFFICIAL_SIGNERS else "community"
+
+
+def approved_card(meta, txid):
+    s = meta.execute("SELECT * FROM submissions WHERE txid=? AND status='APPROVED' ORDER BY decided_at DESC LIMIT 1",
+                     (txid,)).fetchone()
+    if not s:
+        return None
+    p = json.loads(s["payload"])
+    docs = []
+    if s["doc_sha256"] and s["doc_publish"]:
+        docs.append({"sha256": s["doc_sha256"], "name": s["doc_name"], "size": s["doc_size"], "role": s["doc_role"],
+                     "anchor_match": bool(s["doc_anchor_match"]),
+                     "url": "/registry-api/doc/%s.pdf" % s["doc_sha256"]})
+    return {"submission": s["id"], "title": p["title"], "category": p["category"], "version": p["version"],
+            "short_description": p["short_description"], "long_description": p["long_description"],
+            "author": p["author"], "tags": p["tags"], "references": p["references"],
+            "full_sha256": s["full_sha256"], "full_sha256_verified": bool(s["full_sha256_verified"]),
+            "documents": docs, "approved_at": s["decided_at"], "signed_at": s["created"],
+            "curated": not s["pubkey"],
+            "provenance": ("Off-chain public card curated by the SOST registry operator from the document published at the "
+                           "reference link; it is not signed by the registering address and not stored on the blockchain."
+                           if not s["pubkey"] else
+                           "Off-chain public card, signed by the registry's signing address and approved by a moderator. "
+                           "It is not stored on the blockchain.")}
+
+
+def entry_json(e, tip, meta, mem=False):
+    conf = (tip - e["height"] + 1) if (not mem and e["status"] == "CONFIRMED" and tip) else 0
+    d = {"txid": e["txid"], "record": e["record"], "anchor": e["anchor"], "capsule": e["capsule_text"],
+         "signer": e["signer"], "class": entry_class(e["signer"]),
+         "official_label": R.OFFICIAL_SIGNERS.get(e["signer"]),
+         "status": "MEMPOOL" if mem else e["status"], "confirmations": max(conf, 0)}
+    if not mem:
+        d.update({"height": e["height"], "block_hash": e["block_hash"], "time": e["time"]})
+    else:
+        d.update({"height": None, "time": e["first_seen"]})
+    d["card"] = approved_card(meta, e["txid"])
+    d["card_pending"] = bool(meta.execute("SELECT 1 FROM submissions WHERE txid=? AND status='PENDING' LIMIT 1",
+                                          (e["txid"],)).fetchone())
+    return d
+
+
+def all_entries(idx, meta):
+    tip = chain_tip(idx)
+    rows = [entry_json(e, tip, meta) for e in idx.execute("SELECT * FROM entries ORDER BY height DESC, position")]
+    rows += [entry_json(e, tip, meta, mem=True) for e in idx.execute("SELECT * FROM mempool ORDER BY first_seen DESC")]
+    return rows, tip
+
+
+def matches(e, q):
+    hay = [e["record"], e["anchor"], e["txid"], e["signer"] or "", e["capsule"] or ""]
+    c = e.get("card")
+    if c:
+        hay += [c["title"], c["short_description"], c["long_description"], c["author"], c["category"], c["version"],
+                " ".join(c["tags"]), c.get("full_sha256") or ""]
+    blob = "\n".join(hay).lower()
+    return all(t in blob for t in q.lower().split())
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "sost-registry/2"
+    sys_version = ""
+
+    def log_message(self, fmt, *args):      # no IPs or bodies in logs
+        sys.stderr.write("%s %s\n" % (self.command, self.path.split("?")[0][:120]))
+
+    # ----------------------------------------------------------------------------------------- plumbing
+    def _origin(self):
+        o = self.headers.get("Origin")
+        return o if o in ALLOWED_ORIGINS else None
+
+    def _send(self, code, body, ctype="application/json; charset=utf-8", extra=None):
+        if isinstance(body, (dict, list)):
+            body = json.dumps(body, ensure_ascii=False).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Cache-Control", "no-store")
+        o = self._origin()
+        if o:
+            self.send_header("Access-Control-Allow-Origin", o)
+            self.send_header("Vary", "Origin")
+        for k, v in (extra or {}).items():
+            self.send_header(k, v)
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(body)
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        o = self._origin()
+        if o:
+            self.send_header("Access-Control-Allow-Origin", o)
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
+            self.send_header("Access-Control-Max-Age", "600")
+            self.send_header("Vary", "Origin")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
+    def _body(self):
+        n = int(self.headers.get("Content-Length") or 0)
+        if n <= 0 or n > MAX_BODY:
+            raise ApiError(413 if n > MAX_BODY else 400, "body missing or too large")
+        if not (self.headers.get("Content-Type") or "").startswith("application/json"):
+            raise ApiError(415, "application/json expected")
+        try:
+            return json.loads(self.rfile.read(n).decode("utf-8"))
+        except Exception:
+            raise ApiError(400, "invalid JSON")
+
+    def _route(self, method):
+        u = urlparse(self.path)
+        path = re.sub(r"^/registry-api", "", u.path) or "/"
+        q = {k: v[-1] for k, v in parse_qs(u.query).items()}
+        idx = R.connect("index")
+        meta = R.connect("meta")
+        try:
+            return self._dispatch(method, path, q, idx, meta)
+        finally:
+            idx.close(); meta.close()
+
+    def do_GET(self):
+        self._safe("GET")
+
+    def do_HEAD(self):
+        self._safe("GET")
+
+    def do_POST(self):
+        self._safe("POST")
+
+    def _safe(self, method):
+        try:
+            self._route(method)
+        except ApiError as e:
+            self._send(e.code, {"error": e.msg})
+        except Exception:
+            traceback.print_exc()
+            self._send(500, {"error": "internal error"})
+
+    # ----------------------------------------------------------------------------------------- routes
+    def _dispatch(self, method, path, q, idx, meta):
+        if method == "GET":
+            if path == "/health":
+                st = {}
+                try:
+                    st = json.load(open(R.paths()["state"]))
+                except Exception:
+                    pass
+                return self._send(200, {"ok": True, "indexer": st,
+                                        "indexed_height": idx.execute("SELECT MAX(height) h FROM blocks").fetchone()["h"]})
+            if path == "/stats":
+                return self._send(200, self._stats(idx, meta))
+            if path == "/entries":
+                return self._send(200, self._entries(q, idx, meta))
+            m = re.fullmatch(r"/entry/([0-9a-f]{64})", path)
+            if m:
+                return self._send(200, self._entry(m.group(1), idx, meta))
+            m = re.fullmatch(r"/certificate/([0-9a-f]{64})\.pdf", path)
+            if m:
+                return self._certificate(m.group(1), idx, meta)
+            m = re.fullmatch(r"/doc/([0-9a-f]{64})\.pdf", path)
+            if m:
+                return self._public_doc(m.group(1), meta)
+            if path.startswith("/admin/"):
+                return self._admin_get(path, q, meta)
+        if method == "POST":
+            if path == "/challenge":
+                return self._send(200, self._challenge(self._body(), idx, meta))
+            if path == "/submit":
+                return self._send(200, self._submit(self._body(), idx, meta))
+            if path == "/admin/login":
+                return self._send(200, self._login(self._body(), meta))
+            if path.startswith("/admin/"):
+                return self._send(200, self._admin_post(path, self._body(), meta))
+        raise ApiError(404, "not found")
+
+    def _stats(self, idx, meta):
+        rows, tip = all_entries(idx, meta)
+        conf = [r for r in rows if r["status"] == "CONFIRMED"]
+        last = max(conf, key=lambda r: r["height"]) if conf else None
+        return {"confirmed": len(conf), "official": sum(r["class"] == "official" for r in conf),
+                "community": sum(r["class"] == "community" for r in conf),
+                "mempool": sum(r["status"] == "MEMPOOL" for r in rows),
+                "reorged": sum(r["status"] == "REORGED" for r in rows),
+                "with_card": sum(bool(r["card"]) for r in conf),
+                "public_documents": sum(len(r["card"]["documents"]) for r in conf if r["card"]),
+                "signers": len({r["signer"] for r in conf}),
+                "last": {"txid": last["txid"], "record": last["record"], "height": last["height"], "time": last["time"]} if last else None,
+                "chain_tip": tip,
+                "indexed_height": idx.execute("SELECT MAX(height) h FROM blocks").fetchone()["h"]}
+
+    def _entries(self, q, idx, meta):
+        rows, tip = all_entries(idx, meta)
+        if q.get("q"):
+            rows = [r for r in rows if matches(r, q["q"][:200])]
+        if q.get("class") in ("official", "community"):
+            rows = [r for r in rows if r["class"] == q["class"]]
+        if q.get("status") in ("CONFIRMED", "MEMPOOL", "REORGED"):
+            rows = [r for r in rows if r["status"] == q["status"]]
+        elif q.get("status") != "all":
+            rows = [r for r in rows if r["status"] != "REORGED"]
+        if q.get("category") in R.CATEGORIES:
+            rows = [r for r in rows if r["card"] and r["card"]["category"] == q["category"]]
+        if q.get("signer") and R.ADDR_RE.match(q["signer"]):
+            rows = [r for r in rows if r["signer"] == q["signer"]]
+        for k, op in (("from", lambda t, v: t >= v), ("to", lambda t, v: t <= v)):
+            if q.get(k, "").isdigit():
+                v = int(q[k])
+                rows = [r for r in rows if r["time"] and op(r["time"], v)]
+        limit = max(1, min(100, int(q["limit"]) if q.get("limit", "").isdigit() else 24))
+        page = max(1, int(q["page"]) if q.get("page", "").isdigit() else 1)
+        return {"total": len(rows), "page": page, "limit": limit, "chain_tip": tip,
+                "entries": rows[(page - 1) * limit: page * limit]}
+
+    def _entry(self, txid, idx, meta):
+        tip = chain_tip(idx)
+        e = idx.execute("SELECT * FROM entries WHERE txid=?", (txid,)).fetchone()
+        if e:
+            d = entry_json(e, tip, meta)
+        else:
+            m = idx.execute("SELECT * FROM mempool WHERE txid=?", (txid,)).fetchone()
+            if not m:
+                raise ApiError(404, "not a Protocol Registry transaction (or not indexed yet)")
+            d = entry_json(m, tip, meta, mem=True)
+        d["events"] = [dict(r) for r in idx.execute("SELECT ts,event,height,block_hash FROM events WHERE txid=? ORDER BY id",
+                                                    (txid,))]
+        d["versions"] = [{"id": r["id"], "status": r["status"], "signed_at": r["created"], "decided_at": r["decided_at"]}
+                         for r in meta.execute("SELECT id,status,created,decided_at FROM submissions WHERE txid=? AND "
+                                               "status IN ('APPROVED','SUPERSEDED','WITHDRAWN') ORDER BY created", (txid,))]
+        d["certificate_url"] = "/registry-api/certificate/%s.pdf" % txid if d["status"] == "CONFIRMED" else None
+        d["permalink"] = "%s/protocol-registry.html?tx=%s" % (R.CFG["public_base"], txid)
+        return d
+
+    def _certificate(self, txid, idx, meta):
+        import certificate
+        d = self._entry(txid, idx, meta)
+        if d["status"] != "CONFIRMED":
+            raise ApiError(409, "certificate is issued only for a confirmed registry transaction (status: %s)" % d["status"])
+        pdf = certificate.render(d, tip=chain_tip(idx))
+        return self._send(200, pdf, "application/pdf", {
+            "Content-Disposition": 'attachment; filename="SOST-Registry-Certificate-%s-%s.pdf"' % (d["record"], txid[:12])})
+
+    def _public_doc(self, sha, meta):
+        r = meta.execute("SELECT doc_name FROM submissions WHERE doc_sha256=? AND status='APPROVED' AND doc_publish=1 LIMIT 1",
+                         (sha,)).fetchone()
+        p = os.path.join(R.paths()["public"], sha + ".pdf")
+        if not r or not os.path.exists(p):
+            raise ApiError(404, "document not published")
+        data = open(p, "rb").read()
+        if R.sha256_hex(data) != sha:      # silent substitution guard: the file must still match its address
+            raise ApiError(500, "document integrity check failed")
+        name = re.sub(r"[^A-Za-z0-9._-]", "_", r["doc_name"] or "document.pdf")[:80]
+        return self._send(200, data, "application/pdf", {
+            "Content-Disposition": 'inline; filename="%s"' % name,
+            "Content-Security-Policy": "sandbox; default-src 'none'; object-src 'none'",
+            "Cache-Control": "public, max-age=86400, immutable"})
+
+    # ----------------------------------------------------------------------------------------- signed flows
+    def _challenge(self, b, idx, meta):
+        purpose = b.get("purpose")
+        nonce = R.new_token()[:32]
+        if purpose == "submit":
+            txid = b.get("txid") or ""
+            if not R.TXID_RE.match(txid):
+                raise ApiError(400, "bad txid")
+            e = idx.execute("SELECT signer,status FROM entries WHERE txid=?", (txid,)).fetchone()
+            if not e or e["status"] != "CONFIRMED":
+                raise ApiError(409, "the registry transaction must be confirmed and indexed before its public card can be submitted")
+            subject, signer = txid, e["signer"]
+        elif purpose == "login":
+            addr = b.get("address") or ""
+            if not R.ADDR_RE.match(addr):
+                raise ApiError(400, "bad address")
+            subject, signer = addr, addr
+        else:
+            raise ApiError(400, "purpose must be submit or login")
+        ts = R.now()
+        meta.execute("BEGIN IMMEDIATE")
+        meta.execute("DELETE FROM challenges WHERE expires<?", (ts - 3600,))
+        meta.execute("INSERT INTO challenges(nonce,purpose,subject,created,expires) VALUES(?,?,?,?,?)",
+                     (nonce, purpose, subject, ts, ts + R.CFG["challenge_ttl"]))
+        meta.execute("COMMIT")
+        out = {"nonce": nonce, "expires": ts + R.CFG["challenge_ttl"], "signer": signer}
+        if purpose == "login":
+            out["message"] = R.login_message(signer, nonce)
+        else:
+            out["message_template"] = R.submission_message(subject, signer, nonce, "<sha256 of the exact payload string>")
+        return out
+
+    def _use_challenge(self, meta, nonce, purpose, subject):
+        meta.execute("BEGIN IMMEDIATE")
+        c = meta.execute("SELECT * FROM challenges WHERE nonce=?", (nonce or "",)).fetchone()
+        if not c or c["purpose"] != purpose or c["subject"] != subject or c["used"] or c["expires"] < R.now():
+            meta.execute("ROLLBACK")
+            raise ApiError(403, "challenge invalid, expired or already used — request a new one")
+        meta.execute("UPDATE challenges SET used=1 WHERE nonce=?", (nonce,))
+        meta.execute("COMMIT")
+
+    def _submit(self, b, idx, meta):
+        txid = b.get("txid") or ""
+        e = idx.execute("SELECT * FROM entries WHERE txid=? AND status='CONFIRMED'", (txid,)).fetchone()
+        if not e:
+            raise ApiError(409, "not a confirmed Protocol Registry transaction")
+        pub, sig, payload_s = b.get("pubkey") or "", (b.get("signature") or "").lower(), b.get("payload")
+        if not isinstance(payload_s, str) or len(payload_s.encode()) > 16384:
+            raise ApiError(400, "payload must be the exact signed JSON string (max 16 KB)")
+        if not re.fullmatch(r"0[23][0-9a-f]{64}", pub) or R.pubkey_to_address(pub) != e["signer"]:
+            raise ApiError(403, "this public key is not the key that signed the registry transaction")
+        msg = R.submission_message(txid, e["signer"], b.get("nonce") or "", R.sha256_hex(payload_s.encode("utf-8")))
+        if not R.verify_signature(pub, msg, sig):
+            raise ApiError(403, "signature does not verify")
+        self._use_challenge(meta, b.get("nonce"), "submit", txid)      # after the signature: no nonce burning by others
+        try:
+            p = R.validate_payload(json.loads(payload_s))
+        except ValueError as ex:
+            raise ApiError(400, str(ex))
+        if p["txid"] != txid:
+            raise ApiError(400, "payload txid differs")
+        if p["full_sha256"] and not p["full_sha256"].startswith(e["anchor"]):
+            raise ApiError(400, "full SHA-256 does not start with the on-chain anchor %s" % e["anchor"])
+        doc, data = p["document"], None
+        if doc:
+            try:
+                data = base64.b64decode(b.get("document_b64") or "", validate=True)
+            except Exception:
+                raise ApiError(400, "document_b64 is not valid base64")
+            why = R.check_pdf(data)
+            if why:
+                raise ApiError(400, why)
+            if R.sha256_hex(data) != doc["sha256"] or len(data) != doc["size"]:
+                raise ApiError(400, "uploaded file does not match the signed document hash/size")
+            if doc["role"] == "registered_document" and not doc["sha256"].startswith(e["anchor"]):
+                raise ApiError(400, "this file is not the registered document: its SHA-256 does not start with the "
+                                    "on-chain anchor %s (send it as a public summary instead)" % e["anchor"])
+        elif b.get("document_b64"):
+            raise ApiError(400, "a file was sent without being declared (and consented) in the signed payload")
+        signer = e["signer"]
+        meta.execute("BEGIN IMMEDIATE")
+        try:
+            n = meta.execute("SELECT COUNT(*) c FROM submissions WHERE signer=? AND status='PENDING'", (signer,)).fetchone()["c"]
+            if n >= R.CFG["max_pending_per_signer"]:
+                raise ApiError(429, "too many submissions waiting for review from this address")
+            if data is not None:
+                used = meta.execute("SELECT COALESCE(SUM(doc_size),0) s FROM submissions WHERE status='PENDING'").fetchone()["s"]
+                if used + len(data) > R.CFG["pending_quota_bytes"]:
+                    raise ApiError(507, "the review queue is full; try again later")
+            sid = "s" + time.strftime("%Y%m%d", time.gmtime()) + "-" + R.new_token()[:12]
+            if data is not None:
+                dst = os.path.join(R.paths()["pending"], doc["sha256"] + ".pdf")
+                tmp = dst + "." + sid + ".tmp"
+                with open(tmp, "wb") as f:
+                    f.write(data)
+                os.chmod(tmp, 0o600)
+                os.replace(tmp, dst)
+            full, full_ok = p["full_sha256"], False
+            if doc and doc["role"] == "registered_document":
+                full, full_ok = doc["sha256"], True
+            ip = hashlib.sha256((self.headers.get("X-Real-IP") or "").encode() + b"|sost-registry").hexdigest()[:16]
+            meta.execute("""INSERT INTO submissions(id,txid,signer,pubkey,created,status,payload,message,signature,doc_sha256,
+                            doc_size,doc_name,doc_role,doc_publish,doc_anchor_match,full_sha256,full_sha256_verified,ip_hash)
+                            VALUES(?,?,?,?,?,'PENDING',?,?,?,?,?,?,?,?,?,?,?,?)""",
+                         (sid, txid, signer, pub, R.now(), payload_s, msg, sig,
+                          doc["sha256"] if doc else None, doc["size"] if doc else None, doc["name"] if doc else None,
+                          doc["role"] if doc else None, 1 if doc else 0,
+                          1 if (doc and doc["role"] == "registered_document") else 0, full, 1 if full_ok else 0, ip))
+            R.audit(meta, signer, "SUBMIT", sid, {"txid": txid, "doc": doc["sha256"] if doc else None})
+            meta.execute("COMMIT")
+        except Exception:
+            meta.execute("ROLLBACK")
+            raise
+        return {"ok": True, "id": sid, "status": "PENDING",
+                "note": "Received. A moderator reviews public cards and documents before they appear. "
+                        "The on-chain registry entry is already public and is not affected by moderation."}
+
+    # ----------------------------------------------------------------------------------------- moderation
+    def _login(self, b, meta):
+        addr, pub = b.get("address") or "", b.get("pubkey") or ""
+        mod = meta.execute("SELECT * FROM moderators WHERE address=? AND active=1", (addr,)).fetchone()
+        if not mod:
+            raise ApiError(403, "not a moderator address")
+        if not re.fullmatch(r"0[23][0-9a-f]{64}", pub) or R.pubkey_to_address(pub) != addr:
+            raise ApiError(403, "public key does not match the address")
+        if not R.verify_signature(pub, R.login_message(addr, b.get("nonce") or ""), (b.get("signature") or "").lower()):
+            raise ApiError(403, "signature does not verify")
+        self._use_challenge(meta, b.get("nonce"), "login", addr)
+        tok = R.new_token()
+        ts = R.now()
+        meta.execute("BEGIN IMMEDIATE")
+        meta.execute("DELETE FROM sessions WHERE expires<?", (ts,))
+        meta.execute("INSERT INTO sessions(token_hash,address,created,expires) VALUES(?,?,?,?)",
+                     (R.sha256_hex(tok.encode()), addr, ts, ts + R.CFG["session_ttl"]))
+        R.audit(meta, addr, "LOGIN", addr)
+        meta.execute("COMMIT")
+        return {"token": tok, "expires": ts + R.CFG["session_ttl"], "role": mod["role"]}
+
+    def _moderator(self, meta, roles=("moderator", "admin")):
+        h = self.headers.get("Authorization") or ""
+        tok = h[7:] if h.startswith("Bearer ") else ""
+        if not re.fullmatch(r"[0-9a-f]{64}", tok):
+            raise ApiError(401, "moderator session required")
+        s = meta.execute("SELECT s.address,m.role FROM sessions s JOIN moderators m ON m.address=s.address "
+                         "WHERE s.token_hash=? AND s.expires>=? AND m.active=1", (R.sha256_hex(tok.encode()), R.now())).fetchone()
+        if not s or s["role"] not in roles:
+            raise ApiError(401, "session expired or not authorised")
+        return s["address"]
+
+    def _sub_view(self, s):
+        d = dict(s)
+        d["payload"] = json.loads(s["payload"])
+        d.pop("ip_hash", None)
+        return d
+
+    def _admin_get(self, path, q, meta):
+        who = self._moderator(meta)
+        if path == "/admin/queue":
+            st = q.get("status", "PENDING")
+            rows = meta.execute("SELECT * FROM submissions WHERE (?='all' OR status=?) ORDER BY created DESC LIMIT 200",
+                                (st, st)).fetchall()
+            return self._send(200, {"moderator": who, "submissions": [self._sub_view(r) for r in rows]})
+        m = re.fullmatch(r"/admin/submission/(s[0-9]{8}-[0-9a-f]{12})", path)
+        if m:
+            s = meta.execute("SELECT * FROM submissions WHERE id=?", (m.group(1),)).fetchone()
+            if not s:
+                raise ApiError(404, "no such submission")
+            return self._send(200, self._sub_view(s))
+        m = re.fullmatch(r"/admin/doc/(s[0-9]{8}-[0-9a-f]{12})\.pdf", path)
+        if m:
+            s = meta.execute("SELECT doc_sha256,status FROM submissions WHERE id=?", (m.group(1),)).fetchone()
+            if not s or not s["doc_sha256"]:
+                raise ApiError(404, "no document")
+            for d in ("pending", "public"):
+                p = os.path.join(R.paths()[d], s["doc_sha256"] + ".pdf")
+                if os.path.exists(p):
+                    R.audit(meta, who, "VIEW_DOC", m.group(1))
+                    return self._send(200, open(p, "rb").read(), "application/pdf", {
+                        "Content-Disposition": 'attachment; filename="review-%s.pdf"' % m.group(1),
+                        "Content-Security-Policy": "sandbox; default-src 'none'"})
+            raise ApiError(410, "document file no longer stored")
+        if path == "/admin/audit":
+            rows = meta.execute("SELECT * FROM audit ORDER BY id DESC LIMIT 500").fetchall()
+            return self._send(200, {"audit": [dict(r) for r in rows]})
+        raise ApiError(404, "not found")
+
+    def _admin_post(self, path, b, meta):
+        who = self._moderator(meta)
+        sid = b.get("id") or ""
+        note = R.clean_text(b.get("note") or b.get("reason") or "", 1000, multiline=True)
+        meta.execute("BEGIN IMMEDIATE")
+        try:
+            s = meta.execute("SELECT * FROM submissions WHERE id=?", (sid,)).fetchone()
+            if not s:
+                raise ApiError(404, "no such submission")
+            if path == "/admin/decide":
+                act = b.get("action")
+                if s["status"] != "PENDING":
+                    raise ApiError(409, "only PENDING submissions can be decided")
+                if act == "approve":
+                    if s["doc_sha256"] and s["doc_publish"]:
+                        src = os.path.join(R.paths()["pending"], s["doc_sha256"] + ".pdf")
+                        dst = os.path.join(R.paths()["public"], s["doc_sha256"] + ".pdf")
+                        if not os.path.exists(dst):
+                            shutil.copyfile(src, dst + ".tmp"); os.chmod(dst + ".tmp", 0o640); os.replace(dst + ".tmp", dst)
+                    for old in meta.execute("SELECT id FROM submissions WHERE txid=? AND status='APPROVED'", (s["txid"],)):
+                        meta.execute("UPDATE submissions SET status='SUPERSEDED' WHERE id=?", (old["id"],))
+                        R.audit(meta, who, "SUPERSEDE", old["id"], {"by": sid})
+                    new = "APPROVED"
+                elif act == "reject":
+                    new = "REJECTED"
+                elif act == "request_changes":
+                    new = "CHANGES_REQUESTED"
+                else:
+                    raise ApiError(400, "action must be approve, reject or request_changes")
+                meta.execute("UPDATE submissions SET status=?,decided_by=?,decided_at=?,decision_note=? WHERE id=?",
+                             (new, who, R.now(), note, sid))
+                R.audit(meta, who, act.upper(), sid, {"txid": s["txid"], "note": note})
+                if new != "APPROVED" and s["doc_sha256"]:
+                    self._drop_pending_file(meta, s["doc_sha256"])
+            elif path == "/admin/withdraw":
+                if s["status"] != "APPROVED":
+                    raise ApiError(409, "only published (APPROVED) content can be withdrawn")
+                if not note:
+                    raise ApiError(400, "a reason is required")
+                meta.execute("UPDATE submissions SET status='WITHDRAWN',decided_by=?,decided_at=?,decision_note=? WHERE id=?",
+                             (who, R.now(), note, sid))
+                if s["doc_sha256"]:
+                    still = meta.execute("SELECT 1 FROM submissions WHERE doc_sha256=? AND status='APPROVED' AND id<>?",
+                                         (s["doc_sha256"], sid)).fetchone()
+                    if not still:
+                        for d in ("public", "pending"):
+                            p = os.path.join(R.paths()[d], s["doc_sha256"] + ".pdf")
+                            if os.path.exists(p):
+                                os.remove(p)
+                R.audit(meta, who, "WITHDRAW", sid, {"txid": s["txid"], "reason": note})
+            else:
+                raise ApiError(404, "not found")
+            meta.execute("COMMIT")
+        except Exception:
+            meta.execute("ROLLBACK")
+            raise
+        return {"ok": True, "id": sid}
+
+    def _drop_pending_file(self, meta, sha):
+        if not meta.execute("SELECT 1 FROM submissions WHERE doc_sha256=? AND status='PENDING'", (sha,)).fetchone():
+            p = os.path.join(R.paths()["pending"], sha + ".pdf")
+            if os.path.exists(p):
+                os.remove(p)
+
+
+def main():
+    R.ensure_dirs()
+    R.connect("index").close(); R.connect("meta").close()
+    srv = ThreadingHTTPServer((R.CFG["listen_host"], R.CFG["listen_port"]), Handler)
+    srv.daemon_threads = True
+    print("sost-registry api on %s:%d" % (R.CFG["listen_host"], R.CFG["listen_port"]), flush=True)
+    srv.serve_forever()
+
+
+if __name__ == "__main__":
+    main()
