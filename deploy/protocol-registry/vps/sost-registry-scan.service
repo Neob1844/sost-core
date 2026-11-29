@@ -1,0 +1,50 @@
+[Unit]
+Description=SOST Protocol Registry 2.0 — quarantine scan worker (PDF validation + ClamAV, publishes clean documents)
+After=network.target
+# Independent of sost-node. Memory-capped and niced: a scan starts only when MemAvailable > REG_AV_MIN_FREE_MB,
+# and a spike can only kill this service (MemoryMax), never the node.
+
+[Service]
+Type=simple
+User=sostreg
+Group=sostreg
+EnvironmentFile=/opt/sost-registry/sost-registry.env
+WorkingDirectory=/opt/sost-registry/app
+ExecStart=/opt/sost-registry/venv/bin/python /opt/sost-registry/app/scanworker.py loop
+Restart=on-failure
+RestartSec=30
+Nice=19
+IOSchedulingClass=idle
+MemoryMax=1600M
+MemorySwapMax=0
+CPUQuota=80%
+TasksMax=32
+LimitNOFILE=1024
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX
+IPAddressDeny=any
+ReadWritePaths=/var/lib/sost-registry
+ReadOnlyPaths=/opt/sost-registry /var/lib/clamav
+
+[Install]
+WantedBy=multi-user.target

@@ -161,10 +161,32 @@ def write_state(st):
     os.replace(tmp, p)
 
 
+def ensure_index_healthy(log=print):
+    """index.db is derived data: if it is unreadable or corrupt, set it aside and rebuild it from the chain."""
+    p = R.paths()["index"]
+    if not os.path.exists(p):
+        return "missing: rebuilding from the chain"
+    try:
+        db = R.connect("index")
+        chk = db.execute("PRAGMA quick_check").fetchone()[0]
+        db.close()
+    except Exception as e:
+        chk = "error: %s" % e
+    if chk == "ok":
+        return "ok"
+    bad = "%s.corrupt-%d" % (p, R.now())
+    for suf in ("", "-wal", "-shm"):
+        if os.path.exists(p + suf):
+            os.replace(p + suf, bad + suf)
+    log("index.db failed its integrity check (%s): moved to %s, rebuilding from the chain" % (chk, bad))
+    return "rebuilt"
+
+
 def cmd_loop():
     signal.signal(signal.SIGTERM, _stop)
     signal.signal(signal.SIGINT, _stop)
     R.ensure_dirs()
+    ensure_index_healthy(lambda m: print(m, file=sys.stderr, flush=True))
     db = R.connect("index")
     R.connect("meta").close()
     rpc = R.RPC()
@@ -182,6 +204,8 @@ def cmd_loop():
         if R.now() - last_backup > 86400:
             try:
                 R.backup("meta"); R.backup("index", keep=3); last_backup = R.now()
+                import export
+                export.write_snapshot()
             except Exception as e:
                 print("backup error:", e, file=sys.stderr, flush=True)
         for _ in range(20):

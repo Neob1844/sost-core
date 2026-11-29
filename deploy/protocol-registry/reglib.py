@@ -2,7 +2,10 @@
 
 Two independent layers, never mixed:
   * index.db  — ON-CHAIN layer. Rebuildable at any time from the chain (read-only RPC). Holds every
-                `sost-protocol <record> <16-hex>` Open Note capsule, its block, signer and status.
+                `sost-protocol <record> <anchor>` Open Note capsule, its block, signer and status. Two capsule forms:
+                  v1  `sost-protocol <record 1-30> <16 hex>`          64-bit prefix of a SHA-256 (legacy)
+                  v2  `sost-protocol <record 1-22> <43 base64url>`    the FULL 256-bit SHA-256 (RFC 4648 §5, no padding)
+                Both fit the 80-byte Open Note policy; the index stores the anchor as lowercase hex (16 or 64).
   * meta.db   — OFF-CHAIN layer. Signed submissions (public card + optional PDF), moderation decisions,
                 moderators, sessions and an append-only audit log. Cannot be rebuilt from the chain: backed up.
 
@@ -10,6 +13,7 @@ No private key, password or RPC credential is used anywhere: the chain is read t
 read-only RPC proxy, and every submission is authenticated by an ECDSA secp256k1 signature made in the
 user's own wallet (verified with the `cryptography` library, never hand-written crypto).
 """
+import base64
 import hashlib
 import json
 import os
@@ -38,6 +42,22 @@ CFG = {
     # Pilot phase: anyone may REQUEST pilot access (signed); an admin approves it. Approved addresses may then submit.
     "pilot_requests_open": os.environ.get("REG_PILOT_REQUESTS", "1") == "1",
     "max_pilot_pending": int(os.environ.get("REG_MAX_PILOT_PENDING", "500")),
+    # Operating mode. "pilot": moderated, permissioned (phase 1). "auto": autonomous: any address that proves control of
+    # the registry transaction's signing key publishes automatically once the automatic checks pass.
+    "mode": os.environ.get("REG_MODE", "pilot"),
+    # Public PDF uploads (auto mode). Enabled only after the production security tests pass.
+    "doc_uploads": os.environ.get("REG_DOC_UPLOADS", "1") == "1",
+    "require_av": os.environ.get("REG_REQUIRE_AV", "1") == "1",          # no antivirus verdict -> never published
+    "clamscan": os.environ.get("REG_CLAMSCAN", "/usr/bin/clamscan"),
+    "av_min_free_mb": int(os.environ.get("REG_AV_MIN_FREE_MB", "1700")),  # protect the node: scan only with RAM free
+    "public_quota_bytes": int(os.environ.get("REG_PUBLIC_QUOTA", str(5 * 1024 ** 3))),
+    "daily_subs_per_signer": int(os.environ.get("REG_DAILY_SUBS", "12")),
+    "daily_bytes_per_signer": int(os.environ.get("REG_DAILY_BYTES", str(40 * 1024 * 1024))),
+    "rate_post_per_min": int(os.environ.get("REG_RATE_POST", "20")),      # per client (hashed IP)
+    "rate_submit_per_min": int(os.environ.get("REG_RATE_SUBMIT", "4")),
+    "rate_report_per_hour": int(os.environ.get("REG_RATE_REPORT", "6")),
+    "max_pdf_pages": int(os.environ.get("REG_MAX_PDF_PAGES", "2000")),
+    "max_pdf_objects": int(os.environ.get("REG_MAX_PDF_OBJECTS", "200000")),
     "challenge_ttl": 600,
     "session_ttl": 1800,
 }
@@ -46,7 +66,8 @@ OFFICIAL_SIGNERS = {
     "sost1a8eae8f80fedd8d86187db628a0d81e0367f76de": "SOST developer",
     "sost1ca9097d830b74495b95db9d779ad63c90579bc18": "Protocol Registry operator",
 }
-CAPSULE_RE = re.compile(r"^sost-protocol ([a-z0-9-]{1,30}) ([0-9a-f]{16})$")
+CAPSULE_RE = re.compile(r"^sost-protocol ([a-z0-9-]{1,30}) ([0-9a-f]{16})$")                 # v1: 64-bit prefix
+CAPSULE_V2_RE = re.compile(r"^sost-protocol ([a-z0-9-]{1,22}) ([A-Za-z0-9_-]{43})$")        # v2: full SHA-256
 TXID_RE = re.compile(r"^[0-9a-f]{64}$")
 ADDR_RE = re.compile(r"^sost1[0-9a-f]{40}$")
 SHA_RE = re.compile(r"^[0-9a-f]{64}$")
@@ -64,6 +85,8 @@ def paths():
         "meta": os.path.join(d, "meta.db"),
         "pending": os.path.join(d, "docs", "pending"),
         "public": os.path.join(d, "docs", "public"),
+        "quarantine": os.path.join(d, "docs", "quarantine"),
+        "export": os.path.join(d, "export"),
         "backups": os.path.join(d, "backups"),
         "state": os.path.join(d, "indexer-state.json"),
     }
@@ -71,7 +94,7 @@ def paths():
 
 def ensure_dirs():
     p = paths()
-    for k in ("pending", "public", "backups"):
+    for k in ("pending", "public", "quarantine", "backups", "export"):
         os.makedirs(p[k], mode=0o750, exist_ok=True)
 
 
@@ -114,6 +137,11 @@ CREATE TABLE IF NOT EXISTS pilot_access(
   note TEXT, message TEXT NOT NULL, signature TEXT NOT NULL, requested_at INTEGER, ip_hash TEXT,
   decided_by TEXT, decided_at INTEGER, decision_note TEXT);
 CREATE INDEX IF NOT EXISTS pilot_status ON pilot_access(status);
+CREATE TABLE IF NOT EXISTS reports(
+  id TEXT PRIMARY KEY, ts INTEGER, txid TEXT NOT NULL, reason TEXT NOT NULL, details TEXT, contact TEXT, ip_hash TEXT,
+  status TEXT NOT NULL DEFAULT 'OPEN',   -- OPEN | ACTIONED | DISMISSED
+  decided_by TEXT, decided_at INTEGER, decision_note TEXT);
+CREATE INDEX IF NOT EXISTS reports_status ON reports(status);
 CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER, actor TEXT, action TEXT,
   target TEXT, detail TEXT);
 CREATE TRIGGER IF NOT EXISTS audit_no_update BEFORE UPDATE ON audit BEGIN SELECT RAISE(ABORT,'audit is append-only'); END;
@@ -129,6 +157,11 @@ def connect(which):
     db.execute("PRAGMA synchronous=FULL")
     db.execute("PRAGMA foreign_keys=ON")
     db.executescript(INDEX_SCHEMA if which == "index" else META_SCHEMA)
+    if which == "meta":                                   # additive, idempotent migrations
+        have = {r["name"] for r in db.execute("PRAGMA table_info(submissions)")}
+        for col, ddl in (("scan_result", "TEXT"), ("scanned_at", "INTEGER")):
+            if col not in have:
+                db.execute("ALTER TABLE submissions ADD COLUMN %s %s" % (col, ddl))
     return db
 
 
@@ -203,11 +236,42 @@ def capsule_text_of(tx):
     return None
 
 
+def b64url_to_hex(s):
+    """Canonical unpadded base64url of exactly 32 bytes -> 64 lowercase hex, else None (non-canonical refused)."""
+    try:
+        raw = base64.urlsafe_b64decode(s + "=")
+    except Exception:
+        return None
+    if len(raw) != 32 or base64.urlsafe_b64encode(raw).decode().rstrip("=") != s:
+        return None
+    return raw.hex()
+
+
+def hex_to_b64url(h):
+    return base64.urlsafe_b64encode(bytes.fromhex(h)).decode().rstrip("=")
+
+
+def capsule_v2(record, sha_hex):
+    return "sost-protocol %s %s" % (record, hex_to_b64url(sha_hex))
+
+
 def parse_registry(text):
+    """v1 -> anchor = 16 hex (64-bit prefix); v2 -> anchor = 64 hex (the whole SHA-256 is on-chain)."""
     if not isinstance(text, str):
         return None
     m = CAPSULE_RE.match(text)
-    return {"record": m.group(1), "anchor": m.group(2)} if m else None
+    if m:
+        return {"record": m.group(1), "anchor": m.group(2), "v": 1}
+    m = CAPSULE_V2_RE.match(text)
+    if m:
+        h = b64url_to_hex(m.group(2))
+        if h:
+            return {"record": m.group(1), "anchor": h, "v": 2}
+    return None
+
+
+def anchor_bits(anchor):
+    return 4 * len(anchor or "")
 
 
 def signer_of(tx):
@@ -268,13 +332,18 @@ def pilot_status(meta, address):
     return r["status"] if r else None
 
 
+def autonomous():
+    return CFG["mode"] == "auto"
+
+
 def phase():
-    return "open" if CFG["submissions_open"] else "pilot"
+    return "autonomous" if autonomous() else ("open" if CFG["submissions_open"] else "pilot")
 
 
 def submissions_allowed(signer, meta=None):
-    """General opening (flag), the static pilot list, or an address whose signed pilot request an admin approved."""
-    if CFG["submissions_open"] or signer in CFG["submit_pilot"]:
+    """Autonomous mode: everyone (control of the signing key is proven by signature). Otherwise: general opening
+    (flag), the static pilot list, or an address whose signed pilot request an admin approved."""
+    if autonomous() or CFG["submissions_open"] or signer in CFG["submit_pilot"]:
         return True
     return meta is not None and pilot_status(meta, signer) == "APPROVED"
 
@@ -288,21 +357,99 @@ PDF_FORBIDDEN = (b"/JavaScript", b"/JS ", b"/JS(", b"/JS<", b"/Launch", b"/Embed
                  b"/SubmitForm", b"/ImportData", b"/GoToR", b"/GoToE")
 
 
-def check_pdf(data, max_bytes=None):
-    """Return None when acceptable, else a reason. Real type by magic bytes, size limit, active content refused."""
+# Names that make a PDF active (scripts, launch, forms that submit, embedded files, 3D/rich media, external go-to).
+PDF_FORBIDDEN_NAMES = {"/JavaScript", "/JS", "/Launch", "/EmbeddedFile", "/EmbeddedFiles", "/RichMedia", "/XFA",
+                       "/SubmitForm", "/ImportData", "/GoToR", "/GoToE", "/AA", "/3D", "/Sound", "/Movie", "/Rendition",
+                       "/Hide", "/SetOCGState"}
+PDF_FORBIDDEN_ACTIONS = {"/JavaScript", "/Launch", "/SubmitForm", "/ImportData", "/GoToR", "/GoToE", "/Rendition",
+                         "/Sound", "/Movie", "/Hide", "/SetOCGState", "/RichMediaExecute"}
+EXEC_MAGIC = (b"MZ", b"\x7fELF", b"\xcf\xfa\xed\xfe", b"\xca\xfe\xba\xbe", b"PK\x03\x04", b"#!")
+
+
+def check_pdf_bytes(data, max_bytes=None):
+    """Cheap byte-level checks (always run first). Returns None or a reason."""
     max_bytes = max_bytes or CFG["max_pdf_bytes"]
     if not data:
         return "empty file"
     if len(data) > max_bytes:
         return "file larger than %d MB" % (max_bytes // (1024 * 1024))
+    if any(data.startswith(m) for m in EXEC_MAGIC):
+        return "executable or archive, not a PDF"
     if not data.startswith(b"%PDF-"):
-        return "not a PDF (missing %PDF- header)"
-    if b"%%EOF" not in data[-2048:]:
+        return "not a PDF (missing %PDF- header at byte 0)"
+    end = data.rfind(b"%%EOF")
+    if end < 0 or end < len(data) - 2048:
         return "truncated or malformed PDF (no %%EOF trailer)"
+    if data[end + 5:].strip(b" \t\r\n\x00\x0c"):
+        return "data after the final %%EOF (possible polyglot file)"
     for tok in PDF_FORBIDDEN:
         if tok in data:
             return "PDF contains active or embedded content (%s), which is not accepted" % tok.decode()
     return None
+
+
+def check_pdf_structure(data):
+    """Full parse with pypdf (pure Python, maintained library; no hand-written crypto or parser).
+
+    Walks every object reachable from the trailer (this also covers compressed object streams and #xx-escaped names,
+    which the byte scan cannot see) and refuses encryption, active content and oversized structures.
+    Returns None or a reason. A parser failure is a refusal (fail closed)."""
+    try:
+        import io
+        import logging
+        from pypdf import PdfReader
+        from pypdf.generic import ArrayObject, DictionaryObject, IndirectObject, NameObject
+        logging.getLogger("pypdf").setLevel(logging.ERROR)
+    except Exception:
+        return "the PDF validator is not available on this server; uploads are refused until it is"
+    try:
+        rd = PdfReader(io.BytesIO(data), strict=False)
+        if rd.is_encrypted:
+            return "encrypted or password-protected PDFs are not accepted"
+        npages = len(rd.pages)
+        if npages < 1:
+            return "PDF has no pages"
+        if npages > CFG["max_pdf_pages"]:
+            return "PDF has more than %d pages" % CFG["max_pdf_pages"]
+        seen, stack, count = set(), [rd.trailer], 0
+        while stack:
+            o = stack.pop()
+            if isinstance(o, IndirectObject):
+                key = (o.idnum, o.generation)
+                if key in seen:
+                    continue
+                seen.add(key)
+                o = o.get_object()
+            count += 1
+            if count > CFG["max_pdf_objects"]:
+                return "PDF structure too large or recursive"
+            if isinstance(o, DictionaryObject):
+                for k, v in o.items():
+                    if k in PDF_FORBIDDEN_NAMES:
+                        return "PDF contains active or embedded content (%s), which is not accepted" % k
+                    if k == "/S" and isinstance(v, NameObject) and v in PDF_FORBIDDEN_ACTIONS:
+                        return "PDF contains a forbidden action (%s)" % v
+                    if k == "/Type" and v in ("/EmbeddedFile", "/Filespec") and o.get("/EF") is not None:
+                        return "PDF contains an embedded file"
+                    if k in ("/Parent", "/P"):          # back-links: the target is reached through the tree anyway
+                        continue
+                    stack.append(v)
+            elif isinstance(o, ArrayObject):
+                stack.extend(o)
+        for i, page in enumerate(rd.pages):             # every page must decode (catches broken content streams)
+            if i >= 50:
+                break
+            page.get_contents()
+    except RecursionError:
+        return "PDF structure too deep"
+    except Exception as ex:
+        return "PDF could not be parsed (%s)" % type(ex).__name__
+    return None
+
+
+def check_pdf(data, max_bytes=None):
+    """Return None when acceptable, else a reason: byte checks, then a full structural parse."""
+    return check_pdf_bytes(data, max_bytes) or check_pdf_structure(data)
 
 
 TEXT_LIMITS = {"title": 120, "category": 20, "version": 30, "short_description": 300, "long_description": 6000,
@@ -320,7 +467,19 @@ def clean_text(v, limit, multiline=False):
         raise ValueError("control characters are not allowed")
     if len(v) > limit:
         raise ValueError("text longer than %d characters" % limit)
+    if MARKUP_RE.search(v):     # rendered escaped anyway; refused so mirrors and third-party viewers stay safe too
+        raise ValueError("HTML/script markup is not allowed in public text")
+    if len(LINK_RE.findall(v)) > 5:
+        raise ValueError("too many links in one text field (max 5)")
     return v
+
+
+MARKUP_RE = re.compile(r"</?(script|iframe|object|embed|svg|img|style|link|meta|form|base|frame|frameset|math)\b|<a\s+href|"
+                       r"javascript\s*:|vbscript\s*:|data\s*:\s*text/html|"
+                       r"\bon(load|error|click|dblclick|mouse[a-z]*|focus[a-z]*|blur|key[a-z]*|submit|change|input|toggle|"
+                       r"begin|end|animation[a-z]*|pointer[a-z]*|wheel|drag[a-z]*|drop|copy|paste|scroll|resize|unload|"
+                       r"beforeunload|message|hashchange|popstate)\s*=", re.I)
+LINK_RE = re.compile(r"https?://", re.I)
 
 
 def validate_payload(p):
@@ -392,3 +551,48 @@ def validate_payload(p):
         out["document"] = {"sha256": doc["sha256"], "size": doc["size"], "role": doc["role"], "publish": True,
                            "name": clean_text(doc.get("name"), TEXT_LIMITS["doc_name"]) or "document.pdf"}
     return out
+
+# ----------------------------------------------------------------------------------------------- publication
+def publish_submission(meta, sid, actor):
+    """Make a submission public (inside the caller's transaction): its PDF moves to public/, it becomes APPROVED and the
+    previously published card of the same registry transaction becomes SUPERSEDED. Shared by the API (cards without a
+    document) and the scan worker (cards whose PDF passed the antivirus scan)."""
+    import shutil
+    s = meta.execute("SELECT * FROM submissions WHERE id=?", (sid,)).fetchone()
+    if s["doc_sha256"] and s["doc_publish"]:
+        dst = os.path.join(paths()["public"], s["doc_sha256"] + ".pdf")
+        if not os.path.exists(dst):
+            src = None
+            for d in ("quarantine", "pending"):
+                p = os.path.join(paths()[d], s["doc_sha256"] + ".pdf")
+                if os.path.exists(p):
+                    src = p
+                    break
+            if src is None:
+                raise RuntimeError("document file missing for " + sid)
+            data = open(src, "rb").read()
+            if sha256_hex(data) != s["doc_sha256"]:
+                raise RuntimeError("document integrity check failed for " + sid)
+            shutil.copyfile(src, dst + ".tmp"); os.chmod(dst + ".tmp", 0o640); os.replace(dst + ".tmp", dst)
+    for old in meta.execute("SELECT id FROM submissions WHERE txid=? AND status='APPROVED' AND id<>?", (s["txid"], sid)).fetchall():
+        meta.execute("UPDATE submissions SET status='SUPERSEDED' WHERE id=?", (old["id"],))
+        audit(meta, actor, "SUPERSEDE", old["id"], {"by": sid})
+    meta.execute("UPDATE submissions SET status='APPROVED',decided_by=?,decided_at=? WHERE id=?", (actor, now(), sid))
+    audit(meta, actor, "PUBLISH", sid, {"txid": s["txid"], "doc": s["doc_sha256"]})
+    if s["doc_sha256"]:
+        drop_unreferenced(meta, s["doc_sha256"], ("quarantine", "pending"))
+
+
+def drop_unreferenced(meta, sha, dirs):
+    """Remove a non-public copy of a document once no submission still waiting for it remains."""
+    if meta.execute("SELECT 1 FROM submissions WHERE doc_sha256=? AND status IN ('PENDING','SCANNING') LIMIT 1",
+                    (sha,)).fetchone():
+        return
+    for d in dirs:
+        p = os.path.join(paths()[d], sha + ".pdf")
+        if os.path.exists(p):
+            os.remove(p)
+
+
+def ip_hash(ip):
+    return hashlib.sha256((ip or "").encode() + b"|sost-registry").hexdigest()[:16]

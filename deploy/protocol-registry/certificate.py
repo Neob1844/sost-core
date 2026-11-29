@@ -121,7 +121,11 @@ def render(d, tip=None):
     row("Confirmations", "%s at %s" % (conf, _utc(int(time.time()))))
     row("Signing address", d["signer"], mono=True)
     row("Exact capsule text", d["capsule"], mono=True, color=PINK)
-    row("On-chain anchor", "%s  (first 16 hex = 64 bits of a SHA-256 digest)" % d["anchor"], mono=True)
+    full = len(d["anchor"]) == 64
+    if full:
+        row("On-chain anchor", "%s  (the FULL SHA-256, 256 bits, written in the capsule in base64url form)" % d["anchor"], mono=True)
+    else:
+        row("On-chain anchor", "%s  (first 16 hex = 64 bits of a SHA-256 digest; legacy v1 capsule)" % d["anchor"], mono=True)
     y -= 2 * mm
     section("2 · OFF-CHAIN INFORMATION  (held by the registry archive, not stored on the blockchain)")
     card = d.get("card")
@@ -131,7 +135,7 @@ def render(d, tip=None):
         if card["author"]:
             row("Declared author / entity", card["author"] + "  (declared by the signer, not verified)")
         row("Public description", card["short_description"])
-        if card.get("full_sha256"):
+        if card.get("full_sha256") and not full:
             how = ("verified: the registered document was supplied and hashed" if card["full_sha256_verified"]
                    else "declared by the signer; its first 16 hex match the on-chain anchor")
             row("Full SHA-256", card["full_sha256"], mono=True)
@@ -139,15 +143,22 @@ def render(d, tip=None):
         for doc in card["documents"]:
             row("Public document", "%s  (%s, %s bytes)" % (doc["name"], doc["role"].replace("_", " "), doc["size"]))
             row("", R.CFG["public_base"] + doc["url"], mono=True)
-        row("Card provenance", "signed by the signing address on %s; approved by a moderator on %s"
-            % (_utc(card["signed_at"]), _utc(card["approved_at"])))
+        if card.get("curated"):
+            row("Card provenance", "curated by the registry operator (not signed by the registering address); published %s"
+                % _utc(card["approved_at"]))
+        else:
+            row("Card provenance", "signed by the signing address on %s; %s on %s"
+                % (_utc(card["signed_at"]), "published automatically after the automatic checks"
+                   if card.get("published_automatically") else "approved by a moderator", _utc(card["approved_at"])))
     else:
         row("Public card", "none published. The registered document is not held or published by SOST.")
-        row("Full SHA-256", "not provided off-chain. Only the 64-bit on-chain anchor above is certified.")
+        if not full:
+            row("Full SHA-256", "not provided off-chain. Only the 64-bit on-chain anchor above is certified.")
     y -= 2 * mm
     section("3 · HOW TO VERIFY INDEPENDENTLY")
     for ln in ["1. Compute the SHA-256 of your copy of the document (sha256sum / Get-FileHash / certutil).",
-               "2. Its first 16 hex characters must equal the on-chain anchor %s." % d["anchor"],
+               ("2. It must equal the on-chain anchor %s (all 64 hex characters)." % d["anchor"]) if full else
+               ("2. Its first 16 hex characters must equal the on-chain anchor %s." % d["anchor"]),
                "3. Open the TXID in the SOST Explorer and check the block, time, signer and capsule text above.",
                "4. Online check: %s" % d["permalink"]]:
         for i, part in enumerate(_wrap(c, ln, "Helvetica", 8.3, x1 - x0)):

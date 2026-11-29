@@ -24,7 +24,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 TMP = tempfile.mkdtemp(prefix="regtest-")
 os.environ.update(REG_DATA_DIR=TMP, REG_LISTEN_PORT="18611", REG_RPC_URL="http://127.0.0.1:18612/", REG_START_HEIGHT="100",
-                  REG_RPC_RATE="10000", REG_MAX_PDF=str(200 * 1024), REG_PENDING_QUOTA=str(300 * 1024))
+                  REG_RPC_RATE="10000", REG_MAX_PDF=str(200 * 1024), REG_PENDING_QUOTA=str(300 * 1024),
+                  REG_RATE_POST="100000", REG_RATE_SUBMIT="100000", REG_RATE_REPORT="100000")
+sys.path.insert(0, HERE)
+import pdfgen  # noqa: E402
 import reglib as R  # noqa: E402
 import indexer  # noqa: E402
 import api  # noqa: E402
@@ -159,7 +162,7 @@ def sync():
 
 
 def pdf(body=b"hello registry", extra=b""):
-    return b"%PDF-1.4\n" + body + extra + b"\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n"
+    return pdfgen.valid(body + extra)        # a real, parseable PDF (the validator now parses the whole structure)
 
 
 def submit(key, txid, payload, doc_bytes=None, nonce=None, tamper=False, pub=None):
@@ -284,6 +287,8 @@ check("pilot admin: approving twice -> 409", s == 409, s)
 s, c, _ = pilot_req(EVE, note="spam\x00")
 check("pilot: control characters in note refused (400)", s == 400, (s, c))
 s, c, _ = pilot_req(EVE, note="<img src=x onerror=alert(1)>")
+check("pilot: markup in note refused (400)", s == 400, (s, c))
+s, c, _ = pilot_req(EVE, note="a < b & \"quoted\" text")
 s, c, _ = call("POST", "/admin/pilot/decide", {"address": EVE.addr, "action": "reject", "note": "no"}, token=la["token"])
 s, st3, _ = call("GET", "/pilot/status?address=" + EVE.addr)
 check("pilot admin: reject -> REJECTED, may_submit false", st3["pilot"] == "REJECTED" and not st3["may_submit"], st3)
@@ -392,9 +397,11 @@ s, c = submit(BOB, tB["txid"], card(tB["txid"], doc={"sha256": hashlib.sha256(bi
 check("upload: size limit enforced", s == 400 and "larger" in c["error"], c)
 s, c = submit(BOB, tB["txid"], card(tB["txid"], full_sha256="9" * 64))
 check("card: declared full SHA-256 must start with the anchor", s == 400 and "anchor" in c["error"], c)
-xss = '<img src=x onerror=alert(1)><script>alert(2)</script>'
+s, c = submit(BOB, tB["txid"], card(tB["txid"], title='<img src=x onerror=alert(1)><script>alert(2)</script>', document=None))
+check("card: HTML/script markup refused at the API (400)", s == 400 and "markup" in c.get("error", ""), c)
+xss = 'x < a & b > "c" \'d\' </p'          # special characters that are NOT markup: accepted, returned as inert data
 s, c = submit(BOB, tB["txid"], card(tB["txid"], title=xss, short_description=xss, document=None))
-check("card: HTML-shaped text accepted only as inert data", s == 200, c)
+check("card: special characters accepted only as inert data", s == 200, c)
 SUB_XSS = c.get("id")
 s, c = submit(BOB, tB["txid"], card(tB["txid"], category="weapons"))
 check("card: unknown category refused", s == 400)
