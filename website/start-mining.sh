@@ -253,7 +253,11 @@ bind)
   [ "$(stat -c %a "$NODEKEY")" = 600 ] || chmod 600 "$NODEKEY"
   SIGNW="$WALLET"; TMPW=""
   if [ "$ENC" = v2 ]; then   # sost-cli signs only with a v1 file: restore to a private temp file, shred after
-    TMPD=$(mktemp -d "$SOSTDIR/bind.XXXXXX"); TMPW="$TMPD/w.json"; trap 'shred -u "$TMPW" 2>/dev/null; rmdir "$TMPD" 2>/dev/null' EXIT
+    # a run killed with SIGKILL cannot clean up: remove any leftover first
+    for d in "$SOSTDIR"/bind.*; do [ -d "$d" ] || continue; shred -u "$d"/* 2>/dev/null; rmdir "$d" 2>/dev/null; warn "removed a leftover temporary restore ($d)"; done
+    TMPD=$(mktemp -d "$SOSTDIR/bind.XXXXXX"); TMPW="$TMPD/w.json"
+    cleanup_tmp() { [ -n "${TMPW:-}" ] && shred -u "$TMPW" 2>/dev/null; [ -n "${TMPD:-}" ] && rmdir "$TMPD" 2>/dev/null; true; }
+    trap cleanup_tmp EXIT; trap 'cleanup_tmp; exit 130' INT TERM HUP
     "$CLI" --wallet "$TMPW" --rpc 127.0.0.1:9 newwallet >/dev/null 2>&1 || die "cannot create the temporary wallet"
     if [ -n "$PASSFD" ]; then "$CLI" --wallet "$TMPW" --rpc 127.0.0.1:9 wallet-import --encrypted --input "$WALLET" --passphrase-fd "$PASSFD" >/dev/null 2>&1
     else "$CLI" --wallet "$TMPW" --rpc 127.0.0.1:9 wallet-import --encrypted --input "$WALLET" > /dev/null; fi || die "cannot decrypt $WALLET (wrong passphrase?)"
