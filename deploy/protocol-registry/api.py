@@ -286,7 +286,7 @@ class Handler(BaseHTTPRequestHandler):
                     av = json.load(open(os.path.join(R.CFG["data_dir"], "scan-state.json")))
                 except Exception:
                     pass
-                return self._send(200, {"ok": True, "indexer": st, "submissions_open": R.CFG["submissions_open"],
+                return self._send(200, {"ok": True, "indexer": st, "submissions_open": R.autonomous() or R.CFG["submissions_open"],
                                         "phase": R.phase(), "mode": R.CFG["mode"], "doc_uploads": R.CFG["doc_uploads"],
                                         "antivirus": av, "manual_approval_required": not R.autonomous(),
                                         "pilot_requests_open": R.CFG["pilot_requests_open"] and not R.autonomous(),
