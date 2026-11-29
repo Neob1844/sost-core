@@ -319,14 +319,18 @@ cp ../genesis_block.json .</div>
     <div class="section-id">FIRST RUN</div>
     <h2 class="section-title">Wallet, node, miner</h2>
 
-    <div class="note" style="border-color:#58d68d;margin-bottom:22px"><b>Easiest way: one helper script.</b> After the build, <code>start-mining.sh</code> does steps 2&ndash;4 for you: creates your private RPC password, starts your node in the background, waits until it has caught up with the network and then starts the miner. You only need a mining wallet (step 1, or a key exported from the web wallet: <i>Settings &rarr; Export Private Key (Advanced) &rarr; label <code>mining</code> &rarr; Download CLI wallet JSON</i>).
+    <div class="note" style="border-color:#58d68d;margin-bottom:22px"><b>Easiest way: one helper script, two modes.</b> After the build, <code>start-mining.sh</code> checks your wallet (key, public key and address must match, label must exist, file mode 600) and starts the miner. You need a mining wallet: step 1, or a key exported from the web wallet (<i>Settings &rarr; Export Private Key (Advanced) &rarr; choose a label &rarr; Download CLI wallet JSON</i>; move it into Linux, e.g. <code>~/.sost/</code>, and delete the copy in Windows Downloads).
       <div class="code">curl -fsSL https://sostcore.com/start-mining.sh -o start-mining.sh
-less start-mining.sh                                   <span class="c"># short; read it first</span>
-bash start-mining.sh --wallet ~/.sost/miner-wallet.json --label mining
-bash start-mining.sh status --wallet ~/.sost/miner-wallet.json --label mining   <span class="c"># height + Jackpot V2</span>
-bash start-mining.sh bind   --wallet ~/.sost/miner-wallet.json --label mining   <span class="c"># optional: NODE_BIND + heartbeats</span>
-bash start-mining.sh stop</div>
-      The manual steps below do exactly the same, one command at a time.</div>
+less start-mining.sh                              <span class="c"># short; read it first</span>
+
+<span class="c"># A) you already have a synced node, e.g. an SSH tunnel to your VPS on 127.0.0.1:18232</span>
+<span class="c">#    (only the miner runs on this machine; RPC password of that node in ~/.sost/rpc.pass)</span>
+bash start-mining.sh check --wallet ~/.sost/mining.json --label MY_LABEL --address sost1... --rpc-user USER
+bash start-mining.sh       --wallet ~/.sost/mining.json --label MY_LABEL --address sost1... --rpc-user USER
+
+<span class="c"># B) no VPS: your own node on this machine (starts it, waits for sync, then mines)</span>
+bash start-mining.sh --local --wallet ~/.sost/mining.json --label MY_LABEL --address sost1...</div>
+      <code>status</code> shows height and Jackpot V2 eligibility; <code>bind</code> and <code>heartbeat</code> are in step 6. The manual steps below do the same thing one command at a time.</div>
 
     <div class="step">
       <div class="step-num">1</div>
@@ -444,6 +448,7 @@ chmod 600 ~/.sost/node.key
 ./sost-node --genesis genesis_block.json --chain chain.json \
   --rpc-user "$SOST_RPC_USER" --rpc-pass-file ~/.sost/rpc.pass \
   --profile mainnet --p2p-enc on --node-key-file ~/.sost/node.key</div>
+        <p><b>With the helper script</b> (same result, fewer steps): <code>bash start-mining.sh bind ... --broadcast</code> creates a node key for this identity (<code>~/.sost/node-&lt;label&gt;.key</code>), signs and sends the bind. Without <code>--broadcast</code> it only builds and checks it. Heartbeats then come from: your own node in <code>--local</code> mode (automatic), or in remote mode from <code>bash start-mining.sh heartbeat --loop --broadcast --address sost1... --label MY_LABEL --rpc-user USER</code>, which sends one heartbeat per epoch for this identity only, needs <b>no wallet</b> (node key + address), and can run on the VPS itself so it does not depend on your PC being on.</p>
         <p>Check it with <code>checkhistoricaljackpoteligibility &lt;your address&gt;</code>: you want <code>"node_bound": true</code> and the heartbeats climbing to the required number. The node must stay up: one missed epoch is survivable, two in a row are not.</p>
         <div class="note" style="border-color:#ffd166"><b>Two miners, one node?</b> A node sends heartbeats for <b>one</b> node key only, and a node key can be bound to <b>one</b> mining address only. If a second machine mines through the same node (for example over an SSH tunnel), it needs its <b>own</b> node key <b>and</b> its own heartbeat sender &mdash; normally a second node of its own started with <code>--node-key-file</code>. A bind with no heartbeats behind it is useless: the public node list shows it as <i>LAPSED</i>. Full details and backups: <a href="sost-upgrade.html">upgrade guide, section 7</a>.</div>
       </div>

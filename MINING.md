@@ -6,14 +6,22 @@ tag, not from `main` (`main` is the development branch). The step-by-step web ve
 
 ## Easiest way
 
-After building (step 1), the helper script does the rest: private RPC password, node in the background, waits for
-sync, then mines. Optional `bind` does NODE_BIND + heartbeats.
+After building (step 1), `start-mining.sh` checks the wallet (private key, public key and address must match,
+the label must exist) and starts the miner. Two modes:
 
 ```bash
 curl -fsSL https://sostcore.com/start-mining.sh -o start-mining.sh && less start-mining.sh
-bash start-mining.sh --wallet ~/.sost/miner-wallet.json --label mining
-bash start-mining.sh status --wallet ~/.sost/miner-wallet.json --label mining
-bash start-mining.sh bind   --wallet ~/.sost/miner-wallet.json --label mining   # Jackpot V2 (optional)
+
+# A) remote node you already have (e.g. SSH tunnel to your VPS on 127.0.0.1:18232): only the miner runs here
+bash start-mining.sh check --wallet ~/.sost/mining.json --label MY_LABEL --address sost1... --rpc-user USER
+bash start-mining.sh       --wallet ~/.sost/mining.json --label MY_LABEL --address sost1... --rpc-user USER
+
+# B) no VPS: own node on this machine (started in the background, mining starts after sync)
+bash start-mining.sh --local --wallet ~/.sost/mining.json --label MY_LABEL --address sost1...
+
+# Jackpot V2 (optional): bind is only sent with --broadcast; heartbeats in remote mode need no wallet
+bash start-mining.sh bind --broadcast --wallet ~/.sost/mining.json --label MY_LABEL --rpc-user USER
+bash start-mining.sh heartbeat --loop --broadcast --address sost1... --label MY_LABEL --rpc-user USER
 ```
 
 ## Requirements
