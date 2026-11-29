@@ -31,6 +31,10 @@ CFG = {
     "max_pdf_bytes": int(os.environ.get("REG_MAX_PDF", str(10 * 1024 * 1024))),
     "pending_quota_bytes": int(os.environ.get("REG_PENDING_QUOTA", str(500 * 1024 * 1024))),
     "max_pending_per_signer": int(os.environ.get("REG_MAX_PENDING", "3")),
+    # Public card submissions stay closed until the production auth/security checks pass (owner GO condition 10).
+    "submissions_open": os.environ.get("REG_SUBMISSIONS_OPEN", "0") == "1",
+    # Pilot: while closed, only these registering addresses may submit cards (comma separated; empty = nobody).
+    "submit_pilot": {x.strip() for x in os.environ.get("REG_SUBMIT_PILOT", "").split(",") if x.strip()},
     "challenge_ttl": 600,
     "session_ttl": 1800,
 }
@@ -243,6 +247,10 @@ def submission_message(txid, signer, nonce, payload_sha):
 def login_message(address, nonce):
     return ("SOST Protocol Registry - moderator login v1\n"
             "address: %s\nnonce: %s\norigin: sostcore.com" % (address, nonce))
+
+
+def submissions_allowed(signer):
+    return CFG["submissions_open"] or signer in CFG["submit_pilot"]
 
 
 def new_token():

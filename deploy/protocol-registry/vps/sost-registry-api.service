@@ -1,0 +1,49 @@
+[Unit]
+Description=SOST Protocol Registry 2.0 — public API
+After=network.target
+# Independent of sost-node: reads the chain only through the local read-only RPC proxy.
+
+[Service]
+Type=simple
+User=sostreg
+Group=sostreg
+EnvironmentFile=/opt/sost-registry/sost-registry.env
+WorkingDirectory=/opt/sost-registry/app
+ExecStart=/opt/sost-registry/venv/bin/python /opt/sost-registry/app/api.py
+Restart=on-failure
+RestartSec=10
+Nice=10
+IOSchedulingClass=idle
+MemoryMax=400M
+CPUQuota=60%
+TasksMax=64
+LimitNOFILE=1024
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+ReadWritePaths=/var/lib/sost-registry
+ReadOnlyPaths=/opt/sost-registry
+
+[Install]
+WantedBy=multi-user.target

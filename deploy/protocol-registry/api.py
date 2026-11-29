@@ -199,7 +199,7 @@ class Handler(BaseHTTPRequestHandler):
                     st = json.load(open(R.paths()["state"]))
                 except Exception:
                     pass
-                return self._send(200, {"ok": True, "indexer": st,
+                return self._send(200, {"ok": True, "indexer": st, "submissions_open": R.CFG["submissions_open"],
                                         "indexed_height": idx.execute("SELECT MAX(height) h FROM blocks").fetchone()["h"]})
             if path == "/stats":
                 return self._send(200, self._stats(idx, meta))
@@ -319,6 +319,8 @@ class Handler(BaseHTTPRequestHandler):
             e = idx.execute("SELECT signer,status FROM entries WHERE txid=?", (txid,)).fetchone()
             if not e or e["status"] != "CONFIRMED":
                 raise ApiError(409, "the registry transaction must be confirmed and indexed before its public card can be submitted")
+            if not R.submissions_allowed(e["signer"]):
+                raise ApiError(503, "public card submissions are not open yet")
             subject, signer = txid, e["signer"]
         elif purpose == "login":
             addr = b.get("address") or ""
@@ -354,6 +356,8 @@ class Handler(BaseHTTPRequestHandler):
         e = idx.execute("SELECT * FROM entries WHERE txid=? AND status='CONFIRMED'", (txid,)).fetchone()
         if not e:
             raise ApiError(409, "not a confirmed Protocol Registry transaction")
+        if not R.submissions_allowed(e["signer"]):
+            raise ApiError(503, "public card submissions are not open yet")
         pub, sig, payload_s = b.get("pubkey") or "", (b.get("signature") or "").lower(), b.get("payload")
         if not isinstance(payload_s, str) or len(payload_s.encode()) > 16384:
             raise ApiError(400, "payload must be the exact signed JSON string (max 16 KB)")

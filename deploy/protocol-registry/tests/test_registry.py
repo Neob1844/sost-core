@@ -208,6 +208,18 @@ for _ in range(3):
     CH.add([])
 st = sync()
 check("indexer: initial sync reaches tip", st["indexed"] == len(CH.blocks) - 1, st)
+# submissions closed by default (owner GO condition 10): challenge and submit refused, login still allowed
+R.CFG["submissions_open"] = False
+s1, _, _ = call("POST", "/challenge", {"purpose": "submit", "txid": tA["txid"]})
+s2, _, _ = call("POST", "/submit", {"txid": tA["txid"]})
+s3, _, _ = call("POST", "/challenge", {"purpose": "login", "address": MOD.addr})
+check("gate: submissions closed -> 503 on challenge and submit, login challenge still 200", (s1, s2, s3) == (503, 503, 200), (s1, s2, s3))
+R.CFG["submit_pilot"] = {ALICE.addr}
+s4, _, _ = call("POST", "/challenge", {"purpose": "submit", "txid": tA["txid"]})
+s5, _, _ = call("POST", "/challenge", {"purpose": "submit", "txid": tB["txid"]})
+check("gate: pilot address may submit while closed, others still 503", (s4, s5) == (200, 503), (s4, s5))
+R.CFG["submit_pilot"] = set()
+R.CFG["submissions_open"] = True
 s, lst, _ = call("GET", "/entries?limit=100")
 ids = {e["txid"] for e in lst["entries"]}
 check("index: 3 registry entries, normal and malformed notes ignored",
