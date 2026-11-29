@@ -34,6 +34,8 @@ set -euo pipefail
 REPO_URL="${SOST_REPO_URL:-https://github.com/Neob1844/sost-core.git}"
 INSTALL_DIR="${SOST_INSTALL_DIR:-$HOME/sost-core}"
 BUILD_TYPE="${SOST_BUILD_TYPE:-Release}"
+# Production release to build. main is the development branch, not the audited release.
+RELEASE_TAG="${SOST_RELEASE_TAG:-v30000-final.1}"
 
 C_RED=$'\033[0;31m'
 C_GRN=$'\033[0;32m'
@@ -94,9 +96,9 @@ fi
 
 step "fetching sost-core source"
 if [ -d "$INSTALL_DIR/.git" ]; then
-  info "repository already at $INSTALL_DIR — pulling latest"
-  git -C "$INSTALL_DIR" pull --ff-only
-  ok "pulled"
+  info "repository already at $INSTALL_DIR — fetching release tags"
+  git -C "$INSTALL_DIR" fetch --tags
+  ok "fetched"
 elif [ -e "$INSTALL_DIR" ]; then
   die "$INSTALL_DIR exists but is not a git checkout. Move it aside and re-run."
 else
@@ -104,6 +106,9 @@ else
   git clone "$REPO_URL" "$INSTALL_DIR"
   ok "cloned"
 fi
+info "checking out release $RELEASE_TAG"
+git -C "$INSTALL_DIR" checkout --quiet "$RELEASE_TAG" || die "cannot check out $RELEASE_TAG (local changes in $INSTALL_DIR?)"
+ok "on $RELEASE_TAG ($(git -C "$INSTALL_DIR" rev-parse --short HEAD))"
 
 # ---------------------------------------------------------------- build
 
@@ -113,8 +118,10 @@ cd "$INSTALL_DIR/build"
 if [ ! -f CMakeCache.txt ]; then
   cmake .. -DCMAKE_BUILD_TYPE="$BUILD_TYPE"
 fi
-cmake --build . -j"$(nproc)"
-ok "build complete"
+cmake --build . -j"$(nproc)" --target sost-node sost-miner sost-cli
+# node and miner read genesis_block.json from the folder they run in
+cp -f ../genesis_block.json .
+ok "build complete (genesis_block.json copied into build/)"
 
 # ---------------------------------------------------------------- summary
 
@@ -154,13 +161,19 @@ Next steps (each is a separate command you run yourself):
        --genesis genesis_block.json \\
        --rpc 127.0.0.1:18232 \\
        --rpc-user myuser --rpc-pass-file ~/.sost/rpc.pass \\
-       --blocks 999999 --profile mainnet --realtime --threads 16
+       --blocks 999999 --profile mainnet --realtime --threads 8
+     # Start the miner only when the node height matches the Explorer.
      # --wallet + --mining-key-label select the key that SIGNS your blocks
      # (SbPoW). Do not replace them with --address: your V16 jackpot
      # eligibility and your NODE_BIND both depend on that signing identity.
 
 Notes:
-  - Try 16 or 32 threads first. ConvergenceX is memory-bandwidth bound;
+  - A receiving address alone cannot mine: rewards go to the key that
+    signs the block. Use this dedicated wallet and move matured rewards
+    (1,000 blocks) to your main address.
+  - Compare the binaries with the release SHA256SUMS:
+    https://github.com/Neob1844/sost-core/releases/tag/$RELEASE_TAG
+  - Try 8 threads first (2-4 on a laptop). ConvergenceX is memory-bandwidth bound;
     more threads is not always better and can slow you down.
   - Solo mining is high variance. You may go hours without finding a
     block. That is expected behaviour, not a bug.

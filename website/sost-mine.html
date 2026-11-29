@@ -260,7 +260,7 @@ nav .nav-links { width: 100%; }
     <h2 class="section-title">What you need</h2>
     <table class="spec">
       <tr><td>OS</td><td>Ubuntu 22.04 or 24.04 (other Debian-family distros likely work)</td></tr>
-      <tr><td>RAM</td><td>8&nbsp;GB recommended for mining (4&nbsp;GB dataset + 4&nbsp;GB scratchpad per worker thread is shared)</td></tr>
+      <tr><td>RAM</td><td>8&nbsp;GB recommended for mining (4&nbsp;GB dataset + 4&nbsp;GB scratchpad, shared by all mining threads)</td></tr>
       <tr><td>Disk</td><td>20&nbsp;GB recommended</td></tr>
       <tr><td>Network</td><td>stable internet connection &mdash; the node syncs and connects to peers over P2P (port 19333)</td></tr>
       <tr><td>Skill</td><td>basic terminal: <code>cd</code>, copy/paste, run a command</td></tr>
@@ -306,7 +306,10 @@ git checkout v30000-final.1
 mkdir -p build
 cd build
 cmake .. -DCMAKE_BUILD_TYPE=Release
-cmake --build . -j$(nproc)</div>
+cmake --build . -j$(nproc)
+
+<span class="c"># the node and the miner look for genesis_block.json in the folder they run from</span>
+cp ../genesis_block.json .</div>
 <div style="margin:12px 0;padding:12px 14px;border:1px solid #ffd166;border-left:3px solid #ffd166;border-radius:8px;background:rgba(255,209,102,.07);font-size:13px;line-height:1.6;color:#d8c9a0"><b style="color:#ffd166">Production release.</b> The V30000 production source is the <b>v30000-final.1</b> tag (checked out above, commit <code>59a4e666</code>). Build from this tag &mdash; or use the published V30000 binaries and check them against the release <code>SHA256SUMS</code>.<div style="margin-top:6px">Prefer prebuilt V30000 binaries? See the <a href="sost-upgrade.html" style="color:#39ff14;font-weight:700">upgrade guide</a> &mdash; official release tag <b>v30000-final.1</b> with node / miner / cli SHA-256 (<code>SHA256SUMS</code>).</div></div>
   </div>
 </section>
@@ -320,6 +323,7 @@ cmake --build . -j$(nproc)</div>
       <div class="step-num">1</div>
       <div class="step-body">
         <h3>Create a wallet and a mining address</h3>
+        <div class="note" style="border-color:#ffd166"><b>An address alone is not enough to mine.</b> The block reward always goes to the address of the key that <b>signs</b> the block, so the miner must hold that private key. You cannot mine &ldquo;into&rdquo; an address of another wallet (for example your web wallet) by typing it. Recommended: create a <b>dedicated mining wallet</b> on the mining machine (below) and, once rewards have matured (<b>1,000 blocks</b>, about one week), send them to your main address. Do not copy the key of a wallet that already holds funds onto a mining machine.</div>
         <p>From block <b>7,100</b> every block must carry a Schnorr signature from the miner (Phase 2 SbPoW). The miner key lives inside a wallet file and is referenced by a <b>label</b>. The miner is launched with <code>--wallet</code> + <code>--mining-key-label</code>; <code>--address</code> alone is rejected by the network. Pick a wallet filename and a label you will remember &mdash; both are freeform strings, the only rule is that the label you pass to <code>getnewaddress</code> must be character-for-character identical to the one you pass to <code>--mining-key-label</code> later.</p>
         <div class="code">cd ~/sost-core/build
 ./sost-cli --wallet phase2-miner-wallet.json newwallet
@@ -343,7 +347,7 @@ chmod 600 phase2-miner-wallet.json phase2-miner-wallet.json.bak</div>
         <div class="code">mkdir -p ~/.sost &amp;&amp; umask 077
 openssl rand -base64 30 &gt; ~/.sost/rpc.pass
 chmod 600 ~/.sost/rpc.pass
-export SOST_RPC_USER="changeme"</div>
+export SOST_RPC_USER="sostminer"   <span class="c"># any name; run this export again in every new terminal</span></div>
         <div class="note"><b>These credentials are yours and only yours.</b> There is no SOST-wide RPC password: you choose one for <i>your</i> node, and your miner and CLI read it from that file. It is <b>not</b> your wallet passphrase. The RPC binds to <code>127.0.0.1</code> by default, never to the public internet &mdash; the password protects you from other local users on the same box. Keeping it in a mode-600 file instead of the command line matters for the same reason: anything on a command line is visible through <code>ps</code>.</div>
       </div>
     </div>
@@ -354,10 +358,13 @@ export SOST_RPC_USER="changeme"</div>
         <h3>Start the node (terminal A)</h3>
         <div class="code">cd ~/sost-core/build
 ./sost-node \
+  --genesis genesis_block.json \
+  --chain chain.json \
   --rpc-user "$SOST_RPC_USER" \
   --rpc-pass-file ~/.sost/rpc.pass \
+  --profile mainnet \
   --p2p-enc on</div>
-        <p>You should see lines like <code>Chain loaded: NNNN blocks</code> and the node connecting to peers. Leave this terminal open. To run as a service later, create a systemd unit (sample under <code>docs/systemd/</code> in the repo).</p>
+        <p><code>--chain chain.json</code> saves the chain to disk, so a restart does not sync from zero. The first sync from genesis takes one to two hours on a typical PC (measured: about 11,000 blocks in the first 25 minutes, slower later); compare your height with the <a href="sost-explorer.html">Explorer</a> and <b>start the miner only when they match</b>. You should see lines like <code>Chain loaded: NNNN blocks</code> and the node connecting to peers. Leave this terminal open. To run as a service later, create a systemd unit (template under <code>deploy/systemd/</code> in the repo).</p>
       </div>
     </div>
 
@@ -367,20 +374,22 @@ export SOST_RPC_USER="changeme"</div>
         <h3>Start the miner (terminal B)</h3>
         <p>Use the same wallet and label you created in step&nbsp;1. Do <b>not</b> pass <code>--address</code>; the miner derives the address from the wallet key automatically.</p>
         <div class="code">cd ~/sost-core/build
+export SOST_RPC_USER="sostminer"   <span class="c"># same name as terminal A (a new terminal does not inherit it)</span>
 ./sost-miner \
   --wallet phase2-miner-wallet.json \
   --mining-key-label phase2-miner \
+  --genesis genesis_block.json \
   --rpc 127.0.0.1:18232 \
   --rpc-user "$SOST_RPC_USER" \
   --rpc-pass-file ~/.sost/rpc.pass \
   --blocks 999999 \
   --realtime \
   --profile mainnet \
-  --threads 16</div>
+  --threads 8</div>
         <p>Expected startup lines (the label echoed back is whichever one you chose):</p>
         <div class="code">SbPoW signing key: label='phase2-miner'
 Miner address: sost1...   (derived from wallet key)</div>
-        <div class="note"><b>Threads:</b> a tuning knob, not a required value. ConvergenceX is memory-bandwidth bound, so more threads is <b>not</b> automatically faster &mdash; on many machines 64 threads mine slower than 8. Start at <code>8</code>, try <code>16</code>, and keep whichever gives the higher <code>stable/s</code> figure in your own miner log. The example above uses 16; the <a href="sost-upgrade.html#s5" style="color:#9fe8ff">guide</a> and the BitcoinTalk notice use 8 for the same reason &mdash; neither number is a rule.</div>
+        <div class="note"><b>Threads:</b> a tuning knob, not a required value. ConvergenceX is memory-bandwidth bound, so more threads is <b>not</b> automatically faster &mdash; on many machines 64 threads mine slower than 8. Start at <code>8</code>, try <code>16</code>, and keep whichever gives the higher <code>stable/s</code> figure in your own miner log. The example above uses 8, like the <a href="sost-upgrade.html#s5" style="color:#9fe8ff">guide</a> and the BitcoinTalk notice; on a laptop start at 2&ndash;4 and watch the temperature &mdash; no number is a rule.</div>
         <div class="note"><b>Lottery eligibility:</b> a brand-new address is not eligible for the DTD lottery until it mines its first valid block. Eligibility is per-address and unlocks automatically once the address mines once.</div>
       </div>
     </div>
@@ -393,7 +402,7 @@ Miner address: sost1...   (derived from wallet key)</div>
         <ul>
           <li><b>Miner log</b> &mdash; you should see <code>[MINING] H... bitsQ=...</code> lines and a periodic effective stable/s rate.</li>
           <li><b>Height</b> &mdash; ask the node what block you are on:
-            <div class="code">curl -s -u "$SOST_RPC_USER:$(cat ~/.sost/rpc.pass)" \
+            <div class="code">curl -s -K &lt;(printf 'user = "%s:%s"\n' "$SOST_RPC_USER" "$(cat ~/.sost/rpc.pass)") \
   -d '{"method":"getblockcount","params":[],"id":1}' \
   http://127.0.0.1:18232</div>
           </li>
@@ -401,6 +410,33 @@ Miner address: sost1...   (derived from wallet key)</div>
             <a href="sost-explorer.html">sost-explorer.html</a> and your miner share at
             <a href="sost-network-status.html">sost-network-status.html</a>.</li>
         </ul>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <h3>Optional: NODE_BIND and heartbeats (Jackpot V2)</h3>
+        <p>You do <b>not</b> need this to mine or for the normal DTD. It is only for the <b>Jackpot V2</b> draw, which requires all three: at least <b>3 blocks</b> mined by your address in the last 2,016 blocks, an active <b>NODE_BIND</b>, and heartbeats in <b>3 of the last 4 epochs</b> (an epoch is 288 blocks, about 48&nbsp;h).</p>
+        <div class="code"><span class="c"># a) node key (a different secret from your wallet; it cannot move coins)</span>
+umask 077
+openssl rand -hex 32 &gt; ~/.sost/node.key
+chmod 600 ~/.sost/node.key
+
+<span class="c"># b) the bind, signed by your MINING key (same label as the miner) and by the node key</span>
+./sost-cli --wallet phase2-miner-wallet.json --mining-key-label phase2-miner \
+  createnodebind 1 --node-key-file ~/.sost/node.key &gt; bind.hex
+
+<span class="c"># c) broadcast it through your node</span>
+./sost-cli --rpc 127.0.0.1:18232 --rpc-user "$SOST_RPC_USER" --rpc-pass-file ~/.sost/rpc.pass \
+  sendrawtransaction "$(cat bind.hex)"
+
+<span class="c"># d) restart the node with the key, so it sends one heartbeat per epoch by itself</span>
+./sost-node --genesis genesis_block.json --chain chain.json \
+  --rpc-user "$SOST_RPC_USER" --rpc-pass-file ~/.sost/rpc.pass \
+  --profile mainnet --p2p-enc on --node-key-file ~/.sost/node.key</div>
+        <p>Check it with <code>checkhistoricaljackpoteligibility &lt;your address&gt;</code>: you want <code>"node_bound": true</code> and the heartbeats climbing to the required number. The node must stay up: one missed epoch is survivable, two in a row are not.</p>
+        <div class="note" style="border-color:#ffd166"><b>Two miners, one node?</b> A node sends heartbeats for <b>one</b> node key only, and a node key can be bound to <b>one</b> mining address only. If a second machine mines through the same node (for example over an SSH tunnel), it needs its <b>own</b> node key <b>and</b> its own heartbeat sender &mdash; normally a second node of its own started with <code>--node-key-file</code>. A bind with no heartbeats behind it is useless: the public node list shows it as <i>LAPSED</i>. Full details and backups: <a href="sost-upgrade.html">upgrade guide, section 7</a>.</div>
       </div>
     </div>
   </div>
@@ -455,7 +491,7 @@ Miner address: sost1...   (derived from wallet key)</div>
       <summary>Node has 0 peers / not syncing</summary>
       <div>
         <p>Check P2P connectivity. The node listens on <code>:19333</code>. Allow outbound connections in your firewall. If you are behind NAT, you do not need to forward 19333 to mine, but you need outbound TCP.</p>
-        <div class="code">curl -s -u "$SOST_RPC_USER:$(cat ~/.sost/rpc.pass)" \
+        <div class="code">curl -s -K &lt;(printf 'user = "%s:%s"\n' "$SOST_RPC_USER" "$(cat ~/.sost/rpc.pass)") \
   -d '{"method":"getpeerinfo","params":[],"id":1}' \
   http://127.0.0.1:18232 | head -c 600</div>
       </div>
@@ -478,6 +514,27 @@ Miner address: sost1...   (derived from wallet key)</div>
     </details>
 
     <details>
+      <summary>&ldquo;Error: cannot load genesis&rdquo;</summary>
+      <div>
+        <p>The node and the miner read <code>genesis_block.json</code> from the folder you start them in. From <code>~/sost-core/build</code> run <code>cp ../genesis_block.json .</code> once, or pass <code>--genesis ../genesis_block.json</code>.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>RPC port 18232 already in use / miner gets &ldquo;401 Unauthorized&rdquo;</summary>
+      <div>
+        <p>Something else on this machine already listens on <code>127.0.0.1:18232</code> (another node, or an SSH tunnel). Then your miner would talk to <i>that</i> service, not to your node. Check with <code>ss -tlnp | grep 18232</code>. Start your node with another port, e.g. <code>--rpc-port 18242</code>, and point the miner at it with <code>--rpc 127.0.0.1:18242</code>. A 401 also appears when terminal B lost <code>SOST_RPC_USER</code>: export it again.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Miner warns &ldquo;UNENCRYPTED (v1) wallet&rdquo;</summary>
+      <div>
+        <p>The wallet file created by <code>newwallet</code> is not encrypted, so anyone who can read the file can take its keys. Keep it <code>chmod 600</code>, use it only for mining, move rewards out regularly, and keep an encrypted backup elsewhere: <code>./sost-cli --wallet phase2-miner-wallet.json wallet-export --encrypted --output miner-backup.enc</code>.</p>
+      </div>
+    </details>
+
+    <details>
       <summary>Long pause before first block</summary>
       <div>
         <p>Solo mining variance. The expected time to your first block is <code>1 / miner_share</code> blocks &times; 10&nbsp;min. With ~5% network share that is on the order of 200 minutes; you will sometimes wait 3-4&times; that just from variance. The <a href="sost-mining-calculator.html">calculator</a> shows the probabilities for your hashrate.</p>
@@ -488,11 +545,13 @@ Miner address: sost1...   (derived from wallet key)</div>
       <summary>How do I update?</summary>
       <div>
         <div class="code">cd ~/sost-core
-git pull origin main
+git fetch --tags
+git checkout v30000-final.1   <span class="c"># or the newer release tag announced on this site</span>
 cd build
 cmake --build . -j$(nproc)
+cp ../genesis_block.json .
 <span class="c"># then restart the node and the miner</span></div>
-        <p>Or simply re-run <code>install-sost.sh</code> &mdash; it is idempotent.</p>
+        <p>Build from a <b>release tag</b>, not from <code>main</code>: <code>main</code> is the development branch and is not the audited release. Check the binaries against the release <code>SHA256SUMS</code>. Re-running <code>install-sost.sh</code> does the same.</p>
       </div>
     </details>
 

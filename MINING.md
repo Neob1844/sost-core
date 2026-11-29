@@ -1,160 +1,175 @@
 # SOST Mining Guide — From Zero to First Block
 
+Production release: **V30000 FINAL.1** (tag `v30000-final.1`, commit `59a4e666`). Build from the release
+tag, not from `main` (`main` is the development branch). The step-by-step web version of this guide is
+<https://sostcore.com/sost-mine.html>.
+
 ## Requirements
 
-- **OS:** Ubuntu 24.04 (or any Linux with GCC 13+)
-- **RAM:** 4GB minimum (ConvergenceX uses a 4GB scratchpad)
-- **CPU:** Any modern CPU — SOST is CPU-mined (no GPU/ASIC advantage)
-- **Disk:** 1GB free space
-- **Network:** Connection to a SOST seed node
+- **OS:** Ubuntu 22.04 or 24.04 (other Debian-family distros likely work; Windows via WSL2)
+- **RAM:** 8 GB free for mining (4 GB dataset + 4 GB scratchpad, shared by all mining threads); 16 GB total recommended
+- **CPU:** any modern multi-core CPU (the reference miner is CPU-oriented)
+- **Disk:** 20 GB recommended (the chain file grows with the chain)
+- **Network:** outbound TCP to port 19333
 
-## Step 1: Install Dependencies
+## Step 1: Install dependencies and build the release
 
 ```bash
 sudo apt update
-sudo apt install -y build-essential cmake libssl-dev libsecp256k1-dev
-```
-
-## Step 2: Build from Source
-
-```bash
+sudo apt install -y build-essential cmake git libssl-dev libsecp256k1-dev
 git clone https://github.com/Neob1844/sost-core.git
 cd sost-core
-mkdir build && cd build
+git checkout v30000-final.1
+mkdir -p build && cd build
 cmake .. -DCMAKE_BUILD_TYPE=Release
-make -j$(nproc)
+cmake --build . -j"$(nproc)" --target sost-node sost-miner sost-cli
+cp ../genesis_block.json .          # node and miner read it from the folder they run in
+sha256sum sost-node sost-miner sost-cli
 ```
 
-You should see four binaries: `sost-node`, `sost-miner`, `sost-cli`, `sost-rpc`.
+Compare the three hashes with `SHA256SUMS` of the release
+(<https://github.com/Neob1844/sost-core/releases/tag/v30000-final.1>); a build of the tag on Ubuntu 22.04
+reproduces them exactly. All commands below run from `sost-core/build`.
 
-## Step 3: Create Your Wallet
+## Step 2: Create a dedicated mining wallet
+
+Since block 7,100 every block must be signed by the miner (SbPoW). **The reward always goes to the address of
+the key that signs the block**, so the miner needs that private key: an address alone is not enough, and you
+cannot mine "into" an address of another wallet by typing it.
 
 ```bash
-./build/sost-cli newwallet
+umask 077
+./sost-cli --wallet miner-wallet.json newwallet
+./sost-cli --wallet miner-wallet.json getnewaddress mining     # "mining" is the label the miner will use
+./sost-cli --wallet miner-wallet.json listaddresses
+chmod 600 miner-wallet.json
+./sost-cli --wallet miner-wallet.json wallet-export --encrypted --output miner-wallet-backup.enc
 ```
 
-This creates `wallet.json` with your first SOST address (`sost1...`). **Back up this file — it contains your private keys.**
+The wallet file is not encrypted: keep it mode 600, use it only for mining, move matured rewards to your main
+address, and store the encrypted backup somewhere else.
 
-Generate a dedicated mining address:
+## Step 3: RPC credentials (yours, not a SOST-wide password)
+
 ```bash
-./build/sost-cli getnewaddress mining
+mkdir -p ~/.sost && umask 077
+openssl rand -base64 30 > ~/.sost/rpc.pass
+chmod 600 ~/.sost/rpc.pass
+export SOST_RPC_USER="sostminer"    # run this export again in every new terminal
 ```
 
-## Step 4: Start the Node
+The password lives in a mode-600 file and never on a command line (anything on a command line is visible
+through `ps`).
 
-Open **Terminal 1**:
+## Step 4: Start the node (terminal 1)
+
 ```bash
-./build/sost-node \
+./sost-node --genesis genesis_block.json --chain chain.json \
+    --rpc-user "$SOST_RPC_USER" --rpc-pass-file ~/.sost/rpc.pass \
+    --profile mainnet --p2p-enc on
+```
+
+The node finds peers through `seed.sostcore.com`, downloads and validates the chain from genesis (one to two
+hours on a typical PC) and listens on P2P 19333 and RPC 127.0.0.1:18232. `--chain chain.json` keeps the chain
+on disk across restarts. **Start the miner only when your height matches the
+[Explorer](https://sostcore.com/sost-explorer.html):**
+
+```bash
+curl -s -K <(printf 'user = "%s:%s"\n' "$SOST_RPC_USER" "$(cat ~/.sost/rpc.pass)") \
+    -d '{"method":"getblockcount","params":[],"id":1}' http://127.0.0.1:18232/
+# (the -K <(printf ...) form keeps the password out of the process list)
+```
+
+If port 18232 is already taken on your machine (another node, or an SSH tunnel), start the node with
+`--rpc-port 18242` and use `127.0.0.1:18242` everywhere below.
+
+## Step 5: Start mining (terminal 2)
+
+```bash
+export SOST_RPC_USER="sostminer"    # same name as terminal 1
+./sost-miner --wallet miner-wallet.json --mining-key-label mining \
     --genesis genesis_block.json \
-    --chain chain.json \
-    --rpc-user YOUR_USER \
-    --rpc-pass YOUR_PASS \
-    --connect SEED_NODE_IP:19333
+    --rpc 127.0.0.1:18232 --rpc-user "$SOST_RPC_USER" --rpc-pass-file ~/.sost/rpc.pass \
+    --blocks 999999 --realtime --profile mainnet --threads 8
 ```
 
-Replace `SEED_NODE_IP` with the public seed node address (check sostcore.com or the BitcoinTalk thread for current seed nodes).
+Expected startup lines:
 
-The node will:
-1. Connect to the seed node
-2. Download and validate the full chain (Initial Block Download)
-3. Start listening on P2P port 19333 and RPC port 18232
-
-Wait until the chain is fully synced before mining. Check progress:
-```bash
-curl -s -u YOUR_USER:YOUR_PASS -X POST \
-    -H "Content-Type: application/json" \
-    -d '{"jsonrpc":"2.0","id":1,"method":"getinfo","params":[]}' \
-    http://127.0.0.1:18232
+```
+SbPoW signing key: label='mining' (loaded from miner-wallet.json)
+Miner address: sost1...   (derived from wallet key)
 ```
 
-## Step 5: Start Mining
+`--threads` is a tuning knob: ConvergenceX is memory-bandwidth bound, so more threads is not automatically
+faster. Start at 8 (2–4 on a laptop) and keep the setting with the best `stable/s` in the miner log. Do not
+pass `--address` instead of `--wallet` + `--mining-key-label`: blocks without a valid signature are rejected.
 
-Open **Terminal 2**:
+## Step 6: Balance and sending
+
 ```bash
-./build/sost-miner \
-    --genesis genesis_block.json \
-    --chain chain.json \
-    --wallet wallet.json \
-    --rpc 127.0.0.1:18232 \
-    --rpc-user YOUR_USER \
-    --rpc-pass YOUR_PASS \
-    --threads 4 \
-    --blocks 100
+./sost-cli --wallet miner-wallet.json --rpc 127.0.0.1:18232 \
+    --rpc-user "$SOST_RPC_USER" --rpc-pass-file ~/.sost/rpc.pass getbalance
 ```
 
-Adjust `--threads` to your CPU core count (leave 1-2 cores free for the node).
-
-The miner will:
-- Fetch pending transactions from the mempool
-- Build a candidate block with the correct coinbase split (50% to you and 50% to the DTD since block #25,000; 50% / 25% Gold Vault / 25% PoPC Pool before)
-- Run the ConvergenceX proof-of-work algorithm
-- Submit solved blocks to your node via RPC
-- Your node validates and broadcasts to the network
-
-## Step 6: Check Your Balance
+Mined coins (coinbase) can be spent after **1,000 blocks** (about one week at 10 minutes per block).
 
 ```bash
-./build/sost-cli --wallet wallet.json \
-    --rpc-user YOUR_USER --rpc-pass YOUR_PASS \
-    getbalance
-```
-
-**Important:** Mined coins require **100 confirmations** before they can be spent (coinbase maturity). At 10 minutes per block, that's roughly 16-17 hours.
-
-## Step 7: Send SOST
-
-Once you have mature coins:
-```bash
-./build/sost-cli --wallet wallet.json \
-    --rpc-user YOUR_USER --rpc-pass YOUR_PASS \
+./sost-cli --wallet miner-wallet.json --rpc 127.0.0.1:18232 \
+    --rpc-user "$SOST_RPC_USER" --rpc-pass-file ~/.sost/rpc.pass \
     send sost1DESTINATION_ADDRESS 10.0
 ```
 
-Fees are calculated automatically based on transaction size (default: 1 stock/byte, minimum 1,000 stocks = 0.00001 SOST).
+Fees are calculated automatically. The network confirms the transaction in a following block; you do not
+need to mine it yourself.
 
-Then mine at least 1 block to confirm the transaction:
+## Step 7 (optional): NODE_BIND and heartbeats — Jackpot V2 only
+
+Not needed to mine or for the normal DTD. The Jackpot V2 draw requires **all** of: at least 3 blocks mined by
+your address in the last 2,016 blocks, an active NODE_BIND, and heartbeats in 3 of the last 4 epochs
+(epoch = 288 blocks, about 48 h).
+
 ```bash
-./build/sost-miner --genesis genesis_block.json --chain chain.json \
-    --wallet wallet.json --rpc 127.0.0.1:18232 \
-    --rpc-user YOUR_USER --rpc-pass YOUR_PASS \
-    --threads 4 --blocks 1
+umask 077; openssl rand -hex 32 > ~/.sost/node.key; chmod 600 ~/.sost/node.key
+./sost-cli --wallet miner-wallet.json --mining-key-label mining \
+    createnodebind 1 --node-key-file ~/.sost/node.key > bind.hex
+./sost-cli --rpc 127.0.0.1:18232 --rpc-user "$SOST_RPC_USER" --rpc-pass-file ~/.sost/rpc.pass \
+    sendrawtransaction "$(cat bind.hex)"
+# then restart the node with:  --node-key-file ~/.sost/node.key   (it sends the heartbeats by itself)
 ```
 
-## Network Parameters
+One node sends heartbeats for **one** node key, and a node key can be bound to **one** mining address. Two
+miners sharing one node (for example over an SSH tunnel) need two node keys and two heartbeat senders —
+normally each machine runs its own node with its own `--node-key-file`. A bind without heartbeats is useless.
+Details: <https://sostcore.com/sost-upgrade.html> (section 7).
+
+## Network parameters
 
 | Parameter | Value |
 |-----------|-------|
-| Algorithm | ConvergenceX (CPU, 4GB RAM, ASIC-resistant) |
+| Algorithm | ConvergenceX (memory-hard, ~8 GB, CPU-oriented) |
 | Block time | 10 minutes target |
 | Initial reward | 7.85100863 SOST |
 | Coinbase split | 50% miner / 50% DTD since block #25,000 (50% miner / 25% Gold Vault / 25% PoPC Pool for blocks 0–24,999) |
-| Maturity | 1,000 blocks |
+| Coinbase maturity | 1,000 blocks |
 | Max supply | 4,669,201.54789641 SOST |
 | Min relay fee | Dynamic relay floor, base 10 stocks/byte since block 15,000 (mempool policy) |
 | P2P port | 19333 |
-| RPC port | 18232 |
+| RPC port | 18232 (127.0.0.1 only by default) |
 
 ## Troubleshooting
 
-**"401 Unauthorized" / blocks rejected:**
-Your `--rpc-user` and `--rpc-pass` don't match between miner and node. They must be identical.
-
-**Miner seems stuck / nonce keeps climbing:**
-This is normal. ConvergenceX is computationally intensive — each nonce attempt involves 100,000 sequential iterations across a 4GB scratchpad. Higher difficulty = more attempts needed. Be patient.
-
-**"insufficient mature balance":**
-Your mined coins haven't reached 100 confirmations yet. Keep mining or wait for the chain to advance.
-
-**Node not syncing / no peers:**
-Check that port 19333 is open in your firewall and that you're using the correct seed node IP with `--connect`.
-
-**Balance shows 0 but explorer shows coins:**
-The CLI wallet only tracks UTXOs it knows about. If you mined via RPC mode, the node has the complete UTXO set. Use the explorer to check your real balance.
+- **`Error: cannot load genesis`:** run `cp ../genesis_block.json .` in `build/`, or pass `--genesis ../genesis_block.json`.
+- **`401` / "the node refused the credentials":** user or password differ between node and miner, or the second
+  terminal lost `SOST_RPC_USER` — export it again. Also check that nothing else owns port 18232 (`ss -tlnp | grep 18232`).
+- **`--wallet requires --mining-key-label`:** pass the label you used with `getnewaddress`, character for character.
+- **Miner seems stuck:** normal; each attempt runs 100,000 sequential rounds over ~8 GB of memory. Solo mining is high variance.
+- **"insufficient mature balance":** coinbase rewards need 1,000 blocks before they can be spent.
+- **No peers:** allow outbound TCP 19333; `--connect seed.sostcore.com:19333` forces the seed node.
 
 ## Links
 
-- **Website:** https://sostcore.com
-- **Explorer:** https://explorer.sostcore.com
-- **GitHub:** https://github.com/Neob1844/sost-core
-- **BitcoinTalk:** [ANN thread link]
-- **Whitepaper:** https://sostcore.com/whitepaper.pdf
+- Website: <https://sostcore.com>
+- Mining guide (web): <https://sostcore.com/sost-mine.html>
+- Explorer: <https://sostcore.com/sost-explorer.html>
+- Whitepaper: <https://sostcore.com/sost-whitepaper.html>
+- GitHub: <https://github.com/Neob1844/sost-core>
