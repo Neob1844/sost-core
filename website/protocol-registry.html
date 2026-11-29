@@ -975,7 +975,7 @@
        '<dt>Capsule</dt><dd class="mono" style="color:var(--g)">'+esc(e.capsule)+'</dd>'+
        '<dt>Anchor</dt><dd class="mono">'+esc(e.anchor)+' <span class="pr2-note">(first 16 hex of a SHA-256)</span></dd></dl>';
     if(c){
-      h+='<div class="pr2-layerlbl">LAYER 2 · PUBLIC CARD (OFF-CHAIN, SIGNED)</div>';
+      h+='<div class="pr2-layerlbl">LAYER 2 · PUBLIC CARD (OFF-CHAIN, '+(c.curated?'CURATED BY THE REGISTRY OPERATOR':'SIGNED BY THE REGISTERING ADDRESS')+')</div>';
       if(c.long_description) h+='<p class="pr2-long">'+esc(c.long_description)+'</p>';
       h+='<dl class="pr2-meta">'+(c.author?'<dt>Author</dt><dd>'+esc(c.author)+' <span class="pr2-note">(declared)</span></dd>':'')+
          (c.full_sha256?'<dt>Full SHA-256</dt><dd class="mono">'+esc(c.full_sha256)+' <span class="pr2-note">('+(c.full_sha256_verified?'verified from the supplied document':'declared by the signer')+')</span></dd>':'')+'</dl>';
