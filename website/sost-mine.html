@@ -263,8 +263,8 @@ nav .nav-links { width: 100%; }
     <h2 class="section-title">What you need</h2>
     <table class="spec">
       <tr><td>OS</td><td>Ubuntu 22.04 or 24.04 (other Debian-family distros likely work)</td></tr>
-      <tr><td>RAM</td><td>8&nbsp;GB recommended for mining (4&nbsp;GB dataset + 4&nbsp;GB scratchpad, shared by all mining threads)</td></tr>
-      <tr><td>Disk</td><td>20&nbsp;GB recommended</td></tr>
+      <tr><td>RAM</td><td><b>Minimum:</b> 8&nbsp;GB free for the miner (4&nbsp;GB dataset + 4&nbsp;GB scratchpad, shared by all its threads), so a machine with 12&nbsp;GB or more. <b>Recommended:</b> 16&nbsp;GB total. A node without a miner needs well under 1&nbsp;GB</td></tr>
+      <tr><td>Disk</td><td><b>Miner only</b> (node elsewhere): about 2&nbsp;GB for the source and the build. <b>Own full node:</b> 5&nbsp;GB minimum (the chain file is about 0.6&nbsp;GB and grows), <b>20&nbsp;GB recommended</b></td></tr>
       <tr><td>Network</td><td>stable internet connection &mdash; the node syncs and connects to peers over P2P (port 19333)</td></tr>
       <tr><td>Skill</td><td>basic terminal: <code>cd</code>, copy/paste, run a command</td></tr>
     </table>
@@ -322,18 +322,31 @@ cp ../genesis_block.json .</div>
     <div class="section-id">FIRST RUN</div>
     <h2 class="section-title">Wallet, node, miner</h2>
 
-    <div class="note" style="border-color:#58d68d;margin-bottom:22px"><b>Easiest way: one helper script, two modes.</b> After the build, <code>start-mining.sh</code> checks your wallet (key, public key and address must match, label must exist, file mode 600) and starts the miner. You need a mining wallet: step 1, or a key exported from the web wallet (<i>Settings &rarr; Export Private Key (Advanced) &rarr; choose a label &rarr; Download CLI wallet JSON</i>; move it into Linux, e.g. <code>~/.sost/</code>, and delete the copy in Windows Downloads).
-      <div class="code">curl -fsSL https://sostcore.com/start-mining.sh -o start-mining.sh
-less start-mining.sh                              <span class="c"># short; read it first</span>
+    <div class="note" id="start-here" style="border-color:#58d68d;margin-bottom:22px"><b>Start here.</b> Build once with the installer above (binaries in <code>~/sost-core/build</code>). Every command below can be pasted as is from any folder; replace <code>MY_LABEL</code>, <code>sost1...</code>, <code>RPCUSER</code>, <code>USER@VPS_IP</code> with your own values.
+      <div class="code"><span class="c"># 0) the helper script (read it: it is short)</span>
+curl -fsSL https://sostcore.com/start-mining.sh -o ~/start-mining.sh &amp;&amp; less ~/start-mining.sh
 
-<span class="c"># A) you already have a synced node, e.g. an SSH tunnel to your VPS on 127.0.0.1:18232</span>
-<span class="c">#    (only the miner runs on this machine; RPC password of that node in ~/.sost/rpc.pass)</span>
-bash start-mining.sh check --wallet ~/.sost/mining.json --label MY_LABEL --address sost1... --rpc-user USER
-bash start-mining.sh       --wallet ~/.sost/mining.json --label MY_LABEL --address sost1... --rpc-user USER
-
-<span class="c"># B) no VPS: your own node on this machine (starts it, waits for sync, then mines)</span>
-bash start-mining.sh --local --wallet ~/.sost/mining.json --label MY_LABEL --address sost1...</div>
-      <code>status</code> shows height and Jackpot V2 eligibility; <code>bind</code> and <code>heartbeat</code> are in step 6. The manual steps below do the same thing one command at a time.</div>
+<span class="c"># 1) a NEW mining wallet, encrypted. The [ -e ] test stops you from overwriting an existing wallet.</span>
+umask 077; mkdir -p ~/.sost
+[ -e ~/.sost/mining.json ] &amp;&amp; echo "STOP: ~/.sost/mining.json exists, pick another name" \
+  || ~/sost-core/build/sost-cli --wallet ~/.sost/mining.json newwallet
+~/sost-core/build/sost-cli --wallet ~/.sost/mining.json getnewaddress MY_LABEL   <span class="c"># prints your sost1... address</span>
+~/sost-core/build/sost-cli --wallet ~/.sost/mining.json wallet-export --encrypted --output ~/.sost/mining.v2.json
+<span class="c">#    test the restore once (section "Wallet encryption" below), copy mining.v2.json to a second device,</span>
+<span class="c">#    then destroy the clear copy:   shred -u ~/.sost/mining.json</span></div>
+      <p style="margin:10px 0 4px"><b>Path A &mdash; full node operator</b> (this machine runs the node and the miner):</p>
+      <div class="code">bash ~/start-mining.sh --local --wallet ~/.sost/mining.v2.json --label MY_LABEL --address sost1...
+<span class="c"># starts the node in the background (RPC password created in ~/.sost/rpc.pass), waits for sync, then mines</span></div>
+      <p style="margin:10px 0 4px"><b>Path B &mdash; miner connected to a node you already run</b> (for example a VPS):</p>
+      <div class="code"><span class="c"># terminal 1: SSH tunnel to the VPS node's RPC (keep it open; autossh reconnects by itself)</span>
+ssh -N -L 18232:127.0.0.1:18232 USER@VPS_IP
+<span class="c"># terminal 2, once: the RPC password of THAT node, stored privately (typed, not shown)</span>
+( umask 077; read -rsp 'RPC password of the VPS node: ' P; printf '%s\n' "$P" &gt; ~/.sost/rpc.pass ); echo
+bash ~/start-mining.sh check --wallet ~/.sost/mining.v2.json --label MY_LABEL --address sost1... --rpc-user RPCUSER
+bash ~/start-mining.sh       --wallet ~/.sost/mining.v2.json --label MY_LABEL --address sost1... --rpc-user RPCUSER</div>
+      <p style="margin:8px 0 0">The miner asks for the wallet passphrase once. <code>status</code> shows height and Jackpot V2 eligibility; NODE_BIND and heartbeats are in <a href="#node-bind">their own section</a>. Rewards today: <b>50&nbsp;% to the miner, 50&nbsp;% to the DTD</b> lottery; <b>V17 is not active</b>. The manual steps below do the same thing one command at a time.</p>
+      <details lang="es"><summary>Español</summary><p>Compila una vez con el instalador (binarios en <code>~/sost-core/build</code>). Todos los comandos se pueden pegar tal cual desde cualquier carpeta. <b>0)</b> descarga <code>~/start-mining.sh</code> y léelo. <b>1)</b> crea una cartera minera nueva y cifrada; la comprobación <code>[ -e ]</code> impide sobrescribir una cartera existente; prueba la restauración, guarda <code>mining.v2.json</code> en otro dispositivo y destruye la copia en claro con <code>shred -u</code>. <b>Recorrido A, operador de nodo completo:</b> <code>--local</code> arranca el nodo, espera a la sincronización y mina. <b>Recorrido B, minero conectado a tu nodo (VPS):</b> abre el túnel SSH, guarda la contraseña RPC de ese nodo en <code>~/.sost/rpc.pass</code> y ejecuta <code>check</code> y después la misma orden sin <code>check</code>. Recompensa actual: 50&nbsp;% minero, 50&nbsp;% lotería DTD; V17 no está activa.</p></details>
+    </div>
 
     <div class="step">
       <div class="step-num">1</div>
@@ -342,7 +355,8 @@ bash start-mining.sh --local --wallet ~/.sost/mining.json --label MY_LABEL --add
         <div class="note" style="border-color:#ffd166"><b>An address alone is not enough to mine.</b> The block reward always goes to the address of the key that <b>signs</b> the block, so the miner must hold that private key. You cannot mine &ldquo;into&rdquo; an address of another wallet (for example your web wallet) by typing it. Recommended: create a <b>dedicated mining wallet</b> on the mining machine (below) and, once rewards have matured (<b>1,000 blocks</b>, about one week), send them to your main address. Do not copy the key of a wallet that already holds funds onto a mining machine.</div>
         <p>From block <b>7,100</b> every block must carry a Schnorr signature from the miner (Phase 2 SbPoW). The miner key lives inside a wallet file and is referenced by a <b>label</b>. The miner is launched with <code>--wallet</code> + <code>--mining-key-label</code>; <code>--address</code> alone is rejected by the network. Pick a wallet filename and a label you will remember &mdash; both are freeform strings, the only rule is that the label you pass to <code>getnewaddress</code> must be character-for-character identical to the one you pass to <code>--mining-key-label</code> later.</p>
         <div class="code">cd ~/sost-core/build
-./sost-cli --wallet phase2-miner-wallet.json newwallet
+[ -e phase2-miner-wallet.json ] &amp;&amp; echo "STOP: the file exists (newwallet would overwrite it)" \
+  || ./sost-cli --wallet phase2-miner-wallet.json newwallet
 ./sost-cli --wallet phase2-miner-wallet.json getnewaddress phase2-miner
 
 <span class="c"># confirm the label exists and note the derived address</span>
@@ -451,9 +465,9 @@ Miner address: sost1...   (derived from wallet key)</div>
       <div class="step-body">
         <h3>Encrypt a wallet</h3>
         <div class="code">umask 077
-./sost-cli --wallet mining.json wallet-export --encrypted --output mining.v2.json
+~/sost-core/build/sost-cli --wallet ~/.sost/mining.json wallet-export --encrypted --output ~/.sost/mining.v2.json
 <span class="c"># asks for a new passphrase twice (nothing is shown while you type)</span>
-chmod 600 mining.v2.json</div>
+chmod 600 ~/.sost/mining.v2.json</div>
         <p>Copy <code>mining.v2.json</code> to a second device (USB stick, password-manager attachment). It is useless without the passphrase, and the passphrase cannot be recovered.</p>
       </div>
     </div>
@@ -465,9 +479,9 @@ chmod 600 mining.v2.json</div>
         <div class="note" style="border-color:#ff6b6b"><b>Both <code>wallet-import</code> and <code>newwallet</code> overwrite the file given in <code>--wallet</code> without asking.</b> Importing into, or creating over, a wallet that holds funds destroys its keys. Always restore into a brand-new empty folder, as below. (Verified against the v30000-final.1 code and in a test.)</div>
         <div class="code">umask 077
 D=$(mktemp -d ~/.sost/restore.XXXXXX)                 <span class="c"># new, private, empty folder</span>
-./sost-cli --wallet "$D/w.json" newwallet               <span class="c"># placeholder, replaced by the import</span>
-./sost-cli --wallet "$D/w.json" wallet-import --encrypted --input mining.v2.json
-./sost-cli --wallet "$D/w.json" listaddresses           <span class="c"># your address and label must appear</span>
+~/sost-core/build/sost-cli --wallet "$D/w.json" newwallet               <span class="c"># placeholder, replaced by the import</span>
+~/sost-core/build/sost-cli --wallet "$D/w.json" wallet-import --encrypted --input ~/.sost/mining.v2.json
+~/sost-core/build/sost-cli --wallet "$D/w.json" listaddresses           <span class="c"># your address and label must appear</span>
 shred -u "$D/w.json"; rmdir "$D"                        <span class="c"># the restored file is v1 (clear): destroy it</span></div>
         <p>Do this once right after encrypting, to prove the backup and the passphrase work. A restored file is decrypted on disk: keep it only as long as you need it.</p>
       </div>
@@ -477,8 +491,8 @@ shred -u "$D/w.json"; rmdir "$D"                        <span class="c"># the re
       <div class="step-num">3</div>
       <div class="step-body">
         <h3>Mine directly from the encrypted wallet</h3>
-        <div class="code">./sost-miner --wallet mining.v2.json --mining-key-label MY_LABEL --address sost1... \
-  --genesis genesis_block.json --rpc 127.0.0.1:18232 \
+        <div class="code">~/sost-core/build/sost-miner --wallet ~/.sost/mining.v2.json --mining-key-label MY_LABEL --address sost1... \
+  --genesis ~/sost-core/build/genesis_block.json --rpc 127.0.0.1:18232 \
   --rpc-user "$SOST_RPC_USER" --rpc-pass-file ~/.sost/rpc.pass \
   --blocks 999999 --realtime --profile mainnet --threads 4
 <span class="c"># Passphrase for mining.v2.json:   &lt;- typed once, not shown</span>
@@ -491,9 +505,9 @@ shred -u "$D/w.json"; rmdir "$D"                        <span class="c"># the re
     <details lang="es"><summary>Versión en español</summary><div style="padding:0 16px 12px">
       <p><b>Un fichero v1 guarda las claves privadas en claro.</b> Los de <code>sost-cli newwallet</code> y los de <i>Download CLI wallet JSON</i> de la cartera web son v1: quien lea el fichero puede gastar todo lo que controlan. No lo envíes a nadie ni lo subas a repositorios, chats, correo, nubes o servidores. Cífralo, guarda una copia cifrada en otro dispositivo, prueba que se restaura y mina con el fichero cifrado.</p>
       <p>El formato cifrado (v2) usa <b>scrypt</b> (N=32768, r=8, p=1) y <b>AES-256-GCM</b>. El <code>sost-miner</code> de la release <code>v30000-final.1</code> lo abre directamente: pide la contraseña sin mostrarla y mantiene la clave solo en memoria.</p>
-      <p><b>1. Cifrar:</b> <code>./sost-cli --wallet mining.json wallet-export --encrypted --output mining.v2.json</code> y <code>chmod 600</code>. Copia el fichero cifrado a otro dispositivo; la contraseña no se puede recuperar.</p>
+      <p><b>1. Cifrar:</b> <code>~/sost-core/build/sost-cli --wallet ~/.sost/mining.json wallet-export --encrypted --output ~/.sost/mining.v2.json</code> y <code>chmod 600</code>. Copia el fichero cifrado a otro dispositivo; la contraseña no se puede recuperar.</p>
       <p><b>2. Restaurar y probar:</b> <code>wallet-import</code> y <code>newwallet</code> <b>sobrescriben sin preguntar</b> el fichero de <code>--wallet</code>; si tenía fondos, sus claves se pierden. Restaura siempre en una carpeta nueva y vacía (<code>mktemp -d</code>), con <code>newwallet</code> como marcador, <code>wallet-import --encrypted --input</code>, comprueba con <code>listaddresses</code> y destruye el resultado con <code>shred -u</code>, porque queda descifrado.</p>
-      <p><b>3. Minar con la cartera cifrada:</b> <code>./sost-miner --wallet mining.v2.json --mining-key-label TU_ETIQUETA --address sost1... ...</code>. Pide la contraseña una vez. Para arranques sin teclado existen <code>--wallet-passphrase-fd</code> y <code>--wallet-passphrase-file</code>; nunca pongas la contraseña como argumento. La etiqueta debe coincidir exactamente con la del fichero. Para firmar con <code>sost-cli</code> (envíos, NODE_BIND) hay que restaurar temporalmente y destruir después; <code>start-mining.sh bind</code> lo hace solo.</p>
+      <p><b>3. Minar con la cartera cifrada:</b> <code>~/sost-core/build/sost-miner --wallet ~/.sost/mining.v2.json --mining-key-label TU_ETIQUETA --address sost1... ...</code>. Pide la contraseña una vez. Para arranques sin teclado existen <code>--wallet-passphrase-fd</code> y <code>--wallet-passphrase-file</code>; nunca pongas la contraseña como argumento. La etiqueta debe coincidir exactamente con la del fichero. Para firmar con <code>sost-cli</code> (envíos, NODE_BIND) hay que restaurar temporalmente y destruir después; <code>start-mining.sh bind</code> lo hace solo.</p>
     </div></details>
   </div>
 </section>
@@ -545,24 +559,28 @@ shred -u "$D/w.json"; rmdir "$D"                        <span class="c"># the re
 
     <h3 style="margin-top:22px">Setup 1 &mdash; you run your own node (<code>--local</code>)</h3>
     <div class="code"><span class="c"># builds the bind; nothing is sent without --broadcast</span>
-bash start-mining.sh bind --local --wallet ~/.sost/mining.v2.json --label MY_LABEL --address sost1...
+bash ~/start-mining.sh bind --local --wallet ~/.sost/mining.v2.json --label MY_LABEL --address sost1...
 <span class="c"># send it (one real transaction, no fee):</span>
-bash start-mining.sh bind --local --broadcast --wallet ~/.sost/mining.v2.json --label MY_LABEL --address sost1...</div>
+bash ~/start-mining.sh bind --local --broadcast --wallet ~/.sost/mining.v2.json --label MY_LABEL --address sost1...</div>
     <p>The script creates <code>~/.sost/node-MY_LABEL.key</code> (mode 600; back it up), signs the bind with your mining key and the node key, sends it and restarts your node with <code>--node-key-file</code>. From then on <b>your node sends the heartbeats by itself</b>. Keep it running.</p>
 
     <h3 style="margin-top:22px">Setup 2 &mdash; you mine through a remote node / VPS</h3>
-    <div class="code"><span class="c"># a) on the mining machine: bind (built first, sent only with --broadcast)</span>
-bash start-mining.sh bind --broadcast --wallet ~/.sost/mining.v2.json --label MY_LABEL --address sost1... --rpc-user USER
+    <div class="code"><span class="c"># a) on the mining PC (tunnel open): build and send the bind. Creates ~/.sost/node-MY_LABEL.key</span>
+bash ~/start-mining.sh bind --broadcast --wallet ~/.sost/mining.v2.json --label MY_LABEL --address sost1... --rpc-user RPCUSER
 
-<span class="c"># b) heartbeat sender for THIS identity. Needs no wallet: only the node key and the address.</span>
-<span class="c">#    Best on the machine that is always on (the VPS): copy there only start-mining.sh and node-MY_LABEL.key</span>
-<span class="c">#    (mode 600; never the wallet) and add --dir with the folder of that machine's sost-cli.</span>
-bash start-mining.sh heartbeat --loop --broadcast --address sost1... --label MY_LABEL \
-  --node-key-file ~/.sost/node-MY_LABEL.key --rpc-user USER</div>
-    <p>The sender checks once a minute, sends one heartbeat per epoch only when it is missing, does nothing more until the next epoch, and resends if a heartbeat disappears in a reorganisation. It never touches the node&rsquo;s own <code>--node-key-file</code> or other identities. Run it under <code>systemd</code> or <code>tmux</code> so it survives logouts; if it runs on a PC, that PC must be on in 3 of every 4 epochs.</p>
+<span class="c"># b) copy ONLY the node key to the VPS. Never copy the wallet there.</span>
+ssh USER@VPS_IP 'umask 077; mkdir -p ~/.sost'
+scp ~/.sost/node-MY_LABEL.key USER@VPS_IP:.sost/ &amp;&amp; ssh USER@VPS_IP 'chmod 600 ~/.sost/node-MY_LABEL.key'
+
+<span class="c"># c) on the VPS: the helper, the RPC password of its node in ~/.sost/rpc.pass (as in Path B), then the sender</span>
+curl -fsSL https://sostcore.com/start-mining.sh -o ~/start-mining.sh
+bash ~/start-mining.sh heartbeat --loop --broadcast --address sost1... --label MY_LABEL --rpc-user RPCUSER \
+  --dir ~/sost-core/build          <span class="c"># folder with that machine's sost-cli and genesis_block.json</span></div>
+    <p>The sender needs <b>no wallet</b>: only the node key, your address and the node's RPC credentials. It checks once a minute, sends one heartbeat per epoch when it is missing, never in the last 4 blocks of an epoch, and resends one that a reorganisation dropped. It does not touch the VPS node&rsquo;s own <code>--node-key-file</code>: that key is a different identity. Run it under <code>tmux</code> or a <code>systemd</code> service so it survives logouts.</p>
+    <div class="note"><b>A recent heartbeat is not eligibility.</b> You are eligible only when all three conditions hold at the draw: 3 blocks in the last 2,016, an active bind and heartbeats in 3 of the last 4 <b>completed</b> epochs. With the sender on the VPS your mining PC can be switched off and the heartbeats continue, but blocks older than 2,016 blocks (about 14 days) stop counting, so you still have to mine.</div>
 
     <h3 style="margin-top:22px">Check</h3>
-    <div class="code">bash start-mining.sh status --address sost1... --label MY_LABEL --rpc-user USER
+    <div class="code">bash ~/start-mining.sh status --address sost1... --label MY_LABEL --rpc-user USER
 <span class="c">#   NODE_BIND active : True     heartbeats : 3 (need 3)     Jackpot V2 eligible : True</span></div>
     <p>The <a href="sost-explorer.html" style="color:var(--green-primary)">Explorer</a> node list shows every bind, its node key and its heartbeats publicly. Manual commands and backups: <a href="sost-upgrade.html#s8" style="color:var(--green-primary)">upgrade guide, section 7</a>.</p>
 
@@ -692,9 +710,9 @@ cp ../genesis_block.json .
       <summary>How do I stop safely?</summary>
       <div>
         <p>In each terminal: <code>Ctrl-C</code>. The node flushes its state to disk before exiting. The miner aborts its current attempt; nothing is lost &mdash; it just doesn't finish that nonce sweep.</p>
-        <p><b>With start-mining.sh:</b> stop the miner with <code>Ctrl-C</code>. A node started with <code>--local</code> keeps running in the background; stop it with <code>bash start-mining.sh stop</code>. A heartbeat sender started with <code>--loop</code> also stops with <code>Ctrl-C</code> (keep it running if you want Jackpot V2).</p>
-        <p><b>To resume:</b> run the same command again (<code>bash start-mining.sh --wallet ... --label ... --address ...</code>, plus <code>--local</code> if you use a local node). The node continues from the chain it saved on disk and only downloads the blocks it missed; the miner starts from the current tip. Mined coins are never lost by stopping.</p>
-        <p lang="es"><i>Español:</i> para parar, <code>Ctrl-C</code> en el minero; el nodo de <code>--local</code> se para con <code>bash start-mining.sh stop</code>. Para reanudar, repite la misma orden: el nodo sigue desde la cadena guardada en disco y el minero desde el último bloque.</p>
+        <p><b>With start-mining.sh:</b> stop the miner with <code>Ctrl-C</code>. A node started with <code>--local</code> keeps running in the background; stop it with <code>bash ~/start-mining.sh stop</code>. A heartbeat sender started with <code>--loop</code> also stops with <code>Ctrl-C</code> (keep it running if you want Jackpot V2).</p>
+        <p><b>To resume:</b> run the same command again (<code>bash ~/start-mining.sh --wallet ... --label ... --address ...</code>, plus <code>--local</code> if you use a local node). The node continues from the chain it saved on disk and only downloads the blocks it missed; the miner starts from the current tip. Mined coins are never lost by stopping.</p>
+        <p lang="es"><i>Español:</i> para parar, <code>Ctrl-C</code> en el minero; el nodo de <code>--local</code> se para con <code>bash ~/start-mining.sh stop</code>. Para reanudar, repite la misma orden: el nodo sigue desde la cadena guardada en disco y el minero desde el último bloque.</p>
       </div>
     </details>
   </div>

@@ -4,39 +4,46 @@ Production release: **V30000 FINAL.1** (tag `v30000-final.1`, commit `59a4e666`)
 tag, not from `main` (`main` is the development branch). The step-by-step web version of this guide is
 <https://sostcore.com/sost-mine.html>.
 
-## Easiest way
+## Start here
 
-After building (step 1), `start-mining.sh` checks the wallet (private key, public key and address must match,
-the label must exist) and starts the miner. Two modes:
+Build once (step 1; binaries in `~/sost-core/build`). Every command can be pasted as is from any folder;
+replace `MY_LABEL`, `sost1...`, `RPCUSER`, `USER@VPS_IP`. Rewards today: 50 % miner / 50 % DTD lottery. V17 is not active.
 
 ```bash
-curl -fsSL https://sostcore.com/start-mining.sh -o start-mining.sh && less start-mining.sh
+# 0) helper script (short: read it)
+curl -fsSL https://sostcore.com/start-mining.sh -o ~/start-mining.sh && less ~/start-mining.sh
 
-# A) remote node you already have (e.g. SSH tunnel to your VPS on 127.0.0.1:18232): only the miner runs here
-bash start-mining.sh check --wallet ~/.sost/mining.json --label MY_LABEL --address sost1... --rpc-user USER
-bash start-mining.sh       --wallet ~/.sost/mining.json --label MY_LABEL --address sost1... --rpc-user USER
+# 1) NEW mining wallet, encrypted. The [ -e ] test stops you from overwriting an existing wallet.
+umask 077; mkdir -p ~/.sost
+[ -e ~/.sost/mining.json ] && echo "STOP: ~/.sost/mining.json exists, pick another name" \
+  || ~/sost-core/build/sost-cli --wallet ~/.sost/mining.json newwallet
+~/sost-core/build/sost-cli --wallet ~/.sost/mining.json getnewaddress MY_LABEL     # prints your sost1... address
+~/sost-core/build/sost-cli --wallet ~/.sost/mining.json wallet-export --encrypted --output ~/.sost/mining.v2.json
+# test the restore once (see "Wallet encryption"), copy mining.v2.json to a second device, then: shred -u ~/.sost/mining.json
 
-# B) no VPS: own node on this machine (started in the background, mining starts after sync)
-bash start-mining.sh --local --wallet ~/.sost/mining.json --label MY_LABEL --address sost1...
+# Path A - full node operator: node + miner on this machine (node in the background, mining after sync)
+bash ~/start-mining.sh --local --wallet ~/.sost/mining.v2.json --label MY_LABEL --address sost1...
 
-# Jackpot V2 (optional): bind is only sent with --broadcast; heartbeats in remote mode need no wallet
-bash start-mining.sh bind --broadcast --wallet ~/.sost/mining.json --label MY_LABEL --rpc-user USER
-bash start-mining.sh heartbeat --loop --broadcast --address sost1... --label MY_LABEL --rpc-user USER
+# Path B - miner connected to a node you already run (VPS)
+ssh -N -L 18232:127.0.0.1:18232 USER@VPS_IP              # terminal 1: tunnel (autossh reconnects)
+( umask 077; read -rsp 'RPC password of the VPS node: ' P; printf '%s\n' "$P" > ~/.sost/rpc.pass ); echo
+bash ~/start-mining.sh check --wallet ~/.sost/mining.v2.json --label MY_LABEL --address sost1... --rpc-user RPCUSER
+bash ~/start-mining.sh       --wallet ~/.sost/mining.v2.json --label MY_LABEL --address sost1... --rpc-user RPCUSER
 ```
 
 > **10 minutes is the time to get the miner running, not to find a block.** The network makes a block about every 10 minutes; your first block depends on your share of the network hashrate and can take hours or days, with no guarantee. Rewards can be spent after 1,000 confirmations.
 
 ## Stop and resume
 
-- Stop the miner with `Ctrl-C`. A node started by `start-mining.sh --local` keeps running in the background: `bash start-mining.sh stop`. A heartbeat sender (`heartbeat --loop`) stops with `Ctrl-C`.
+- Stop the miner with `Ctrl-C`. A node started by `start-mining.sh --local` keeps running in the background: `bash ~/start-mining.sh stop`. A heartbeat sender (`heartbeat --loop`) stops with `Ctrl-C`.
 - Resume by running the same command again. The node continues from the chain saved on disk (`--chain`) and downloads only the missing blocks; the miner starts from the current tip. Stopping never loses mined coins.
 
 ## Requirements
 
 - **OS:** Ubuntu 22.04 or 24.04 (other Debian-family distros likely work; Windows via WSL2)
-- **RAM:** 8 GB free for mining (4 GB dataset + 4 GB scratchpad, shared by all mining threads); 16 GB total recommended
+- **RAM:** minimum 8 GB free for the miner (4 GB dataset + 4 GB scratchpad, shared by all its threads), i.e. a machine with 12 GB or more; 16 GB total recommended. A node without a miner needs under 1 GB
 - **CPU:** any modern multi-core CPU (the reference miner is CPU-oriented)
-- **Disk:** 20 GB recommended (the chain file grows with the chain)
+- **Disk:** miner only (node elsewhere) about 2 GB for source + build; own full node 5 GB minimum (chain file about 0.6 GB and growing), 20 GB recommended
 - **Network:** outbound TCP to port 19333
 
 ## Step 1: Install dependencies and build the release
@@ -65,8 +72,10 @@ the key that signs the block**, so the miner needs that private key: an address 
 cannot mine "into" an address of another wallet by typing it.
 
 ```bash
+cd ~/sost-core/build
 umask 077
-./sost-cli --wallet miner-wallet.json newwallet
+[ -e miner-wallet.json ] && echo "STOP: miner-wallet.json exists (newwallet would overwrite it)" \
+  || ./sost-cli --wallet miner-wallet.json newwallet
 ./sost-cli --wallet miner-wallet.json getnewaddress mining     # "mining" is the label the miner will use
 ./sost-cli --wallet miner-wallet.json listaddresses
 chmod 600 miner-wallet.json
@@ -113,6 +122,7 @@ If port 18232 is already taken on your machine (another node, or an SSH tunnel),
 ## Step 5: Start mining (terminal 2)
 
 ```bash
+cd ~/sost-core/build
 export SOST_RPC_USER="sostminer"    # same name as terminal 1
 ./sost-miner --wallet miner-wallet.json --mining-key-label mining \
     --genesis genesis_block.json \
@@ -134,6 +144,7 @@ pass `--address` instead of `--wallet` + `--mining-key-label`: blocks without a 
 ## Step 6: Balance and sending
 
 ```bash
+cd ~/sost-core/build
 ./sost-cli --wallet miner-wallet.json --rpc 127.0.0.1:18232 \
     --rpc-user "$SOST_RPC_USER" --rpc-pass-file ~/.sost/rpc.pass getbalance
 ```
@@ -158,13 +169,20 @@ your address in the last 2,016 blocks, an active NODE_BIND, and heartbeats in 3 
 (epoch = 288 blocks, about 48 h).
 
 ```bash
-umask 077; openssl rand -hex 32 > ~/.sost/node.key; chmod 600 ~/.sost/node.key
-./sost-cli --wallet miner-wallet.json --mining-key-label mining \
-    createnodebind 1 --node-key-file ~/.sost/node.key > bind.hex
-./sost-cli --rpc 127.0.0.1:18232 --rpc-user "$SOST_RPC_USER" --rpc-pass-file ~/.sost/rpc.pass \
-    sendrawtransaction "$(cat bind.hex)"
-# then restart the node with:  --node-key-file ~/.sost/node.key   (it sends the heartbeats by itself)
+# own node (Path A): build + send the bind, the script restarts your node with the node key (it then sends heartbeats)
+bash ~/start-mining.sh bind --local --broadcast --wallet ~/.sost/mining.v2.json --label MY_LABEL --address sost1...
+
+# remote node / VPS (Path B): bind from the mining PC, then copy ONLY the node key to the VPS (never the wallet)
+bash ~/start-mining.sh bind --broadcast --wallet ~/.sost/mining.v2.json --label MY_LABEL --address sost1... --rpc-user RPCUSER
+ssh USER@VPS_IP 'umask 077; mkdir -p ~/.sost'
+scp ~/.sost/node-MY_LABEL.key USER@VPS_IP:.sost/ && ssh USER@VPS_IP 'chmod 600 ~/.sost/node-MY_LABEL.key'
+# on the VPS (its RPC password in ~/.sost/rpc.pass): the heartbeat sender, no wallet needed; keep it in tmux/systemd
+bash ~/start-mining.sh heartbeat --loop --broadcast --address sost1... --label MY_LABEL --rpc-user RPCUSER --dir ~/sost-core/build
 ```
+
+A recent heartbeat is not eligibility: at the draw you need 3 blocks in the last 2,016, an active bind and heartbeats in
+3 of the last 4 completed epochs. With the sender on the VPS the mining PC can be off, but blocks older than 2,016
+blocks (about 14 days) stop counting.
 
 One node sends heartbeats for **one** node key, and a node key can be bound to **one** mining address. Two
 miners sharing one node (for example over an SSH tunnel) need two node keys and two heartbeat senders —
@@ -179,18 +197,18 @@ use scrypt (N=32768, r=8, p=1) + AES-256-GCM, and `sost-miner` of v30000-final.1
 
 ```bash
 # 1) encrypt (asks for a new passphrase twice), keep a copy on a second device
-./sost-cli --wallet mining.json wallet-export --encrypted --output mining.v2.json && chmod 600 mining.v2.json
+~/sost-core/build/sost-cli --wallet ~/.sost/mining.json wallet-export --encrypted --output ~/.sost/mining.v2.json && chmod 600 ~/.sost/mining.v2.json
 
 # 2) restore / test the backup. wallet-import AND newwallet OVERWRITE the --wallet file without asking:
 #    always restore into a new empty folder, then destroy the decrypted result
 D=$(mktemp -d ~/.sost/restore.XXXXXX)
-./sost-cli --wallet "$D/w.json" newwallet
-./sost-cli --wallet "$D/w.json" wallet-import --encrypted --input mining.v2.json
-./sost-cli --wallet "$D/w.json" listaddresses
+~/sost-core/build/sost-cli --wallet "$D/w.json" newwallet
+~/sost-core/build/sost-cli --wallet "$D/w.json" wallet-import --encrypted --input ~/.sost/mining.v2.json
+~/sost-core/build/sost-cli --wallet "$D/w.json" listaddresses
 shred -u "$D/w.json"; rmdir "$D"
 
 # 3) mine from the encrypted file (asks for the passphrase; key only in memory)
-./sost-miner --wallet mining.v2.json --mining-key-label MY_LABEL --address sost1... ...
+~/sost-core/build/sost-miner --wallet ~/.sost/mining.v2.json --mining-key-label MY_LABEL --address sost1... ...
 ```
 
 Unattended starts: `--wallet-passphrase-fd N` or `--wallet-passphrase-file F` (mode 600); never the passphrase

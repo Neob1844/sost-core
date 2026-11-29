@@ -72,7 +72,7 @@ fi
 
 # ------------------------------------------------------------ dependencies
 
-DEPS=(build-essential cmake git pkg-config libssl-dev libsecp256k1-dev ca-certificates curl)
+DEPS=(build-essential cmake git pkg-config libssl-dev libsecp256k1-dev ca-certificates curl openssl python3)
 
 step "checking build dependencies"
 MISSING=()

@@ -49,6 +49,10 @@
 # =============================================================================
 set -euo pipefail
 
+for c in curl python3 openssl shred setsid mktemp; do
+  command -v "$c" >/dev/null 2>&1 || { echo "start-mining.sh needs '$c' (Ubuntu: sudo apt install -y curl python3 openssl coreutils util-linux)" >&2; exit 1; }
+done
+
 CMD="mine"
 case "${1:-}" in mine|check|status|bind|heartbeat|stop) CMD="$1"; shift;; esac
 
@@ -285,6 +289,10 @@ bind)
 # ------------------------------------------------------------------ heartbeat (sender for remote mode)
 heartbeat)
   [ -f "$NODEKEY" ] || die "no node key for '$LABEL' ($NODEKEY). Run the bind first."
+  # sost-cli loads a wallet before any command, but a heartbeat is signed only with the node key:
+  # give it an empty wallet (no keys) so the sender works on a machine without any wallet file.
+  HBWALLET="$SOSTDIR/heartbeat-empty-wallet.json"
+  [ -f "$HBWALLET" ] || { printf '{"keys":[],"utxos":[],"version":1}\n' > "$HBWALLET"; chmod 600 "$HBWALLET"; }
   hb_tick() {
     local h spend epoch into ref tip st_epoch st_txid hex r
     h=$(rpc getblockcount | res); case "$h" in __*|"") warn "node not answering; retry later"; return;; esac
@@ -302,7 +310,7 @@ heartbeat)
     fi
     ref=$(( JV2_START + epoch * EPOCH_LEN - 1 ))
     tip=$(rpc getblockhash "[$ref]" | res); [[ "$tip" =~ ^[0-9a-f]{64}$ ]] || { warn "no hash for block $ref"; return; }
-    hex=$("$CLI" nodeheartbeat --node-key-file "$NODEKEY" "$epoch" "$tip" 2>/dev/null) || { warn "nodeheartbeat failed"; return; }
+    hex=$("$CLI" --wallet "$HBWALLET" nodeheartbeat --node-key-file "$NODEKEY" "$epoch" "$tip" 2>/dev/null) || { warn "nodeheartbeat failed"; return; }
     if [ "$BROADCAST" != 1 ]; then say "epoch $epoch: heartbeat built (${#hex} hex chars), not sent (dry run; add --broadcast)"; return; fi
     r=$(rpc sendrawtransaction "[\"$hex\"]" | res)
     case "$r" in
