@@ -7587,7 +7587,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     preview();
     var sb=document.querySelector('.sidebar-btn[data-view="registry"]');
     if(sb) sb.addEventListener('click',function(){ $('regNoWallet').style.display=addr()?'none':'block'; if(addr()) mine(); });
-    if(location.hash==='#registry') setTimeout(function(){ var la=$('walletLanding'), ap=$('walletApp'); if(la&&ap){ la.style.display='none'; ap.style.display='block'; } if(window.showView) window.showView('registry'); $('regNoWallet').style.display=addr()?'none':'block'; if(addr()) mine(); },400);
+    function openFromHash(){ var la=$('walletLanding'), ap=$('walletApp'); if(la&&ap){ la.style.display='none'; ap.style.display='block'; }
+      if(window.showView && $('view-registry').classList.contains('hidden')) window.showView('registry');
+      $('regNoWallet').style.display=addr()?'none':'block'; if(addr()) mine(); else pilotStatus(); }
+    if(location.hash==='#registry'){ setTimeout(openFromHash,400); setTimeout(function(){ if($('view-registry').classList.contains('hidden')) openFromHash(); },1500); }
   }
   function submitCardPrompt(txid){
     $('rgSubmitOut').innerHTML='<div class="rg-hint">Card for <code>'+esc(txid)+'</code>: the content comes from Steps A and B above. '+
