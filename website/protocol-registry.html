@@ -541,9 +541,13 @@
         <a class="pr2-btn" href="/registry-api/export/manifest.json.sha256">Manifest SHA-256</a>
         <a class="pr2-btn" href="downloads/sost-registry-verify.py" download>⤓ Independent verifier &amp; mirror tool</a>
       </div>
-      <div class="pr2-code">python3 sost-registry-verify.py --rpc http://127.0.0.1:18232 --rpc-user USER --rpc-pass-file FILE \
-    --mirror ./sost-registry-mirror        # checks every entry on your own node, every signature, every PDF</div>
-      <p class="pr2-note" style="margin-top:10px">The verifier compares each record with what a SOST node returns, checks each card's ECDSA signature against the registering address and each PDF against its SHA-256. It then writes an independent mirror with its own checksum list. It needs only Python and the <code>cryptography</code> package; no paid service and no account.</p>
+      <div class="pr2-code"># Without this website, with ANY SOST node only: is my document anchored, and when?
+python3 sost-registry-verify.py --rpc http://127.0.0.1:18232 --rpc-user USER --rpc-pass-file FILE --file my-document.pdf
+# Rebuild the whole registry from the blockchain alone (no server, no index)
+python3 sost-registry-verify.py --rpc http://127.0.0.1:18232 --rpc-user USER --rpc-pass-file FILE --scan-chain --out records.json
+# Check this site's export against your node, every card signature and every PDF, and write a mirror
+python3 sost-registry-verify.py --rpc http://127.0.0.1:18232 --rpc-user USER --rpc-pass-file FILE --mirror ./sost-registry-mirror</div>
+      <p class="pr2-note" style="margin-top:10px">The verifier compares each record with what a SOST node returns, checks each card's ECDSA signature against the registering address and each PDF against its SHA-256. It then writes an independent mirror with its own checksum list. It needs only Python and the <code>cryptography</code> package; no paid service and no account. The first two commands do not contact this website at all: if sostcore.com disappeared, every record could still be found and checked from the chain.</p>
     </div>
   </section>
 

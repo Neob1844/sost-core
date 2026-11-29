@@ -12,6 +12,14 @@ Checks the registry WITHOUT trusting sostcore.com:
 With --mirror DIR it writes manifest.json, the PDFs (docs/<sha256>.pdf) and MIRROR-SHA256SUMS, so anyone can host an
 independent copy of the archive.
 
+CHAIN-ONLY MODE (no sostcore.com, no manifest, no registry server at all):
+  --scan-chain [FROM[:TO]]  walks the blocks of ANY SOST node and rebuilds the list of registry records from the
+                            transactions themselves (capsule, signer, block, time, confirmations).
+  --file PATH / --sha256 HEX  says whether that document's SHA-256 is anchored on-chain (full 256-bit match for capsule
+                            v2, 64-bit prefix match for legacy v1) and in which block. Works if the SOST website and
+                            its servers no longer exist; only a node is needed.
+  --out FILE                writes the rebuilt record list as JSON (sost-protocol-registry-chainscan/1).
+
 Requires Python 3.8+ and the `cryptography` package. Exit code 0 = everything verified, 1 = at least one failure.
 """
 import argparse
@@ -21,6 +29,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.request
 
 UA = {"User-Agent": "sost-registry-verify/1"}
@@ -92,6 +101,47 @@ def sig_ok(pub_hex, message, sig_hex):
         return False
 
 
+def scan_chain(node, rng, want_sha=None, out=None):
+    tip = int(node.call("getblockcount", []))
+    lo, _, hi = (rng or "").partition(":")
+    lo = int(lo) if lo else 7000                     # Open Note capsules exist from V12 (#7,350)
+    hi = min(int(hi), tip) if hi else tip
+    recs = []
+    for h in range(lo, hi + 1):
+        bh = node.call("getblockhash", [str(h)])
+        blk = node.call("getblock", [bh])
+        for tid in (blk.get("txids") or [])[1:]:     # the coinbase carries no capsule
+            tx = node.call("gettransaction", [tid])
+            cap = capsule_text(tx or {})
+            anc = anchor_of(cap)
+            if not anc:
+                continue
+            recs.append({"txid": tid, "capsule": cap, "record": cap.split(" ")[1], "anchor_hex": anc,
+                         "anchor_bits": 256 if len(anc) == 64 else 64,
+                         "signer": tx.get("source_address") or ((tx.get("vin") or [{}])[0].get("address")),
+                         "height": h, "block_hash": bh, "time": blk.get("time"), "confirmations": tip - h + 1})
+        if (h - lo) % 2000 == 0 and h != lo:
+            print("  scanned to #%d (%d records)" % (h, len(recs)), file=sys.stderr)
+    print("chain scan #%d..#%d (tip #%d): %d registry records found" % (lo, hi, tip, len(recs)))
+    for r in recs:
+        print("  #%-7d %s  %-22s %s-bit  %s" % (r["height"], r["txid"][:16], r["record"], r["anchor_bits"], r["signer"]))
+    if out:
+        json.dump({"format": "sost-protocol-registry-chainscan/1", "from": lo, "to": hi, "tip": tip, "records": recs},
+                  open(out, "w"), indent=1)
+        print("record list written to", out)
+    if want_sha:
+        hits = [r for r in recs if want_sha.startswith(r["anchor_hex"])]
+        for r in hits:
+            when = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(int(r["time"]))) if r.get("time") else "?"
+            print("MATCH %s: '%s' in block #%d (%s), block time %s, %d confirmations\n      tx %s\n      signer %s" % (
+                "FULL 256-BIT" if r["anchor_bits"] == 256 else "64-BIT PREFIX", r["record"], r["height"], r["block_hash"],
+                when, r["confirmations"], r["txid"], r["signer"]))
+        print("RESULT:", "ANCHORED ON-CHAIN" if hits else "NOT FOUND in the scanned range")
+        return 0 if hits else 1
+    print("RESULT: CHAIN SCAN COMPLETE")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--manifest", default="https://sostcore.com/registry-api/export/manifest.json", help="URL or file")
@@ -101,7 +151,22 @@ def main():
     ap.add_argument("--no-chain", action="store_true", help="skip the on-chain comparison")
     ap.add_argument("--no-docs", action="store_true", help="skip downloading PDFs")
     ap.add_argument("--mirror", help="write an independent mirror into this directory")
+    ap.add_argument("--scan-chain", nargs="?", const="", metavar="FROM[:TO]", help="chain-only mode: rebuild from a node")
+    ap.add_argument("--file", help="chain-only mode: check this document")
+    ap.add_argument("--sha256", help="chain-only mode: check this SHA-256 (64 hex)")
+    ap.add_argument("--out", help="chain-only mode: write the rebuilt record list (JSON)")
     a = ap.parse_args()
+    if a.scan_chain is not None or a.file or a.sha256:
+        want = None
+        if a.file:
+            want = hashlib.sha256(open(a.file, "rb").read()).hexdigest()
+            print("SHA-256 of %s: %s" % (a.file, want))
+        elif a.sha256:
+            want = a.sha256.strip().lower()
+            if not re.fullmatch(r"[0-9a-f]{64}", want):
+                sys.exit("--sha256 needs 64 hex characters")
+        pw = open(a.rpc_pass_file).read().strip() if a.rpc_pass_file else None
+        sys.exit(scan_chain(Node(a.rpc, a.rpc_user, pw), a.scan_chain, want, a.out))
     raw = open(a.manifest, "rb").read() if os.path.exists(a.manifest) else fetch(a.manifest)
     m = json.loads(raw)
     if m.get("format") != "sost-protocol-registry-manifest/1":
