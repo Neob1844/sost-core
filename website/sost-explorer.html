@@ -1062,7 +1062,7 @@ html.sx-loading #jackpotHint{visibility:hidden!important}
   <div id="jackpotCard" class="dash-card jackpot-gold-pulse" data-panel="dtd" onclick="try{if(window.SJP&&window.SJP.openDash)window.SJP.openDash();}catch(e){};return false;" title="DTD Jackpot — live since #25,290. The existing Gold-Vault + PoPC reserve is progressively returned to active miners: a supply-neutral treasury spend (no mint, no treasury, no founder spend). Base 100 SOST + rollover, cap 500, cadence 288 blocks. Until #30,000 it reuses the DTD winner and its eligibility; from #30,000 (V16.1) it becomes an INDEPENDENT draw — node-gated (NODE_BIND + heartbeats) and weighted linearly by SbPoW blocks in the previous 2,016 — with its own winner, no cooldown and no anti-dominance. First V2 draw #30,186." style="position:relative"><div class="dash-label" style="letter-spacing:.5px;color:var(--gold)"><span style="color:var(--gold)">◈</span> DTD JACKPOT</div><div class="dash-val" id="dJackReserve" style="background:linear-gradient(90deg,var(--gold),var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">—</div><div class="dash-sub" id="dJackSub" style="color:var(--gold)">LIVE · first #25,290 · 100 SOST</div><button type="button" class="elig-btn" onclick="event.stopPropagation();window.SostElig&&SostElig.open();return false;">CHECK ELIGIBILITY</button></div>
   <div class="dash-card" data-panel="dtd" onclick="toggleDashPanel('dtd')" title="SOST distributed via the DTD reward since V11 Phase 2 activation (block #7,100). Before V15: 50% of subsidy × triggered blocks (bootstrap 2-of-3 in [7100,12100), then 1-of-3 from #12100). From V15 (block 25,000): DTD receives 50% of EVERY block (the Gold-Vault + PoPC shares are redirected here) — 50% miner / 50% DTD. Click for the full DTD panel detail."><div class="dash-label" style="color:#ff00ff">⚡ DTD REWARD DISTRIBUTED BALANCE</div><div class="dash-val" id="dDtdBal" style="color:#ff00ff">—</div><div class="dash-sub" id="dDtdBalSub" style="color:#ff00ff">payouts · 50% of every block from V15</div></div>
   <div class="dash-card" data-panel="mempool" onclick="toggleDashPanel('mempool')"><div class="dash-label" style="color:var(--purple)">MEMPOOL</div><div class="dash-val purple" id="dMempool">0</div><div class="dash-sub" id="dMempoolSub">pending txs</div></div>
-  <div class="dash-card" data-panel="hashrate" onclick="toggleDashPanel('hashrate')" title="ConvergenceX attempt rate (estimate). The big number is qualified attempts per second — attempts that pass ConvergenceX's stability filter and become valid hash candidates. Attempts per second alone do not describe SOST&#39;s computational cost: read it together with bitsQ, the active Equalizer profile and the number/distribution of miners. It is not comparable to Bitcoin SHA-256 hashrate. Click for details."><div class="dash-label" style="color:var(--orange)">CONVERGENCEX ATTEMPT RATE (est.)</div><div class="dash-val orange" id="dHashrate">&mdash;</div><div class="dash-sub" id="dHashrateSub">H/s</div></div>
+  <div class="dash-card" data-panel="hashrate" onclick="toggleDashPanel('hashrate')" title="ConvergenceX attempt rate, measured from the chain: each block's nonce is about the number of attempts its miner made since the previous block. Per miner, the median of nonce / block interval; the card adds up the miners of the last 288 blocks. A lower bound. The secondary figure is the node's profile-based model. Attempts per second alone do not describe SOST&#39;s computational cost: read it together with bitsQ, the active Equalizer profile and the number/distribution of miners. It is not comparable to Bitcoin SHA-256 hashrate. Click for details."><div class="dash-label" style="color:var(--orange)">CONVERGENCEX ATTEMPT RATE</div><div class="dash-val orange" id="dHashrate">&mdash;</div><div class="dash-sub" id="dHashrateSub">H/s</div></div>
   <div class="dash-card" data-panel="nextblock" onclick="toggleDashPanel('nextblock')"><div class="dash-label" style="color:var(--blue)">NEXT BLOCK IN</div><div class="dash-val blue countdown-val" id="dCountdown">&mdash;</div><div class="dash-sub" id="dCountdownSub">estimated</div></div>
   <div class="dash-card" data-panel="distribution" onclick="toggleDashPanel('distribution')" title="Distinct addresses that have produced at least one accepted block since genesis — the all-time block-producer set. The sub-line shows how many of them were active in the last 288 blocks (~48h); 'Top 3' is the concentration of those recent 288 blocks among the three most active miners. Click for the per-address breakdown."><div class="dash-label" style="letter-spacing:.3px;color:var(--purple)">&#9874; BLOCK PRODUCERS &middot; ALL-TIME</div><div class="dash-val purple" id="dMiners">&mdash;</div><div class="dash-sub" id="dMinersSub">distinct since genesis</div><div class="dash-sub" id="dDistributionSub" style="color:var(--green);margin-top:2px">top 3: &mdash;</div><span id="dDistribution" style="display:none">&mdash;</span></div>
   <div class="dash-card" id="phase2ReadyMinersCard" data-panel="miners" onclick="toggleDashPanel('miners')" title="Cumulative, monotonic count of distinct addresses that have produced an accepted Phase II block since the #12100 (V13) update — it never decreases (all miners that have ever updated, active now or not). Accumulated across visits and floored at the full-chain DTD-eligibility count (PEAK ACTIVE MINERS). Card pulses red permanently as a standing centralisation reminder." style="color:#4488ff;position:relative"><div class="dash-label" style="color:#4488ff">&#9874; UPDATED MINERS</div><div class="dash-val" id="dPhase2Miners" style="color:#4488ff">—</div><div class="dash-sub" id="dPhase2MinersSub" style="color:#4488ff">since #12100 V13</div></div>
@@ -4032,7 +4032,7 @@ async function updateDashboard(info){
         if(h>info.blocks-AVG_WINDOW)times.push(b.time);
         if(h>info.blocks-600)times600.push(b.time);
         if(h>info.blocks-AVG_WINDOW_LONG)times1000.push(b.time);
-        diffs.push({h:b.height,d:b.bits_q,t:b.time,miner:b.miner_address||'',lp:parseInt(b.lottery_payout||0,10),lw:b.lottery_winner_address||'',p:(b.casert_profile_index!=null?parseInt(b.casert_profile_index,10):null),pm:b.casert_mode||''});
+        diffs.push({h:b.height,d:b.bits_q,t:b.time,miner:b.miner_address||'',lp:parseInt(b.lottery_payout||0,10),lw:b.lottery_winner_address||'',p:(b.casert_profile_index!=null?parseInt(b.casert_profile_index,10):null),pm:b.casert_mode||'',n:(b.nonce!=null?Number(b.nonce):null)});
         if(b.miner_address && h>info.blocks-AVG_WINDOW)minerSet.add(b.miner_address);
       }
     }
@@ -4434,8 +4434,36 @@ async function updateDashboard(info){
         if(v>0)   return v.toFixed(3);
         return '0';
     }
+    // MEASURED attempt rate from the chain itself (v29-11-2026). sost-miner restarts
+    // its nonce at 0 on every new tip and its threads interleave nonces, so a block's
+    // nonce ~= attempts its miner made since the previous block. Per miner: median of
+    // nonce / (time since previous block) over its blocks with 20..600 s intervals;
+    // network = sum over the miners of the loaded window. It is a LOWER BOUND
+    // (a miner also restarts its count when the cASERT profile changes mid-block,
+    // and miners that never won a short block are not counted). The profile-based
+    // node model (network_att_s_est) is kept as a secondary figure: its stability
+    // pass-fractions above H15 are extrapolated and made the card jump 1 -> 125
+    // with the same miners.
+    var _meas=(function(ds){
+      if(!ds||!ds.length)return null;
+      var a=ds.filter(function(d){return d&&d.n!=null&&d.t>0;}).slice().sort(function(x,y){return x.h-y.h;});
+      var per={},i,m;
+      for(i=1;i<a.length;i++){
+        if(a[i].h!==a[i-1].h+1)continue;
+        var dt=a[i].t-a[i-1].t;
+        if(dt<20||dt>600)continue;
+        m=a[i].miner||'?';(per[m]||(per[m]=[])).push(a[i].n/dt);
+      }
+      var tot=0,k=0,s=0;
+      for(m in per){var r=per[m].sort(function(x,y){return x-y;});var md=r.length%2?r[(r.length-1)/2]:(r[r.length/2-1]+r[r.length/2])/2;tot+=md;k++;s+=r.length;}
+      return k?{rate:tot,miners:k,samples:s,window:a.length}:null;
+    })(typeof diffs!=='undefined'?diffs:null);
+    window._sostAttMeasured=_meas;window._sostAttModel=_netAtt;
     var _hsub=document.getElementById('dHashrateSub');
-    if(_netAtt>0){
+    if(_meas&&_meas.rate>0){
+        document.getElementById('dHashrate').textContent=_fmtRate(_meas.rate);
+        if(_hsub)_hsub.textContent='att/s measured · '+_meas.miners+' miner'+(_meas.miners>1?'s':'')+' · last '+_meas.window+' blocks'+(_netAtt>0?' · profile model '+_fmtRate(_netAtt):'');
+    } else if(_netAtt>0){
         document.getElementById('dHashrate').textContent=_fmtRate(_netAtt);
         if(_hsub)_hsub.textContent='att/s est. · '+_fmtRate(_qualHps)+' qualified H/s · model-based';
     } else {
@@ -5283,11 +5311,10 @@ function renderDashPanel(key,body,title,silent){
     body.innerHTML=''+
       '<div style="background:rgba(0,0,0,.3);border-left:3px solid #fb923c;padding:10px 14px;margin-bottom:12px;font-family:var(--code);font-size:11px;line-height:1.7;color:#ccc">'+
         '<div style="color:#fb923c;letter-spacing:1.5px;font-weight:700;margin-bottom:6px">// WHAT THE NUMBER MEANS IN SOST</div>'+
-        '<div>The big number on the card (<b>'+_hrPrim+' '+_hrSub.split(' ')[0]+'</b>) is the rate of <b>qualified attempts</b> per second across the network. A "qualified attempt" is a nonce that PASSED the ConvergenceX stability test for the current profile — only those become valid hash candidates that can solve the block.</div>'+
-        '<br>'+
-        '<div>It is computed as:</div>'+
-        '<pre style="margin:6px 0;padding:8px;background:#0d0d0d;border-radius:3px;color:var(--cyan)">qualified_atts/sec  =  2^bits_real  /  avg_block_time\n                    =  2^'+_bitsRealNow.toFixed(3)+'  /  '+(Math.round(_avgBlockTime||600))+'s\n                    =  '+_hrPrim+' (per second, network total)</pre>'+
-        '<div>The <b>secondary "eff X att/s"</b> on the sub-label is the <b>raw inner attempts</b> per second — including the ones that failed the stability filter. The ratio between them is the current pass rate (typically ~1% at H13 → 100× more raw work than qualified hashes).</div>'+
+        '<div>The big number (<b>'+_hrPrim+' att/s</b>) is <b>measured from the chain</b>. sost-miner starts its nonce at 0 on every new block and its threads share the nonce sequence, so a block&#39;s nonce is about the number of ConvergenceX attempts its miner made since the previous block.</div>'+
+        '<pre style="margin:6px 0;padding:8px;background:#0d0d0d;border-radius:3px;color:var(--cyan)">miner rate    =  median( nonce / seconds since previous block )   (blocks with 20..600 s intervals)\nnetwork rate  =  sum of the miner rates in the loaded window\n              =  '+_hrPrim+' att/s  ('+(window._sostAttMeasured?window._sostAttMeasured.miners+' miners, '+window._sostAttMeasured.samples+' blocks':'no sample')+')</pre>'+
+        '<div><b>It is a lower bound:</b> a miner also restarts its count when the cASERT profile changes during a block, and a miner that never wins a short block is not counted.</div><br>'+
+        '<div>The <b>profile model</b> on the sub-line ('+(window._sostAttModel?Math.round(window._sostAttModel):'—')+' att/s) is the node&#39;s estimate 2^bits_real / avg_block_time / pass-fraction of the current profile. Its pass-fractions above H15 are extrapolated, not measured, so it moves with the profile (H12 → ~1, H23 → ~125) even when the miners do not change. Qualified candidates per second (2^'+_bitsRealNow.toFixed(3)+' / '+(Math.round(_avgBlockTime||600))+' s) are only about the bitsQ target, not the work.</div>'+
       '</div>'+
       '<div style="background:rgba(0,0,0,.3);border-left:3px solid #67e8f9;padding:10px 14px;margin-bottom:12px;font-family:var(--code);font-size:11px;line-height:1.7;color:#ccc">'+
         '<div style="color:#67e8f9;letter-spacing:1.5px;font-weight:700;margin-bottom:6px">// HOW TO READ THIS NUMBER</div>'+
@@ -5297,7 +5324,7 @@ function renderDashPanel(key,body,title,silent){
       '</div>'+
       '<div style="background:rgba(0,0,0,.3);border-left:3px solid #4ade80;padding:10px 14px;margin-bottom:12px;font-family:var(--code);font-size:11px;line-height:1.7;color:#ccc">'+
         '<div style="color:#4ade80;letter-spacing:1.5px;font-weight:700;margin-bottom:6px">// HOW IT SCALES</div>'+
-        '<div>If the network adds miners or the per-miner throughput grows, the rate goes up. cASERT then increases bitsQ to keep avg_block_time at the 600s target, which moves bits_real up and pushes 2^bits_real higher → the displayed number grows together with real network capacity. The "below average" feeling at startup phases (small networks) is normal and self-corrects as adoption grows.</div>'+
+        '<div>If the network adds miners or the per-miner throughput grows, the rate goes up. The measured number follows the miners directly: more threads or more miners give larger nonces per second. cASERT then raises bitsQ (or a harder profile) to keep the average block time near 600 s, so the work per block grows too.</div>'+
       '</div>'+
       '<div style="font-size:10px;letter-spacing:1.5px;color:var(--text3);margin:14px 0 6px">// PER-BLOCK QUALIFIED-ATTEMPTS RATE (last '+data.length+' blocks)</div>'+
       '<div style="position:relative"><canvas id="dpHashCanvas" style="width:100%;height:200px;cursor:crosshair"></canvas><div id="dpTip" style="position:absolute;background:rgba(6,6,6,.95);border:1px solid rgba(251,146,60,.3);padding:8px 12px;font-size:10px;line-height:1.6;color:#e2e8f0;pointer-events:none;z-index:10;display:none;white-space:nowrap;border-radius:4px;font-family:var(--code);box-shadow:0 0 15px rgba(251,146,60,.15);"></div></div>';
