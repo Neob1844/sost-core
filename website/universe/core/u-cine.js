@@ -127,6 +127,7 @@
     }
     // the hash: characters fall into the centre, then "mod N" resolves
     x.font = '600 13px ui-monospace,Menlo,monospace'; x.textAlign = 'center';
+    if (W < 700) { x.textAlign = 'start'; return; }                 // phones: the ring only, no text behind the cards
     var shown = Math.min(16, Math.floor(t / .3 * 16));
     x.fillStyle = rgba('cy', .9); x.fillText(s.h.slice(0, shown), cx, cy - 6);
     if (t > .3) { x.fillStyle = rgba('wh', Math.min(1, (t - .3) * 5) * .8); x.fillText('mod ' + N + (t > .55 ? ' = ' + s.win : ''), cx, cy + 12); }
@@ -181,6 +182,62 @@
     if (now - beatAt < 1400) { x.font = '600 11px ui-monospace,Menlo,monospace'; x.fillStyle = rgba('gr', 1 - (now - beatAt) / 1400); x.fillText('new block', W - 90, 16); }
   }
 
+  /* ---------- Technology / Four ideas: particles descend a landscape into a stable basin (convergence) ---------- */
+  function basinArt(it, now, dt) {
+    var x = it.ctx, W = it.W, H = it.H, s = it.st, bx = W * .78, by = H * .62;
+    function f(px, py) { var dx = (px - bx) / W, dy = (py - by) / H; return dx * dx * 3 + dy * dy * 5 + .08 * Math.sin(px * .02) * Math.cos(py * .025); }
+    if (!s.p) { s.p = []; for (var k = 0; k < 90; k++) s.p.push({ x: Math.random() * W, y: Math.random() * H, tr: [] }); }
+    x.clearRect(0, 0, W, H);
+    for (var r = 1; r <= 6; r++) { x.strokeStyle = rgba('vi', .05 + .02 * (6 - r)); x.beginPath(); x.ellipse(bx, by, r * W * .07, r * H * .055, 0, 0, Math.PI * 2); x.stroke(); }
+    s.p.forEach(function (q) {
+      var e = 2, gx = (f(q.x + e, q.y) - f(q.x - e, q.y)) / (2 * e), gy = (f(q.x, q.y + e) - f(q.x, q.y - e)) / (2 * e);
+      q.x -= gx * dt * 9000 / W * W / 600; q.y -= gy * dt * 9000 / H * H / 600;
+      q.tr.push(q.x, q.y); if (q.tr.length > 24) q.tr.splice(0, 2);
+      if (Math.hypot(q.x - bx, q.y - by) < 6 || Math.random() < .0015) { q.x = Math.random() * W; q.y = Math.random() * H; q.tr = []; }
+      x.strokeStyle = rgba('pk', .45); x.lineWidth = 1.2; x.beginPath();
+      for (var j = 0; j < q.tr.length; j += 2) { if (j === 0) x.moveTo(q.tr[j], q.tr[j + 1]); else x.lineTo(q.tr[j], q.tr[j + 1]); } x.stroke();
+      light(x, q.x, q.y, 9, 'pk', .95); x.fillStyle = rgba('wh', .8); x.fillRect(q.x - 1, q.y - 1, 2, 2);
+    });
+    light(x, bx, by, 70, 'vi', .5 + .2 * Math.sin(now / 700));
+  }
+  /* ---------- Blockchain: the chain grows, each new block links to the previous one ---------- */
+  function chainArt(it, now) {
+    var x = it.ctx, W = it.W, H = it.H, per = 3600, n = Math.floor(now / per), t = (now % per) / per, bw = 54, gap = 34, y = H / 2;
+    x.clearRect(0, 0, W, H);
+    var slide = Math.min(1, t * 2.2), ease = 1 - Math.pow(1 - slide, 3), off = (1 - ease) * (bw + gap);
+    var cols = Math.ceil(W / (bw + gap)) + 1;
+    for (var i = 0; i < cols; i++) {
+      var bx = W - 40 - bw - i * (bw + gap) + (i === 0 ? off * 0 : 0) - (i > 0 ? 0 : 0) + (1 - ease) * (bw + gap) * (i === 0 ? 1 : 1) - (1 - ease) * (bw + gap);
+      bx = W - 40 - bw - i * (bw + gap) + (i === 0 ? (1 - ease) * 120 : 0);
+      var newest = i === 0, a = newest ? ease : 1, h = n - i;
+      if (i < cols - 1) { x.strokeStyle = rgba('cy', (newest ? ease : 1) * .45); x.lineWidth = 1.5; x.beginPath(); x.moveTo(bx, y); x.lineTo(bx - gap, y); x.stroke(); }
+      if (newest) light(x, bx + bw / 2, y, 60, 'cy', (1 - t) * .6);
+      x.globalAlpha = a; x.strokeStyle = rgba(newest ? 'cy' : 'bl', newest ? .95 : .45); x.lineWidth = 1.4; x.strokeRect(bx, y - 18, bw, 36);
+      x.fillStyle = rgba('wh', newest ? .9 : .45); x.font = '600 10px ui-monospace,Menlo,monospace'; x.fillText('#' + (37400 + h % 600), bx + 6, y - 3);
+      x.fillStyle = rgba('cy', newest ? .8 : .35); x.fillText(hex(hash32('b' + h), 6), bx + 6, y + 11); x.globalAlpha = 1;
+    }
+  }
+  /* ---------- Mining: 8 GB in RAM (4 GB dataset + 4 GB scratchpad) with data-dependent reads jumping across it ---------- */
+  function ramArt(it, now, dt) {
+    var x = it.ctx, W = it.W, H = it.H, s = it.st, cols = 64, rows = 4, pad = 20, cw = (W - 2 * pad) / cols, ch = Math.min(16, (H - 64) / (rows * 2));
+    if (!s.heat) { s.heat = new Float32Array(cols * rows * 2); s.state = 7; s.acc = 0; s.last = null; }
+    x.clearRect(0, 0, W, H);
+    var fill = Math.min(1, (now % 14000) / 4000);
+    [['dataset 4 GB', 0, 'bl'], ['scratchpad 4 GB', 1, 'vi']].forEach(function (b) {
+      var y0 = 18 + b[1] * (rows * ch + 26); x.fillStyle = rgba(b[2], .8); x.font = '600 10px ui-monospace,Menlo,monospace'; x.fillText(b[0], pad, y0 - 5);
+      for (var i = 0; i < cols * rows; i++) { var cx = pad + (i % cols) * cw, cy = y0 + ((i / cols) | 0) * ch, k = b[1] * cols * rows + i, v = s.heat[k];
+        var built = i / (cols * rows) < fill; s.heat[k] = v * .95;
+        x.fillStyle = v > .05 ? rgba('wh', .2 + v * .8) : rgba(b[2], built ? .22 : .05); x.fillRect(cx + .5, cy + .5, cw - 1, ch - 1); }
+    });
+    if (fill >= 1) { s.acc += dt; while (s.acc > 40) { s.acc -= 40;
+      s.state = Math.imul(s.state ^ (s.state >>> 11), 2654435761) >>> 0; var k = s.state % (cols * rows * 2); s.heat[k] = 1;
+      var bb = (k / (cols * rows)) | 0, ii = k % (cols * rows), px = pad + (ii % cols) * cw + cw / 2, py = 18 + bb * (rows * ch + 26) + ((ii / cols) | 0) * ch + ch / 2;
+      if (s.last) s.trail = [s.last, [px, py], now]; s.last = [px, py]; } }
+    if (s.trail && now - s.trail[2] < 300) { x.strokeStyle = rgba('cy', .6); x.beginPath(); x.moveTo(s.trail[0][0], s.trail[0][1]); x.lineTo(s.trail[1][0], s.trail[1][1]); x.stroke(); light(x, s.trail[1][0], s.trail[1][1], 14, 'cy', .9); }
+    if (fill < 1) { x.fillStyle = rgba('wh', .7); x.fillText('building dataset… ' + Math.round(fill * 100) + ' %', W - pad - 160, H - 6); }
+    else { x.fillStyle = rgba('cy', .8); x.fillText('memory-hard reads: next address depends on the data just read', pad, H - 6); }
+  }
+
   /* ---------- wiring ---------- */
   function sec(id) { return document.getElementById(id); }
   var u = sec('understand');
@@ -194,17 +251,27 @@
       .observe(tip, { childList: true, characterData: true, subtree: true }); }
   var r = sec('research'); if (r) { r.classList.add('cine-sec'); add(r, 'cine-sec-art', waveArt, { prepend: true }); }
 
+  function byLabel(id) { var h = document.getElementById(id); return h && h.closest('section'); }
+  var sP = byLabel('hP'); if (sP && document.querySelector('.stack')) { sP.classList.add('cine-sec'); add(sP, 'cine-sec-art cine-right', basinArt, { prepend: true }); }
+  var sS = byLabel('hS'), stk = document.querySelector('ol.stack');
+  if (sS && stk) { var lis = stk.querySelectorAll('li'), li0 = 0;          // a proof climbs the five layers
+    if (!reduce) setInterval(function () { if (document.hidden) return; lis.forEach(function (l, k) { l.classList.toggle('cine-on', k === li0); l.classList.toggle('cine-done', k < li0); });
+      li0 = (li0 + 1) % (lis.length + 2); }, 900); }
+  var sH = byLabel('hHow'); if (sH) { sH.classList.add('cine-sec'); add(sH, 'cine-sec-art cine-band cine-chain', chainArt, { prepend: true }); }
+  var sR = byLabel('hReq'); if (sR) { sR.classList.add('cine-sec'); add(sR, 'cine-sec-art cine-band cine-ram', ramArt, { prepend: true }); }
+
   // reveal: cards rise in with a stagger when their section enters
   if (!reduce && 'IntersectionObserver' in window) {
     var secs = document.querySelectorAll('section.sec');
+    var CARD = '.box,.pillar,.stack>li,.links>li';
     secs.forEach(function (s) { s.classList.add('cine-reveal'); });
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('cine-in'); io.unobserve(e.target); } }); },
       { rootMargin: '0px 0px -12% 0px' });
-    secs.forEach(function (s) { var bx = s.querySelectorAll('.box'); for (var j = 0; j < bx.length; j++) bx[j].style.setProperty('--cine-i', j % 8); io.observe(s); });
+    secs.forEach(function (s) { var bx = s.querySelectorAll(CARD); for (var j = 0; j < bx.length; j++) bx[j].style.setProperty('--cine-i', j % 8); io.observe(s); });
   }
   // pointer light on cards
   document.addEventListener('pointermove', function (e) {
-    var b = e.target && e.target.closest && e.target.closest('.box,.jr'); if (!b) return;
+    var b = e.target && e.target.closest && e.target.closest('.box,.jr,.pillar'); if (!b) return;
     var rc = b.getBoundingClientRect(); b.style.setProperty('--mx', (e.clientX - rc.left) + 'px'); b.style.setProperty('--my', (e.clientY - rc.top) + 'px');
   }, { passive: true });
 })();
