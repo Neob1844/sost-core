@@ -6,11 +6,14 @@
 (function (root) {
   'use strict';
   var U = root.SOSTU = root.SOSTU || {};
-  var KEY = 'sost-v17-lang';
-  function getLang() { var l = null; try { l = localStorage.getItem(KEY); } catch (e) {} if (l !== 'en' && l !== 'es') l = /^es\b/i.test(navigator.language || '') ? 'es' : 'en'; return l; }
-  function setLang(l) {
+  // owner 30-Nov: the website is in English. English is always the default (the browser language is ignored);
+  // Spanish only if the visitor explicitly presses ES. New key: the old one stored the auto-detected browser language.
+  var KEY = 'sost-v17-lang-choice';
+  try { localStorage.removeItem('sost-v17-lang'); } catch (e) {}
+  function getLang() { var l = null; try { l = localStorage.getItem(KEY); } catch (e) {} return l === 'es' ? 'es' : 'en'; }
+  function setLang(l, user) {
     document.body.setAttribute('data-lang', l); document.documentElement.setAttribute('lang', l);
-    try { localStorage.setItem(KEY, l); } catch (e) {}
+    if (user) try { localStorage.setItem(KEY, l); } catch (e) {}
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.l === l)); });
     document.dispatchEvent(new CustomEvent('sost:lang', { detail: l }));
   }
@@ -23,7 +26,7 @@
   function langSwitch() {
     var d = document.createElement('div'); d.className = 'lang'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Language / Idioma');
     d.innerHTML = '<button type="button" data-l="en">EN</button><button type="button" data-l="es">ES</button>';
-    d.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setLang(b.dataset.l); });
+    d.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setLang(b.dataset.l, true); });
     document.body.appendChild(d);
   }
   // t(en, es): text in the current language (for strings built in JS)

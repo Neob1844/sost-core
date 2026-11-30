@@ -1157,14 +1157,14 @@ python3 sost-registry-verify.py --rpc http://127.0.0.1:18232 --rpc-user USER --r
   $('pl-addr').addEventListener('keydown',function(ev){ if(ev.key==='Enter') addrState(); });
   sys();
 
-  // ---------- guide language (EN / ES); Spanish browsers start in Spanish
+  // ---------- guide language (EN / ES); always English by default (owner 30-Nov), Spanish only on an explicit click
   (function(){
     var body=$('pr2-guide-body'); if(!body) return;
-    function set(l){ body.dataset.lang=l; document.querySelectorAll('.pr2-lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lang===l?'true':'false'); });
-      try{ localStorage.setItem('pr2-guide-lang',l); }catch(e){} }
-    document.querySelectorAll('.pr2-lang button').forEach(function(b){ b.addEventListener('click',function(){ set(b.dataset.lang); }); });
-    var saved=null; try{ saved=localStorage.getItem('pr2-guide-lang'); }catch(e){}
-    set(saved || (/^es\b/i.test(navigator.language||'')?'es':'en'));
+    function set(l,user){ body.dataset.lang=l; document.querySelectorAll('.pr2-lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lang===l?'true':'false'); });
+      if(user) try{ localStorage.setItem('pr2-guide-lang-choice',l); }catch(e){} }
+    document.querySelectorAll('.pr2-lang button').forEach(function(b){ b.addEventListener('click',function(){ set(b.dataset.lang,true); }); });
+    var saved=null; try{ localStorage.removeItem('pr2-guide-lang'); saved=localStorage.getItem('pr2-guide-lang-choice'); }catch(e){}
+    set(saved==='es'?'es':'en');
   })();
 
   // ---------- certificate by TXID

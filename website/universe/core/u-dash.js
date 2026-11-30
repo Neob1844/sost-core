@@ -440,7 +440,7 @@
     document.addEventListener('click', function (e) {
       var s = e.target.closest('[data-set]');
       if (s) { var k = s.dataset.set, v = s.dataset.v;
-        if (k === 'lang') { V.setLang(v); return render(); }
+        if (k === 'lang') { V.setLang(v, true); return render(); }
         var p = {}; p[k] = v; setStore(p);
         if (k === 'mode') toast(v === 'demo' ? T('DEMO: simulated economy, 10,000 virtual SOST. Nothing real can be touched.', 'DEMO: economía simulada, 10.000 SOST virtuales. No se puede tocar nada real.') : T('LIVE: real public data, read-only.', 'LIVE: datos públicos reales, solo lectura.'), v === 'demo' ? 'bad' : 'ok');
         return; }
