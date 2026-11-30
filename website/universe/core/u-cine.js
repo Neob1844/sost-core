@@ -164,6 +164,23 @@
     light(x, a.x, a.y, 30, 'cy', .5); light(x, b.x, b.y, 30, 'vi', .5);
   }
 
+  /* ---------- Network status: a pulse line that beats when the public node reports a NEW block (real signal) ---------- */
+  var beatAt = -1e9, tipSeen = null;
+  function pulseArt(it, now) {
+    var x = it.ctx, W = it.W, H = it.H, y0 = H * .55, s = it.st;
+    if (!s.buf) { s.buf = new Float32Array(Math.max(2, Math.floor(W / 2))); s.i = 0; s.acc = 0; }
+    s.acc += 16; while (s.acc > 22) { s.acc -= 22;
+      var since = now - beatAt, v = 0;
+      if (since < 900) { var q = since / 900; v = q < .12 ? -q / .12 * .25 : q < .22 ? -.25 + (q - .12) / .1 * 1.25 : q < .34 ? 1 - (q - .22) / .12 * 1.4 : q < .5 ? -.4 + (q - .34) / .16 * .4 : 0; }
+      else { var ph = (now % 1600) / 1600; v = ph < .08 ? Math.sin(ph / .08 * Math.PI) * .12 : 0; }      // idle: soft heartbeat
+      s.buf[s.i] = v; s.i = (s.i + 1) % s.buf.length; }
+    x.clearRect(0, 0, W, H); var n = s.buf.length;
+    x.lineWidth = 2; x.strokeStyle = rgba('gr', .85); x.beginPath();
+    for (var k = 0; k < n; k++) { var v2 = s.buf[(s.i + k) % n], px = k * 2, py = y0 - v2 * H * .38; if (k === 0) x.moveTo(px, py); else x.lineTo(px, py); }
+    x.stroke(); var lv = s.buf[(s.i + n - 1) % n]; light(x, (n - 1) * 2, y0 - lv * H * .38, 18, 'gr', .9);
+    if (now - beatAt < 1400) { x.font = '600 11px ui-monospace,Menlo,monospace'; x.fillStyle = rgba('gr', 1 - (now - beatAt) / 1400); x.fillText('new block', W - 90, 16); }
+  }
+
   /* ---------- wiring ---------- */
   function sec(id) { return document.getElementById(id); }
   var u = sec('understand');
@@ -171,6 +188,10 @@
     for (var i = 0; i < boxes.length && i < 4; i++) { boxes[i].classList.add('cine-has-art'); add(boxes[i], 'cine-card-art', arts[i], { prepend: true }); } }
   var d = sec('dtd'); if (d) { d.classList.add('cine-sec'); add(d, 'cine-sec-art cine-right', dtdArt, { prepend: true }); }
   var v = sec('verify'); if (v) { v.classList.add('cine-sec'); add(v, 'cine-sec-art cine-band', verifyArt, { prepend: true }); }
+  var stt = sec('status'); if (stt) { stt.classList.add('cine-sec'); add(stt, 'cine-sec-art cine-band cine-pulse', pulseArt, { prepend: true });
+    var tip = document.getElementById('vTip');
+    if (tip && 'MutationObserver' in window) new MutationObserver(function () { var t = tip.textContent; if (tipSeen !== null && t !== tipSeen && /\d/.test(t)) beatAt = performance.now(); tipSeen = t; })
+      .observe(tip, { childList: true, characterData: true, subtree: true }); }
   var r = sec('research'); if (r) { r.classList.add('cine-sec'); add(r, 'cine-sec-art', waveArt, { prepend: true }); }
 
   // reveal: cards rise in with a stagger when their section enters
@@ -183,7 +204,7 @@
   }
   // pointer light on cards
   document.addEventListener('pointermove', function (e) {
-    var b = e.target && e.target.closest && e.target.closest('.box'); if (!b) return;
+    var b = e.target && e.target.closest && e.target.closest('.box,.jr'); if (!b) return;
     var rc = b.getBoundingClientRect(); b.style.setProperty('--mx', (e.clientX - rc.left) + 'px'); b.style.setProperty('--my', (e.clientY - rc.top) + 'px');
   }, { passive: true });
 })();
