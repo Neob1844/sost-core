@@ -44,7 +44,8 @@
   // ---------------- data (static snapshots only) ----------------
   function getJSON(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(u + ' HTTP ' + r.status); return r.json(); }); }
   function load() {
-    var crP = root.__crDoc ? Promise.resolve(root.__crDoc) : getJSON('api/control_room.json').catch(function () { return null; });
+    // the page's initial control_room doc is reused only for the FIRST load; every refresh re-reads it (it was frozen before)
+    var crP = root.__crDoc && !M.loadedOnce ? Promise.resolve(root.__crDoc) : getJSON('api/control_room.json?t=' + Date.now()).catch(function () { return null; }); M.loadedOnce = true;
     var bsP = getJSON('api/block_series.json').catch(function () { return null; });
     return Promise.all([bsP, crP]).then(function (r) {
       var bs = r[0], cr = r[1], by = {};
@@ -383,7 +384,7 @@
     var age = M.tip - h;
     var pr = M.byAddr[r.m];
     tip.innerHTML = '<b>Block #' + fmt(h) + '</b> · ' + (age === 0 ? 'the tip' : fmt(age) + ' blocks ago') + '<br>' + new Date(r.t * 1000).toISOString().slice(0, 16).replace('T', ' ') + ' UTC' +
-      '<br>producer <span style="color:' + col(r.m, 66) + '">' + esc(short(r.m)) + '</span> · ' + fmt(pr ? pr.w[288] || 0 : 0) + ' of the last 288<br><span style="opacity:.7">click: inspect this producer and block</span>';
+      '<br>producer <span style="color:' + col(r.m, 66) + '">' + esc(short(r.m)) + '</span> · ' + fmt(pr ? winCount(pr, Math.min(st.win, M.rows.length)) : 0) + ' of ' + (st.win >= M.rows.length && st.wk === 'genesis' ? 'all ' + fmt(M.rows.length) + ' (full chain)' : 'the last ' + fmt(Math.min(st.win, M.rows.length))) + '<br><span style="opacity:.7">click: inspect this producer and block</span>';
     tip.hidden = false; tip.style.left = Math.min(x + 14, cv.parentNode.clientWidth - 220) + 'px'; tip.style.top = (y + 14) + 'px';
   }
   var drag = null;
@@ -509,13 +510,24 @@
     var a = e.target.closest('button.xs-a'); if (a) { select(a.getAttribute('data-a')); return; }
   });
 
+  // producers of the SELECTED period (24 / 72 / 144 / 288 / all loaded / genesis): counts, shares and ranking follow st.win
+  // (owner 30-Nov: the panel showed the 288-block counts whatever period was selected)
+  function topList(N) {
+    var wN = Math.min(st.win, N), lab = wN === N && st.wk === 'genesis' ? 'full chain since #1' : wN === N ? 'all ' + fmt(wN) + ' loaded blocks' : 'last ' + fmt(wN) + ' blocks';
+    var list = M.prod.map(function (q) { return [q, winCount(q, wN)]; }).filter(function (x) { return x[1] > 0; }).sort(function (a, b) { return b[1] - a[1] || b[0].last - a[0].last; });
+    var hhi = list.reduce(function (s, x) { var f = x[1] / wN; return s + f * f; }, 0), show = st.allTop ? list : list.slice(0, 8);
+    return '<p class="xs-obs-k">Producers · ' + lab + '</p><p class="dim">' + fmt(list.length) + ' producer address' + (list.length === 1 ? '' : 'es') + ' in this period · top ' + (list[0] ? pct(list[0][1], wN) : '—') + ' · effective ' + (hhi ? (1 / hhi).toFixed(2) : '—') + '</p>' +
+      '<ol class="xs-obs-top">' + show.map(function (x) { var q = x[0]; return '<li><button type="button" class="xs-a" data-a="' + esc(q.a) + '"><i style="background:' + col(q.a, 54) + '"></i>' + esc(short(q.a)) + '</button><span title="' + fmt(x[1]) + ' of ' + fmt(wN) + ' blocks">' + fmt(x[1]) + ' / ' + fmt(wN) + ' · ' + pct(x[1], wN) + '</span></li>'; }).join('') + '</ol>' +
+      (list.length > 8 ? '<button type="button" class="xs-top-all" data-topall="1">' + (st.allTop ? 'Show top 8' : 'Show all ' + fmt(list.length) + ' producers of this period') + '</button>' : '');
+  }
+
   // ---------------- detail card of the selected producer ----------------
   function detail() {
     var el = $('#xsObsDet'), a = st.sel, p = a && M.byAddr[a], N = M.rows.length;
     if (!p) {
       el.innerHTML = '<p class="xs-obs-k">Producer</p><p class="dim">Select a star, a mosaic cell, a bar or a table row to inspect one producer address.</p>' +
         '<p class="xs-obs-k">Loaded window' + (st.wk === 'genesis' && M.full ? ' <span class="pv verified">GENESIS</span>' : '') + '</p><p>' + fmt(N) + ' blocks · #' + fmt(M.rows[0] && M.rows[0].h) + ' – #' + fmt(M.tip) + ' · ' + M.prod.length + ' producer addresses' + (st.wk === 'genesis' && M.full ? ' · genesis block #0 (initial allocation, not mined) not counted' + (M.fullHash ? ' · series anchored to block #' + fmt(M.fullTip) + ' hash <code title="' + esc(M.fullHash) + '">' + esc(M.fullHash.slice(0, 16)) + '…</code>' + (M.fullCp ? ' + ' + M.fullCp + ' checkpoint hashes (every 1,000 blocks)' : '') : '') : '') + '</p>' +
-        '<ol class="xs-obs-top">' + M.prod.slice(0, 8).map(function (q) { return '<li><button type="button" class="xs-a" data-a="' + esc(q.a) + '"><i style="background:' + col(q.a, 54) + '"></i>' + esc(short(q.a)) + '</button><span>' + fmt(q.w[288] || 0) + ' / 288</span></li>'; }).join('') + '</ol>';
+        topList(N);
       return;
     }
     loadEarn();
@@ -585,6 +597,7 @@
   host.addEventListener('click', function (e) {
     var f = e.target.closest('[data-find]'); if (f) { e.preventDefault(); find(f.getAttribute('data-find')); return; }
     var c = e.target.closest('button.copy[data-copy]'); if (c && !c.getAttribute('data-copy')) return; if (c) { try { var t0 = c.textContent; navigator.clipboard.writeText(c.getAttribute('data-copy')); c.textContent = 'Copied'; c.classList.add('ok'); setTimeout(function () { c.textContent = t0; c.classList.remove('ok'); }, 1400); } catch (er) {} return; }
+    var ta = e.target.closest('#xsObsDet [data-topall]'); if (ta) { st.allTop = !st.allTop; detail(); return; }
     var a = e.target.closest('#xsObsDet button.xs-a'); if (a) { if (a.closest('.xs-obs-blk')) { if (insp) { inspector(); insp.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); } } else select(a.getAttribute('data-a')); }
     var ip = e.target.closest('[data-insp]'); if (ip && insp) { e.preventDefault(); inspector(); insp.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); }
     var ia = e.target.closest('[data-inspect]'); if (ia && insp) { e.preventDefault(); if (st.sel !== ia.getAttribute('data-inspect')) select(ia.getAttribute('data-inspect'), true); inspector(); insp.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); }
@@ -647,7 +660,7 @@
     if (st.wk === 'genesis') setWk('genesis');
   });
   // refresh with the collector cadence of the block series (5 min); a new tip re-lays out the galaxy
-  setInterval(function () { if (!d.hidden) load().then(render).catch(function () {}); }, 300000);
+  setInterval(function () { if (!d.hidden && !document.hidden) load().then(render).catch(function () {}); }, 120000);   // ~5 checks per block
   // ---- Full screen (Fullscreen API on the whole observatory: tabs, windows, Genesis card, zoom, panel and inspector come
   // along) with an immersive fallback (fixed, covering the viewport) where an element cannot go full screen (iPhone Safari)
   // or the request is refused. ESC leaves both (native: by the browser; immersive: handled here).
