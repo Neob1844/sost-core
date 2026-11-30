@@ -76,3 +76,10 @@
   .auc-explain span{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){.auc-step{transition:none}.auc-step[aria-pressed="true"]{transform:none}}
+/* v2 (30-Nov-2026): opt-in sound toggle inside the stage */
+.auc-sound{position:absolute;right:12px;bottom:12px;z-index:3;appearance:none;border:1px solid rgba(94,234,212,.45);background:rgba(2,8,20,.7);
+  color:#5eead4;border-radius:999px;padding:6px 12px;font:700 11px/1.2 var(--f-ui,system-ui);letter-spacing:1px;cursor:pointer;backdrop-filter:blur(6px)}
+.auc-sound[aria-pressed="true"]{background:rgba(20,184,166,.18);box-shadow:0 0 18px rgba(94,234,212,.35)}
+.auc-sound:focus-visible{outline:2px solid #5eead4;outline-offset:2px}
+.auc-stage{box-shadow:0 0 0 1px rgba(94,234,212,.10),0 30px 80px -30px rgba(34,211,238,.35)}
+@media (max-width:600px){.auc-tag{font-size:9px;letter-spacing:1.4px}.auc-sound{right:auto;left:50%;transform:translateX(-50%);bottom:8px;padding:5px 10px}}
