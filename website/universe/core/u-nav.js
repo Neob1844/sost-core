@@ -115,6 +115,22 @@
   // owner 13-Nov-2026 (P0): «Install App» opens universe/install.html, which installs the main SOST app (/site.webmanifest, name SOST)
   // (Chrome/Edge/Android) or Add-to-Home-Screen steps (iPhone/iPad). No .exe/.apk. Digital Vault (self-custody wallet) is NOT part of it.
   var APPT = ' title="Install the SOST Explorer app (read-only). The Digital Vault wallet is separate."', DLI = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v8.2M4.6 6.6 8 10l3.4-3.4M2.5 11.5v2h11v-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  // owner 30-Nov-2026: the three V17 infrastructures + the unified Dashboard, in the SAME header row, between ECOSYSTEM and Wallet.
+  // [full label, short label, href (relative to universe/), class, icon, tooltip]
+  var IC = {
+    auc: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="4" y="4" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="6.5" y="6.5" width="3" height="3" fill="currentColor"/><path d="M6 1.5v2M10 1.5v2M6 12.5v2M10 12.5v2M1.5 6h2M1.5 10h2M12.5 6h2M12.5 10h2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>',
+    uat: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.6 14 5 8 8.4 2 5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M2 8l6 3.4L14 8M2 11l6 3.4 6-3.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+    br: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 5.5h10.5M10 3l2.6 2.5L10 8M14 10.5H3.5M6 8l-2.6 2.5L6 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    dash: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1.8" y="1.8" width="5.4" height="5.4" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="8.8" y="1.8" width="5.4" height="3.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="8.8" y="7" width="5.4" height="7.2" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="1.8" y="8.8" width="5.4" height="5.4" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>'
+  };
+  var PORTAL = [['Useful Compute', 'Compute', 'useful-compute.html', 'auc', 'Autonomous Useful Compute'],
+                ['Universal Assets', 'Assets', 'universal-assets.html', 'uat', 'Universal Assets Tokenization'],
+                ['Bridge wSOST', 'Bridge', 'bridge.html', 'br', 'SOST–wSOST Bridge'],
+                ['Dashboard', 'Dashboard', 'dashboard.html', 'dash', 'SOST Dashboard: operate every SOST infrastructure from one place']];
+  function portalPill(p) {
+    return '<a class="btn small pt ' + p[3] + (here(p[2]) ? ' on' : '') + '" href="' + lk(p[2]) + '" title="' + esc(p[4]) + '" aria-label="' + esc(p[4]) + '"' + (here(p[2]) ? ' aria-current="page"' : '') + '>' + IC[p[3]] +
+      '<span class="lf">' + esc(p[0]) + '</span><span class="ls" aria-hidden="true">' + esc(p[1]) + '</span></a>';
+  }
   var EXTRA = [['GitHub', 'https://github.com/Neob1844/sost-core'], ['Whitepaper', P + 'sost-whitepaper.html']];
 
   // Pages outside universe/ (DIRECTIVA 4D §5-E: the documents keep their address and get the shared header) set
@@ -146,14 +162,18 @@
         }).join('') + '</ul></div></li>';
     });
     // phones / tablets: the header has room only for the brand and ☰ Menu, so the tools are the last row of the open menu
+    h += '<li class="nv-portal-m">' + PORTAL.map(function (p) { return '<a class="pt ' + p[3] + '" href="' + lk(p[2]) + '"' + (here(p[2]) ? ' aria-current="page"' : '') + '>' + IC[p[3]] + '<span>' + esc(p[0]) + '</span></a>'; }).join('') + '</li>';
     h += '<li class="nv-tools-m">' + TOOLS.map(function (t) { return '<a href="' + lk(t[1]) + '"' + (here(t[1]) ? ' aria-current="page"' : '') + (t[0] === 'Install App' ? APPT + ' class="app">' + DLI + t[0] : t[0] === 'Protocol Registry' ? ' class="registry">◆ ' + t[0] : '>' + t[0]) + '</a>'; }).join('') + '<button type="button" class="nv-k-m">Search</button></li>';
-    h += '</ul><div class="tools">' + TOOLS.map(function (t) { return '<a class="btn small' + (t[0] === 'Explorer' && !here(t[1]) ? ' primary' : '') + '' + (t[0] === 'Wallet' ? ' wallet' : '') + (t[0] === 'Protocol Registry' ? ' registry' : '') + (t[0] === 'Install App' ? ' app' : '') + (here(t[1]) ? ' on' : '') + '" href="' + lk(t[1]) + '"' + (t[0] === 'Install App' ? APPT + ' aria-label="Install App">' + DLI + '<span class="lb">' + t[0] + '</span>' : t[0] === 'Protocol Registry' ? ' aria-label="Protocol Registry">' + RGL : '>' + t[0]) + '</a>'; }).join('') +
+    h += '</ul><div class="tools">' + PORTAL.map(portalPill).join('') + '<span class="pt-sep" aria-hidden="true"></span>' + TOOLS.map(function (t) { return '<a class="btn small' + (t[0] === 'Explorer' && !here(t[1]) ? ' primary' : '') + '' + (t[0] === 'Wallet' ? ' wallet' : '') + (t[0] === 'Protocol Registry' ? ' registry' : '') + (t[0] === 'Install App' ? ' app' : '') + (here(t[1]) ? ' on' : '') + '" href="' + lk(t[1]) + '"' + (t[0] === 'Install App' ? APPT + ' aria-label="Install App">' + DLI + '<span class="lb">' + t[0] + '</span>' : t[0] === 'Protocol Registry' ? ' aria-label="Protocol Registry">' + RGL : '>' + t[0]) + '</a>'; }).join('') +
       // 981–1099 px: Explorer and Install App share one dropdown
       '<span class="xg"><button class="btn small xg-b" type="button" aria-expanded="false" aria-haspopup="true">Explorer ▾</button><span class="xg-m" hidden>' +
         TOOLS.filter(function (t) { return /^(Explorer|Install App)/.test(t[0]); }).map(function (t) { return '<a href="' + lk(t[1]) + '"' + (here(t[1]) ? ' aria-current="page"' : '') + '>' + t[0] + '</a>'; }).join('') + '</span></span>' +
       '<button class="btn small kbtn" type="button" id="kOpen" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">Search <kbd>' + (/Mac|iP/.test(navigator.platform) ? '⌘' : 'Ctrl') + ' K</kbd></button></div>' +
       '<button class="btn small menu-btn" type="button" aria-expanded="false" aria-controls="navList">☰ Menu</button>';
-    el.innerHTML = h; el.dataset.managed = '1'; mobileCss();
+    el.innerHTML = h; el.dataset.managed = '1'; mobileCss(); el.querySelector('.kbtn').setAttribute('aria-label', 'Search (Ctrl/Cmd K)'); fitNav(el);
+    var fr = 0; root.addEventListener('resize', function () { cancelAnimationFrame(fr); fr = requestAnimationFrame(function () { fitNav(el); }); }, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitNav(el); });
+    root.addEventListener('load', function () { fitNav(el); }, { once: true });
     var btns = el.querySelectorAll('.nv-b');
     function closeAll(except) { btns.forEach(function (b) { if (b !== except) { b.setAttribute('aria-expanded', 'false'); document.getElementById(b.getAttribute('aria-controls')).hidden = true; } }); }
     btns.forEach(function (b) {
@@ -176,13 +196,27 @@
       document.addEventListener('click', function (e) { if (!xm.hidden && !xm.contains(e.target)) { xm.hidden = true; xb.setAttribute('aria-expanded', 'false'); } });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !xm.hidden) { xm.hidden = true; xb.setAttribute('aria-expanded', 'false'); xb.focus(); } }); }
     // old js/nav-toggle.js?v=rs20261112g may append its own buttons to this header later: tag it once (a class, not a costly :has() selector)
-    [400, 1500, 4000].forEach(function (t) { setTimeout(function () { if (el.querySelector(':scope > .sost-nav-toggle')) el.classList.add('has-foreign'); }, t); });
+    [400, 1500, 4000].forEach(function (t) { setTimeout(function () { if (el.querySelector(':scope > .sost-nav-toggle')) el.classList.add('has-foreign'); fitNav(el); }, t); });
     var km = el.querySelector('.nv-k-m'); if (km) km.addEventListener('click', function () { closeNav(); openPalette(); });
     // dynamic lighting: the header glass follows the pointer (one CSS variable, no layout)
     // header emblem animation (eye + Σ pulse): loaded only after the page load and an idle slot, so it never competes with the LCP
     (function () { var em = el.querySelector('.eyemark'); if (!em) return; function go() { var f = function () { if (U.emblem) U.emblem.mount(em, root.SOSTU_NAV_FROM_ROOT ? '' : P); else { var sc = document.createElement('script'); sc.src = lk(P + 'universe/core/u-emblem.js?v=rs20261112g'); sc.onload = function () { U.emblem.mount(em, root.SOSTU_NAV_FROM_ROOT ? '' : P); }; document.head.appendChild(sc); } }; (root.requestIdleCallback || function (c) { setTimeout(c, 300); })(f, { timeout: 2500 }); }
       if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true }); })();
     if (!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches)) el.addEventListener('pointermove', function (e) { var r = el.getBoundingClientRect(); el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); }, { passive: true });
+  }
+
+  // one header row on desktop: add compaction levels until nothing passes the header's right edge (≤ 980 px: the ☰ menu takes over)
+  var FL = ['fl1', 'fl2', 'fl3', 'fl4', 'fl5', 'fl6', 'fl7', 'fl8', 'fl9'];
+  function fits(el) {
+    var r = el.getBoundingClientRect().right - (parseFloat(getComputedStyle(el).paddingRight) || 0) + 1, last = 0;
+    el.querySelectorAll('.tools > *, .nv-s, .brand').forEach(function (e) { if (e.offsetParent) last = Math.max(last, e.getBoundingClientRect().right); });
+    el.querySelectorAll(':scope > .sost-nav-toggle, :scope > *:not(.brand):not(.nv):not(.tools):not(.menu-btn)').forEach(function (e) { if (e.offsetParent) last = Math.max(last, e.getBoundingClientRect().right); });
+    return last <= r && el.scrollWidth <= el.clientWidth + 1;
+  }
+  function fitNav(el) {
+    FL.forEach(function (c) { el.classList.remove(c); });
+    if (!root.matchMedia || !root.matchMedia('(min-width: 981px)').matches) return;
+    for (var i = 0; i < FL.length && !fits(el); i++) el.classList.add(FL[i]);
   }
 
   // Mobile menu layout (≤ 980 px), injected once by this script so the Universe pages and the legacy pages share one source and
@@ -202,7 +236,36 @@
       '@media (min-width:981px) and (max-width:1439px){.u-nav.hud .brand.wm-pair .wm' + x + ',.u-nav.hud .brand.wm-pair .sect.wm' + x + '{font-size:26px!important}}' +
       '@media (max-width:520px){.u-nav.hud .brand.wm-pair .wm' + x + ',.u-nav.hud .brand.wm-pair .sect.wm' + x + '{font-size:21px!important}.u-nav.hud .brand.wm-pair' + x + '{gap:7px}}' +
       '@media (max-width:370px){.u-nav.hud .brand.wm-pair .wm' + x + ',.u-nav.hud .brand.wm-pair .sect.wm' + x + '{font-size:18px!important}.u-nav.hud .brand.wm-pair' + x + '{gap:5px!important}.u-nav.hud .brand.wm-pair .eyemark' + x + '{width:40px!important;height:40px!important}}' +
-      'nav.u-nav .nv-tools-m' + x + '{display:none}' +
+      'nav.u-nav .nv-tools-m' + x + ',nav.u-nav .nv-portal-m' + x + '{display:none}' +
+      // ---- owner 30-Nov: V17 portal pills (Useful Compute violet, Universal Assets emerald, Bridge wSOST electric blue, Dashboard) ----
+      'nav.u-nav .tools .btn.pt' + x + '{display:inline-flex;align-items:center;gap:7px;position:relative;font-weight:600;color:#eef2ff;border:1px solid var(--pc);background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 16%,#05060a),#05060a);box-shadow:inset 0 0 0 1px #ffffff08,0 0 0 0 transparent;transition:box-shadow .25s,border-color .25s,transform .2s}' +
+      'nav.u-nav .tools .btn.pt svg' + x + '{width:14px;height:14px;flex:0 0 auto;color:var(--pc2)}' +
+      'nav.u-nav .tools .btn.pt' + x + ':hover,nav.u-nav .tools .btn.pt' + x + ':focus-visible{box-shadow:0 0 18px color-mix(in srgb,var(--pc) 45%,transparent),inset 0 0 12px color-mix(in srgb,var(--pc) 22%,transparent);transform:translateY(-1px)}' +
+      'nav.u-nav .tools .btn.pt.on' + x + '{box-shadow:0 0 0 1px var(--pc2),0 0 22px color-mix(in srgb,var(--pc) 50%,transparent)}' +
+      'nav.u-nav .btn.pt.auc' + x + ',nav.u-nav .nv-portal-m .pt.auc' + x + '{--pc:#8b5cf6;--pc2:#c4b5fd}' +
+      'nav.u-nav .btn.pt.uat' + x + ',nav.u-nav .nv-portal-m .pt.uat' + x + '{--pc:#10b981;--pc2:#6ee7b7}' +
+      'nav.u-nav .btn.pt.br' + x + ',nav.u-nav .nv-portal-m .pt.br' + x + '{--pc:#2563eb;--pc2:#7dd3fc}' +
+      // Dashboard: the operations centre — the three department colours in one animated border
+      'nav.u-nav .tools .btn.pt.dash' + x + '{--pc:#a78bfa;--pc2:#fde68a;border:1px solid transparent;background:linear-gradient(180deg,#120d1f,#06070b) padding-box,conic-gradient(from var(--da,0deg),#8b5cf6,#10b981,#2563eb,#f59e0b,#8b5cf6) border-box;color:#fff;text-shadow:0 0 10px #a78bfa66}' +
+      '@property --da{syntax:"<angle>";inherits:false;initial-value:0deg}' +
+      '@keyframes ptspin{to{--da:360deg}}' +
+      '@media (prefers-reduced-motion:no-preference){nav.u-nav .tools .btn.pt.dash' + x + '{animation:ptspin 6s linear infinite}}' +
+      'nav.u-nav .tools .pt-sep' + x + '{width:1px;align-self:stretch;margin:6px 3px;background:linear-gradient(#ffffff00,#ffffff30,#ffffff00)}' +
+      'nav.u-nav .tools .btn.pt .ls' + x + '{display:none}' +
+      // widths (owner 30-Nov: ONE row, never a horizontal scroll). fitNav() adds compaction levels fl1..fl7 one by one until the
+      // row fits (pages differ: section name, wordmark pair, foreign buttons). The portal pills keep their colour and icon always.
+      '@media (min-width:981px){nav.u-nav .tools .btn.registry .rg-p' + x + '{display:none}nav.u-nav .kbtn kbd' + x + '{display:none}nav.u-nav .tools .btn.app .lb' + x + '{display:none}nav.u-nav .tools .btn.app' + x + '{gap:0;padding-left:8px!important;padding-right:8px!important}nav.u-nav .tools' + x + '{gap:5px!important}' +
+        'nav.u-nav.fl1 .brand .sect:not(.wm)' + x + '{display:none!important}' +
+        'nav.u-nav.fl2 .tools .btn.pt .lf' + x + '{display:none}nav.u-nav.fl2 .tools .btn.pt .ls' + x + '{display:inline}nav.u-nav.fl2 .tools .btn' + x + '{padding-left:8px!important;padding-right:8px!important}' +
+        'nav.u-nav.fl3 .xg' + x + '{display:inline-flex!important}nav.u-nav.fl3 .tools .btn.primary' + x + ',nav.u-nav.fl3 .tools a.btn[href$="explorer.html"]' + x + ',nav.u-nav.fl3 .tools .btn.app' + x + '{display:none!important}nav.u-nav.fl3 .tools .pt-sep' + x + '{display:none}nav.u-nav.fl3 .tools' + x + '{gap:4px!important}' +
+        'nav.u-nav.fl4 .tools .btn.registry .rg-t' + x + '{display:none}nav.u-nav.fl4 .tools .btn.registry' + x + '{gap:0}nav.u-nav.fl4 .tools .btn' + x + '{padding-left:7px!important;padding-right:7px!important}' +
+        'nav.u-nav.fl5 .tools .btn.pt:not(.dash) .ls' + x + '{display:none}nav.u-nav.fl5 .tools .btn.pt:not(.dash)' + x + '{gap:0}' +
+        'nav.u-nav.fl6 .tools .btn.pt.dash .ls' + x + '{display:none}nav.u-nav.fl6 .tools .btn.pt.dash' + x + '{gap:0}' +
+        'nav.u-nav.fl7 .kbtn' + x + '{font-size:0!important;width:34px;padding:0!important;justify-content:center}nav.u-nav.fl7 .kbtn' + x + ':before{content:"";width:15px;height:15px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%277%27 cy=%277%27 r=%274.6%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.7%27/%3E%3Cpath d=%27M10.4 10.4 14 14%27 stroke=%27black%27 stroke-width=%271.7%27 stroke-linecap=%27round%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%277%27 cy=%277%27 r=%274.6%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.7%27/%3E%3Cpath d=%27M10.4 10.4 14 14%27 stroke=%27black%27 stroke-width=%271.7%27 stroke-linecap=%27round%27/%3E%3C/svg%3E") center/contain no-repeat}' +
+        'nav.u-nav.fl7 .nv-b' + x + '{padding-left:6px!important;padding-right:6px!important;letter-spacing:.02em!important}nav.u-nav.fl7.hud' + x + '{gap:6px!important}' +
+        'nav.u-nav.fl8 .nv-b' + x + '{font-size:10.5px!important;padding-left:4px!important;padding-right:4px!important;letter-spacing:0!important}nav.u-nav.fl8 .tools' + x + '{gap:3px!important}' +
+        '.u-nav.hud.fl8 .brand .wm' + x + ',.u-nav.hud.fl8 .brand.wm-pair .wm' + x + ',.u-nav.hud.fl8 .brand.wm-pair .sect.wm' + x + '{font-size:18px!important}.u-nav.hud.fl8 .brand .eyemark' + x + ',.u-nav.hud.fl8 .brand.wm-pair .eyemark' + x + '{width:38px!important;height:38px!important}.u-nav.hud.fl8 .brand.wm-pair' + x + '{gap:5px!important}' +
+        '.u-nav.hud.fl9 .brand .sect' + x + ',.u-nav.hud.fl9 .brand.wm-pair .sect.wm' + x + '{display:none!important}}' +
       'nav.u-nav .tools .btn' + x + ',nav.u-nav .menu-btn' + x + '{white-space:nowrap}' +
       // «Install App»: same pill as the other tools, thin official-rainbow border, download glyph; icon-only where the header is tight
       'nav.u-nav .tools .btn.app' + x + '{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;background:linear-gradient(#050505,#050505) padding-box,linear-gradient(90deg,#FC1506,#FC7901,#FDF902,#36EF3E,#00CEFC,#0078FC,#8001F4,#F202C2) border-box}' +
@@ -265,6 +328,12 @@
       'nav.u-nav .nv-m[hidden]' + x + '{display:none!important}' +
       'nav.u-nav.open .nv-m ul' + x + '{display:grid!important;position:static!important;inset:auto!important;margin:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}' +
       'nav.u-nav .nv-m a' + x + '{padding:11px 12px!important;font-size:14px!important;white-space:normal;overflow-wrap:anywhere}' +
+      'nav.u-nav.open .nv-portal-m' + x + '{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:10px 6px 4px;border-top:1px solid #ffffff1f}' +
+      'nav.u-nav .nv-portal-m a' + x + '{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 10px;border:1px solid var(--pc);border-radius:10px;color:#fff;font:600 14px var(--f-head,sans-serif);text-align:center;background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 18%,#05060a),#05060a);-webkit-tap-highlight-color:transparent}' +
+      'nav.u-nav .nv-portal-m a svg' + x + '{width:16px;height:16px;color:var(--pc2);flex:0 0 auto}' +
+      'nav.u-nav .nv-portal-m a.dash' + x + '{--pc:#a78bfa;--pc2:#fde68a;border-color:transparent;background:linear-gradient(180deg,#120d1f,#06070b) padding-box,linear-gradient(90deg,#8b5cf6,#10b981,#2563eb,#f59e0b) border-box}' +
+      'nav.u-nav .nv-portal-m a[aria-current]' + x + '{box-shadow:0 0 0 1px var(--pc2)}' +
+      'nav.u-nav .nv-portal-m a' + x + ':focus-visible{outline:2px solid #22d3ee;outline-offset:1px}' +
       'nav.u-nav.open .nv-tools-m' + x + '{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:10px 6px 4px;border-top:1px solid #ffffff1f}' +
       'nav.u-nav .nv-tools-m a' + x + ',nav.u-nav .nv-tools-m button' + x + '{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 10px;border:1px solid #ffffff26;border-radius:10px;color:#e5e7eb;font:600 14px var(--f-head,sans-serif);text-align:center;-webkit-tap-highlight-color:transparent}' +
       'nav.u-nav .nv-tools-m a[aria-current]' + x + '{border-color:#22d3ee99;color:#fff}' +

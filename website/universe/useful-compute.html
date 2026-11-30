@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Autonomous Useful Compute — Sovereign Stock Token - SOST</title>
+<meta name="description" content="SOST Autonomous Useful Compute: customers pay in SOST for verified computation, providers earn for it, consensus draws, audits and settles. CPU ONLY, GPU ONLY and FULL modes. Real status, economics and security.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico?v=fv20261117" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=fv20261117">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=fv20261117">
+<link rel="manifest" href="/site.webmanifest?v=sl20261114a">
+<link rel="stylesheet" href="universe.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="core/u-ui.css">
+<link rel="stylesheet" href="core/u-site.css">
+<link rel="stylesheet" href="core/u-brand.css">
+<link rel="preload" href="../fonts/spacegrotesk-500-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/inter-latin-wght400-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../universe/core/u-type.css?v=id30000">
+<link rel="stylesheet" href="core/u-v17p.css?v=v17p20261130">
+</head>
+<body class="v17p auc">
+<nav class="u-nav" id="nav" aria-label="Primary"></nav>
+<header class="vh" aria-labelledby="h1">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="eyebrow">SOST V17 · Autonomous Useful Compute</p>
+    <h1 id="h1"><span lang="en">Computing that <em>pays the people who compute.</em></span><span lang="es">Computación que <em>paga a quien computa.</em></span></h1>
+    <div class="chips"><span data-st="pending|#45,000|#45.000"></span><span data-st="testnet|3-node devnet|devnet de 3 nodos"></span></div>
+    <p class="lede"><span lang="en">A customer pays in SOST for a job. The chain draws bonded providers, they compute on CPU, GPU or both, independent auditors re-execute random pieces, and the chain pays only for work that checks out. No company in the middle, no operator, no subsidy.</span><span lang="es">Un cliente paga en SOST por un trabajo. La cadena sortea proveedores con fianza, estos computan en CPU, GPU o ambas, auditores independientes re-ejecutan piezas al azar y la cadena paga solo el trabajo que se comprueba. Sin empresa intermedia, sin operador, sin subvención.</span></p>
+    <div class="acts">
+      <a class="cta" href="dashboard.html#auc"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="1.8" width="5.4" height="5.4" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="8.8" y="1.8" width="5.4" height="3.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="8.8" y="7" width="5.4" height="7.2" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="1.8" y="8.8" width="5.4" height="5.4" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span lang="en">Open Useful Compute in the Dashboard</span><span lang="es">Abrir Useful Compute en el Dashboard</span></a>
+      <a class="cta ghost" href="#how"><span lang="en">How it works</span><span lang="es">Cómo funciona</span></a>
+    </div>
+    <div class="ban">
+      <div><b lang="en">Customer pays, provider earns</b><b lang="es">Paga el cliente, cobra el proveedor</b><span lang="en">Every SOST paid to a provider comes from a customer deposit.</span><span lang="es">Cada SOST pagado a un proveedor sale del depósito de un cliente.</span></div>
+      <div><b lang="en">Verified, not trusted</b><b lang="es">Verificado, no confiado</b><span lang="en">Commit–reveal, random audits, bonds that cheaters lose.</span><span lang="es">Compromiso–revelado, auditorías al azar, fianzas que pierde quien hace trampa.</span></div>
+      <div><b lang="en">V17 target</b><b lang="es">Objetivo V17</b><span data-v17left>—</span></div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="vs" id="how" aria-labelledby="hHow"><div class="wrap">
+  <p class="eyebrow" lang="en">Step by step</p><p class="eyebrow" lang="es">Paso a paso</p>
+  <h2 id="hHow"><span lang="en">From a job to a payment, in six steps</span><span lang="es">De un trabajo a un pago, en seis pasos</span></h2>
+  <p class="sub"><span lang="en">Every step is a transaction of the UCM-2 market (type 0x61) checked by every node. Pick a step.</span><span lang="es">Cada paso es una transacción del mercado UCM-2 (tipo 0x61) que comprueba cada nodo. Elige un paso.</span></p>
+  <div class="flow reveal">
+    <ol class="steps" id="stp" data-stage="stage">
+      <li><button type="button" data-k="open"><span lang="en">The customer opens a job</span><span lang="es">El cliente abre un trabajo</span></button></li>
+      <li><button type="button" data-k="draw"><span lang="en">The chain draws providers</span><span lang="es">La cadena sortea proveedores</span></button></li>
+      <li><button type="button" data-k="run"><span lang="en">Providers compute</span><span lang="es">Los proveedores computan</span></button></li>
+      <li><button type="button" data-k="commit"><span lang="en">Commit, then reveal</span><span lang="es">Compromiso y revelado</span></button></li>
+      <li><button type="button" data-k="audit"><span lang="en">Random audit</span><span lang="es">Auditoría al azar</span></button></li>
+      <li><button type="button" data-k="settle"><span lang="en">Settle and claim</span><span lang="es">Liquidar y cobrar</span></button></li>
+    </ol>
+    <div class="stage" id="stage"><canvas id="cv2" aria-hidden="true"></canvas>
+      <div class="tx" data-step="open"><h3 lang="en">OPEN: the money is locked first</h3><h3 lang="es">OPEN: primero se bloquea el dinero</h3>
+        <p lang="en">The customer describes the program, the input (by its Merkle root), how many providers and how much verification, and locks the deposit in SOST. The node quotes a coverage price (RPC <code>ucm2quote</code>): the deposit must cover providers, auditors and the keeper tip the customer chooses.</p>
+        <p lang="es">El cliente describe el programa, la entrada (por su raíz Merkle), cuántos proveedores y cuánta verificación, y bloquea el depósito en SOST. El nodo cotiza un precio de cobertura (RPC <code>ucm2quote</code>): el depósito debe cubrir proveedores, auditores y la propina del keeper que elige el cliente.</p>
+        <div class="eg"><b lang="en">Example:</b><b lang="es">Ejemplo:</b> <span lang="en">a 4,096-leaf int8 matrix job, 3 providers, 8 % sampled audit. If the quote exceeds the deposit the transaction is invalid; nothing is half-paid.</span><span lang="es">un trabajo de matrices int8 de 4.096 hojas, 3 proveedores, auditoría del 8 %. Si la cotización supera el depósito la transacción es inválida; nada se paga a medias.</span></div></div>
+      <div class="tx" data-step="draw" hidden><h3 lang="en">The draw: nobody picks the winners</h3><h3 lang="es">El sorteo: nadie elige a los ganadores</h3>
+        <p lang="en">Consensus draws registered providers of the right class, weighted by their bond, from a seed fixed after the job is opened. A provider cannot choose its jobs and a customer cannot choose a friend.</p>
+        <p lang="es">El consenso sortea proveedores registrados de la clase adecuada, ponderados por su fianza, con una semilla fijada después de abrir el trabajo. Un proveedor no elige sus trabajos ni un cliente puede elegir a un amigo.</p>
+        <div class="eg"><b lang="en">Honest limit:</b><b lang="es">Límite honesto:</b> <span lang="en">while one block producer holds most of the hashrate, it can bias the seed by withholding blocks. More independent miners make the draw stronger.</span><span lang="es">mientras un productor de bloques concentre la mayor parte del hashrate, puede sesgar la semilla reteniendo bloques. Más mineros independientes hacen el sorteo más fuerte.</span></div></div>
+      <div class="tx" data-step="run" hidden><h3 lang="en">Compute on the device the provider chose</h3><h3 lang="es">Computar en el dispositivo que eligió el proveedor</h3>
+        <p lang="en">The provider program (not consensus) runs the drawn work in CPU ONLY, GPU ONLY or FULL mode. Results are bit-identical on every device, so the chain does not need to know which one was used.</p>
+        <p lang="es">El programa del proveedor (no el consenso) ejecuta el trabajo en modo CPU ONLY, GPU ONLY o FULL. Los resultados son idénticos bit a bit en cualquier dispositivo, así que la cadena no necesita saber cuál se usó.</p>
+        <div class="eg"><b lang="en">Hard rule:</b><b lang="es">Regla dura:</b> <span lang="en">cores and GPUs reserved for the user's own mining are never allocated to jobs.</span><span lang="es">los núcleos y GPU reservados a la minería del propio usuario nunca se asignan a trabajos.</span></div></div>
+      <div class="tx" data-step="commit" hidden><h3 lang="en">COMMIT, then REVEAL</h3><h3 lang="es">COMMIT y luego REVEAL</h3>
+        <p lang="en">Each provider first commits a hash of its result's Merkle root, then reveals it. Nobody can copy another provider's answer, because the answers are hidden until every commitment is in.</p>
+        <p lang="es">Cada proveedor primero compromete un hash de la raíz Merkle de su resultado y después lo revela. Nadie puede copiar la respuesta de otro, porque las respuestas están ocultas hasta que todos han comprometido.</p></div>
+      <div class="tx" data-step="audit" hidden><h3 lang="en">Random audit by independent auditors</h3><h3 lang="es">Auditoría al azar por auditores independientes</h3>
+        <p lang="en">After the reveal, a new seed picks which leaves are checked. Drawn auditors re-execute exactly those leaves; for int8 matrix work a Freivalds check makes each verification cheap. A single wrong leaf rejects the provider.</p>
+        <p lang="es">Tras el revelado, una nueva semilla elige qué hojas se comprueban. Los auditores sorteados re-ejecutan exactamente esas hojas; en trabajo int8 de matrices, la comprobación de Freivalds abarata cada verificación. Una sola hoja incorrecta rechaza al proveedor.</p>
+        <div class="eg"><a href="#audit" style="color:inherit"><span lang="en">Try the audit maths below ↓</span><span lang="es">Prueba las matemáticas de la auditoría abajo ↓</span></a></div></div>
+      <div class="tx" data-step="settle" hidden><h3 lang="en">SETTLE and CLAIM</h3><h3 lang="es">SETTLE y CLAIM</h3>
+        <p lang="en">Any keeper may settle an expired job and earns the tip the customer set. Honest providers and auditors claim their pay; a provider caught cheating loses bond; anything not earned is refunded to the customer. Payments come from the customer's deposit, not from new coins.</p>
+        <p lang="es">Cualquier keeper puede liquidar un trabajo vencido y cobra la propina que fijó el cliente. Proveedores y auditores honestos cobran; un proveedor pillado haciendo trampa pierde fianza; lo no ganado vuelve al cliente. Los pagos salen del depósito del cliente, no de monedas nuevas.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="vs" aria-labelledby="hModes"><div class="wrap">
+  <p class="eyebrow" lang="en">Provider modes</p><p class="eyebrow" lang="es">Modos del proveedor</p>
+  <h2 id="hModes">CPU ONLY · GPU ONLY · FULL</h2>
+  <p class="sub"><span lang="en">Three modes of the provider program. They decide what you offer; they never change what the chain accepts.</span><span lang="es">Tres modos del programa del proveedor. Deciden qué ofreces; nunca cambian lo que acepta la cadena.</span></p>
+  <div class="reveal" id="modes">
+    <div class="tabs"><button type="button" aria-controls="mCpu">CPU ONLY</button><button type="button" aria-controls="mGpu">GPU ONLY</button><button type="button" aria-controls="mFull">FULL / HYBRID</button></div>
+    <div class="panel" id="mCpu"><div class="two"><div><h3 lang="en">Your processor, minus your miner</h3><h3 lang="es">Tu procesador, menos tu minero</h3>
+      <p lang="en">The program offers only the CPU threads you allow; the threads you mine with are reserved and never scheduled. Exact integer arithmetic in float64 (every value stays far below 2^53).</p>
+      <p lang="es">El programa ofrece solo los hilos de CPU que permitas; los hilos con los que minas quedan reservados y nunca se planifican. Aritmética entera exacta en float64 (todos los valores quedan muy por debajo de 2^53).</p></div>
+      <div class="out" lang="en">offer:   4 threads, 2 reserved for mining
+job:     64 leaves int8 16×16
+result:  identical to the reference ✓ (lab test)</div><div class="out" lang="es">oferta:    4 hilos, 2 reservados a minería
+trabajo:   64 hojas int8 16×16
+resultado: idéntico a la referencia ✓ (prueba de laboratorio)</div></div></div>
+    <div class="panel" id="mGpu" hidden><div class="two"><div><h3 lang="en">The graphics card does the work</h3><h3 lang="es">La tarjeta gráfica hace el trabajo</h3>
+      <p lang="en">One persistent, isolated GPU process; the CUDA context is created once. For int8 16×16 leaves fp32 is exact (|sum| ≤ 2^18 &lt; 2^24), so a GPU result is bit-identical to a CPU one. A GPU announced by two workers is quarantined.</p>
+      <p lang="es">Un único proceso de GPU persistente y aislado; el contexto CUDA se crea una vez. Para hojas int8 16×16 fp32 es exacto (|suma| ≤ 2^18 &lt; 2^24), así que el resultado de GPU es idéntico bit a bit al de CPU. Una GPU anunciada por dos trabajadores queda en cuarentena.</p></div>
+      <div class="out" lang="en">lab measurement, one machine (Quadro RTX 5000):
+≈ 24,000 leaves/s with the persistent worker
+only CUDA is validated on real hardware</div><div class="out" lang="es">medida de laboratorio, una máquina (Quadro RTX 5000):
+≈ 24.000 hojas/s con el trabajador persistente
+solo CUDA está validada en hardware real</div></div></div>
+    <div class="panel" id="mFull" hidden><div class="two"><div><h3 lang="en">GPU speed, CPU self-check</h3><h3 lang="es">Velocidad de GPU, autocomprobación en CPU</h3>
+      <p lang="en">FULL runs the product on the GPU and checks it on the CPU with Freivalds before committing. If the self-check fails, the provider refuses to commit instead of risking its bond.</p>
+      <p lang="es">FULL calcula el producto en la GPU y lo comprueba en la CPU con Freivalds antes de comprometer. Si la autocomprobación falla, el proveedor no compromete en vez de arriesgar su fianza.</p></div>
+      <div class="out" lang="en">devnet E2E (3 real nodes): mode change mid-market
+GPU_ONLY → CPU_ONLY and CPU_ONLY → FULL,
+the GPU moved without a duplicate announcement ✓</div><div class="out" lang="es">E2E devnet (3 nodos reales): cambio de modo en pleno mercado
+GPU_ONLY → CPU_ONLY y CPU_ONLY → FULL,
+la GPU cambió de dueño sin anuncio duplicado ✓</div></div></div>
+  </div>
+</div></section>
+
+<section class="vs" id="audit" aria-labelledby="hAud"><div class="wrap">
+  <p class="eyebrow" lang="en">Interactive · exact maths, example parameters</p><p class="eyebrow" lang="es">Interactivo · matemáticas exactas, parámetros de ejemplo</p>
+  <h2 id="hAud"><span lang="en">Why cheating does not pay</span><span lang="es">Por qué no compensa hacer trampa</span></h2>
+  <div class="two reveal">
+    <div class="panel">
+      <label class="f"><span lang="en">Share of leaves a cheater fakes</span><span lang="es">Porción de hojas que falsea un tramposo</span> <output id="oF">5 %</output><input type="range" id="iF" min="1" max="50" value="5"></label>
+      <label class="f"><span lang="en">Leaves audited</span><span lang="es">Hojas auditadas</span> <output id="oK">64</output><input type="range" id="iK" min="1" max="512" value="64"></label>
+      <label class="f"><span lang="en">Freivalds rounds per leaf</span><span lang="es">Rondas de Freivalds por hoja</span> <output id="oR">8</output><input type="range" id="iR" min="1" max="32" value="8"></label>
+    </div>
+    <div class="panel"><div class="kpis">
+      <div class="kpi"><div class="k" lang="en">Caught</div><div class="k" lang="es">Detectado</div><div class="n" id="vP">—</div><div class="s">1 − (1 − f)<sup>k</sup></div></div>
+      <div class="kpi"><div class="k" lang="en">Wrong leaf slips through one check</div><div class="k" lang="es">Hoja errónea que pasa un control</div><div class="n" id="vQ">—</div><div class="s">≤ 2<sup>−r</sup></div></div>
+    </div><p class="simnote" style="color:#a9b4c6"><span lang="en">Being caught costs the provider bond and the pay for the whole job. Real parameters are set per job by the customer and bounded by consensus.</span><span lang="es">Ser detectado cuesta fianza y el pago de todo el trabajo. Los parámetros reales los fija el cliente en cada trabajo, dentro de los límites del consenso.</span></p></div>
+  </div>
+</div></section>
+
+<section class="vs" aria-labelledby="hEco"><div class="wrap">
+  <p class="eyebrow" lang="en">Economics</p><p class="eyebrow" lang="es">Economía</p>
+  <h2 id="hEco"><span lang="en">Who pays, who earns</span><span lang="es">Quién paga, quién cobra</span></h2>
+  <div class="grid reveal">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v10M9 9.5h4.5a1.8 1.8 0 0 1 0 3.6h-3a1.8 1.8 0 0 0 0 3.6H15" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><h3 lang="en">Customers</h3><h3 lang="es">Clientes</h3><p lang="en">Pay in SOST for verified work. The deposit (Compute Credits) is locked on chain; what is not earned comes back.</p><p lang="es">Pagan en SOST por trabajo verificado. El depósito (Compute Credits) queda bloqueado en la cadena; lo no ganado vuelve.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" stroke="currentColor" stroke-width="1.6"/></svg></div><h3 lang="en">Providers and auditors</h3><h3 lang="es">Proveedores y auditores</h3><p lang="en">Earn for work that passes the audit; post a bond to take part. Separate from mining: computing does not make blocks.</p><p lang="es">Cobran por el trabajo que supera la auditoría; depositan una fianza para participar. Separado de la minería: computar no produce bloques.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 9 12 4l8 5v10H4z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 19v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><h3>Useful Compute Vault</h3><p lang="en">Proposed V17 allocation 70 / 5 / 5 / 20: 20 % of the block subsidy to a consensus balance with no key. Spending is OFF until it is proven safe (protocol services only, capped).</p><p lang="es">Reparto V17 propuesto 70 / 5 / 5 / 20: el 20 % del subsidio de bloque a un saldo de consenso sin clave. El gasto está APAGADO hasta que se demuestre seguro (solo servicios del protocolo, con tope).</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><h3 lang="en">Keepers</h3><h3 lang="es">Keepers</h3><p lang="en">Anyone can settle expired jobs and collect the tip the customer set. Nothing depends on one server staying online.</p><p lang="es">Cualquiera puede liquidar trabajos vencidos y cobrar la propina que fijó el cliente. Nada depende de que un servidor siga encendido.</p></div>
+  </div>
+  <p class="warn"><span lang="en">No promise of profit or savings compared with other providers: there are no measured energy costs or market prices yet.</span><span lang="es">No se promete rentabilidad ni ahorro frente a otros proveedores: aún no hay medidas de consumo ni precios de mercado.</span></p>
+</div></section>
+
+<section class="vs" aria-labelledby="hSec"><div class="wrap">
+  <p class="eyebrow" lang="en">Security</p><p class="eyebrow" lang="es">Seguridad</p>
+  <h2 id="hSec"><span lang="en">Identity, reputation and isolation</span><span lang="es">Identidad, reputación y aislamiento</span></h2>
+  <div class="grid reveal">
+    <div class="card"><h3>ComputeSbPoW</h3><p lang="en">Verified Cryptographic Identity System: the paying identity and the bond are those of the provider's REGISTER on chain; per-machine keys, rotation and recovery stay in the provider program, anchored by a compact on-chain commitment (in development).</p><p lang="es">Sistema de identidad criptográfica verificada: la identidad de cobro y la fianza son las del REGISTER del proveedor en la cadena; las claves por máquina, la rotación y la recuperación quedan en el programa del proveedor, ancladas por un compromiso compacto en la cadena (en desarrollo).</p></div>
+    <div class="card"><h3>ComputeRank</h3><p lang="en">Verifiable Reputation System: a pure function of settled results on chain, so anyone recomputes the same score. It enters provider selection only if tests show better quality without concentration or exclusion of newcomers.</p><p lang="es">Sistema de reputación verificable: una función pura de los resultados liquidados en la cadena, así que cualquiera recalcula la misma puntuación. Solo entra en la selección si las pruebas muestran más calidad sin concentración ni exclusión de recién llegados.</p></div>
+    <div class="card"><h3 lang="en">Isolated execution</h3><h3 lang="es">Ejecución aislada</h3><p lang="en">Customer code runs as WASM with a fuel limit; GPU work in its own process. Job data is designed to travel over the SOST P2P network, encrypted and rate-limited (in development); only hashes and roots go on chain.</p><p lang="es">El código del cliente se ejecuta como WASM con límite de combustible; el trabajo de GPU en su propio proceso. Los datos de los trabajos viajarán por la red P2P de SOST, cifrados y con límite de ancho de banda (en desarrollo); en la cadena solo van hashes y raíces.</p></div>
+  </div>
+</div></section>
+
+<section class="vs" aria-labelledby="hSt"><div class="wrap">
+  <p class="eyebrow" lang="en">Real status, 30 Nov 2026</p><p class="eyebrow" lang="es">Estado real, 30 nov 2026</p>
+  <h2 id="hSt"><span lang="en">What exists today</span><span lang="es">Qué existe hoy</span></h2>
+  <table class="sts reveal"><thead><tr><th lang="en">Part</th><th lang="es">Pieza</th><th lang="en">Status</th><th lang="es">Estado</th><th lang="en">Detail</th><th lang="es">Detalle</th></tr></thead><tbody>
+    <tr><td lang="en">UCM-2 market (consensus)</td><td lang="es">Mercado UCM-2 (consenso)</td><td data-st="pending|#45,000|#45.000"></td><td><small lang="en">Implemented in the V17 candidate; off on mainnet until the fork activates.</small><small lang="es">Implementado en el candidato V17; apagado en mainnet hasta que se active la bifurcación.</small></td></tr>
+    <tr><td lang="en">CPU / GPU / FULL modes</td><td lang="es">Modos CPU / GPU / FULL</td><td data-st="testnet"></td><td><small lang="en">Real jobs on a 3-node devnet with wallet-signed transactions.</small><small lang="es">Trabajos reales en un devnet de 3 nodos con transacciones firmadas por la cartera.</small></td></tr>
+    <tr><td>Useful Compute Vault</td><td data-st="disabled|spending OFF|gasto apagado"></td><td><small lang="en">Allocation proposed; spending only after its conditions are proven.</small><small lang="es">Reparto propuesto; gasto solo cuando se demuestren sus condiciones.</small></td></tr>
+    <tr><td lang="en">ComputeSbPoW on-chain commitment</td><td lang="es">Compromiso ComputeSbPoW en cadena</td><td data-st="dev"></td><td><small lang="en">Identity = REGISTER bond today; compact commitment being added.</small><small lang="es">Identidad = fianza del REGISTER hoy; se añade el compromiso compacto.</small></td></tr>
+    <tr><td lang="en">P2P job data layer</td><td lang="es">Capa P2P de datos de trabajos</td><td data-st="dev"></td><td><small lang="en">In the devnet, data is shared locally; network delivery in development.</small><small lang="es">En el devnet los datos se comparten localmente; la entrega por red está en desarrollo.</small></td></tr>
+    <tr><td>ComputeRank</td><td data-st="dev"></td><td><small lang="en">Lab implementation; selection use under test.</small><small lang="es">Implementación de laboratorio; uso en la selección en pruebas.</small></td></tr>
+    <tr><td lang="en">Wallet and Explorer screens</td><td lang="es">Pantallas de Cartera y Explorer</td><td data-st="dev"></td><td><small lang="en">Try the full flow in the Dashboard's DEMO mode.</small><small lang="es">Prueba el flujo completo en el modo DEMO del Dashboard.</small></td></tr>
+  </tbody></table>
+  <div class="acts" style="margin-top:26px"><a class="cta" href="dashboard.html#auc"><span lang="en">Open Useful Compute in the Dashboard</span><span lang="es">Abrir Useful Compute en el Dashboard</span></a><a class="cta ghost" href="../sost-autonomous-compute.html"><span lang="en">Technical page</span><span lang="es">Página técnica</span></a></div>
+</div></section>
+</main>
+<footer class="site" aria-label="Site directory"><div class="dir" id="dir"></div><p class="fine">Sovereign Stock Token - SOST · Autonomous Useful Compute.</p></footer>
+<script src="core/u-ui.js?v=ns20261113"></script>
+<script src="core/u-nav.js?v=v17p20261130"></script>
+<script src="core/u-v17p.js?v=v17p20261130"></script>
+<script>
+(function () {
+  var V = SOSTU.v17p; V.boot('ecosystem');
+  V.steps(document.getElementById('stp'), function (k, i) { step = i; });
+  V.tabs(document.getElementById('modes'));
+  var $ = function (i) { return document.getElementById(i); };
+  function calc() { var f = $('iF').value / 100, k = +$('iK').value, r = +$('iR').value;
+    $('oF').textContent = $('iF').value + ' %'; $('oK').textContent = k; $('oR').textContent = r;
+    var p = 1 - Math.pow(1 - f, k); $('vP').textContent = (p > 0.99999 ? '> 99.999' : (p * 100).toFixed(p > .999 ? 3 : 1)) + ' %';
+    $('vQ').textContent = '1 / ' + V.num(Math.pow(2, r)); }
+  ['iF', 'iK', 'iR'].forEach(function (i) { $(i).addEventListener('input', calc); }); calc();
+  // hero: a field of providers; jobs travel from customers (left) to providers and back as verified results
+  var N = [], seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  for (var i = 0; i < 70; i++) N.push({ x: rnd(), y: rnd(), r: 1 + rnd() * 2.2, p: rnd() * 6.28 });
+  V.scene($('cv'), function (c, w, h, t) {
+    c.fillStyle = '#000'; c.fillRect(0, 0, w, h);
+    var g = c.createRadialGradient(w * .72, h * .35, 0, w * .72, h * .35, Math.max(w, h) * .6); g.addColorStop(0, 'rgba(139,92,246,.30)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    c.strokeStyle = 'rgba(196,181,253,.10)'; c.lineWidth = 1;
+    for (var a = 0; a < N.length; a++) for (var b = a + 1; b < N.length; b++) { var dx = (N[a].x - N[b].x) * w, dy = (N[a].y - N[b].y) * h, d = dx * dx + dy * dy; if (d < 14000) { c.beginPath(); c.moveTo(N[a].x * w, N[a].y * h); c.lineTo(N[b].x * w, N[b].y * h); c.stroke(); } }
+    N.forEach(function (n, j) { var pul = .5 + .5 * Math.sin(t * 1.6 + n.p); c.fillStyle = j % 9 === 0 ? 'rgba(253,230,138,' + (.5 + pul * .5) + ')' : 'rgba(196,181,253,' + (.35 + pul * .55) + ')'; c.beginPath(); c.arc(n.x * w, n.y * h, n.r + pul, 0, 7); c.fill(); });
+    for (var q = 0; q < 14; q++) { var A = N[(q * 5) % N.length], B = N[(q * 11 + 3) % N.length], s = (t * .25 + q / 14) % 1; var x = A.x * w + (B.x - A.x) * w * s, y = A.y * h + (B.y - A.y) * h * s;
+      c.fillStyle = s > .5 ? 'rgba(110,231,183,.9)' : 'rgba(167,139,250,.95)'; c.shadowColor = c.fillStyle; c.shadowBlur = 12; c.fillRect(x - 2, y - 2, 4, 4); c.shadowBlur = 0; }
+  });
+  // stage: the current step drawn as grid of leaves (audited leaves light up on step 5)
+  var step = 0;
+  V.scene($('cv2'), function (c, w, h, t) {
+    c.clearRect(0, 0, w, h); var cols = 16, rows = 6, sz = Math.min(w / (cols + 4), 18), ox = w - cols * sz - 18, oy = h - rows * sz - 18;
+    for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) { var k = y * cols + x, on = step >= 2 ? 1 : 0, aud = step === 4 && ((k * 2654435761) >>> 0) % 13 === (Math.floor(t) % 13), lock = step === 3;
+      c.fillStyle = aud ? '#fde68a' : lock ? 'rgba(139,92,246,.55)' : step === 5 ? 'rgba(110,231,183,.55)' : on ? 'rgba(196,181,253,' + (.2 + .3 * Math.abs(Math.sin(t + k))) + ')' : 'rgba(255,255,255,.06)';
+      c.fillRect(ox + x * sz, oy + y * sz, sz - 3, sz - 3); }
+  });
+})();
+</script>
+</body>
+</html>

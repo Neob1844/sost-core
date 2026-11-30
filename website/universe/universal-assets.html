@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Universal Assets Tokenization — Sovereign Stock Token - SOST</title>
+<meta name="description" content="SOST Universal Assets Tokenization: native assets on the SOST chain, no smart contract per token, no Ethereum dependency, no special creation fee, up to 16 new assets per block. Disabled at launch; full DEMO in the Dashboard.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico?v=fv20261117" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=fv20261117">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=fv20261117">
+<link rel="manifest" href="/site.webmanifest?v=sl20261114a">
+<link rel="stylesheet" href="universe.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="core/u-ui.css">
+<link rel="stylesheet" href="core/u-site.css">
+<link rel="stylesheet" href="core/u-brand.css">
+<link rel="preload" href="../fonts/spacegrotesk-500-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/inter-latin-wght400-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../universe/core/u-type.css?v=id30000">
+<link rel="stylesheet" href="core/u-v17p.css?v=v17p20261130">
+</head>
+<body class="v17p uat">
+<nav class="u-nav" id="nav" aria-label="Primary"></nav>
+<header class="vh" aria-labelledby="h1">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="eyebrow">SOST V17 · Universal Assets Tokenization</p>
+    <h1 id="h1"><span lang="en">Any asset, <em>native on SOST.</em></span><span lang="es">Cualquier activo, <em>nativo en SOST.</em></span></h1>
+    <div class="chips"><span data-st="disabled|at launch|al lanzamiento"></span><span data-st="sim|full DEMO in the Dashboard|DEMO completa en el Dashboard"></span></div>
+    <p class="lede"><span lang="en">Create a token for a share, a bond, a property right, a game item or a loyalty point directly in the SOST chain. Every node checks it with the same rules as SOST itself: no smart contract per token, no Ethereum, no issuer fee.</span><span lang="es">Crea un token para una participación, un bono, un derecho sobre una propiedad, un objeto de juego o un punto de fidelidad directamente en la cadena SOST. Cada nodo lo comprueba con las mismas reglas que el propio SOST: sin contrato inteligente por token, sin Ethereum, sin comisión para el emisor.</span></p>
+    <div class="acts">
+      <a class="cta" href="dashboard.html#ua"><span lang="en">Try it in the Dashboard (DEMO)</span><span lang="es">Pruébalo en el Dashboard (DEMO)</span></a>
+      <a class="cta ghost" href="#create"><span lang="en">Simulate an asset</span><span lang="es">Simula un activo</span></a>
+    </div>
+    <div class="ban">
+      <div><b lang="en">ZERO special creation fees</b><b lang="es">CERO comisiones especiales de creación</b><span lang="en">No issuer fee, no licence, no protocol charge: only the SOST transaction fee to the miner.</span><span lang="es">Sin comisión de emisor, sin licencia, sin cargo del protocolo: solo la comisión de transacción en SOST al minero.</span></div>
+      <div><b lang="en">16 new assets per block</b><b lang="es">16 activos nuevos por bloque</b><span lang="en">A consensus cap that keeps creation open to everyone and limits chain growth.</span><span lang="es">Un límite de consenso que mantiene la creación abierta a todos y limita el crecimiento de la cadena.</span></div>
+      <div><b lang="en">Native, not a contract</b><b lang="es">Nativo, no un contrato</b><span lang="en">Assets live in SOST outputs. No contract bugs per token, no Ethereum dependency.</span><span lang="es">Los activos viven en salidas de SOST. Sin fallos de contrato por token, sin dependencia de Ethereum.</span></div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="vs" aria-labelledby="hWhy"><div class="wrap">
+  <p class="eyebrow" lang="en">Why native</p><p class="eyebrow" lang="es">Por qué nativo</p>
+  <h2 id="hWhy"><span lang="en">The token is part of the chain, not a program on top of it</span><span lang="es">El token es parte de la cadena, no un programa encima</span></h2>
+  <div class="two reveal">
+    <div class="panel"><h3 lang="en">Smart-contract token (other chains)</h3><h3 lang="es">Token de contrato inteligente (otras cadenas)</h3>
+      <ul class="lst">
+        <li lang="en">Every token is its own program: its own code, its own bugs, its own audit.</li><li lang="es">Cada token es su propio programa: su propio código, sus propios fallos, su propia auditoría.</li>
+        <li lang="en">Deployment gas, often high and volatile.</li><li lang="es">Gas de despliegue, a menudo alto y volátil.</li>
+        <li lang="en">Admin keys in the contract can pause, mint or seize.</li><li lang="es">Las claves de administrador del contrato pueden pausar, acuñar o confiscar.</li>
+      </ul></div>
+    <div class="panel" style="border-color:color-mix(in srgb,var(--acc) 55%,transparent)"><h3 lang="en">SOST native asset</h3><h3 lang="es">Activo nativo de SOST</h3>
+      <ul class="lst">
+        <li lang="en">One set of rules for every asset, checked by every node like SOST itself.</li><li lang="es">Un único conjunto de reglas para todos los activos, comprobado por cada nodo como el propio SOST.</li>
+        <li lang="en">Creation costs only an ordinary SOST transaction fee to the miner (see the exact rule below).</li><li lang="es">Crear cuesta solo una comisión de transacción en SOST al minero (ver la regla exacta abajo).</li>
+        <li lang="en">Nobody can freeze, move or confiscate a holder's assets. Holders transfer and burn with their own signature.</li><li lang="es">Nadie puede congelar, mover ni confiscar los activos de un titular. Los titulares transfieren y queman con su propia firma.</li>
+      </ul></div>
+  </div>
+</div></section>
+
+<section class="vs" aria-labelledby="hLife"><div class="wrap">
+  <p class="eyebrow" lang="en">Life of an asset</p><p class="eyebrow" lang="es">Vida de un activo</p>
+  <h2 id="hLife"><span lang="en">Four operations, all native</span><span lang="es">Cuatro operaciones, todas nativas</span></h2>
+  <div class="flow reveal">
+    <ol class="steps" id="stp" data-stage="stage">
+      <li><button type="button" data-k="g">GENESIS</button></li>
+      <li><button type="button" data-k="i">ISSUE</button></li>
+      <li><button type="button" data-k="t">TRANSFER</button></li>
+      <li><button type="button" data-k="b">BURN</button></li>
+    </ol>
+    <div class="stage" id="stage"><canvas id="cv2" aria-hidden="true"></canvas>
+      <div class="tx" data-step="g"><h3 lang="en">GENESIS: the asset is born</h3><h3 lang="es">GENESIS: nace el activo</h3>
+        <p lang="en">A transaction defines symbol (up to 12 characters), name (up to 32), decimals (0–18), a supply policy and the maximum supply, and mints the first units. Its identity is <code>asset_id = SHA-256(genesis txid ‖ output index)</code>: unique by construction, with no name registry and no authority deciding who may use a name.</p>
+        <p lang="es">Una transacción define símbolo (hasta 12 caracteres), nombre (hasta 32), decimales (0–18), una política de emisión y el suministro máximo, y acuña las primeras unidades. Su identidad es <code>asset_id = SHA-256(txid de génesis ‖ índice de salida)</code>: única por construcción, sin registro de nombres ni autoridad que decida quién usa un nombre.</p>
+        <div class="eg"><b lang="en">Names are not unique:</b><b lang="es">Los nombres no son únicos:</b> <span lang="en">always check the asset_id, never only the symbol.</span><span lang="es">comprueba siempre el asset_id, nunca solo el símbolo.</span></div></div>
+      <div class="tx" data-step="i" hidden><h3 lang="en">ISSUE: more units, only if allowed</h3><h3 lang="es">ISSUE: más unidades, solo si está permitido</h3>
+        <p lang="en">A FIXED asset is minted once, forever. A CAPPED asset lets the holder of its issuance authority output mint more, never above the maximum set at genesis (at most 2^62 base units).</p>
+        <p lang="es">Un activo FIXED se acuña una vez y para siempre. Uno CAPPED permite al titular de su salida de autoridad de emisión acuñar más, nunca por encima del máximo fijado en la génesis (como mucho 2^62 unidades base).</p></div>
+      <div class="tx" data-step="t" hidden><h3 lang="en">TRANSFER: like sending SOST</h3><h3 lang="es">TRANSFER: como enviar SOST</h3>
+        <p lang="en">Asset units move between addresses with the holder's signature. Consensus checks that every asset is conserved in each transaction; SOST supply is never touched.</p>
+        <p lang="es">Las unidades se mueven entre direcciones con la firma del titular. El consenso comprueba que cada activo se conserva en cada transacción; el suministro de SOST nunca cambia.</p></div>
+      <div class="tx" data-step="b" hidden><h3 lang="en">BURN: provably destroyed</h3><h3 lang="es">BURN: destrucción demostrable</h3>
+        <p lang="en">A holder can destroy units for good, for example when a bond is redeemed or a voucher is used. Anyone can verify it on the chain.</p>
+        <p lang="es">Un titular puede destruir unidades para siempre, por ejemplo cuando se amortiza un bono o se usa un vale. Cualquiera puede verificarlo en la cadena.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="vs" id="create" aria-labelledby="hSim"><div class="wrap">
+  <p class="eyebrow" lang="en">Interactive · simulated, nothing is sent</p><p class="eyebrow" lang="es">Interactivo · simulado, no se envía nada</p>
+  <h2 id="hSim"><span lang="en">Design an asset</span><span lang="es">Diseña un activo</span></h2>
+  <div class="two reveal">
+    <form class="panel" id="sim" autocomplete="off" onsubmit="return false">
+      <label class="f"><span lang="en">Symbol (≤ 12)</span><span lang="es">Símbolo (≤ 12)</span><input id="sSym" maxlength="12" value="GREEN"></label>
+      <label class="f"><span lang="en">Name (≤ 32)</span><span lang="es">Nombre (≤ 32)</span><input id="sName" maxlength="32" value="Solar Farm Shares (demo)"></label>
+      <label class="f"><span lang="en">Decimals (0–18)</span><span lang="es">Decimales (0–18)</span><input id="sDec" type="number" min="0" max="18" value="2" inputmode="numeric"></label>
+      <label class="f"><span lang="en">Supply policy</span><span lang="es">Política de emisión</span><select id="sPol"><option value="0">FIXED</option><option value="1">CAPPED_REISSUABLE</option></select></label>
+      <label class="f"><span lang="en">Maximum supply (whole units)</span><span lang="es">Suministro máximo (unidades enteras)</span><input id="sMax" type="number" min="1" value="1000000" inputmode="numeric"></label>
+    </form>
+    <div class="panel"><div class="out" id="sOut" aria-live="polite">—</div>
+      <p class="simnote">◇ <span lang="en">Simulation in your browser. No transaction, no key, no network call. Universal Assets is disabled on mainnet.</span><span lang="es">Simulación en tu navegador. Sin transacción, sin clave, sin llamada de red. Universal Assets está desactivado en mainnet.</span></p></div>
+  </div>
+</div></section>
+
+<section class="vs" aria-labelledby="hFee"><div class="wrap">
+  <p class="eyebrow" lang="en">Economics</p><p class="eyebrow" lang="es">Economía</p>
+  <h2 id="hFee"><span lang="en">What creating an asset costs</span><span lang="es">Qué cuesta crear un activo</span></h2>
+  <div class="kpis reveal">
+    <div class="kpi"><div class="k" lang="en">Special creation fee</div><div class="k" lang="es">Comisión especial de creación</div><div class="n">0</div><div class="s" lang="en">No issuer, licence or protocol charge. Nobody is paid for permission.</div><div class="s" lang="es">Sin cargo de emisor, licencia ni protocolo. Nadie cobra por dar permiso.</div></div>
+    <div class="kpi"><div class="k" lang="en">Transaction fee</div><div class="k" lang="es">Comisión de transacción</div><div class="n" lang="en">ordinary</div><div class="n" lang="es">ordinaria</div><div class="s" lang="en">The same network fee as any SOST transaction of that size, paid to the miner. No surcharge for creating an asset.</div><div class="s" lang="es">La misma comisión de red que cualquier transacción SOST de ese tamaño, para el minero. Sin recargo por crear un activo.</div></div>
+    <div class="kpi"><div class="k" lang="en">New assets per block</div><div class="k" lang="es">Activos nuevos por bloque</div><div class="n">16</div><div class="s" lang="en">Consensus cap against spam, together with the ordinary fee floor and the per-output dust rule.</div><div class="s" lang="es">Límite de consenso contra el spam, junto con el mínimo ordinario de comisión y la regla de polvo por salida.</div></div>
+    <div class="kpi"><div class="k" lang="en">SOST supply</div><div class="k" lang="es">Suministro de SOST</div><div class="n" lang="en">unchanged</div><div class="n" lang="es">intacto</div><div class="s" lang="en">An asset is never new SOST; it travels in an output's payload.</div><div class="s" lang="es">Un activo nunca es SOST nuevo; viaja en la carga de una salida.</div></div>
+  </div>
+</div></section>
+
+<section class="vs" aria-labelledby="hSec"><div class="wrap">
+  <p class="eyebrow" lang="en">Security and activation</p><p class="eyebrow" lang="es">Seguridad y activación</p>
+  <h2 id="hSec"><span lang="en">Off until it is allowed, and nobody can take your assets</span><span lang="es">Apagado hasta que esté permitido, y nadie puede quitarte tus activos</span></h2>
+  <div class="grid reveal">
+    <div class="card"><h3 lang="en">Activation gate</h3><h3 lang="es">Puerta de activación</h3><p lang="en">Public creation opens only through a multisignature quorum, with a delay announced on chain. It stays closed until the regulatory conditions are met.</p><p lang="es">La creación pública solo se abre mediante un quórum multifirma, con un retardo anunciado en la cadena. Sigue cerrada hasta que se cumplan las condiciones regulatorias.</p></div>
+    <div class="card"><h3 lang="en">What the quorum can never do</h3><h3 lang="es">Lo que el quórum nunca puede hacer</h3><p lang="en">Sign for users, change balances, mint units of any asset, alter supply rules, or freeze existing assets. An emergency restriction can only pause new creation and issuance; transfers and burns keep working.</p><p lang="es">Firmar por los usuarios, cambiar saldos, acuñar unidades de ningún activo, alterar reglas de suministro o congelar activos existentes. Una restricción de emergencia solo puede pausar creaciones y emisiones nuevas; transferencias y quemas siguen funcionando.</p></div>
+    <div class="card"><h3 lang="en">Legal first</h3><h3 lang="es">Primero lo legal</h3><p lang="en">Technical availability is never an offer or a regulatory authorisation. A real-world asset needs its legal and technical documentation, public, before any token represents it.</p><p lang="es">La disponibilidad técnica nunca es una oferta ni una autorización regulatoria. Un activo del mundo real necesita su documentación legal y técnica, pública, antes de que ningún token lo represente.</p></div>
+  </div>
+</div></section>
+
+<section class="vs" aria-labelledby="hSt"><div class="wrap">
+  <p class="eyebrow" lang="en">Real status, 30 Nov 2026</p><p class="eyebrow" lang="es">Estado real, 30 nov 2026</p>
+  <h2 id="hSt"><span lang="en">What exists today</span><span lang="es">Qué existe hoy</span></h2>
+  <table class="sts reveal"><thead><tr><th lang="en">Part</th><th lang="es">Pieza</th><th lang="en">Status</th><th lang="es">Estado</th><th lang="en">Detail</th><th lang="es">Detalle</th></tr></thead><tbody>
+    <tr><td lang="en">Native asset rules (consensus)</td><td lang="es">Reglas de activos nativos (consenso)</td><td data-st="disabled"></td><td><small lang="en">Implemented in the V17 candidate; public creation stays OFF at activation.</small><small lang="es">Implementadas en el candidato V17; la creación pública sigue APAGADA en la activación.</small></td></tr>
+    <tr><td lang="en">Activation gate (multisignature)</td><td lang="es">Puerta de activación (multifirma)</td><td data-st="pending|regulatory|regulatoria"></td><td><small lang="en">Closed; opens only with the quorum and after the announced delay.</small><small lang="es">Cerrada; solo se abre con el quórum y tras el retardo anunciado.</small></td></tr>
+    <tr><td lang="en">Asset Registry and Passports</td><td lang="es">Registro y Pasaportes de activos</td><td data-st="operational|web tool|herramienta web"></td><td><small lang="en">Builds hashed, verifiable Asset Passports today; it creates no token.</small><small lang="es">Genera hoy Pasaportes de activos verificables con hash; no crea ningún token.</small></td></tr>
+    <tr><td lang="en">Wallet and Explorer screens</td><td lang="es">Pantallas de Cartera y Explorer</td><td data-st="dev"></td><td><small lang="en">The full flow works in the Dashboard's DEMO mode.</small><small lang="es">El flujo completo funciona en el modo DEMO del Dashboard.</small></td></tr>
+  </tbody></table>
+  <div class="acts" style="margin-top:26px"><a class="cta" href="dashboard.html#ua"><span lang="en">Open Universal Assets in the Dashboard</span><span lang="es">Abrir Universal Assets en el Dashboard</span></a><a class="cta ghost" href="../sost-universal-assets.html"><span lang="en">Asset Registry and legal requirements</span><span lang="es">Registro de activos y requisitos legales</span></a></div>
+</div></section>
+</main>
+<footer class="site" aria-label="Site directory"><div class="dir" id="dir"></div><p class="fine">Sovereign Stock Token - SOST · Universal Assets Tokenization. Not an offer of any financial product.</p></footer>
+<script src="core/u-ui.js?v=ns20261113"></script>
+<script src="core/u-nav.js?v=v17p20261130"></script>
+<script src="core/u-v17p.js?v=v17p20261130"></script>
+<script>
+(function () {
+  var V = SOSTU.v17p; V.boot('ecosystem');
+  var step = 0; V.steps(document.getElementById('stp'), function (k, i) { step = i; });
+  var $ = function (i) { return document.getElementById(i); };
+  // simulated GENESIS preview: asset_id = SHA-256(txid || vout LE) over a random simulated txid (WebCrypto)
+  function hex(b) { return [].map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
+  var txid = new Uint8Array(32); (crypto.getRandomValues || function (a) { for (var i = 0; i < a.length; i++) a[i] = Math.random() * 256 | 0; return a; }).call(crypto, txid);
+  var aid = '…';
+  if (crypto.subtle) { var buf = new Uint8Array(36); buf.set(txid); crypto.subtle.digest('SHA-256', buf).then(function (d) { aid = hex(d); render(); }); }
+  function render() {
+    var sym = $('sSym').value.trim(), name = $('sName').value.trim(), dec = Math.max(0, Math.min(18, parseInt($('sDec').value || '0', 10) || 0)), pol = +$('sPol').value, mx = Math.max(1, parseInt($('sMax').value || '1', 10) || 1);
+    var base = BigInt(mx) * (10n ** BigInt(dec)), ceil = 2n ** 62n, ok = sym.length >= 1 && sym.length <= 12 && name.length <= 32 && base <= ceil, err = [];
+    if (!sym.length) err.push(V.t('symbol is required', 'el símbolo es obligatorio'));
+    if (base > ceil) err.push(V.t('maximum supply × 10^decimals exceeds 2^62 base units', 'suministro máximo × 10^decimales supera 2^62 unidades base'));
+    $('sOut').textContent = (ok ? '✓ ' + V.t('valid ASSET_GENESIS (simulated)', 'ASSET_GENESIS válido (simulado)') : '✗ ' + err.join('; ')) + '\n\n' +
+      'symbol        ' + V.esc(sym) + '\nname          ' + V.esc(name) + '\ndecimals      ' + dec + '\npolicy        ' + (pol ? 'CAPPED_REISSUABLE' : 'FIXED') +
+      '\nmax_supply    ' + base.toString() + ' ' + V.t('base units', 'unidades base') + '\ngenesis txid  ' + hex(txid).slice(0, 16) + '…  (' + V.t('simulated', 'simulado') + ')' +
+      '\nasset_id      ' + aid.slice(0, 32) + (aid.length > 32 ? '…' : '') + '\n\n' + V.t('fee', 'comisión') + '          ' + V.t('ordinary network fee → miner', 'comisión de red ordinaria → minero') + '\n' + V.t('creation fee', 'comisión de creación') + '  0' + (pol ? '\n' + V.t('authority     an ISSUE_AUTH output goes to you', 'autoridad     recibes una salida ISSUE_AUTH') : '');
+  }
+  ['sSym', 'sName', 'sDec', 'sPol', 'sMax'].forEach(function (i) { $(i).addEventListener('input', render); });
+  document.addEventListener('sost:lang', render); render();
+  // hero: a chain of blocks; each block has 16 slots that fill with new assets (emerald) while units flow between holders
+  V.scene($('cv'), function (c, w, h, t) {
+    c.fillStyle = '#000'; c.fillRect(0, 0, w, h);
+    var g = c.createRadialGradient(w * .75, h * .4, 0, w * .75, h * .4, Math.max(w, h) * .55); g.addColorStop(0, 'rgba(16,185,129,.26)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    var bs = Math.max(70, Math.min(120, w / 11)), gap = bs * .35, y = h * (w < 700 ? .2 : .32), sp = (t * 22) % (bs + gap), n = Math.ceil(w / (bs + gap)) + 2;
+    for (var i = -1; i < n; i++) { var x = i * (bs + gap) - sp + (w < 700 ? 0 : w * .35), id = Math.floor((t * 22) / (bs + gap)) + i;
+      if (x > w + bs) continue;
+      c.strokeStyle = 'rgba(110,231,183,.35)'; c.lineWidth = 1; c.strokeRect(x, y, bs, bs);
+      if (i < n - 1) { c.beginPath(); c.moveTo(x + bs, y + bs / 2); c.lineTo(x + bs + gap, y + bs / 2); c.stroke(); }
+      var cell = bs / 4;
+      for (var k = 0; k < 16; k++) { var hsh = ((id * 2654435761 + k * 40503) >>> 0) % 100, used = hsh < 55;
+        c.fillStyle = used ? 'rgba(16,185,129,' + (.35 + (hsh % 7) / 12) + ')' : 'rgba(255,255,255,.04)';
+        c.fillRect(x + (k % 4) * cell + 3, y + Math.floor(k / 4) * cell + 3, cell - 6, cell - 6); } }
+    for (var p = 0; p < 26; p++) { var a = (t * .15 + p * .618) % 1, px = (p * 97 % 100) / 100 * w, py = y + bs + 30 + a * (h - y - bs - 30);
+      c.fillStyle = 'rgba(110,231,183,' + (1 - a) * .8 + ')'; c.beginPath(); c.arc(px + Math.sin(t + p) * 10, py, 2, 0, 7); c.fill(); }
+  });
+  V.scene($('cv2'), function (c, w, h, t) {
+    c.clearRect(0, 0, w, h); var cx = w - 90, cy = h - 90, R = 48;
+    c.strokeStyle = 'rgba(110,231,183,.5)'; c.lineWidth = 2; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.stroke();
+    var lab = ['GENESIS', 'ISSUE', 'TRANSFER', 'BURN'][step], col = ['#6ee7b7', '#a7f3d0', '#7dd3fc', '#fca5a5'][step];
+    for (var i = 0; i < 12; i++) { var a = t * (step === 3 ? -.8 : .8) + i * .5236, r = step === 3 ? R * (1 - ((t * .4 + i / 12) % 1)) : R;
+      c.fillStyle = col; c.globalAlpha = step === 1 && i > 7 ? .35 : .9; c.beginPath(); c.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 3.5, 0, 7); c.fill(); }
+    c.globalAlpha = 1; c.fillStyle = col; c.font = '600 11px ui-monospace,monospace'; c.textAlign = 'center'; c.fillText(lab, cx, cy + 4);
+  });
+})();
+</script>
+</body>
+</html>

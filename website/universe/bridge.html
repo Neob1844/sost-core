@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SOST–wSOST Bridge — Sovereign Stock Token - SOST</title>
+<meta name="description" content="The SOST–wSOST Atomic Bridge: 1:1 lock and mint, burn and release, verified by proofs on both chains, no pre-mint, automatic breach protection. Real status: in development, closed to real funds.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico?v=fv20261117" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=fv20261117">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=fv20261117">
+<link rel="manifest" href="/site.webmanifest?v=sl20261114a">
+<link rel="stylesheet" href="universe.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="core/u-ui.css">
+<link rel="stylesheet" href="core/u-site.css">
+<link rel="stylesheet" href="core/u-brand.css">
+<link rel="preload" href="../fonts/spacegrotesk-500-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/inter-latin-wght400-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../universe/core/u-type.css?v=id30000">
+<link rel="stylesheet" href="core/u-v17p.css?v=v17p20261130">
+</head>
+<body class="v17p br">
+<nav class="u-nav" id="nav" aria-label="Primary"></nav>
+<header class="vh" aria-labelledby="h1">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="eyebrow">SOST V17 · SOST–wSOST Atomic Bridge</p>
+    <h1 id="h1"><span lang="en">One SOST locked, <em>one wSOST minted.</em></span><span lang="es">Un SOST bloqueado, <em>un wSOST acuñado.</em></span></h1>
+    <div class="chips"><span data-st="dev"></span><span data-st="disabled|real funds: NO-GO|fondos reales: NO-GO"></span></div>
+    <p class="lede"><span lang="en">wSOST is SOST represented on Ethereum, always backed 1:1 by SOST locked on the SOST chain. Each side verifies the other with cryptographic proofs instead of trusting a custodian: no pre-mint, no operator who can move the locked coins.</span><span lang="es">wSOST es SOST representado en Ethereum, siempre respaldado 1:1 por SOST bloqueado en la cadena SOST. Cada lado verifica al otro con pruebas criptográficas en vez de confiar en un custodio: sin preacuñación, sin operador que pueda mover las monedas bloqueadas.</span></p>
+    <div class="acts">
+      <a class="cta" href="dashboard.html#bridge"><span lang="en">Open the Bridge in the Dashboard</span><span lang="es">Abrir el Bridge en el Dashboard</span></a>
+      <a class="cta ghost" href="#sim"><span lang="en">See the breach protection</span><span lang="es">Ver la protección anti-brecha</span></a>
+    </div>
+    <div class="ban">
+      <div><b>1 : 1</b><span lang="en">wSOST in circulation never exceeds the SOST locked as backing.</span><span lang="es">El wSOST en circulación nunca supera el SOST bloqueado como respaldo.</span></div>
+      <div><b lang="en">No pre-mint</b><b lang="es">Sin preacuñación</b><span lang="en">wSOST is created only against a proven deposit and destroyed on exit.</span><span lang="es">wSOST solo se crea contra un depósito demostrado y se destruye al salir.</span></div>
+      <div><b lang="en">No markets yet</b><b lang="es">Aún sin mercados</b><span lang="en">wSOST is not trading anywhere. Any "wSOST" offered today is not ours.</span><span lang="es">wSOST no cotiza en ningún sitio. Cualquier «wSOST» ofrecido hoy no es nuestro.</span></div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="vs" aria-labelledby="hHow"><div class="wrap">
+  <p class="eyebrow" lang="en">How it works</p><p class="eyebrow" lang="es">Cómo funciona</p>
+  <h2 id="hHow"><span lang="en">In, and back out</span><span lang="es">Entrar y volver a salir</span></h2>
+  <svg class="diag reveal" viewBox="0 0 1000 300" role="img" aria-labelledby="dT"><title id="dT">SOST chain and Ethereum verify each other: deposit on SOST, proof, mint on Ethereum; burn on Ethereum, proof, release on SOST</title>
+    <defs><linearGradient id="gS" x1="0" x2="1"><stop offset="0" stop-color="#fb010d"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="gE" x1="0" x2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7dd3fc"/></linearGradient>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#7dd3fc"/></marker></defs>
+    <rect x="30" y="40" width="300" height="220" rx="22" fill="#0b0608" stroke="url(#gS)" stroke-width="2"/><text x="180" y="80" fill="#fff" font-size="22" font-weight="700" text-anchor="middle">SOST chain</text>
+    <text x="180" y="120" fill="#fca5a5" font-size="15" text-anchor="middle">reserve: locked SOST</text><text x="180" y="150" fill="#cbd5e1" font-size="13" text-anchor="middle">verifies Ethereum finality</text><text x="180" y="170" fill="#cbd5e1" font-size="13" text-anchor="middle">(light client, BLS signatures)</text>
+    <rect x="670" y="40" width="300" height="220" rx="22" fill="#05091a" stroke="url(#gE)" stroke-width="2"/><text x="820" y="80" fill="#fff" font-size="22" font-weight="700" text-anchor="middle">Ethereum</text>
+    <text x="820" y="120" fill="#7dd3fc" font-size="15" text-anchor="middle">wSOST (ERC-20, 18 decimals)</text><text x="820" y="150" fill="#cbd5e1" font-size="13" text-anchor="middle">verifies SOST deposits</text><text x="820" y="170" fill="#cbd5e1" font-size="13" text-anchor="middle">(relayed SOST headers + proofs)</text>
+    <path d="M340 110 C 470 70, 530 70, 660 110" fill="none" stroke="#7dd3fc" stroke-width="2.5" marker-end="url(#ar)" class="flowp"/><text x="500" y="70" fill="#e2e8f0" font-size="14" text-anchor="middle">lock SOST → proof → mint wSOST</text>
+    <path d="M660 200 C 530 240, 470 240, 340 200" fill="none" stroke="#7dd3fc" stroke-width="2.5" marker-end="url(#ar)" class="flowp"/><text x="500" y="262" fill="#e2e8f0" font-size="14" text-anchor="middle">burn wSOST → proof → release SOST</text>
+  </svg>
+  <div class="grid reveal" style="margin-top:16px">
+    <div class="card"><h3 lang="en">1 · Deposit on SOST</h3><h3 lang="es">1 · Depósito en SOST</h3><p lang="en">You send SOST to a deposit that names your Ethereum address. It joins the reserve only once it is final.</p><p lang="es">Envías SOST a un depósito que indica tu dirección de Ethereum. Entra en la reserva solo cuando es definitivo.</p></div>
+    <div class="card"><h3 lang="en">2 · Mint on Ethereum</h3><h3 lang="es">2 · Acuñación en Ethereum</h3><p lang="en">The bridge contract mints wSOST only after verifying the deposit against relayed SOST headers. Nobody can mint without a deposit.</p><p lang="es">El contrato del puente acuña wSOST solo tras verificar el depósito contra cabeceras de SOST retransmitidas. Nadie puede acuñar sin depósito.</p></div>
+    <div class="card"><h3 lang="en">3 · Burn on Ethereum</h3><h3 lang="es">3 · Quema en Ethereum</h3><p lang="en">To leave, you burn wSOST and name a SOST address. The burn is recorded in the bridge's storage.</p><p lang="es">Para salir, quemas wSOST e indicas una dirección SOST. La quema queda registrada en el almacenamiento del puente.</p></div>
+    <div class="card"><h3 lang="en">4 · Release on SOST</h3><h3 lang="es">4 · Liberación en SOST</h3><p lang="en">SOST nodes check a storage proof of that burn against finalized Ethereum and release the SOST. Exits are throttled per block, never lost.</p><p lang="es">Los nodos SOST comprueban una prueba de almacenamiento de esa quema contra Ethereum finalizado y liberan el SOST. Las salidas se dosifican por bloque, nunca se pierden.</p></div>
+  </div>
+</div></section>
+
+<section class="vs" id="sim" aria-labelledby="hSim"><div class="wrap">
+  <p class="eyebrow" lang="en">Interactive · simulated, nothing is sent</p><p class="eyebrow" lang="es">Interactivo · simulado, no se envía nada</p>
+  <h2 id="hSim"><span lang="en">Automatic breach protection</span><span lang="es">Protección automática anti-brecha</span></h2>
+  <p class="sub"><span lang="en">If anyone ever proves that more wSOST exists on Ethereum than SOST is locked, the bridge stops new deposits by itself — no vote, no key. Legitimate exits keep working, so holders can always leave.</span><span lang="es">Si alguien demuestra alguna vez que en Ethereum hay más wSOST que SOST bloqueado, el puente detiene por sí solo los depósitos nuevos — sin votación, sin clave. Las salidas legítimas siguen funcionando, así que los titulares siempre pueden salir.</span></p>
+  <div class="two reveal">
+    <div class="panel">
+      <div class="btnrow" id="bBtns">
+        <button type="button" data-a="dep"><span lang="en">Deposit 100 SOST</span><span lang="es">Depositar 100 SOST</span></button>
+        <button type="button" data-a="exit"><span lang="en">Exit 50 wSOST</span><span lang="es">Salir con 50 wSOST</span></button>
+        <button type="button" data-a="forge" class="danger"><span lang="en">Attack: forged mint of 1,000</span><span lang="es">Ataque: acuñación falsa de 1.000</span></button>
+        <button type="button" data-a="prove"><span lang="en">Anyone submits the proof</span><span lang="es">Cualquiera envía la prueba</span></button>
+        <button type="button" data-a="reset">Reset</button>
+      </div>
+      <p class="k" style="font:600 11px var(--f-mono);letter-spacing:.14em;color:#94a3b8;margin:0 0 6px">SOST <span lang="en">LOCKED</span><span lang="es">BLOQUEADO</span>: <b id="vL" style="color:#fff">0</b></p>
+      <div class="gauge"><i id="gL" style="width:0"></i></div>
+      <p class="k" style="font:600 11px var(--f-mono);letter-spacing:.14em;color:#94a3b8;margin:14px 0 6px">wSOST <span lang="en">SUPPLY</span><span lang="es">EN CIRCULACIÓN</span>: <b id="vW" style="color:#fff">0</b></p>
+      <div class="gauge"><i id="gW" style="width:0"></i></div>
+      <p style="margin:16px 0 0"><span lang="en">Bridge state</span><span lang="es">Estado del puente</span>: <span id="vPh"></span></p>
+      <p class="simnote">◇ <span lang="en">Simulation in your browser. The real rule is implemented in the V17 lab branch and tested; it is not active on mainnet.</span><span lang="es">Simulación en tu navegador. La regla real está implementada y probada en la rama de laboratorio V17; no está activa en mainnet.</span></p>
+    </div>
+    <div class="panel"><ol class="tl" id="tl" aria-live="polite"></ol></div>
+  </div>
+</div></section>
+
+<section class="vs" aria-labelledby="hSec"><div class="wrap">
+  <p class="eyebrow" lang="en">Security</p><p class="eyebrow" lang="es">Seguridad</p>
+  <h2 id="hSec"><span lang="en">Proofs instead of trust</span><span lang="es">Pruebas en lugar de confianza</span></h2>
+  <div class="grid reveal">
+    <div class="card"><h3 lang="en">No governance keys</h3><h3 lang="es">Sin claves de gobierno</h3><p lang="en">Design decision (30 Nov 2026): the bridge runs with zero governance keys from the start. No key can mint, move or freeze funds. Being built and proven before anything opens.</p><p lang="es">Decisión de diseño (30 nov 2026): el puente funciona sin claves de gobierno desde el inicio. Ninguna clave puede acuñar, mover ni congelar fondos. En construcción y pendiente de demostrar antes de abrir nada.</p></div>
+    <div class="card"><h3 lang="en">Finality, not hope</h3><h3 lang="es">Finalidad, no esperanza</h3><p lang="en">SOST accepts only Ethereum blocks finalized by the sync committee's BLS signatures; if the light client goes stale, bridge spends freeze instead of guessing.</p><p lang="es">SOST solo acepta bloques de Ethereum finalizados por las firmas BLS del comité de sincronización; si el cliente ligero se queda atrás, los gastos del puente se congelan en vez de adivinar.</p></div>
+    <div class="card"><h3 lang="en">Bounded exposure</h3><h3 lang="es">Exposición acotada</h3><p lang="en">Exits are limited per block and deposits by exposure caps. Opening to real funds is gated by consensus, never automatic.</p><p lang="es">Las salidas tienen límite por bloque y los depósitos topes de exposición. La apertura a fondos reales está condicionada por el consenso, nunca es automática.</p></div>
+    <div class="card"><h3 lang="en">Users pay their own way</h3><h3 lang="es">Cada usuario paga lo suyo</h3><p lang="en">Ethereum gas for mint and burn is paid by the user who bridges, like any Ethereum transaction. No subsidy, no hidden fee.</p><p lang="es">El gas de Ethereum para acuñar y quemar lo paga el usuario que usa el puente, como cualquier transacción de Ethereum. Sin subvención ni comisión oculta.</p></div>
+  </div>
+</div></section>
+
+<section class="vs" aria-labelledby="hSt"><div class="wrap">
+  <p class="eyebrow" lang="en">Real status, 30 Nov 2026</p><p class="eyebrow" lang="es">Estado real, 30 nov 2026</p>
+  <h2 id="hSt"><span lang="en">What exists today</span><span lang="es">Qué existe hoy</span></h2>
+  <table class="sts reveal"><thead><tr><th lang="en">Part</th><th lang="es">Pieza</th><th lang="en">Status</th><th lang="es">Estado</th><th lang="en">Detail</th><th lang="es">Detalle</th></tr></thead><tbody>
+    <tr><td lang="en">Bridge rules on SOST (consensus)</td><td lang="es">Reglas del puente en SOST (consenso)</td><td data-st="pending|#45,000|#45.000"></td><td><small lang="en">In the V17 candidate; the fork does not open the bridge to real funds.</small><small lang="es">En el candidato V17; la bifurcación no abre el puente a fondos reales.</small></td></tr>
+    <tr><td lang="en">Breach circuit-breaker</td><td lang="es">Protección anti-brecha</td><td data-st="dev"></td><td><small lang="en">Implemented and tested in the lab branch (30 Nov).</small><small lang="es">Implementada y probada en la rama de laboratorio (30 nov).</small></td></tr>
+    <tr><td lang="en">Zero-key bridge</td><td lang="es">Puente sin claves</td><td data-st="dev"></td><td><small lang="en">Design chosen; implementation on SOST and Ethereum in progress.</small><small lang="es">Diseño elegido; implementación en SOST y Ethereum en curso.</small></td></tr>
+    <tr><td lang="en">Ethereum contracts</td><td lang="es">Contratos en Ethereum</td><td data-st="testnet|local devnet|devnet local"></td><td><small lang="en">Exercised end to end on a local devnet; not deployed on Ethereum mainnet.</small><small lang="es">Probados de extremo a extremo en un devnet local; no desplegados en Ethereum mainnet.</small></td></tr>
+    <tr><td lang="en">wSOST markets and liquidity</td><td lang="es">Mercados y liquidez de wSOST</td><td data-st="disabled|none|ninguno"></td><td><small lang="en">No exchange, pool or price exists.</small><small lang="es">No existe exchange, pool ni precio.</small></td></tr>
+  </tbody></table>
+  <div class="acts" style="margin-top:26px"><a class="cta" href="dashboard.html#bridge"><span lang="en">Open the Bridge in the Dashboard</span><span lang="es">Abrir el Bridge en el Dashboard</span></a><a class="cta ghost" href="../sost-wsost-gold-vault.html"><span lang="en">Research page</span><span lang="es">Página de investigación</span></a></div>
+</div></section>
+</main>
+<footer class="site" aria-label="Site directory"><div class="dir" id="dir"></div><p class="fine">Sovereign Stock Token - SOST · SOST–wSOST Atomic Bridge. Not active; closed to real funds.</p></footer>
+<script src="core/u-ui.js?v=ns20261113"></script>
+<script src="core/u-nav.js?v=v17p20261130"></script>
+<script src="core/u-v17p.js?v=v17p20261130"></script>
+<script>
+(function () {
+  var V = SOSTU.v17p; V.boot('ecosystem');
+  var $ = function (i) { return document.getElementById(i); };
+  // simulation of the real rule: HALTED when proven supply > locked backing; HALTED refuses deposits, never exits
+  var S;
+  function reset() { S = { locked: 0, supply: 0, forged: false, halted: false, log: [] }; add('ok', V.t('Bridge open (simulated). Locked 0, supply 0.', 'Puente abierto (simulado). Bloqueado 0, en circulación 0.')); }
+  function add(k, m) { S.log.unshift([k, m]); }
+  function act(a) {
+    if (a === 'reset') { reset(); return draw(); }
+    if (a === 'dep') { if (S.halted) add('bad', V.t('Deposit refused: bridge HALTED (deposit cap is 0).', 'Depósito rechazado: puente DETENIDO (tope de depósito 0).'));
+      else { S.locked += 100; S.supply += 100; add('ok', V.t('100 SOST locked → proof → 100 wSOST minted.', '100 SOST bloqueados → prueba → 100 wSOST acuñados.')); } }
+    if (a === 'exit') { if (S.supply < 50 || S.locked < 50) add('bad', V.t('Nothing to exit yet.', 'Aún no hay nada que sacar.'));
+      else { S.supply -= 50; S.locked -= 50; add('ok', V.t('50 wSOST burned → storage proof → 50 SOST released' + (S.halted ? ' (exits keep working while HALTED).' : '.'), '50 wSOST quemados → prueba de almacenamiento → 50 SOST liberados' + (S.halted ? ' (las salidas siguen funcionando con el puente DETENIDO).' : '.'))); } }
+    if (a === 'forge') { if (S.halted) add('bad', V.t('Bridge already HALTED.', 'El puente ya está DETENIDO.')); else { S.supply += 1000; S.forged = true; add('bad', V.t('Attack: 1,000 wSOST minted on Ethereum without any deposit.', 'Ataque: 1.000 wSOST acuñados en Ethereum sin depósito.')); } }
+    if (a === 'prove') { if (S.halted) add('bad', V.t('Second proof refused: already HALTED.', 'Segunda prueba rechazada: ya está DETENIDO.'));
+      else if (S.supply > S.locked) { S.halted = true; add('bad', V.t('Breach proof accepted: storage proof of totalSupply ' + V.num(S.supply) + ' > locked ' + V.num(S.locked) + ' at a finalized anchor → HALTED. Terminal; no key can reopen it.', 'Prueba de brecha aceptada: prueba de almacenamiento de totalSupply ' + V.num(S.supply) + ' > bloqueado ' + V.num(S.locked) + ' en un ancla finalizada → DETENIDO. Terminal; ninguna clave puede reabrirlo.')); }
+      else add('ok', V.t('Proof refused: supply ' + V.num(S.supply) + ' ≤ locked ' + V.num(S.locked) + '. No false halt.', 'Prueba rechazada: en circulación ' + V.num(S.supply) + ' ≤ bloqueado ' + V.num(S.locked) + '. Sin parada falsa.')); }
+    draw();
+  }
+  function draw() {
+    var mx = Math.max(200, S.locked, S.supply) * 1.1; $('vL').textContent = V.num(S.locked); $('vW').textContent = V.num(S.supply);
+    $('gL').style.width = (S.locked / mx * 100) + '%'; $('gW').style.width = (S.supply / mx * 100) + '%'; $('gW').className = S.supply > S.locked ? 'bad' : '';
+    $('vPh').innerHTML = S.halted ? V.st('disabled', ['HALTED · exits only', 'DETENIDO · solo salidas']) : V.st('sim', ['OPEN', 'ABIERTO']);
+    $('tl').innerHTML = S.log.map(function (l) { return '<li class="' + l[0] + '">' + V.esc(l[1]) + '</li>'; }).join('');
+  }
+  $('bBtns').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) act(b.dataset.a); });
+  document.addEventListener('sost:lang', function () { reset(); draw(); });   // the log is written in one language: restart it in the new one
+  reset(); draw();
+  // hero: two chains facing each other, tokens crossing; locked (left) and minted (right) always equal
+  V.scene($('cv'), function (c, w, h, t) {
+    c.fillStyle = '#000'; c.fillRect(0, 0, w, h);
+    var g = c.createRadialGradient(w * .7, h * .35, 0, w * .7, h * .35, Math.max(w, h) * .6); g.addColorStop(0, 'rgba(37,99,235,.30)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    var L = w < 700 ? w * .18 : w * .5, R = w < 700 ? w * .82 : w * .92, y0 = h * (w < 700 ? .12 : .22), y1 = h * (w < 700 ? .32 : .62);
+    [[L, '#fb7185'], [R, '#7dd3fc']].forEach(function (s) { for (var i = 0; i < 6; i++) { var y = y0 + (y1 - y0) * i / 5; c.strokeStyle = s[1]; c.globalAlpha = .35 + .1 * i; c.strokeRect(s[0] - 18, y - 12, 36, 24); } }); c.globalAlpha = 1;
+    for (var k = 0; k < 16; k++) { var a = (t * .22 + k / 16) % 1, up = k % 2, x = L + (R - L) * a, y = (y0 + y1) / 2 + Math.sin(a * Math.PI) * (up ? -1 : 1) * (y1 - y0) * .6;
+      c.fillStyle = up ? '#7dd3fc' : '#fda4af'; c.shadowColor = c.fillStyle; c.shadowBlur = 12; c.beginPath(); c.arc(x, y, 2.6, 0, 7); c.fill(); c.shadowBlur = 0; }
+  });
+})();
+</script>
+</body>
+</html>
