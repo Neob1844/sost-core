@@ -1,0 +1,189 @@
+/* SOST cinematic layer for Home sections (30-Nov-2026). Each section gets its OWN animation tied to its content:
+ *   understand -> four card visuals: block clock (600 s), ConvergenceX memory walk, emission curve to the cap, 50/50 split
+ *   dtd        -> ring of eligible miners, a hash falls, the modulo picks one deterministically (illustrative)
+ *   verify     -> a chain of blocks whose hashes get checked one by one
+ *   research   -> interference field (waves of two sources)
+ * plus, everywhere: staggered reveal of cards, a pointer-following light on cards, and a light sweep on headings.
+ * Conceptual visuals only (no live data). One shared rAF loop, only visible canvases draw, DPR <= 2, paused when the tab is
+ * hidden, and prefers-reduced-motion gets one still frame and no reveal motion. No dependencies. */
+(function () {
+  'use strict';
+  if (window.__sostCine) return; window.__sostCine = true;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var C = { cy: '94,234,212', bl: '96,165,250', vi: '167,139,250', go: '250,204,21', gr: '74,222,128', wh: '226,240,255', pk: '244,114,182' };
+  function rgba(c, a) { return 'rgba(' + C[c] + ',' + a + ')'; }
+  var SPR = {};
+  function spr(c) {
+    if (SPR[c]) return SPR[c];
+    var s = document.createElement('canvas'), n = 64; s.width = s.height = n; var g = s.getContext('2d');
+    var gr = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
+    gr.addColorStop(0, rgba(c, 1)); gr.addColorStop(.25, rgba(c, .45)); gr.addColorStop(1, rgba(c, 0)); g.fillStyle = gr; g.fillRect(0, 0, n, n);
+    return (SPR[c] = s);
+  }
+  function light(x, c, y, r, col, a) { if (a <= 0) return; x.globalAlpha = Math.min(1, a); x.drawImage(spr(col), c - r, y - r, r * 2, r * 2); x.globalAlpha = 1; }
+  function hash32(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function hex(n, len) { var s = ''; for (var i = 0; i < len; i++) { n = Math.imul(n ^ (n >>> 15), 2246822507) >>> 0; s += '0123456789abcdef'[n & 15]; } return s; }
+
+  /* ---------- registry of animated canvases ---------- */
+  var items = [], running = false, raf = 0;
+  function add(host, cls, draw, opts) {
+    var cv = document.createElement('canvas'); cv.className = cls; cv.setAttribute('aria-hidden', 'true');
+    if (opts && opts.prepend) host.insertBefore(cv, host.firstChild); else host.appendChild(cv);
+    var it = { cv: cv, ctx: cv.getContext('2d'), draw: draw, vis: false, W: 0, H: 0, st: {} };
+    function size() { var r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+      it.W = Math.max(1, r.width); it.H = Math.max(1, r.height); cv.width = Math.round(it.W * d); cv.height = Math.round(it.H * d);
+      it.ctx.setTransform(d, 0, 0, d, 0, 0); it.st = {}; if (reduce || !running) draw(it, performance.now(), 16); }
+    it.size = size; items.push(it);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { it.vis = es[0].isIntersecting; kick(); }, { rootMargin: '80px 0px' }).observe(cv);
+    else it.vis = true;
+    requestAnimationFrame(size);
+    return it;
+  }
+  var last = 0;
+  function loop(now) {
+    var dt = last ? Math.min(64, now - last) : 16; last = now; var any = false;
+    for (var i = 0; i < items.length; i++) if (items[i].vis) { any = true; items[i].draw(items[i], now, dt); }
+    if (any && !document.hidden) raf = requestAnimationFrame(loop); else { running = false; last = 0; }
+  }
+  function kick() { if (reduce || running || document.hidden) return; running = true; raf = requestAnimationFrame(loop); }
+  document.addEventListener('visibilitychange', kick);
+  window.addEventListener('resize', function () { items.forEach(function (it) { it.size(); }); }, { passive: true });
+
+  /* ---------- What SOST is: one visual per card ---------- */
+  function clockArt(it, now) {             // a 600 s block clock, compressed to 6 s per block; each block pulses and stacks
+    var x = it.ctx, W = it.W, H = it.H, cx = 34, cy = H / 2, R = H * .36, p = (now / 6000) % 1;
+    x.clearRect(0, 0, W, H);
+    x.strokeStyle = rgba('bl', .18); x.lineWidth = 3; x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2); x.stroke();
+    x.strokeStyle = rgba('cy', .95); x.beginPath(); x.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + p * Math.PI * 2); x.stroke();
+    for (var k = 0; k < 12; k++) { var a = k / 12 * Math.PI * 2; x.fillStyle = rgba('wh', .35); x.fillRect(cx + Math.cos(a) * (R + 6) - 1, cy + Math.sin(a) * (R + 6) - 1, 2, 2); }
+    var a2 = -Math.PI / 2 + p * Math.PI * 2; light(x, cx + Math.cos(a2) * R, cy + Math.sin(a2) * R, 10, 'cy', .9);
+    var n = Math.floor(now / 6000), bw = 14, gap = 5, cols = Math.floor((W - 80) / (bw + gap));
+    for (var b = 0; b < cols; b++) {
+      var age = cols - 1 - b, fresh = age === 0 ? Math.max(0, 1 - p * 3) : 0;
+      x.fillStyle = rgba(age === 0 ? 'cy' : 'bl', age === 0 ? .9 : .5 - age * .03);
+      x.fillRect(70 + b * (bw + gap), cy - bw / 2, bw, bw);
+      if (fresh) light(x, 70 + b * (bw + gap) + bw / 2, cy, 26, 'cy', fresh);
+    }
+    x.fillStyle = rgba('wh', .55); x.font = '600 10px ui-monospace,Menlo,monospace'; x.fillText('#' + (37000 + n % 1000), 70, cy + bw + 12);
+  }
+  function memArt(it, now, dt) {           // ConvergenceX: a large memory grid; a state-dependent walk lights cells it touches
+    var x = it.ctx, W = it.W, H = it.H, s = it.st;
+    if (!s.grid) { s.cs = 7; s.cols = Math.floor(W / s.cs); s.rows = Math.floor(H / s.cs); s.grid = new Float32Array(s.cols * s.rows); s.p = 0; s.state = 0x9e3779b9; s.acc = 0; }
+    x.clearRect(0, 0, W, H); s.acc += dt;
+    while (s.acc > 18) { s.acc -= 18; for (var k = 0; k < 3; k++) {     // each step: the next address depends on the data just read
+      s.state = Math.imul(s.state ^ (s.state >>> 13), 1274126177) ^ (s.grid[s.p] * 255 | 0);
+      s.p = (s.state >>> 0) % s.grid.length; s.grid[s.p] = 1; } }
+    for (var i = 0; i < s.grid.length; i++) {
+      var v = s.grid[i]; s.grid[i] = v * .965; var cx = (i % s.cols) * s.cs, cy = ((i / s.cols) | 0) * s.cs;
+      x.fillStyle = v > .02 ? rgba(v > .6 ? 'wh' : 'cy', .12 + v * .85) : 'rgba(96,165,250,.07)'; x.fillRect(cx + 1, cy + 1, s.cs - 2, s.cs - 2);
+    }
+    var px = (s.p % s.cols) * s.cs + s.cs / 2, py = ((s.p / s.cols) | 0) * s.cs + s.cs / 2; light(x, px, py, 18, 'cy', .9);
+  }
+  function curveArt(it, now) {             // reward decays by e^-1/4 per epoch; supply approaches the cap asymptotically
+    var x = it.ctx, W = it.W, H = it.H, pad = 8, E = 16, cap = 1 - Math.exp(-E / 4);
+    x.clearRect(0, 0, W, H);
+    var yc = pad + 6; x.strokeStyle = rgba('go', .55); x.setLineDash([4, 5]); x.beginPath(); x.moveTo(pad, yc); x.lineTo(W - pad, yc); x.stroke(); x.setLineDash([]);
+    x.fillStyle = rgba('go', .8); x.font = '600 9px ui-monospace,Menlo,monospace'; x.fillText('cap', W - pad - 20, yc - 3);
+    var p = Math.min(1, ((now / 9000) % 1.25)), Y = function (e) { return H - pad - (H - 2 * pad - 6) * (1 - Math.exp(-e / 4)) / cap; };
+    x.strokeStyle = rgba('cy', .9); x.lineWidth = 2; x.beginPath();
+    for (var e = 0; e <= E * p; e += .1) { var X = pad + (W - 2 * pad) * e / E; if (e === 0) x.moveTo(X, Y(e)); else x.lineTo(X, Y(e)); } x.stroke();
+    for (var k = 0; k < E * p; k++) { var X2 = pad + (W - 2 * pad) * k / E, h = (H - 2 * pad) * .35 * Math.exp(-k / 4);
+      x.fillStyle = rgba('vi', .35); x.fillRect(X2 + 1, H - pad - h, (W - 2 * pad) / E - 3, h); }
+    var e2 = E * p; light(x, pad + (W - 2 * pad) * e2 / E, Y(e2), 14, 'cy', .9);
+  }
+  function splitArt(it, now, dt) {         // each block's subsidy splits: half to the miner, half to the DTD draw
+    var x = it.ctx, W = it.W, H = it.H, s = it.st; if (!s.p) s.p = [];
+    x.clearRect(0, 0, W, H);
+    var src = { x: 16, y: H / 2 }, A = { x: W - 24, y: H * .25 }, B = { x: W - 24, y: H * .75 };
+    if (Math.random() < dt / 90) s.p.push({ t: 0, to: s.p.length % 2 ? A : B, c: s.p.length % 2 ? 'cy' : 'go', w: Math.random() * 10 - 5 });
+    x.strokeStyle = rgba('bl', .18); x.lineWidth = 1;
+    [A, B].forEach(function (T) { x.beginPath(); x.moveTo(src.x, src.y); x.bezierCurveTo(W * .5, src.y, W * .5, T.y, T.x, T.y); x.stroke(); });
+    for (var i = s.p.length - 1; i >= 0; i--) { var q = s.p[i]; q.t += dt / 1600; if (q.t >= 1) { s.p.splice(i, 1); continue; }
+      var u = q.t, v = 1 - u, T = q.to;
+      var px = v * v * v * src.x + 3 * v * v * u * W * .5 + 3 * v * u * u * W * .5 + u * u * u * T.x;
+      var py = v * v * v * src.y + 3 * v * v * u * src.y + 3 * v * u * u * T.y + u * u * u * T.y + q.w * Math.sin(u * Math.PI);
+      light(x, px, py, 7, q.c, .9); }
+    light(x, src.x, src.y, 16, 'wh', .7); light(x, A.x, A.y, 14, 'cy', .8); light(x, B.x, B.y, 14, 'go', .8);
+    x.font = '600 9px ui-monospace,Menlo,monospace'; x.fillStyle = rgba('cy', .9); x.fillText('miner 50%', A.x - 64, A.y - 8);
+    x.fillStyle = rgba('go', .9); x.fillText('DTD 50%', B.x - 50, B.y + 16);
+  }
+
+  /* ---------- DTD: deterministic draw ---------- */
+  function dtdArt(it, now) {
+    var x = it.ctx, W = it.W, H = it.H, s = it.st, N = 18;
+    var cyc = 5200, n = Math.floor(now / cyc), t = (now % cyc) / cyc;
+    if (s.n !== n) { s.n = n; s.h = hex(hash32('SOST_LOTTERY_V11' + n), 16); s.win = parseInt(s.h.slice(0, 8), 16) % N; }
+    x.clearRect(0, 0, W, H);
+    var cx = W * .78, cy = H * .5, R = Math.min(W * .17, H * .36);
+    if (W < 700) { cx = W / 2; R = Math.min(W * .32, H * .34); }
+    for (var i = 0; i < N; i++) {
+      var a = i / N * Math.PI * 2 - Math.PI / 2 + now / 30000, px = cx + Math.cos(a) * R, py = cy + Math.sin(a) * R * .9;
+      var isW = i === s.win && t > .55, scan = t > .3 && t < .55 && Math.floor((t - .3) / .25 * N * 2) % N === i;
+      light(x, px, py, isW ? 40 : scan ? 24 : 16, isW ? 'go' : scan ? 'wh' : 'bl', isW ? 1 : scan ? .85 : .55);
+      x.fillStyle = isW ? '#facc15' : rgba('bl', .95); x.beginPath(); x.arc(px, py, isW ? 6 : 3.5, 0, Math.PI * 2); x.fill();
+      if (i > 0) { var a0 = (i - 1) / N * Math.PI * 2 - Math.PI / 2 + now / 30000; x.strokeStyle = rgba('bl', .14); x.lineWidth = 1; x.beginPath(); x.moveTo(cx + Math.cos(a0) * R, cy + Math.sin(a0) * R * .9); x.lineTo(px, py); x.stroke(); }
+      if (isW) { x.strokeStyle = rgba('go', .9 * (1 - (t - .55) / .45)); x.lineWidth = 2; x.beginPath(); x.arc(px, py, 8 + (t - .55) * 60, 0, Math.PI * 2); x.stroke();
+        x.strokeStyle = rgba('go', .5); x.lineWidth = 1; x.beginPath(); x.moveTo(cx, cy); x.lineTo(px, py); x.stroke(); }
+    }
+    // the hash: characters fall into the centre, then "mod N" resolves
+    x.font = '600 13px ui-monospace,Menlo,monospace'; x.textAlign = 'center';
+    var shown = Math.min(16, Math.floor(t / .3 * 16));
+    x.fillStyle = rgba('cy', .9); x.fillText(s.h.slice(0, shown), cx, cy - 6);
+    if (t > .3) { x.fillStyle = rgba('wh', Math.min(1, (t - .3) * 5) * .8); x.fillText('mod ' + N + (t > .55 ? ' = ' + s.win : ''), cx, cy + 12); }
+    x.textAlign = 'start';
+    light(x, cx, cy, R * .7, 'vi', .12);
+  }
+
+  /* ---------- Verify: a chain of blocks checked one by one ---------- */
+  function verifyArt(it, now) {
+    var x = it.ctx, W = it.W, H = it.H, n = Math.max(5, Math.floor(W / 120)), bw = Math.min(70, W / n * .55), y = H / 2;
+    var t = (now / 7000) % 1, k = Math.floor(t * (n + 2));
+    x.clearRect(0, 0, W, H);
+    for (var i = 0; i < n; i++) {
+      var bx = (i + .5) * W / n, ok = i < k, cur = i === k;
+      if (i > 0) { x.strokeStyle = rgba(ok ? 'gr' : 'bl', ok ? .7 : .22); x.lineWidth = ok ? 2 : 1; x.beginPath(); x.moveTo(bx - W / n + bw / 2, y); x.lineTo(bx - bw / 2, y); x.stroke(); }
+      if (ok || cur) light(x, bx, y, bw * .9, ok ? 'gr' : 'cy', ok ? .25 : .5);
+      x.strokeStyle = rgba(ok ? 'gr' : cur ? 'cy' : 'bl', ok ? .85 : cur ? .95 : .3); x.lineWidth = 1.4;
+      x.strokeRect(bx - bw / 2, y - bw * .32, bw, bw * .64);
+      x.font = '600 9px ui-monospace,Menlo,monospace'; x.fillStyle = rgba(ok ? 'gr' : 'wh', ok ? .9 : .4);
+      x.fillText(hex(hash32('blk' + i), 6), bx - bw / 2 + 5, y - 2);
+      if (ok) { x.strokeStyle = rgba('gr', 1); x.lineWidth = 2; x.beginPath(); x.moveTo(bx - 6, y + 9); x.lineTo(bx - 2, y + 13); x.lineTo(bx + 7, y + 5); x.stroke(); }
+      if (cur) { var sw = ((now / 300) % 1); x.fillStyle = rgba('cy', .35); x.fillRect(bx - bw / 2, y - bw * .32 + sw * bw * .64, bw, 2); }
+    }
+  }
+
+  /* ---------- Research: interference of two wave sources ---------- */
+  function waveArt(it, now) {
+    var x = it.ctx, W = it.W, H = it.H, st = 10, a = { x: W * .3, y: H * .5 }, b = { x: W * .7, y: H * .5 }, k = .055, w = now / 420;
+    x.clearRect(0, 0, W, H);
+    for (var gx = st / 2; gx < W; gx += st) for (var gy = st / 2; gy < H; gy += st) {
+      var d1 = Math.hypot(gx - a.x, gy - a.y), d2 = Math.hypot(gx - b.x, gy - b.y);
+      var v = (Math.sin(d1 * k - w) + Math.sin(d2 * k - w)) / 2;
+      if (v > .35) { x.fillStyle = rgba(v > .8 ? 'cy' : 'bl', (v - .35) * .5); x.fillRect(gx - 1.2, gy - 1.2, 2.4, 2.4); }
+    }
+    light(x, a.x, a.y, 30, 'cy', .5); light(x, b.x, b.y, 30, 'vi', .5);
+  }
+
+  /* ---------- wiring ---------- */
+  function sec(id) { return document.getElementById(id); }
+  var u = sec('understand');
+  if (u) { var boxes = u.querySelectorAll('.g4 > .box'), arts = [clockArt, memArt, curveArt, splitArt];
+    for (var i = 0; i < boxes.length && i < 4; i++) { boxes[i].classList.add('cine-has-art'); add(boxes[i], 'cine-card-art', arts[i], { prepend: true }); } }
+  var d = sec('dtd'); if (d) { d.classList.add('cine-sec'); add(d, 'cine-sec-art cine-right', dtdArt, { prepend: true }); }
+  var v = sec('verify'); if (v) { v.classList.add('cine-sec'); add(v, 'cine-sec-art cine-band', verifyArt, { prepend: true }); }
+  var r = sec('research'); if (r) { r.classList.add('cine-sec'); add(r, 'cine-sec-art', waveArt, { prepend: true }); }
+
+  // reveal: cards rise in with a stagger when their section enters
+  if (!reduce && 'IntersectionObserver' in window) {
+    var secs = document.querySelectorAll('section.sec');
+    secs.forEach(function (s) { s.classList.add('cine-reveal'); });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('cine-in'); io.unobserve(e.target); } }); },
+      { rootMargin: '0px 0px -12% 0px' });
+    secs.forEach(function (s) { var bx = s.querySelectorAll('.box'); for (var j = 0; j < bx.length; j++) bx[j].style.setProperty('--cine-i', j % 8); io.observe(s); });
+  }
+  // pointer light on cards
+  document.addEventListener('pointermove', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('.box'); if (!b) return;
+    var rc = b.getBoundingClientRect(); b.style.setProperty('--mx', (e.clientX - rc.left) + 'px'); b.style.setProperty('--my', (e.clientY - rc.top) + 'px');
+  }, { passive: true });
+})();
