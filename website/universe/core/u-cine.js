@@ -163,6 +163,7 @@
       if (v > .35) { x.fillStyle = rgba(v > .8 ? 'cy' : 'bl', (v - .35) * .5); x.fillRect(gx - 1.2, gy - 1.2, 2.4, 2.4); }
     }
     light(x, a.x, a.y, 30, 'cy', .5); light(x, b.x, b.y, 30, 'vi', .5);
+    v17stamp(x, W, H);
   }
 
   /* ---------- Network status: a pulse line that beats when the public node reports a NEW block (real signal) ---------- */
@@ -272,6 +273,59 @@
     x.textAlign = 'start';
   }
 
+  /* ---------- V17 visuals: always stamped, so nothing proposed can be read as live (V16 visuals carry no stamp) ---------- */
+  function v17stamp(x, W, H, extra) {
+    var t = 'V17 · PROPOSED · NOT ACTIVE' + (extra ? ' · ' + extra : ''); x.font = '700 10px ui-monospace,Menlo,monospace';
+    var w = x.measureText(t).width + 16, X = W - w - 10, Y = 8; x.setLineDash([4, 3]); x.strokeStyle = rgba('vi', .85); x.lineWidth = 1;
+    x.strokeRect(X, Y, w, 20); x.setLineDash([]); x.fillStyle = 'rgba(12,8,24,.85)'; x.fillRect(X + 1, Y + 1, w - 2, 18);
+    x.fillStyle = rgba('vi', 1); x.fillText(t, X + 8, Y + 14);
+  }
+  function node(x, X, Y, r, c, label, a) { light(x, X, Y, r * 2.6, c, .35 * (a == null ? 1 : a)); x.strokeStyle = rgba(c, .9); x.lineWidth = 1.5; x.beginPath(); x.arc(X, Y, r, 0, Math.PI * 2); x.stroke();
+    if (label) { x.font = '600 10px ui-monospace,Menlo,monospace'; x.textAlign = 'center'; x.fillStyle = rgba('wh', .75); x.fillText(label, X, Y + r + 14); x.textAlign = 'start'; } }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  // Useful Compute economics: customer locks Compute Credits -> bonded providers + auditor are paid for verified work, unearned part returns
+  function ucEcoArt(it, now) {
+    var x = it.ctx, W = it.W, H = it.H, y = H * .58, C = { x: W * .08, y: y }, L = { x: W * .34, y: y }, P = [0, 1, 2].map(function (k) { return { x: W * .66, y: y - 34 + k * 34 }; }), A = { x: W * .9, y: y };
+    var per = 6000, t = (now % per) / per; x.clearRect(0, 0, W, H);
+    x.strokeStyle = rgba('bl', .2); x.lineWidth = 1; x.beginPath(); x.moveTo(C.x, C.y); x.lineTo(L.x, L.y); P.forEach(function (p) { x.moveTo(L.x, L.y); x.lineTo(p.x, p.y); x.moveTo(p.x, p.y); x.lineTo(A.x, A.y); }); x.stroke();
+    node(x, C.x, C.y, 9, 'wh', 'customer'); x.strokeStyle = rgba('go', .9); x.strokeRect(L.x - 12, L.y - 10, 24, 20); x.fillStyle = rgba('wh', .75); x.font = '600 10px ui-monospace,Menlo,monospace'; x.textAlign = 'center'; x.fillText('locked deposit', L.x, L.y + 26); x.textAlign = 'start';
+    P.forEach(function (p, k) { node(x, p.x, p.y, 6, 'cy', k === 2 ? 'bonded providers' : null); }); node(x, A.x, A.y, 8, 'gr', 'auditor');
+    if (t < .25) light(x, lerp(C.x, L.x, t / .25), y, 9, 'go', 1);
+    else if (t < .5) P.forEach(function (p) { light(x, lerp(L.x, p.x, (t - .25) / .25), lerp(L.y, p.y, (t - .25) / .25), 6, 'cy', .9); });
+    else if (t < .7) P.forEach(function (p) { light(x, lerp(p.x, A.x, (t - .5) / .2), lerp(p.y, A.y, (t - .5) / .2), 5, 'wh', .8); });
+    else if (t < .85) { var q = (t - .7) / .15; P.forEach(function (p) { light(x, p.x, p.y, 14 * (1 - q) + 6, 'go', .9); }); x.fillStyle = rgba('gr', .9); x.font = '600 11px ui-monospace,Menlo,monospace'; x.fillText('verified → paid', A.x - 120, A.y - 22); }
+    else { var q2 = (t - .85) / .15; light(x, lerp(L.x, C.x, q2), y + 16 * Math.sin(q2 * Math.PI), 6, 'go', .7); x.fillStyle = rgba('go', .8); x.font = '600 10px ui-monospace,Menlo,monospace'; x.fillText('unearned part returns', C.x + 14, y + 34); }
+    v17stamp(x, W, H, 'testnet');
+  }
+  // Universal Assets: one asset through its four native operations
+  function uaLifeArt(it, now) {
+    var x = it.ctx, W = it.W, H = it.H, y = H * .6, st = ['GENESIS', 'ISSUE', 'TRANSFER', 'BURN'], cs = ['go', 'cy', 'bl', 'pk'], per = 8000, t = (now % per) / per;
+    x.clearRect(0, 0, W, H); var X = function (k) { return W * (.12 + k * .25); };
+    x.strokeStyle = rgba('bl', .25); x.beginPath(); x.moveTo(X(0), y); x.lineTo(X(3), y); x.stroke();
+    var pos = t * 3.4, k0 = Math.min(3, Math.floor(pos));
+    st.forEach(function (n, k) { var on = k <= k0; node(x, X(k), y, 10, cs[k], null, on ? 1 : .2); x.font = '700 10px ui-monospace,Menlo,monospace'; x.textAlign = 'center'; x.fillStyle = rgba(cs[k], on ? 1 : .35); x.fillText(n, X(k), y + 28); x.textAlign = 'start'; });
+    if (pos < 3) { var px = lerp(X(Math.floor(pos)), X(Math.floor(pos) + 1), pos % 1), n = pos < 1 ? 1 : 3; for (var i = 0; i < n; i++) light(x, px - i * 12, y - 22 - i * 3, 8, 'go', .9); }
+    else { var q = (pos - 3) / .4; for (var j = 0; j < 14; j++) { var a = j / 14 * Math.PI * 2; light(x, X(3) + Math.cos(a) * q * 40, y - 22 + Math.sin(a) * q * 30, 5, 'pk', 1 - q); } }
+    x.fillStyle = rgba('wh', .5); x.font = '600 10px ui-monospace,Menlo,monospace'; x.fillText('SOST supply never touched · check the asset_id, not the symbol', X(0) - 20, H - 8);
+    v17stamp(x, W, H, 'activation locked');
+  }
+  // Bridge: SOST lane and Ethereum lane; deposit -> final -> mint wSOST; burn -> storage proof -> release
+  function bridgeArt(it, now) {
+    var x = it.ctx, W = it.W, H = it.H, yS = H * .42, yE = H * .8, per = 9000, t = (now % per) / per;
+    x.clearRect(0, 0, W, H); x.font = '600 10px ui-monospace,Menlo,monospace';
+    [[yS, 'SOST', 'cy'], [yE, 'Ethereum', 'vi']].forEach(function (l) { x.fillStyle = rgba(l[2], .85); x.fillText(l[1], 8, l[0] - 10);
+      for (var b = 0; b < 14; b++) { var bx = 80 + b * (W - 100) / 14; x.strokeStyle = rgba(l[2], .3); x.strokeRect(bx, l[0] - 7, 18, 14); } });
+    var dX = 80 + 3 * (W - 100) / 14 + 9, mX = 80 + 7 * (W - 100) / 14 + 9, bX = 80 + 9 * (W - 100) / 14 + 9, rX = 80 + 12 * (W - 100) / 14 + 9;
+    function lab(s2, X2, Y2, c) { x.fillStyle = rgba(c, .95); x.textAlign = 'center'; x.fillText(s2, X2, Y2); x.textAlign = 'start'; }
+    if (t < .2) { light(x, dX, yS, 14, 'go', t / .2); lab('1 deposit', dX, yS + 24, 'go'); }
+    else if (t < .4) { var q = (t - .2) / .2; for (var k = 0; k < 6; k++) if (q * 6 > k) light(x, dX + 18 + k * 10, yS - 14, 3, 'gr', 1); lab('final', dX + 40, yS - 22, 'gr'); light(x, dX, yS, 10, 'go', .8); }
+    else if (t < .55) { var q2 = (t - .4) / .15; light(x, lerp(dX, mX, q2), lerp(yS, yE, q2), 9, 'go', 1); lab('2 mint wSOST (header proof)', mX, yE + 24, 'vi'); }
+    else if (t < .7) { light(x, mX, yE, 12, 'vi', 1); lab('wSOST', mX, yE - 14, 'vi'); }
+    else if (t < .85) { var q3 = (t - .7) / .15; light(x, lerp(mX, bX, q3), yE, 10, 'pk', 1 - q3 * .5); lab('3 burn', bX, yE + 24, 'pk'); }
+    else { var q4 = (t - .85) / .15; light(x, lerp(bX, rX, q4), lerp(yE, yS, q4), 9, 'cy', 1); lab('4 release (storage proof)', rX, yS + 24, 'cy'); }
+    v17stamp(x, W, H, 'no real funds');
+  }
+
   /* ---------- wiring ---------- */
   function sec(id) { return document.getElementById(id); }
   var u = sec('understand');
@@ -293,9 +347,15 @@
   if (sS && stk) { var lis = stk.querySelectorAll('li'), li0 = 0;          // a proof climbs the five layers
     if (!reduce) setInterval(function () { if (document.hidden) return; lis.forEach(function (l, k) { l.classList.toggle('cine-on', k === li0); l.classList.toggle('cine-done', k < li0); });
       li0 = (li0 + 1) % (lis.length + 2); }, 900); }
-  var sH = byLabel('hHow'); if (sH) { sH.classList.add('cine-sec'); add(sH, 'cine-sec-art cine-band cine-chain', chainArt, { prepend: true }); }
+  var sH = document.getElementById('hLat') && byLabel('hHow'); if (sH) { sH.classList.add('cine-sec'); add(sH, 'cine-sec-art cine-band cine-chain', chainArt, { prepend: true }); }
   var sJ = byLabel('hNow'); if (sJ && document.getElementById('vJp')) { sJ.classList.add('cine-sec'); add(sJ, 'cine-sec-art cine-band cine-orbit', orbitArt, { prepend: true }); }
   var sR = byLabel('hReq'); if (sR) { sR.classList.add('cine-sec'); add(sR, 'cine-sec-art cine-band cine-ram', ramArt, { prepend: true }); }
+
+  function v17sec(lab, fn, cls) { var h = document.getElementById(lab), sc = h && h.closest('section'); if (!sc || !document.querySelector('.v17p,body')) return;
+    sc.classList.add('cine-sec', 'cine-v17'); add(sc, 'cine-sec-art cine-band ' + cls, fn, { prepend: true }); }
+  if (document.getElementById('hEco') && document.getElementById('hModes')) v17sec('hEco', ucEcoArt, 'cine-v17b');
+  if (document.getElementById('hLife') && document.getElementById('hFee')) v17sec('hLife', uaLifeArt, 'cine-v17b');
+  if (document.getElementById('hHow') && document.getElementById('hSim') && !document.getElementById('hModes')) v17sec('hHow', bridgeArt, 'cine-v17b cine-v17tall');
 
   // reveal: cards rise in with a stagger when their section enters
   if (!reduce && 'IntersectionObserver' in window) {

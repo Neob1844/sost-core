@@ -48,3 +48,8 @@ ol.stack>li.cine-done b::after{content:" \2713";color:#4ade80}
 .cine-measure.cine-in .box::before{animation:cineScan 1.8s calc(.4s + var(--cine-i,0) * 180ms) cubic-bezier(.4,0,.2,1) both}
 @keyframes cineScan{0%{left:-30%;opacity:1}90%{opacity:1}100%{left:100%;opacity:0}}
 @media (prefers-reduced-motion:reduce){.cine-measure .box::before{display:none}}
+/* V17 pages: visual band at the bottom of the section, stamped "V17 · proposed · not active" inside the canvas */
+section.cine-v17{position:relative}
+.cine-sec-art.cine-v17b{height:150px;opacity:1;-webkit-mask-image:none;mask-image:none}
+.cine-sec-art.cine-v17tall{height:190px}
+.v17p section.cine-v17{padding-bottom:180px}.v17p section.cine-v17:has(.cine-v17tall){padding-bottom:220px}
