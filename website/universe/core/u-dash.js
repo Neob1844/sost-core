@@ -47,13 +47,20 @@
   // compare-and-set: a save only succeeds on top of the revision this tab loaded; otherwise the other tab's state wins
   function demoSave() {
     var raw = ls(DKEY), o = null; try { o = raw ? JSON.parse(raw) : null; } catch (e) { o = null; }
-    if (o && (o.sid !== D.sid || (o.rev || 0) !== (D.rev || 0))) {
+    // a conflict is ONLY a newer copy written elsewhere (another tab/window, or this page restored from the back/forward cache
+    // after another instance saved). An older stored copy means our own previous write failed: writing again is correct.
+    if (o && (o.sid !== D.sid || (o.rev || 0) > (D.rev || 0))) {
       D = null; demoLoad(); CONFLICT = true;
       toast(T('Another tab changed the DEMO at the same moment: your last action was not applied. Please repeat it.', 'Otra pestaña cambió la DEMO en el mismo instante: tu última acción no se aplicó. Repítela.'), 'bad');
       setTimeout(render, 0); return false;
     }
-    D.rev = (D.rev || 0) + 1; ls(DKEY, JSON.stringify(D)); return true;
+    D.rev = Math.max(D.rev || 0, o && o.sid === D.sid ? o.rev || 0 : 0) + 1;
+    try { localStorage.setItem(DKEY, JSON.stringify(D)); } catch (e) {
+      D.rev--; toast(T('This browser refused to save the DEMO (storage full or blocked). Your action stays on screen until you reload.', 'El navegador no dejó guardar la DEMO (almacenamiento lleno o bloqueado). Tu acción queda en pantalla hasta que recargues.'), 'bad'); }
+    return true;
   }
+  // re-read the saved economy before anything can write it (back/forward cache, tab woken up, menu navigation)
+  function demoSync() { if (store.mode !== 'demo' || !D) return false; var raw = ls(DKEY); if (!raw || raw === JSON.stringify(D)) return false; D = null; demoLoad(); return true; }
   function demoReset() { BRP = null; BRX = null; clearInterval(BRT); lsDel(DKEY); D = demoNew(); migrate(); demoSave(); toast(T('DEMO reset: 10,000 virtual SOST.', 'DEMO reiniciada: 10.000 SOST virtuales.'), 'ok'); render(); }
   var MAXV = 1e9;   // DEMO ceiling for any price or amount
   function r2(x) { return Math.round(x * 1e8) / 1e8; }
@@ -909,7 +916,7 @@
     var m = $('dmain'); m.innerHTML = R[cur](); m.setAttribute('aria-labelledby', '');
     var dep = DEPS.filter(function (d) { return d[0] === cur; })[0]; document.title = T(dep[1], dep[2]) + ' · SOST Dashboard';
     if (cur === 'auc' && demo) updQuote();
-    if (demo && (cur === 'wallet' || cur === 'explorer' || cur === 'overview') && !D.seen[cur]) { D.seen[cur] = true; demoSave(); }
+    if (demo && (cur === 'wallet' || cur === 'explorer' || cur === 'overview') && !D.seen[cur]) { demoSync(); if (!D.seen[cur]) { D.seen[cur] = true; demoSave(); } }
     m.querySelectorAll('.hf').forEach(histFilter); vizStart();
     if (m.dataset.dep !== cur) { m.dataset.dep = cur; m.classList.remove('enter'); void m.offsetWidth; m.classList.add('enter'); }
     if (fk) { try { var fe = m.querySelector(fk); if (fe) fe.focus({ preventScroll: true }); } catch (e) {} }
@@ -964,7 +971,7 @@
         var sid0 = D && D.sid, ro2 = $('rOut'); hashFile(fl).then(function (hx) { if (store.mode !== 'demo' || !D || D.sid !== sid0) return; if (a === 'rreg') return regAdd(fl.name, hx); var m = D.reg.filter(function (r) { return r.hash === hx; })[0]; if (m) { did('verify'); demoSave(); }
           if (!ro2 || !document.contains(ro2)) return; ro2.textContent = 'SHA-256 ' + hx + '\n' + (m ? '✓ ' + T('registered at block #', 'registrado en el bloque #') + num(m.h) + ' (DEMO)' : '✗ ' + T('not registered in this DEMO', 'no registrado en esta DEMO')); }); }
     });
-    function fresh() { if (store.mode !== 'demo' || !D) return; var raw = ls(DKEY); if (!raw || raw === JSON.stringify(D)) return; D = null; demoLoad(); }   // the saved economy (also a reset made in another tab) always wins
+    function fresh() { demoSync(); }   // the saved economy (also a reset made in another tab) always wins
     document.addEventListener('submit', fresh, true); document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-do]')) fresh(); }, true);
     document.addEventListener('submit', function (e) {
       var f = e.target, o = form(f); e.preventDefault();
@@ -996,10 +1003,12 @@
     });
     addEventListener('scroll', function () { if (TR) tourPaint(true); }, { passive: true }); addEventListener('resize', function () { if (TR) tourPaint(true); });
     document.addEventListener('change', function (e) { var hb = e.target.closest && e.target.closest('.hf'); if (hb) histFilter(hb); });
-    root.addEventListener('hashchange', function () { route(); var m = $('dmain'); if (m) m.focus({ preventScroll: true }); if (innerWidth < 861) $('dsh').scrollIntoView({ block: 'start' }); });
+    root.addEventListener('hashchange', function () { demoSync(); route(); var m = $('dmain'); if (m) m.focus({ preventScroll: true }); if (innerWidth < 861) $('dsh').scrollIntoView({ block: 'start' }); });
     document.addEventListener('sost:lang', render);
     addEventListener('storage', function (e) { if (e.key === DKEY) { D = null; demoLoad(); if (store.mode === 'demo') { render(); toast(T('DEMO updated from another tab.', 'DEMO actualizada desde otra pestaña.'), 'ok'); } } });
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) { vizStart(); if (store.mode === 'live') liveFetch(); } });
+    addEventListener('pageshow', function (e) { if (e.persisted && demoSync()) render(); });   // restored from the back/forward cache: storage events were missed
+    addEventListener('focus', function () { if (demoSync()) render(); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { if (demoSync()) render(); vizStart(); if (store.mode === 'live') liveFetch(); } });
     setInterval(function () { if (!document.hidden && store.mode === 'live') liveFetch(); }, 30000);
   }
 
