@@ -238,6 +238,24 @@
     else { x.fillStyle = rgba('cy', .8); x.fillText('memory-hard reads: next address depends on the data just read', pad, H - 6); }
   }
 
+  /* ---------- App & videos: a projector beam with dust and film frames drifting through it ---------- */
+  function beamArt(it, now, dt) {
+    var x = it.ctx, W = it.W, H = it.H, s = it.st, ox = W * .98, oy = H * .12;
+    if (!s.d) { s.d = []; for (var k = 0; k < 70; k++) s.d.push({ x: Math.random(), y: Math.random(), v: .2 + Math.random() }); s.f = 0; }
+    x.clearRect(0, 0, W, H);
+    var g = x.createLinearGradient(ox, oy, W * .35, H * .7); g.addColorStop(0, 'rgba(226,240,255,.16)'); g.addColorStop(1, 'rgba(226,240,255,0)');
+    x.fillStyle = g; x.beginPath(); x.moveTo(ox, oy); x.lineTo(W * .25, H * .2); x.lineTo(W * .45, H * 1.05); x.closePath(); x.fill();
+    light(x, ox, oy, 46, 'wh', .55 + .1 * Math.sin(now / 90));
+    s.d.forEach(function (q) { q.x -= q.v * dt / 40000; q.y += Math.sin(now / 1500 + q.v * 9) * .0004; if (q.x < .2) { q.x = 1; q.y = Math.random(); }
+      var px = q.x * W, py = q.y * H, a = Math.max(0, .5 - Math.abs((py - (oy + (H * .6) * (1 - q.x))) / H));      // brighter inside the beam
+      if (a > .05) { x.fillStyle = rgba('wh', a); x.fillRect(px, py, 1.5, 1.5); } });
+    s.f = (s.f + dt / 9000) % 1; var fw = 46, fh = 32;
+    for (var k = 0; k < 4; k++) { var u = (s.f + k / 4) % 1, fx2 = ox - u * W * .7, fy2 = oy + u * H * .55;
+      x.globalAlpha = Math.sin(u * Math.PI) * .5; x.strokeStyle = rgba('go', .8); x.lineWidth = 1; x.strokeRect(fx2 - fw / 2, fy2 - fh / 2, fw, fh);
+      for (var h = 0; h < 4; h++) { x.fillStyle = rgba('go', .7); x.fillRect(fx2 - fw / 2 + 4 + h * 11, fy2 - fh / 2 - 5, 5, 3); x.fillRect(fx2 - fw / 2 + 4 + h * 11, fy2 + fh / 2 + 2, 5, 3); }
+      x.globalAlpha = 1; }
+  }
+
   /* ---------- wiring ---------- */
   function sec(id) { return document.getElementById(id); }
   var u = sec('understand');
@@ -249,6 +267,8 @@
     var tip = document.getElementById('vTip');
     if (tip && 'MutationObserver' in window) new MutationObserver(function () { var t = tip.textContent; if (tipSeen !== null && t !== tipSeen && /\d/.test(t)) beatAt = performance.now(); tipSeen = t; })
       .observe(tip, { childList: true, characterData: true, subtree: true }); }
+  var ap = sec('app'); if (ap) { ap.classList.add('cine-sec'); add(ap, 'cine-sec-art', beamArt, { prepend: true }); }
+  var cc = sec('concentration'); if (cc) cc.classList.add('cine-measure');
   var r = sec('research'); if (r) { r.classList.add('cine-sec'); add(r, 'cine-sec-art', waveArt, { prepend: true }); }
 
   function byLabel(id) { var h = document.getElementById(id); return h && h.closest('section'); }

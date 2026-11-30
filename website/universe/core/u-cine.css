@@ -41,3 +41,10 @@ ol.stack>li{position:relative;transition:border-color .4s,background .4s,box-sha
 ol.stack>li.cine-on{border-color:rgba(167,139,250,.75);background:linear-gradient(90deg,rgba(167,139,250,.16),transparent 70%);box-shadow:0 0 30px -10px rgba(167,139,250,.7)}
 ol.stack>li.cine-done{border-color:rgba(74,222,128,.45)}
 ol.stack>li.cine-done b::after{content:" \2713";color:#4ade80}
+/* Block production (measured data): a measurement scan passes once over each chart when it appears; the data is untouched */
+.cine-measure .box{overflow:hidden}
+.cine-measure .box::before{content:"";position:absolute;top:0;bottom:0;left:-30%;width:30%;pointer-events:none;z-index:2;opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(94,234,212,.10) 70%,rgba(94,234,212,.55) 99%,transparent)}
+.cine-measure.cine-in .box::before{animation:cineScan 1.8s calc(.4s + var(--cine-i,0) * 180ms) cubic-bezier(.4,0,.2,1) both}
+@keyframes cineScan{0%{left:-30%;opacity:1}90%{opacity:1}100%{left:100%;opacity:0}}
+@media (prefers-reduced-motion:reduce){.cine-measure .box::before{display:none}}
