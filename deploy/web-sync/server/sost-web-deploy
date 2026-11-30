@@ -1,0 +1,97 @@
+#!/usr/bin/env bash
+# sost-web-deploy — the ONLY thing the restricted `sostdeploy` SSH key can run (forced command + one sudoers line).
+# Installed root:root 0755 at /usr/local/sbin/sost-web-deploy. Never edit it in place: change it in GitHub and reinstall.
+#
+# Commands (taken from SSH_ORIGINAL_COMMAND, validated, nothing else is accepted):
+#   deploy <commit> <label>   read a tar of website files from stdin; validate; back up what it replaces into
+#                             /opt/sost/web-backups/<UTC ts>-<label>/ with ROLLBACK.sh; install root:root 644; log
+#   rollback <backup-name>    run that backup's ROLLBACK.sh (restores replaced files, removes files the deploy added)
+#   list                      last 15 backups and the last 15 deploy log lines
+#   hashes                    sha256 of every file in the web root (read-only; used by web-drift-check.sh)
+#
+# What it can NOT do: touch anything outside the web root (and its own backup/log), write excluded paths (media/music,
+# generated api/*.json, internal pages), install symlinks/devices/executables, run arbitrary commands, read secrets.
+set -euo pipefail
+umask 022
+ROOT=/var/www/sost-website/website
+BK=/opt/sost/web-backups
+LOG=/opt/sost/web-deploys.log
+MAX_FILES=400
+MAX_BYTES=$((60 * 1024 * 1024))
+# extensions a static website may contain
+EXT_RE='\.(html|css|js|mjs|json|webmanifest|txt|xml|svg|png|jpg|jpeg|webp|avif|gif|ico|woff|woff2|ttf|otf|vtt|pdf|mp4|webm|mp3|ogg|wav|md)$'
+# paths that must never be written by a deploy (server-generated data, large audio, internal pages; see EXCLUDE.txt)
+DENY_RE='^(bootstrap-chain\.json|chain-stall\.json|api/(address_earnings|block_series|block_series_genesis|control_room|dtd_history_acc|node_participation|explorer_version|positions_live)\.json|media/music/.*|sost-tokenization-dashboard\.html|dex-crypto-test\.html)$'
+
+die() { echo "sost-web-deploy: $*" >&2; exit 1; }
+CMD=${SSH_ORIGINAL_COMMAND:-${*:-}}
+read -r -a A <<< "$CMD"
+[ "${#A[@]}" -ge 1 ] || die "no command"
+
+exec 9>/run/sost-web-deploy.lock
+flock -w 120 9 || die "another deploy is running"
+
+case "${A[0]}" in
+  hashes)
+    [ "${#A[@]}" -eq 1 ] || die "usage: hashes"
+    cd "$ROOT" && find . -type f -print0 | xargs -0 sha256sum
+    ;;
+  list)
+    [ "${#A[@]}" -eq 1 ] || die "usage: list"
+    ls -1t "$BK" | head -15; echo ---; tail -15 "$LOG"
+    ;;
+  rollback)
+    [ "${#A[@]}" -eq 2 ] || die "usage: rollback <backup-name>"
+    [[ "${A[1]}" =~ ^[0-9]{8}_[0-9]{6}-[a-z0-9-]{1,40}$ ]] || die "bad backup name"
+    D="$BK/${A[1]}"; [ -f "$D/ROLLBACK.sh" ] || die "no such backup"
+    sh "$D/ROLLBACK.sh"
+    echo "$(date -u +%FT%TZ) ROLLBACK ${A[1]} (sostdeploy)" >> "$LOG"
+    ;;
+  deploy)
+    [ "${#A[@]}" -eq 3 ] || die "usage: deploy <commit> <label>"
+    C=${A[1]}; L=${A[2]}
+    [[ "$C" =~ ^[0-9a-f]{7,40}$ ]] || die "bad commit id"
+    [[ "$L" =~ ^[a-z0-9-]{1,40}$ ]] || die "bad label"
+    T=$(mktemp -d /tmp/sost-web-deploy.XXXXXX); trap 'rm -rf "$T"' EXIT
+    head -c $((MAX_BYTES + 1)) > "$T/in.tar"
+    [ "$(stat -c %s "$T/in.tar")" -le "$MAX_BYTES" ] || die "payload too large"
+    # member names: relative, no '..', allowed extension, not excluded
+    mapfile -t NAMES < <(tar -tf "$T/in.tar")
+    [ "${#NAMES[@]}" -ge 1 ] && [ "${#NAMES[@]}" -le "$MAX_FILES" ] || die "file count out of range"
+    FILES=()
+    for n in "${NAMES[@]}"; do
+      case "$n" in */) continue ;; esac
+      [[ "$n" =~ ^[A-Za-z0-9._/-]+$ ]] || die "bad path: $n"
+      [[ "$n" != /* && "$n" != *..* && "$n" != ./* ]] || die "bad path: $n"
+      [[ "$n" =~ $EXT_RE ]] || die "extension not allowed: $n"
+      [[ ! "$n" =~ $DENY_RE ]] || die "excluded path: $n"
+      FILES+=("$n")
+    done
+    [ "${#FILES[@]}" -ge 1 ] || die "no files"
+    mkdir "$T/x"
+    tar -xf "$T/in.tar" -C "$T/x" --no-same-owner --no-same-permissions --no-overwrite-dir
+    # only regular files and directories may come out of the archive
+    BAD=$(find "$T/x" ! -type f ! -type d | head -1); [ -z "$BAD" ] || die "non-regular member"
+    TS=$(date -u +%Y%m%d_%H%M%S)-$L; D="$BK/$TS"; mkdir -p "$D"
+    EXIST=(); NEW=()
+    for f in "${FILES[@]}"; do
+      [ -f "$T/x/$f" ] || die "missing member $f"
+      if [ -e "$ROOT/$f" ]; then [ -f "$ROOT/$f" ] && [ ! -L "$ROOT/$f" ] || die "target is not a regular file: $f"; EXIST+=("$f"); else NEW+=("$f"); fi
+    done
+    if [ "${#EXIST[@]}" -gt 0 ]; then (cd "$ROOT" && tar cf "$D/files.tar" -- "${EXIST[@]}"); fi
+    printf '%s\n' "${NEW[@]}" > "$D/new-files.txt"
+    cat > "$D/ROLLBACK.sh" <<EOF
+#!/bin/sh
+set -e
+cd $ROOT
+[ -f $D/files.tar ] && tar xf $D/files.tar --no-same-owner
+while IFS= read -r f; do [ -n "\$f" ] && rm -f -- "\$f"; done < $D/new-files.txt
+echo restored $TS
+EOF
+    chmod 755 "$D/ROLLBACK.sh"
+    for f in "${FILES[@]}"; do install -D -o root -g root -m 644 "$T/x/$f" "$ROOT/$f"; done
+    echo "$(date -u +%FT%TZ) $C $L (${#FILES[@]} files, ${#NEW[@]} new, via sostdeploy) backup $TS" >> "$LOG"
+    echo "deployed ${#FILES[@]} files (${#NEW[@]} new); backup $TS"
+    ;;
+  *) die "unknown command" ;;
+esac

@@ -3,11 +3,13 @@
 # Read-only on the server. Exit 0 = in sync, 1 = drift found, 2 = error.
 # Usage: deploy/web-sync/web-drift-check.sh [ssh_target] [remote_web_root]
 set -euo pipefail
-TARGET=${1:-root@212.132.108.244}
+TARGET=${1:-${WEB_DRIFT_TARGET:-root@212.132.108.244}}
 ROOT=${2:-/var/www/sost-website/website}
 HERE=$(cd "$(dirname "$0")" && pwd); REPO=$(cd "$HERE/../.." && pwd)
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
-ssh -o ConnectTimeout=15 "$TARGET" "cd '$ROOT' && find . -type f -print0 | xargs -0 sha256sum" \
+# restricted account (sostdeploy): its forced command answers `hashes` with the same listing, read-only
+if [ -n "${WEB_DRIFT_KEY:-}" ]; then RCMD=hashes; SSHO=(-i "$WEB_DRIFT_KEY" -o IdentitiesOnly=yes -o BatchMode=yes); else RCMD="cd '$ROOT' && find . -type f -print0 | xargs -0 sha256sum"; SSHO=(); fi
+ssh "${SSHO[@]}" -o ConnectTimeout=15 "$TARGET" "$RCMD" \
   | sed 's#  \./#\t#' > "$TMP/prod" || exit 2
 (cd "$REPO/website" && git ls-files -z | xargs -0 sha256sum) | sed 's#  #\t#' > "$TMP/repo"
 python3 - "$TMP/prod" "$TMP/repo" "$HERE/EXCLUDE.txt" <<'PY'

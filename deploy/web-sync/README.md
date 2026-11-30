@@ -39,3 +39,19 @@ nginx routing that the site depends on is kept as sanitised snippets in `deploy/
 
 Nothing deploys on push. Development branches (V17, Universal Assets, wSOST, Galaxy
 experiments) stay out of `main`'s `website/` until their publication is authorised.
+
+## Restricted deploy account (30-Nov-2026)
+
+Web deploys no longer need root. `deploy/web-sync/web-deploy.sh <label>` publishes committed website changes through
+the `sostdeploy` account, whose SSH key can only run `/usr/local/sbin/sost-web-deploy` (forced command, one sudoers
+line). That server script accepts four commands — `deploy <commit> <label>` (tar on stdin), `rollback <backup>`, `list`,
+`hashes` — and refuses symlinks, `..`/absolute paths, executables and every path in `EXCLUDE.txt`. It backs up what it
+replaces (`/opt/sost/web-backups/<ts>-<label>/ROLLBACK.sh`, which also removes files the deploy added), installs
+`root:root 644` and logs to `/opt/sost/web-deploys.log`.
+
+The client script refuses to push anything outside `website/` and `deploy/web-sync/` to `main` (no consensus code),
+refuses deletions, stops if production has changes that are not in GitHub, pushes fast-forward only, and rolls back
+automatically when the post-deploy drift check is not clean.
+
+One-time setup by the owner (root on the server once): `deploy/web-sync/server/INSTALL.sh`.
+Undo: `ssh root@HOST 'userdel -r sostdeploy; rm -f /etc/sudoers.d/sost-web-deploy /usr/local/sbin/sost-web-deploy'`.
