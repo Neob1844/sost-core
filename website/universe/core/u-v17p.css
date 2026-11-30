@@ -3,6 +3,7 @@
 body.v17p{--acc:#8b5cf6;--acc2:#c4b5fd;--acc3:#4c1d95;background:#000;color:#e5e7eb}
 body.v17p.uat{--acc:#10b981;--acc2:#6ee7b7;--acc3:#064e3b}
 body.v17p.br{--acc:#2563eb;--acc2:#7dd3fc;--acc3:#1e3a8a}
+body.v17p.sk{--acc:#d946ef;--acc2:#f0abfc;--acc3:#701a75}
 .v17p *{box-sizing:border-box}
 .v17p .vh{position:relative;min-height:min(92vh,860px);display:grid;align-items:end;overflow:hidden;isolation:isolate;padding:120px 0 56px}
 .v17p .vh canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}

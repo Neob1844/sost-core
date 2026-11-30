@@ -121,11 +121,13 @@
     auc: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="4" y="4" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="6.5" y="6.5" width="3" height="3" fill="currentColor"/><path d="M6 1.5v2M10 1.5v2M6 12.5v2M10 12.5v2M1.5 6h2M1.5 10h2M12.5 6h2M12.5 10h2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>',
     uat: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.6 14 5 8 8.4 2 5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M2 8l6 3.4L14 8M2 11l6 3.4 6-3.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
     br: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 5.5h10.5M10 3l2.6 2.5L10 8M14 10.5H3.5M6 8l-2.6 2.5L6 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    sk: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 8h1.6M4.2 5v6M6.4 3v10M8.6 5.5v5M10.8 4v8M13 6.5v3M14.6 8h0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
     dash: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1.8" y="1.8" width="5.4" height="5.4" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="8.8" y="1.8" width="5.4" height="3.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="8.8" y="7" width="5.4" height="7.2" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="1.8" y="8.8" width="5.4" height="5.4" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>'
   };
   var PORTAL = [['Useful Compute', 'Compute', 'useful-compute.html', 'auc', 'Autonomous Useful Compute'],
                 ['Universal Assets', 'Assets', 'universal-assets.html', 'uat', 'Universal Assets Tokenization'],
                 ['Bridge wSOST', 'Bridge', 'bridge.html', 'br', 'SOST–wSOST Bridge'],
+                ['SpectralKey', 'Spectral', 'spectralkey.html', 'sk', 'SpectralKey (research): a wallet backup kept as private music'],
                 ['Dashboard', 'Dashboard', 'dashboard.html', 'dash', 'SOST Dashboard: operate every SOST infrastructure from one place']];
   function portalPill(p) {
     return '<a class="btn small pt ' + p[3] + (here(p[2]) ? ' on' : '') + '" href="' + lk(p[2]) + '" title="' + esc(p[4]) + '" aria-label="' + esc(p[4]) + '"' + (here(p[2]) ? ' aria-current="page"' : '') + '>' + IC[p[3]] +
@@ -245,6 +247,7 @@
       'nav.u-nav .btn.pt.auc' + x + ',nav.u-nav .nv-portal-m .pt.auc' + x + '{--pc:#8b5cf6;--pc2:#c4b5fd}' +
       'nav.u-nav .btn.pt.uat' + x + ',nav.u-nav .nv-portal-m .pt.uat' + x + '{--pc:#10b981;--pc2:#6ee7b7}' +
       'nav.u-nav .btn.pt.br' + x + ',nav.u-nav .nv-portal-m .pt.br' + x + '{--pc:#2563eb;--pc2:#7dd3fc}' +
+      'nav.u-nav .btn.pt.sk' + x + ',nav.u-nav .nv-portal-m .pt.sk' + x + '{--pc:#d946ef;--pc2:#f0abfc}' +
       // Dashboard: the operations centre — the three department colours in one animated border
       'nav.u-nav .tools .btn.pt.dash' + x + '{--pc:#a78bfa;--pc2:#fde68a;border:1px solid transparent;background:linear-gradient(180deg,#120d1f,#06070b) padding-box,conic-gradient(from var(--da,0deg),#8b5cf6,#10b981,#2563eb,#f59e0b,#8b5cf6) border-box;color:#fff;text-shadow:0 0 10px #a78bfa66}' +
       '@property --da{syntax:"<angle>";inherits:false;initial-value:0deg}' +
