@@ -64,7 +64,7 @@
       x.fillRect(70 + b * (bw + gap), cy - bw / 2, bw, bw);
       if (fresh) light(x, 70 + b * (bw + gap) + bw / 2, cy, 26, 'cy', fresh);
     }
-    x.fillStyle = rgba('wh', .55); x.font = '600 10px ui-monospace,Menlo,monospace'; x.fillText('#' + (37000 + n % 1000), 70, cy + bw + 12);
+    x.fillStyle = rgba('wh', .55); x.font = '600 10px ui-monospace,Menlo,monospace'; x.fillText('next block in ' + Math.ceil((1 - p) * 600) + ' s (illustrative)', 70, cy + bw + 12);
   }
   function memArt(it, now, dt) {           // ConvergenceX: a large memory grid; a state-dependent walk lights cells it touches
     var x = it.ctx, W = it.W, H = it.H, s = it.st;
@@ -213,7 +213,7 @@
       if (i < cols - 1) { x.strokeStyle = rgba('cy', (newest ? ease : 1) * .45); x.lineWidth = 1.5; x.beginPath(); x.moveTo(bx, y); x.lineTo(bx - gap, y); x.stroke(); }
       if (newest) light(x, bx + bw / 2, y, 60, 'cy', (1 - t) * .6);
       x.globalAlpha = a; x.strokeStyle = rgba(newest ? 'cy' : 'bl', newest ? .95 : .45); x.lineWidth = 1.4; x.strokeRect(bx, y - 18, bw, 36);
-      x.fillStyle = rgba('wh', newest ? .9 : .45); x.font = '600 10px ui-monospace,Menlo,monospace'; x.fillText('#' + (37400 + h % 600), bx + 6, y - 3);
+      x.fillStyle = rgba('wh', newest ? .9 : .45); x.font = '600 10px ui-monospace,Menlo,monospace'; x.fillText(i === 0 ? 'tip' : 'tip-' + i, bx + 6, y - 3);
       x.fillStyle = rgba('cy', newest ? .8 : .35); x.fillText(hex(hash32('b' + h), 6), bx + 6, y + 11); x.globalAlpha = 1;
     }
   }
