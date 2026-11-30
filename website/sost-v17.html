@@ -69,7 +69,7 @@ When an approved V17 release is published, all validating nodes and miners must 
 <h2 id="changes"><small>Summary</small>What changes from V30000 to V17</h2>
 <div class="tbl"><table>
 <tr><th>Area</th><th>Today (V30000 rules)</th><th>V17 candidate (from #45,000)</th><th>Status</th></tr>
-<tr><td>Block reward split</td><td>50% miner / 50% DTD</td><td>70% miner / 5% DTD / 5% Jackpot accumulator J / 20% Useful Compute vault U (withheld; Useful Compute stays OFF)</td><td><span class="tag t-cand">INCLUDED IN V17 CANDIDATE</span></td></tr>
+<tr><td>Block reward split</td><td>50% miner / 50% DTD</td><td>70% miner / 5% DTD / 5% Jackpot accumulator J / 20% Useful Compute Vault U (Useful Compute and the Vault planned to activate at #45,000 together with the UCM-2 market, subject to final validation (owner decision, 30 November 2026). The candidate code already contains this switch; it stays off in the default build until the release is approved)</td><td><span class="tag t-cand">INCLUDED IN V17 CANDIDATE</span></td></tr>
 <tr><td>Transaction fees</td><td>Split with the subsidy</td><td>100% to the block miner</td><td><span class="tag t-cand">INCLUDED IN V17 CANDIDATE</span></td></tr>
 <tr><td>Jackpot funding</td><td>Frozen reserve only (H)</td><td>Reserve H first, then the new accumulator J</td><td><span class="tag t-cand">INCLUDED IN V17 CANDIDATE</span></td></tr>
 <tr><td>DTD / Jackpot winner seed</td><td>From the block id (can be re-signed)</td><td>From the PoW commit (DTD-F1): re-signing a block no longer changes the winner</td><td><span class="tag t-cand">INCLUDED IN V17 CANDIDATE</span></td></tr>
@@ -90,13 +90,13 @@ When an approved V17 release is published, all validating nodes and miners must 
 <tr><td>Proof-of-Work miner</td><td>70% (+ all fees)</td><td class="n">5.49570605 SOST</td><td class="n">3.92550432 SOST</td></tr>
 <tr><td>Deterministic Token Distribution (DTD)</td><td>5%</td><td class="n">0.39255043 SOST</td><td class="n">3.92550431 SOST</td></tr>
 <tr><td>Jackpot accumulator J</td><td>5%</td><td class="n">0.39255043 SOST</td><td class="n">&mdash;</td></tr>
-<tr><td>Useful Compute vault U (withheld)</td><td>20%</td><td class="n">1.57020172 SOST</td><td class="n">&mdash;</td></tr>
+<tr><td>Useful Compute Vault U</td><td>20%</td><td class="n">1.57020172 SOST</td><td class="n">&mdash;</td></tr>
 </table></div>
 <ul>
 <li><b>Per block, in integer units</b> (1 SOST = 100,000,000 stocks): DTD = subsidy &times; 5 / 100, J = subsidy &times; 5 / 100 and U = subsidy &times; 20 / 100, each rounded down; the miner receives the rest. The miner therefore absorbs any rounding remainder, and the four parts always add up to the subsidy exactly.</li>
 <li><b>Fees:</b> 100% to the miner of the block. They are not split, not burned.</li>
 <li><b>DTD:</b> unchanged lottery, paid every block to one eligible winner. If nobody is eligible, the 5% rolls over to the next block, as today.</li>
-<li><b>Useful Compute vault U:</b> a consensus balance (no address, no key, no custodian) that grows by 20% of each block subsidy, about 1.57 SOST per block today. <b>Useful Compute is OFF in V17:</b> U cannot be spent by anyone. Paying from U will need a later, separately tested and announced consensus release.</li>
+<li><b>Useful Compute vault U:</b> a consensus balance (no address, no key, no custodian) that grows by 20% of each block subsidy, about 1.57 SOST per block today. <b>V17 objective:</b> Useful Compute (UCM-2) and the Vault are planned to activate at #45,000 together with the UCM-2 market, subject to final validation (owner decision, 30 November 2026). The candidate code already contains this switch; it stays off in the default build until the release is approved. The Vault pays only for verifiable protocol services, with a cap; commercial jobs are paid by their customers. Before activation nobody can spend U, and no key ever can.</li>
 <li><b>Accumulator J:</b> a consensus balance (no address, no key, no custodian) that grows by 5% of each block subsidy, about 0.39 SOST per block today (about 113 SOST per 288-block Jackpot cycle).</li>
 <li><b>Jackpot prizes:</b> every 288 blocks, base 100 SOST, rollover up to a 500 SOST cap. The winner is drawn <b>uniformly</b> among eligible miners (active NODE_BIND, heartbeats, at least 3 valid blocks in the window): every eligible identity has the same chance, 1/E. Each identity must meet every rule on its own, and an operator who keeps several eligible identities has several entries. The historical reserve <b>H</b> pays first; when H is not enough, J pays the rest. The first V17 Jackpot would be at #45,162.</li>
 <li><b>VDF draw and claim:</b> the prize first goes to a keyless escrow tied to that draw. The winner comes from a verifiable delay function (class groups, 2<sup>32</sup> sequential steps, about a day of computation) over the draw's seed, so the producer of the Jackpot block cannot know the winner when deciding whether to publish it. Every node computes the proof automatically and anyone can submit the claim, which pays the uniform winner exactly the escrowed amount once the escrow matures (1,000 blocks). The prize never expires and is never re-drawn; the chain never waits for the proof.</li>
@@ -208,7 +208,7 @@ When an approved V17 release is published, all validating nodes and miners must 
 <div class="tbl"><table>
 <tr><th>Item</th><th>Status</th></tr>
 <tr><td>Jackpot accumulator J</td><td><span class="tag t-cand">INCLUDED IN V17 CANDIDATE</span></td></tr>
-<tr><td>Reward split 70/5/5/20 (Useful Compute vault U withheld, Useful Compute OFF)</td><td><span class="tag t-cand">INCLUDED IN V17 CANDIDATE</span></td></tr>
+<tr><td>Reward split 70/5/5/20 (Useful Compute and the Vault planned for #45,000, subject to final validation)</td><td><span class="tag t-cand">INCLUDED IN V17 CANDIDATE</span></td></tr>
 <tr><td>Jackpot uniform among eligible miners (NODE_BIND + heartbeats + eligibility), resolved by a VDF with a keyless escrow and a permissionless claim</td><td><span class="tag t-cand">INCLUDED IN V17 CANDIDATE</span></td></tr>
 <tr><td>DTD-F1: winner seeds from the PoW commit</td><td><span class="tag t-cand">INCLUDED IN V17 CANDIDATE</span></td></tr>
 <tr><td>DTD node-participation gate (NODE_BIND + heartbeats)</td><td><span class="tag t-cand">INCLUDED IN V17 CANDIDATE</span></td></tr>

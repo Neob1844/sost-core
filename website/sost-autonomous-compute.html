@@ -88,14 +88,14 @@ body{background:#02040a}
 <p><b>Compute Credits</b> are prepaid compute deposits. A customer sets aside SOST for future jobs and the balance is drawn down as verified work settles. Credits are a deposit &mdash; <b>no new token is created</b>, and no SOST is minted for them.</p>
 
 <h2 id="vault"><small>V17</small>The Useful Compute Vault (20&nbsp;%)</h2>
-<p>V17 proposes that 20&nbsp;% of each block subsidy accumulates in the <b>Useful Compute Vault</b>, a consensus balance with no address and no key. It does not increase the maximum supply of 4,669,201.54789641 SOST. In V17 the vault <b>cannot be spent</b>; a later, separately tested activation would allow it to pay only for verifiable protocol services, with a cap on how much can be used. Customer payments for commercial compute are <b>separate</b>: they come from the customers&rsquo; own deposits, not from the vault.</p>
+<p>V17 proposes that 20&nbsp;% of each block subsidy accumulates in the <b>Useful Compute Vault</b>, a consensus balance with no address and no key. It does not increase the maximum supply of 4,669,201.54789641 SOST. <b>Update 30 November 2026:</b> the V17 objective is to activate the Vault and the UCM-2 market at block #45,000, subject to final validation (the candidate code contains the switch; it stays off until the release is approved). Until then the vault <b>cannot be spent</b>; a later, separately tested activation would allow it to pay only for verifiable protocol services, with a cap on how much can be used. Customer payments for commercial compute are <b>separate</b>: they come from the customers&rsquo; own deposits, not from the vault.</p>
 
 <h2 id="status"><small>Honest status</small>What exists today</h2>
 <div class="tbl"><table>
 <tr><th>Item</th><th>Status</th></tr>
 <tr><td>First Useful Compute payment (Trinity experiment), block <a href="sost-explorer.html?search=8512">#8,512</a>, 13 May 2026, tx <a href="sost-explorer.html?search=787cda89dec3d31f40b6281e10ba1b711685e4a713d4117a4e44dccd616f2d82" style="word-break:break-all">787cda89&hellip;6f2d82</a></td><td><span class="tag tg-on">HISTORICAL &middot; ON MAINNET</span></td></tr>
 <tr><td>Market protocol (requests, matching, verification, settlement) on test networks</td><td><span class="tag tg-lab">LAB TESTING</span></td></tr>
-<tr><td>Useful Compute Vault (20&nbsp;% of the V17 subsidy)</td><td><span class="tag tg-lab">IN V17 DEVELOPMENT &middot; SPENDING OFF</span></td></tr>
+<tr><td>Useful Compute Vault (20&nbsp;% of the V17 subsidy)</td><td><span class="tag tg-lab">IN V17 DEVELOPMENT &middot; PLANNED FOR #45,000</span></td></tr>
 <tr><td>Commercial compute on mainnet</td><td><span class="tag tg-off">NOT ACTIVE</span></td></tr>
 <tr><td>AI Compute Marketplace (GPU rental)</td><td><span class="tag tg-fut">FUTURE CONCEPT</span></td></tr>
 </table></div>
@@ -104,7 +104,7 @@ body{background:#02040a}
 <h2 id="faq"><small>Questions</small>Short answers</h2>
 <ul>
 <li><b>Can I earn SOST with my computer today?</b> Only by mining. The compute market is not open.</li>
-<li><b>Does V17 open the market?</b> No. V17 would start the Useful Compute Vault; using it, and opening the market, need later authorised activations.</li>
+<li><b>Does V17 open the market?</b> That is the objective: the UCM-2 market and the Vault are planned to activate at #45,000, subject to final validation. Until an approved release reaches that block, nothing is open.</li>
 <li><b>Is there a compute token?</b> No. Compute Credits are deposits of SOST.</li>
 <li><b>Who decides who gets paid?</b> The goal is that rules do: a provider is paid when its result passes verification.</li>
 </ul>
