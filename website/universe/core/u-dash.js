@@ -31,7 +31,9 @@
 
   // ------------------------------------------------------------------ DEMO adapter (no network, no keys)
   var DEMO_ADDR = 'sost1demo' + '0'.repeat(31) + 'd3m0';   // deliberately NOT a valid SOST address (contains non-hex)
-  var FEE = 0.01;                                         // simulated ordinary network fee (illustrative)
+  var FEE = 0.00003;                                      // SOST network fee of a ~300-byte transaction at the 10 stocks/byte relay floor (3,000 stocks)
+  var MIN_EXIT = 0.0001;                                  // WSostBridge.MIN_EXIT = 10,000 stocks (SOST dust threshold)
+  function fee(n) { return num(n, 5); }
   var GEN_FEE = FEE;                                      // owner 29/30-Nov (option B): a new asset pays only the ordinary network fee
   var CAP = 16;                                           // V17 candidate rule: new assets per block
   function demoNew() {
@@ -40,9 +42,18 @@
       bridge: { locked: 0, supply: 0, mine: 0, halted: false, forged: 0 },
       reg: [], hist: [], notes: [], series: [[0, 10000]] };
   }
-  var D = null, BOOTED = false;
+  var D = null, BOOTED = false, CONFLICT = false;
   function demoLoad() { if (D) return D; try { D = JSON.parse(ls(DKEY) || 'null'); } catch (e) { D = null; } if (!D || D.v !== 1) D = demoNew(); migrate(); return D; }
-  function demoSave() { ls(DKEY, JSON.stringify(D)); }
+  // compare-and-set: a save only succeeds on top of the revision this tab loaded; otherwise the other tab's state wins
+  function demoSave() {
+    var raw = ls(DKEY), o = null; try { o = raw ? JSON.parse(raw) : null; } catch (e) { o = null; }
+    if (o && (o.sid !== D.sid || (o.rev || 0) !== (D.rev || 0))) {
+      D = null; demoLoad(); CONFLICT = true;
+      toast(T('Another tab changed the DEMO at the same moment: your last action was not applied. Please repeat it.', 'Otra pestaña cambió la DEMO en el mismo instante: tu última acción no se aplicó. Repítela.'), 'bad');
+      setTimeout(render, 0); return false;
+    }
+    D.rev = (D.rev || 0) + 1; ls(DKEY, JSON.stringify(D)); return true;
+  }
   function demoReset() { BRP = null; BRX = null; clearInterval(BRT); lsDel(DKEY); D = demoNew(); migrate(); demoSave(); toast(T('DEMO reset: 10,000 virtual SOST.', 'DEMO reiniciada: 10.000 SOST virtuales.'), 'ok'); render(); }
   var MAXV = 1e9;   // DEMO ceiling for any price or amount
   function r2(x) { return Math.round(x * 1e8) / 1e8; }
@@ -63,7 +74,7 @@
     if (D.bal < amount) { log(dep, 'bad', T('Refused: insufficient virtual balance (', 'Rechazado: saldo virtual insuficiente (') + num(D.bal, 2) + ' < ' + num(amount, 2) + ' SOST).', 0); toast(T('Insufficient virtual balance.', 'Saldo virtual insuficiente.'), 'bad'); return false; }
     log(dep, 'info', text, -amount); return true;
   }
-  function commit(msg, k) { demoSave(); if (msg) toast(msg, k || 'ok'); render(); }
+  function commit(msg, k) { if (!demoSave()) return false; if (msg) toast(msg, k || 'ok'); render(); return true; }
 
   // ---- DEMO: Autonomous Useful Compute (customer jobs + provider), following the UCM-2 life cycle
   var JOB_STEPS = ['OPEN', 'DRAWN', 'COMMITTED', 'REVEALED', 'AUDITED', 'SETTLED'];
@@ -148,14 +159,14 @@
     if (!(n > 0)) return;
     if (!spend(r2(n + FEE), 'bridge', T('Bridge deposit: ' + num(n, 2) + ' SOST locked in the reserve.', 'Depósito al puente: ' + num(n, 2) + ' SOST bloqueados en la reserva.'))) return commit();
     B.locked = r2(B.locked + n); did('wrap'); newBlock(6); B.supply = r2(B.supply + n); B.mine = r2(B.mine + n);
-    log('bridge', 'ok', T('Converted ' + num(n, 2) + ' SOST to ' + num(n, 2) + ' wSOST: SOST locked in the reserve, proof verified, wSOST issued on Ethereum (simulated).', 'Convertidos ' + num(n, 2) + ' SOST en ' + num(n, 2) + ' wSOST: SOST bloqueados en la reserva, prueba verificada, wSOST emitidos en Ethereum (simulado).'), 0); commit(); return true;
+    log('bridge', 'ok', T('Converted ' + num(n, 2) + ' SOST to ' + num(n, 2) + ' wSOST: SOST locked in the reserve, proof verified, wSOST issued on Ethereum (simulated).', 'Convertidos ' + num(n, 2) + ' SOST en ' + num(n, 2) + ' wSOST: SOST bloqueados en la reserva, prueba verificada, wSOST emitidos en Ethereum (simulado).'), 0); return commit();
   }
   function brExit(n) { var B = D.bridge; n = +n;
-    if (n > 0 && n <= FEE) { log('bridge', 'bad', T('Exit refused: the amount must be larger than the ' + FEE + ' SOST network fee.', 'Salida rechazada: el importe debe superar la tarifa de red de ' + FEE + ' SOST.'), 0); return commit(T('Amount too small (see history).', 'Importe demasiado pequeño (ver historial).'), 'bad'); }
+    if (n > 0 && n < MIN_EXIT) { log('bridge', 'bad', T('Exit refused: the minimum is 0.0001 SOST (10,000 stocks, the SOST dust limit).', 'Salida rechazada: el mínimo es 0,0001 SOST (10.000 stocks, el límite de polvo de SOST).'), 0); return commit(T('Amount too small (see history).', 'Importe demasiado pequeño (ver historial).'), 'bad'); }
     if (!(n > 0) || n > B.mine) { log('bridge', 'bad', T('Exit refused: you hold ' + num(B.mine, 2) + ' wSOST.', 'Salida rechazada: tienes ' + num(B.mine, 2) + ' wSOST.'), 0); return commit(T('Exit refused (see history).', 'Salida rechazada (ver historial).'), 'bad'); }
     if (n > B.locked) { log('bridge', 'bad', T('Exit waits: the reserve cannot cover it.', 'La salida espera: la reserva no la cubre.'), 0); return commit(); }
     B.mine = r2(B.mine - n); B.supply = r2(B.supply - n); did('unwrap'); newBlock(4); B.locked = r2(B.locked - n);
-    log('bridge', 'ok', T('Burned ' + num(n, 2) + ' wSOST → storage proof checked against finalized Ethereum → ' + num(n, 2) + ' SOST released' + (B.halted ? ' (exits keep working while HALTED).' : '.'), 'Quemados ' + num(n, 2) + ' wSOST → prueba de almacenamiento contra Ethereum finalizado → ' + num(n, 2) + ' SOST liberados' + (B.halted ? ' (las salidas siguen con el puente DETENIDO).' : '.')), r2(n - FEE)); commit(); return true;
+    log('bridge', 'ok', T('Burned ' + num(n, 2) + ' wSOST → storage proof checked against finalized Ethereum → ' + num(n, 2) + ' SOST released' + (B.halted ? ' (exits keep working while HALTED).' : '.'), 'Quemados ' + num(n, 2) + ' wSOST → prueba de almacenamiento contra Ethereum finalizado → ' + num(n, 2) + ' SOST liberados' + (B.halted ? ' (las salidas siguen con el puente DETENIDO).' : '.')), n); return commit();   // exactly 1:1: the SOST release is a fee-less protocol transaction
   }
   function brForge() { var B = D.bridge; if (B.halted) return; B.supply = r2(B.supply + 5000); B.forged = r2(B.forged + 5000); log('bridge', 'bad', T('ATTACK (simulated): 5,000 wSOST minted on Ethereum without any deposit.', 'ATAQUE (simulado): 5.000 wSOST acuñados en Ethereum sin depósito.'), 0); commit(T('Attack simulated: supply now exceeds the reserve.', 'Ataque simulado: la circulación supera la reserva.'), 'bad'); }
   function brProve() { var B = D.bridge;
@@ -269,22 +280,23 @@
   function bytes(hex) { var o = new Uint8Array(hex.length / 2); for (var i = 0; i < o.length; i++) o[i] = parseInt(hex.substr(2 * i, 2), 16); return o; }
   function sha(u8) { return crypto.subtle.digest('SHA-256', u8).then(function (b) { return new Uint8Array(b); }); }
   function shaStr(s) { return sha(new TextEncoder().encode(s)); }
+  function busy(x) { return x.busy && Date.now() - x.busy < 15000; }
   function drawBy(id) { return D.draws.filter(function (x) { return x.id === id; })[0]; }
   function drawBuy(id, k) {
-    var x = drawBy(id); k = Math.floor(+k || 0); if (!x || x.out || x.busy) return;
+    var x = drawBy(id); k = Math.floor(+k || 0); if (!x || x.out || busy(x)) return;
     if (D.height >= x.close) return refused('Ticket sales have ended: close the draw to pick the winner.', 'La venta de boletos ha terminado: cierra el sorteo para elegir ganador.');
     if (!(k >= 1 && k <= 50)) return refused('Tickets: 1 to 50 at a time.', 'Boletos: de 1 a 50 cada vez.');
     if (!spend(r2(x.price * k + FEE), 'ua', T(num(k) + ' draw ticket(s) for «' + x.name + '»: ' + num(x.price * k, 2) + ' SOST into the entry pool.', num(k) + ' boleto(s) del sorteo «' + x.name + '»: ' + num(x.price * k, 2) + ' SOST al bote.'))) return commit();
     x.mine += k; newBlock(); commit(T('Tickets bought (simulated).', 'Boletos comprados (simulado).'));
   }
   function drawClose(id) {
-    var x = drawBy(id); if (!x || x.out || x.busy || !crypto.subtle) return;
+    var x = drawBy(id); if (!x || x.out || busy(x) || !crypto.subtle) return;
     if (!x.mine) return refused('Buy at least one ticket first.', 'Compra primero al menos un boleto.');
     x.close = Math.min(x.close, D.height);   /* DEMO: "Close" fast-forwards only this item */ var cnt = x.others + x.mine, ids = [];
     for (var i = 0; i < x.others; i++) ids.push({ t: fakeId('o' + x.id + i), me: false });
     for (var j = 0; j < x.mine; j++) ids.push({ t: fakeId('m' + x.id + j + '/' + D.seq), me: true });
     ids.sort(function (a, b) { return a.t < b.t ? -1 : a.t > b.t ? 1 : 0; });
-    x.busy = true; demoSave(); var sid = D.sid;
+    x.busy = Date.now(); if (!demoSave()) return; x = drawBy(id); var sid = D.sid;
     Promise.all([shaStr('SOST DEMO block #' + x.close + ' / ' + x.id + ' / ' + cnt), shaStr('draw:' + x.id)]).then(function (h) {
       var buf = new Uint8Array(72); buf.set(h[0], 0); buf.set(h[1], 32); var c = BigInt(cnt); for (var k = 0; k < 8; k++) buf[64 + k] = Number((c >> BigInt(8 * k)) & 255n);
       return sha(buf).then(function (r) { var v = 0n; for (var k2 = 0; k2 < 8; k2++) v = (v << 8n) | BigInt(r[k2]); return { e: hexb(h[0]), d: hexb(h[1]), idx: Number(v % c) }; });
@@ -454,7 +466,7 @@
       what: ['Move SOST to Ethereum and back. On Ethereum it is called wSOST, always 1 to 1.', 'Lleva SOST a Ethereum y vuelta. En Ethereum se llama wSOST, siempre 1 a 1.'],
       can: [['Convert SOST to wSOST', 'Convertir SOST a wSOST'], ['Convert wSOST back to SOST', 'Convertir wSOST de vuelta a SOST'], ['Follow every transfer step by step', 'Seguir cada transferencia paso a paso']],
       how: [['Your SOST stay safely locked on the SOST blockchain.', 'Tus SOST quedan bloqueados de forma segura en la blockchain SOST.'], ['The same amount of wSOST is issued to you on Ethereum.', 'Se te emite la misma cantidad de wSOST en Ethereum.'], ['To come back, your wSOST are destroyed and your SOST are released.', 'Para volver, tus wSOST se destruyen y tus SOST se liberan.']],
-      cost: ['A tiny SOST transaction fee, plus Ethereum gas paid in ETH by you on Ethereum. No bridge commission.', 'Una tarifa de transacción SOST minúscula, más el gas de Ethereum que pagas tú en ETH. Sin comisión del puente.'],
+      cost: ['Exactly 1:1, no bridge commission, no percentage. SOST → wSOST: your own deposit transaction (about 0.00003 SOST) plus Ethereum gas to claim (about 403,000 gas, in ETH) and your exact share of publishing the proof. wSOST → SOST: Ethereum gas to burn (about 58,000 gas); the SOST release itself is free and pays you exactly what you burned.', 'Exactamente 1:1, sin comisión del puente ni porcentajes. SOST → wSOST: tu transacción de depósito (unos 0,00003 SOST) más el gas de Ethereum para reclamar (unos 403.000 gas, en ETH) y tu parte exacta de publicar la prueba. wSOST → SOST: gas de Ethereum para quemar (unos 58.000 gas); la liberación en SOST es gratuita y te paga exactamente lo que quemaste.'],
       adv: ['The Advanced Security Lab shows reserves, backing ratio, relay status and the automatic breach protection, and lets you simulate an attack.', 'El Advanced Security Lab muestra reservas, ratio de respaldo, estado del relé y la protección automática anti-brecha, y te deja simular un ataque.'],
       faq: [[['Where can I trade wSOST?', '¿Dónde puedo negociar wSOST?'], ['Nowhere yet. There are no markets or prices today; any “wSOST” offered now is not ours.', 'En ningún sitio aún. Hoy no hay mercados ni precios; cualquier «wSOST» ofrecido ahora no es nuestro.']], [['What if the bridge is attacked?', '¿Y si atacan el puente?'], ['If anyone proves more wSOST exists than SOST locked, the bridge stops new deposits by itself; withdrawals keep working. It cannot create missing reserves.', 'Si alguien demuestra que hay más wSOST que SOST bloqueado, el puente detiene solo los nuevos depósitos; las retiradas siguen. No puede crear reservas que falten.']], [['Is it live?', '¿Está activo?'], ['No. It is in development and closed to real funds.', 'No. Está en desarrollo y cerrado a fondos reales.']]],
       tour: [['.cv-send', 'Type how much you want to send. MAX uses your whole balance.', 'Escribe cuánto quieres enviar. MAX usa todo tu saldo.'], ['[data-do=bflip]', 'This button flips the direction: SOST → wSOST or wSOST → SOST.', 'Este botón invierte la dirección: SOST → wSOST o wSOST → SOST.'], ['.cv-recv', 'You always receive the same amount: 1 to 1.', 'Siempre recibes la misma cantidad: 1 a 1.'], ['.cv-det', 'Fees and estimated time, before you commit to anything.', 'Tarifas y tiempo estimado, antes de comprometerte a nada.'], ['[data-do=bprev]', 'Preview first, then confirm. You will see every step of the transfer.', 'Primero vista previa, luego confirma. Verás cada paso de la transferencia.'], ['.bflow', 'Where your coins are: SOST locked in the bridge, wSOST on Ethereum.', 'Dónde están tus monedas: SOST bloqueados en el puente, wSOST en Ethereum.'], ['details.lab', 'Security experts: the Advanced Security Lab is here.', 'Para expertos en seguridad: el Advanced Security Lab está aquí.']] },
@@ -766,12 +778,12 @@
     var h = '<div class="cv c"><h3>' + L('Convert', 'Convertir') + '<span class="sp"></span>' + st('sim') + '</h3>' +
       '<div class="cv-box cv-send"><div class="cv-row"><span class="k">' + L('You send', 'Envías') + '</span><span class="cv-bal">' + L('Balance', 'Saldo') + ': ' + num(av, 2) + ' ' + (to ? 'SOST' : 'wSOST') + '</span></div><div class="cv-row"><input id="bAmt" type="number" min="0" step="any" inputmode="decimal" value="' + esc(BRA) + '" aria-label="' + esc(T('Amount to send', 'Importe a enviar')) + '"><button class="b cv-max" type="button" data-do="bmax">MAX</button>' + tok(to ? 'SOST' : 'wSOST', to ? T('SOST network', 'Red SOST') : 'Ethereum') + '</div></div>' +
       '<div class="cv-flip"><button class="b" type="button" data-do="bflip" aria-label="' + esc(T('Swap direction', 'Invertir dirección')) + '" title="' + esc(T('Swap direction', 'Invertir dirección')) + '">⇅</button></div>' +
-      '<div class="cv-box cv-recv"><div class="cv-row"><span class="k">' + L('You receive', 'Recibes') + '</span></div><div class="cv-row"><output id="bOut" class="cv-out">' + num(n > 0 ? (to ? n : Math.max(0, n - FEE)) : 0, 2) + '</output>' + tok(to ? 'wSOST' : 'SOST', to ? 'Ethereum' : T('SOST network', 'Red SOST')) + '</div></div>' +
-      '<dl class="cv-det"><div><dt>' + L('Conversion ratio', 'Ratio de conversión') + '</dt><dd>1 : 1</dd></div><div><dt>' + L('SOST network fee', 'Tarifa de red SOST') + '</dt><dd>' + (to ? num(FEE, 2) + ' SOST' : L('paid from the released amount: ', 'se paga del importe liberado: ') + num(FEE, 2) + ' SOST') + '</dd></div><div><dt>' + L('Ethereum gas', 'Gas de Ethereum') + '</dt><dd>' + L('paid in ETH by you · not modelled in DEMO', 'lo pagas tú en ETH · no se modela en DEMO') + '</dd></div><div><dt>' + L('Bridge commission', 'Comisión del puente') + '</dt><dd>0</dd></div>' +
-      '<div><dt>' + L('Total cost', 'Coste total') + '</dt><dd id="bTot">' + (to ? num(n + FEE, 2) + ' SOST + gas' : num(n, 2) + ' wSOST + gas') + '</dd></div><div><dt>' + L('Estimated time', 'Tiempo estimado') + '</dt><dd>' + (to ? L('≈ 6 SOST blocks (about 1 hour) + Ethereum inclusion · estimate', '≈ 6 bloques SOST (aprox. 1 hora) + inclusión en Ethereum · estimación') : L('Ethereum finality (about 15 min) + 1 SOST block · estimate', 'Finalidad de Ethereum (aprox. 15 min) + 1 bloque SOST · estimación')) + '</dd></div></dl>' +
+      '<div class="cv-box cv-recv"><div class="cv-row"><span class="k">' + L('You receive', 'Recibes') + '</span></div><div class="cv-row"><output id="bOut" class="cv-out">' + num(n > 0 ? n : 0, 2) + '</output>' + tok(to ? 'wSOST' : 'SOST', to ? 'Ethereum' : T('SOST network', 'Red SOST')) + '</div></div>' +
+      '<dl class="cv-det"><div><dt>' + L('Conversion ratio', 'Ratio de conversión') + '</dt><dd>1 : 1</dd></div><div><dt>' + L('SOST network fee', 'Tarifa de red SOST') + '</dt><dd>' + (to ? '≈ ' + fee(FEE) + ' SOST ' + L('(your deposit transaction)', '(tu transacción de depósito)') : '0 · ' + L('the release is a fee-less protocol transaction', 'la liberación es una transacción de protocolo sin tarifa')) + '</dd></div><div><dt>' + L('Ethereum gas', 'Gas de Ethereum') + '</dt><dd>' + (to ? L('≈ 403,000 gas to claim, paid in ETH, + your exact share of the proof publication (refunded as more users share it)', '≈ 403.000 gas para reclamar, en ETH, + tu parte exacta de la publicación de pruebas (se te devuelve al compartirla más usuarios)') : L('≈ 58,000 gas to burn and request the exit, paid in ETH', '≈ 58.000 gas para quemar y pedir la salida, en ETH')) + '</dd></div><div><dt>' + L('Bridge commission', 'Comisión del puente') + '</dt><dd>0</dd></div>' +
+      '<div><dt>' + L('Total cost', 'Coste total') + '</dt><dd id="bTot">' + (to ? num(n, 2) + ' SOST + ' + fee(FEE) + ' SOST + gas' : num(n, 2) + ' wSOST + gas') + '</dd></div><div><dt>' + L('Estimated time', 'Tiempo estimado') + '</dt><dd>' + (to ? L('≈ 6 SOST blocks (about 1 hour) + Ethereum inclusion · estimate', '≈ 6 bloques SOST (aprox. 1 hora) + inclusión en Ethereum · estimación') : L('Ethereum finality (about 15 min) + 1 SOST block · estimate', 'Finalidad de Ethereum (aprox. 15 min) + 1 bloque SOST · estimación')) + '</dd></div></dl>' +
       (halted ? '<p class="note" style="color:#fda4af">' + L('Bridge HALTED by a breach proof: converting to wSOST is refused. Converting wSOST back to SOST keeps working.', 'Puente DETENIDO por una prueba de brecha: se rechaza convertir a wSOST. Convertir wSOST a SOST sigue funcionando.') + '</p>' : '') +
       '<button class="b pri cv-go" style="--c:#60a5fa" type="button" data-do="bprev"' + (halted ? ' disabled' : '') + '>' + L('Preview transfer', 'Vista previa') + '</button></div>';
-    if (BRP) h += '<div class="c cv-prev" role="region" aria-label="' + esc(T('Transfer preview', 'Vista previa de la transferencia')) + '"><h3>' + L('Preview', 'Vista previa') + '</h3><p>' + (BRP.dir === 'to' ? L('You send <b>' + num(BRP.n, 2) + ' SOST</b> and receive <b>' + num(BRP.n, 2) + ' wSOST</b> on Ethereum. Your SOST stay locked in the bridge reserve, backing your wSOST.', 'Envías <b>' + num(BRP.n, 2) + ' SOST</b> y recibes <b>' + num(BRP.n, 2) + ' wSOST</b> en Ethereum. Tus SOST quedan bloqueados en la reserva del puente, respaldando tus wSOST.') : L('You send <b>' + num(BRP.n, 2) + ' wSOST</b>; they are destroyed and you receive <b>' + num(Math.max(0, BRP.n - FEE), 2) + ' SOST</b> back from the reserve (' + num(BRP.n, 2) + ' minus the ' + FEE + ' SOST network fee).', 'Envías <b>' + num(BRP.n, 2) + ' wSOST</b>; se destruyen y recibes <b>' + num(Math.max(0, BRP.n - FEE), 2) + ' SOST</b> de la reserva (' + num(BRP.n, 2) + ' menos la tarifa de red de ' + FEE + ' SOST).')) + '</p><div class="acts"><button class="b pri" style="--c:#60a5fa" type="button" data-do="bconf">' + (BRP.dir === 'to' ? L('Confirm · Convert to wSOST', 'Confirmar · Convertir a wSOST') : L('Confirm · Convert to SOST', 'Confirmar · Convertir a SOST')) + '</button><button class="b" type="button" data-do="bcanc">' + L('Cancel', 'Cancelar') + '</button></div></div>';
+    if (BRP) h += '<div class="c cv-prev" role="region" aria-label="' + esc(T('Transfer preview', 'Vista previa de la transferencia')) + '"><h3>' + L('Preview', 'Vista previa') + '</h3><p>' + (BRP.dir === 'to' ? L('You send <b>' + num(BRP.n, 2) + ' SOST</b> and receive <b>' + num(BRP.n, 2) + ' wSOST</b> on Ethereum. Your SOST stay locked in the bridge reserve, backing your wSOST.', 'Envías <b>' + num(BRP.n, 2) + ' SOST</b> y recibes <b>' + num(BRP.n, 2) + ' wSOST</b> en Ethereum. Tus SOST quedan bloqueados en la reserva del puente, respaldando tus wSOST.') : L('You send <b>' + num(BRP.n, 2) + ' wSOST</b>; they are destroyed and you receive exactly <b>' + num(BRP.n, 2) + ' SOST</b> back from the reserve. No bridge commission; you pay only Ethereum gas.', 'Envías <b>' + num(BRP.n, 2) + ' wSOST</b>; se destruyen y recibes exactamente <b>' + num(BRP.n, 2) + ' SOST</b> de la reserva. Sin comisión del puente; solo pagas el gas de Ethereum.')) + '</p><div class="acts"><button class="b pri" style="--c:#60a5fa" type="button" data-do="bconf">' + (BRP.dir === 'to' ? L('Confirm · Convert to wSOST', 'Confirmar · Convertir a wSOST') : L('Confirm · Convert to SOST', 'Confirmar · Convertir a SOST')) + '</button><button class="b" type="button" data-do="bcanc">' + L('Cancel', 'Cancelar') + '</button></div></div>';
     if (BRX) { var S = BST[BRX.dir]; h += '<div class="c cv-prog"><h3>' + L('Transfer progress', 'Progreso de la transferencia') + ' · ' + num(BRX.n, 2) + ' ' + (BRX.dir === 'to' ? 'SOST → wSOST' : 'wSOST → SOST') + '<span class="sp"></span><span class="k">' + L('simulated stages', 'etapas simuladas') + '</span></h3><ol class="pst">' +
       S.map(function (s, i) { var cl = i < BRX.stage ? 'done' : i === BRX.stage ? (BRX.stage >= 5 ? 'done' : 'now') : ''; return '<li class="' + cl + '"><span class="n" aria-hidden="true">' + (cl === 'done' ? '✓' : i + 1) + '</span><div><b>' + L(s[0], s[1]) + '</b><span class="pro"> — ' + L(s[2], s[3]) + '</span></div></li>'; }).join('') + '</ol>' +
       (BRX.stage >= 5 ? '<p class="note">' + L('Done. In DEMO every stage is simulated; on mainnet each one is a real check by nodes or by the Ethereum contract.', 'Hecho. En DEMO cada etapa es simulada; en mainnet cada una es una comprobación real de los nodos o del contrato de Ethereum.') + '</p><button class="b" type="button" data-do="bdone">' + L('New transfer', 'Nueva transferencia') + '</button>' : '') + '</div>'; }
@@ -969,7 +981,7 @@
       if (f.id === 'fPass') return passCreate({ type: o.type, right: o.right, name: (o.name || '').trim(), juris: (o.juris || '').trim(), value: (o.value || '').trim(), ev: (o.ev || '').trim() });
     });
     document.addEventListener('input', function (e) { if (e.target.form && e.target.form.id === 'fJob') updQuote(); var hb = e.target.closest && e.target.closest('.hf'); if (hb) histFilter(hb);
-      if (e.target.id === 'bAmt') { BRA = e.target.value; var n = +BRA || 0, to = (store.brDir || 'to') === 'to'; $('bOut').textContent = num(n > 0 ? (to ? n : Math.max(0, n - FEE)) : 0, 2); $('bTot').textContent = to ? num(n + FEE, 2) + ' SOST + gas' : num(n, 2) + ' wSOST + gas'; }
+      if (e.target.id === 'bAmt') { BRA = e.target.value; var n = +BRA || 0, to = (store.brDir || 'to') === 'to'; $('bOut').textContent = num(n > 0 ? n : 0, 2); $('bTot').textContent = to ? num(n, 2) + ' SOST + ' + fee(FEE) + ' SOST + gas' : num(n, 2) + ' wSOST + gas'; }
       if (e.target.id === 'rSearch') { var q = e.target.value.toLowerCase(); document.querySelectorAll('#rTab tr').forEach(function (tr) { tr.hidden = q && tr.dataset.q.indexOf(q) < 0; }); } });
     document.addEventListener('toggle', function (e) { var t = e.target; if (!t.matches) return; if (t.matches('details.lab')) LABO = t.open; else if (t.matches('details.why')) WHYO[t.dataset.dep] = t.open; }, true);
     document.addEventListener('keydown', function (e) {
