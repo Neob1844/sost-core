@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated": "2026-11-03",
+ "generated": "2026-11-30",
  "credits": "../music-credits.html",
  "categories": {
   "orchestral-epic": "Orchestral epic",
@@ -11,7 +11,8 @@
   "orchestral-heroic": "Orchestral heroic",
   "electronic-cinematic": "Futuristic cinematic electronic",
   "dark-cosmic": "Dark & cosmic",
-  "space-ambient": "Space ambient & hypnotic"
+  "space-ambient": "Space ambient & hypnotic",
+  "sost-original": "SOST originals (original electronic)"
  },
  "styles": {
   "epic": {
@@ -46,6 +47,12 @@
    "categories": [
     "cinematic-ambient",
     "space-ambient"
+   ]
+  },
+  "sost": {
+   "label": "SOST Originals",
+   "categories": [
+    "sost-original"
    ]
   }
  },
@@ -1681,6 +1688,276 @@
      "type": "audio/mpeg",
      "bytes": 3657306,
      "sha256": "269d134f8b9d952f570c80e89a04dd509154939051f2e49c648e7cceabfd199b"
+    }
+   ]
+  },
+  {
+   "id": "sm01-aurora-sequencer",
+   "batch": "SOST",
+   "category": "sost-original",
+   "style": "sost",
+   "title": "Aurora Sequencer",
+   "artist": "SOST Music Lab",
+   "performer": "SOST Music Lab (synthesised)",
+   "duration": "4:16",
+   "duration_s": 256.2,
+   "license": "Original (SOST)",
+   "license_url": "https://sostcore.com/universe/music-credits.html#sost-originals",
+   "credit_short": "\"Aurora Sequencer\" · original composition by SOST Music Lab · Space sequencer, 118 BPM, G minor",
+   "source_url": "https://sostcore.com/universe/music-credits.html#sost-originals",
+   "bytes": 4179188,
+   "sources": [
+    {
+     "src": "../../media/music/sm01-aurora-sequencer.webm",
+     "type": "audio/webm; codecs=\"opus\"",
+     "bytes": 4179188,
+     "sha256": "b0afb90365bbb6c6b2261357ac983ed18c617e68f7bf9cc9f7c55ec18a82707e"
+    },
+    {
+     "src": "../../media/music/sm01-aurora-sequencer.mp3",
+     "type": "audio/mpeg",
+     "bytes": 4100288,
+     "sha256": "701e63561e81d9aec2d9bffaeaf7a8fa39f5a5cff7e23fe6e490b485260c7ea3"
+    }
+   ]
+  },
+  {
+   "id": "sm02-equinox-drift",
+   "batch": "SOST",
+   "category": "sost-original",
+   "style": "sost",
+   "title": "Equinox Drift",
+   "artist": "SOST Music Lab",
+   "performer": "SOST Music Lab (synthesised)",
+   "duration": "4:15",
+   "duration_s": 255.8,
+   "license": "Original (SOST)",
+   "license_url": "https://sostcore.com/universe/music-credits.html#sost-originals",
+   "credit_short": "\"Equinox Drift\" · original composition by SOST Music Lab · Space sequencer, 122 BPM, D dorian",
+   "source_url": "https://sostcore.com/universe/music-credits.html#sost-originals",
+   "bytes": 4046322,
+   "sources": [
+    {
+     "src": "../../media/music/sm02-equinox-drift.webm",
+     "type": "audio/webm; codecs=\"opus\"",
+     "bytes": 4046322,
+     "sha256": "5489d9b17ef704e4564f5c62dd36e70667c3630c233675f4524ab121a07c0675"
+    },
+    {
+     "src": "../../media/music/sm02-equinox-drift.mp3",
+     "type": "audio/mpeg",
+     "bytes": 4094016,
+     "sha256": "63580697f0933124e4deaf69304e04b9d7105b3c268fba171111c82668c5fcfa"
+    }
+   ]
+  },
+  {
+   "id": "sm03-titans-of-light",
+   "batch": "SOST",
+   "category": "sost-original",
+   "style": "sost",
+   "title": "Titans of Light",
+   "artist": "SOST Music Lab",
+   "performer": "SOST Music Lab (synthesised)",
+   "duration": "4:09",
+   "duration_s": 249.5,
+   "license": "Original (SOST)",
+   "license_url": "https://sostcore.com/universe/music-credits.html#sost-originals",
+   "credit_short": "\"Titans of Light\" · original composition by SOST Music Lab · Epic cinematic, 88 BPM, C minor",
+   "source_url": "https://sostcore.com/universe/music-credits.html#sost-originals",
+   "bytes": 3963495,
+   "sources": [
+    {
+     "src": "../../media/music/sm03-titans-of-light.webm",
+     "type": "audio/webm; codecs=\"opus\"",
+     "bytes": 3963495,
+     "sha256": "c0f5491a48617a642faa8bf1a8cc7bc025ff0fff6ef9dd60885efd5e782c52af"
+    },
+    {
+     "src": "../../media/music/sm03-titans-of-light.mp3",
+     "type": "audio/mpeg",
+     "bytes": 3992454,
+     "sha256": "d2b2e8bef6cec3491d2eeebeccc0a1c00b481f0676770d286e8567fd207544d3"
+    }
+   ]
+  },
+  {
+   "id": "sm04-neon-horizon",
+   "batch": "SOST",
+   "category": "sost-original",
+   "style": "sost",
+   "title": "Neon Horizon",
+   "artist": "SOST Music Lab",
+   "performer": "SOST Music Lab (synthesised)",
+   "duration": "4:13",
+   "duration_s": 253.6,
+   "license": "Original (SOST)",
+   "license_url": "https://sostcore.com/universe/music-credits.html#sost-originals",
+   "credit_short": "\"Neon Horizon\" · original composition by SOST Music Lab · Synthwave, 100 BPM, F minor",
+   "source_url": "https://sostcore.com/universe/music-credits.html#sost-originals",
+   "bytes": 3719340,
+   "sources": [
+    {
+     "src": "../../media/music/sm04-neon-horizon.webm",
+     "type": "audio/webm; codecs=\"opus\"",
+     "bytes": 3719340,
+     "sha256": "c285adff29f47b953c076e41a68ca585acd9231f0d48ac283f1c3965aa2baa64"
+    },
+    {
+     "src": "../../media/music/sm04-neon-horizon.mp3",
+     "type": "audio/mpeg",
+     "bytes": 4058906,
+     "sha256": "33b45b75a701da8db66bd20c15cedf6f76e3681a30d536cb4bc70ba2d9018d79"
+    }
+   ]
+  },
+  {
+   "id": "sm05-infinite-ascent",
+   "batch": "SOST",
+   "category": "sost-original",
+   "style": "sost",
+   "title": "Infinite Ascent",
+   "artist": "SOST Music Lab",
+   "performer": "SOST Music Lab (synthesised)",
+   "duration": "4:54",
+   "duration_s": 294.4,
+   "license": "Original (SOST)",
+   "license_url": "https://sostcore.com/universe/music-credits.html#sost-originals",
+   "credit_short": "\"Infinite Ascent\" · original composition by SOST Music Lab · Progressive, 124 BPM, E minor",
+   "source_url": "https://sostcore.com/universe/music-credits.html#sost-originals",
+   "bytes": 4718721,
+   "sources": [
+    {
+     "src": "../../media/music/sm05-infinite-ascent.webm",
+     "type": "audio/webm; codecs=\"opus\"",
+     "bytes": 4718721,
+     "sha256": "bf2cd16bc64ba1302aea7423aa7901ce3db3ccc451a08a50b31fb550f2c889b3"
+    },
+    {
+     "src": "../../media/music/sm05-infinite-ascent.mp3",
+     "type": "audio/mpeg",
+     "bytes": 4710508,
+     "sha256": "3efe3618a57db839717107eac55384b92fba74d7aee257e68034d0511d789446"
+    }
+   ]
+  },
+  {
+   "id": "sm06-polar-lattice",
+   "batch": "SOST",
+   "category": "sost-original",
+   "style": "sost",
+   "title": "Polar Lattice",
+   "artist": "SOST Music Lab",
+   "performer": "SOST Music Lab (synthesised)",
+   "duration": "3:51",
+   "duration_s": 231.8,
+   "license": "Original (SOST)",
+   "license_url": "https://sostcore.com/universe/music-credits.html#sost-originals",
+   "credit_short": "\"Polar Lattice\" · original composition by SOST Music Lab · Space sequencer, 118 BPM, A# dorian",
+   "source_url": "https://sostcore.com/universe/music-credits.html#sost-originals",
+   "bytes": 3778103,
+   "sources": [
+    {
+     "src": "../../media/music/sm06-polar-lattice.webm",
+     "type": "audio/webm; codecs=\"opus\"",
+     "bytes": 3778103,
+     "sha256": "8f4e5bcbe56ad8076f8e3bf722290e66a786210f826b9b792163cc1041b59340"
+    },
+    {
+     "src": "../../media/music/sm06-polar-lattice.mp3",
+     "type": "audio/mpeg",
+     "bytes": 3709911,
+     "sha256": "4ee3d069e6613ffc4ea7f97f7b355041c0ebf3226afc3797e3e6a2ed77970fa6"
+    }
+   ]
+  },
+  {
+   "id": "sm07-cassini-drift",
+   "batch": "SOST",
+   "category": "sost-original",
+   "style": "sost",
+   "title": "Cassini Drift",
+   "artist": "SOST Music Lab",
+   "performer": "SOST Music Lab (synthesised)",
+   "duration": "4:26",
+   "duration_s": 266.8,
+   "license": "Original (SOST)",
+   "license_url": "https://sostcore.com/universe/music-credits.html#sost-originals",
+   "credit_short": "\"Cassini Drift\" · original composition by SOST Music Lab · Epic cinematic, 95 BPM, D# phrygian",
+   "source_url": "https://sostcore.com/universe/music-credits.html#sost-originals",
+   "bytes": 4041516,
+   "sources": [
+    {
+     "src": "../../media/music/sm07-cassini-drift.webm",
+     "type": "audio/webm; codecs=\"opus\"",
+     "bytes": 4041516,
+     "sha256": "546a52b056d3b309915c633c4079e3166233bee91a378531ed26a4f9f5daa21d"
+    },
+    {
+     "src": "../../media/music/sm07-cassini-drift.mp3",
+     "type": "audio/mpeg",
+     "bytes": 4269141,
+     "sha256": "022d2b45544e741179411092493d2c987c4ce004a7b5e5f0f4e17dc4cc52ca85"
+    }
+   ]
+  },
+  {
+   "id": "sm08-iron-constellation",
+   "batch": "SOST",
+   "category": "sost-original",
+   "style": "sost",
+   "title": "Iron Constellation",
+   "artist": "SOST Music Lab",
+   "performer": "SOST Music Lab (synthesised)",
+   "duration": "4:24",
+   "duration_s": 264.0,
+   "license": "Original (SOST)",
+   "license_url": "https://sostcore.com/universe/music-credits.html#sost-originals",
+   "credit_short": "\"Iron Constellation\" · original composition by SOST Music Lab · Synthwave, 96 BPM, A# minor",
+   "source_url": "https://sostcore.com/universe/music-credits.html#sost-originals",
+   "bytes": 4031952,
+   "sources": [
+    {
+     "src": "../../media/music/sm08-iron-constellation.webm",
+     "type": "audio/webm; codecs=\"opus\"",
+     "bytes": 4031952,
+     "sha256": "4e76d499a8d07af86d1bac3b2c42498a6709024672997d5651b06888d773d35c"
+    },
+    {
+     "src": "../../media/music/sm08-iron-constellation.mp3",
+     "type": "audio/mpeg",
+     "bytes": 4225260,
+     "sha256": "56b8cbf0f57881fee8f187fa670f8d028cbdbfa9e7d6f7035351d5420cb35266"
+    }
+   ]
+  },
+  {
+   "id": "sm09-neon-meridian",
+   "batch": "SOST",
+   "category": "sost-original",
+   "style": "sost",
+   "title": "Neon Meridian",
+   "artist": "SOST Music Lab",
+   "performer": "SOST Music Lab (synthesised)",
+   "duration": "3:39",
+   "duration_s": 219.1,
+   "license": "Original (SOST)",
+   "license_url": "https://sostcore.com/universe/music-credits.html#sost-originals",
+   "credit_short": "\"Neon Meridian\" · original composition by SOST Music Lab · Progressive, 125 BPM, F# dorian",
+   "source_url": "https://sostcore.com/universe/music-credits.html#sost-originals",
+   "bytes": 3705702,
+   "sources": [
+    {
+     "src": "../../media/music/sm09-neon-meridian.webm",
+     "type": "audio/webm; codecs=\"opus\"",
+     "bytes": 3705702,
+     "sha256": "6bb2faa117c211419befae45370646f8ea783f2172cdb16e27be253a96ac204c"
+    },
+    {
+     "src": "../../media/music/sm09-neon-meridian.mp3",
+     "type": "audio/mpeg",
+     "bytes": 3505947,
+     "sha256": "63b890aaaf8126573014657021292b00c2f26845b27bac3359d2ca3144964a8b"
     }
    ]
   }

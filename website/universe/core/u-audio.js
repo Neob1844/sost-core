@@ -1,4 +1,4 @@
-/* SOST Universe — EPIC SOUNDTRACK player, 45 tracks (DIRECTIVAS 4C-3 + 4I: style selector, 4H family recommendations). Independent module: no dependency on the scene engine.
+/* SOST Universe — EPIC SOUNDTRACK player, 54 tracks (DIRECTIVAS 4C-3 + 4I: style selector, 4H family recommendations). Independent module: no dependency on the scene engine.
  *
  * Rules it enforces:
  *  - sound ON and PLAYING by default (owner decisions, 4 Nov 2026): on the home page (script attribute data-autoplay) the player
@@ -82,7 +82,7 @@
   function saveData() { try { var c = navigator.connection; return !!(c && c.saveData); } catch (e) { return false; } }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function loadManifest() {
-    if (!manifestP) manifestP = fetch(BASE + 'manifest.json', { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error('manifest ' + r.status); return r.json(); })
+    if (!manifestP) manifestP = fetch(BASE + 'manifest.json?v=t54', { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error('manifest ' + r.status); return r.json(); })
       .then(function (m) { M = m; if (!byId(pref.track)) pref.track = null; renderList(); showTrack(curId || pref.track || (M.tracks[0] && M.tracks[0].id)); applySuggestion(); return m; })
       .catch(function (e) { manifestP = null; setMsg('Music library unavailable (' + e.message + ').'); throw e; });
     return manifestP;
@@ -191,8 +191,8 @@
     fadeDeck(d, 0, 0.35, function () { if (!playing) d.el.pause(); });
     afterState();
   }
-  var STYLES = [['all', 'All'], ['epic', 'Epic'], ['cosmic', 'Cosmic'], ['dark', 'Dark'], ['electronic', 'Electronic'], ['ambient', 'Ambient'], ['orig', 'Original 20'], ['new', 'New 25']];
-  function inStyle(t, st) { st = st || pref.style; return st === 'all' || (st === 'new' ? t.batch === '4I' : st === 'orig' ? t.batch !== '4I' : t.style === st); }
+  var STYLES = [['all', 'All'], ['epic', 'Epic'], ['cosmic', 'Cosmic'], ['dark', 'Dark'], ['electronic', 'Electronic'], ['ambient', 'Ambient'], ['orig', 'Original 20'], ['new', 'New 25'], ['sost', 'SOST Originals']];
+  function inStyle(t, st) { st = st || pref.style; return st === 'all' || (st === 'new' ? t.batch === '4I' : st === 'orig' ? t.batch === '4C-3' : t.style === st); }
   function visible() { if (!M) return []; var v = M.tracks.filter(function (t) { return inStyle(t); }); return v.length ? v : M.tracks; }
   function order() { return visible().map(function (t) { return t.id; }); }
   function nextId(dir) {
