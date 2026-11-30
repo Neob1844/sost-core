@@ -20,9 +20,9 @@
 .box:hover{border-color:rgba(94,234,212,.35);box-shadow:0 10px 40px -20px rgba(34,211,238,.45)}
 .box:hover::after{opacity:1}
 /* staggered reveal (only when JS is present and motion is allowed) */
-.cine-reveal .box,.cine-reveal .pillar,.cine-reveal .stack>li,.cine-reveal .links>li,.cine-reveal>h2,.cine-reveal>.lead,.cine-reveal>.eyebrow{opacity:0;transform:translateY(18px);
+.cine-reveal .box,.cine-reveal .pillar,.cine-reveal .stat,.cine-reveal .stack>li,.cine-reveal .links>li,.cine-reveal>h2,.cine-reveal>.lead,.cine-reveal>.eyebrow{opacity:0;transform:translateY(18px);
   transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--cine-i,0) * 70ms)}
-.cine-reveal.cine-in .box,.cine-reveal.cine-in .pillar,.cine-reveal.cine-in .stack>li,.cine-reveal.cine-in .links>li,.cine-reveal.cine-in>h2,.cine-reveal.cine-in>.lead,.cine-reveal.cine-in>.eyebrow{opacity:1;transform:none}
+.cine-reveal.cine-in .box,.cine-reveal.cine-in .pillar,.cine-reveal.cine-in .stat,.cine-reveal.cine-in .stack>li,.cine-reveal.cine-in .links>li,.cine-reveal.cine-in>h2,.cine-reveal.cine-in>.lead,.cine-reveal.cine-in>.eyebrow{opacity:1;transform:none}
 /* a brief glow on section titles when they appear (text colour never changes: legibility first) */
 .cine-reveal.cine-in>h2{animation:cineGlow 2.2s .25s ease-out both}
 @keyframes cineGlow{0%{text-shadow:0 0 0 rgba(94,234,212,0)}35%{text-shadow:0 0 28px rgba(94,234,212,.55),0 0 2px rgba(255,255,255,.6)}100%{text-shadow:0 0 0 rgba(94,234,212,0)}}
@@ -35,7 +35,7 @@
 .jr:hover::after{opacity:1}
 @media (prefers-reduced-motion:reduce){.jr,.jr::after{transition:none}.jr:hover{transform:none}}
 /* hub pages */
-.cine-sec-art.cine-chain{height:110px}.cine-sec-art.cine-ram{height:170px}
+.cine-sec-art.cine-chain{height:110px}.cine-sec-art.cine-orbit{height:190px;-webkit-mask-image:none;mask-image:none}section.cine-sec:has(.cine-orbit){padding-bottom:210px}.cine-sec-art.cine-ram{height:170px}
 section.cine-sec:has(.cine-chain){padding-bottom:130px}section.cine-sec:has(.cine-ram){padding-bottom:190px}
 ol.stack>li{position:relative;transition:border-color .4s,background .4s,box-shadow .4s}
 ol.stack>li.cine-on{border-color:rgba(167,139,250,.75);background:linear-gradient(90deg,rgba(167,139,250,.16),transparent 70%);box-shadow:0 0 30px -10px rgba(167,139,250,.7)}

@@ -256,6 +256,22 @@
       x.globalAlpha = 1; }
   }
 
+  /* ---------- Ecosystem / every block: a 288-tick orbit; each tick is a block, a gold flash closes each 288-block cycle ---------- */
+  function orbitArt(it, now) {
+    var x = it.ctx, W = it.W, H = it.H, cx = W / 2, cy = H * .5, R = Math.min(H * .44, W * .4), N = 288;
+    var per = 26000, t = (now % per) / per, k = Math.floor(t * N);
+    x.clearRect(0, 0, W, H);
+    for (var i = 0; i < N; i++) { var a = i / N * Math.PI * 2 - Math.PI / 2, r0 = R - (i % 24 === 0 ? 7 : 3);
+      x.strokeStyle = i <= k ? rgba(i === k ? 'wh' : 'cy', i === k ? 1 : .55) : rgba('bl', .14); x.lineWidth = i % 24 === 0 ? 1.6 : 1;
+      x.beginPath(); x.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); x.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); x.stroke(); }
+    var ak = k / N * Math.PI * 2 - Math.PI / 2; light(x, cx + Math.cos(ak) * R, cy + Math.sin(ak) * R, 16, 'cy', .9);
+    light(x, cx, cy, R * .55, 'go', .1 + .5 * Math.pow(t, 6));                      // the reserve builds up towards the draw
+    if (t > .97 || t < .04) { var f = t > .97 ? (t - .97) / .03 : 1 - t / .04; light(x, cx, cy, R * 1.4, 'go', f * .7); }
+    x.font = '600 10px ui-monospace,Menlo,monospace'; x.textAlign = 'center'; x.fillStyle = rgba('wh', .55);
+    x.fillText('288 blocks', cx, cy - 2); x.fillText('one Jackpot draw', cx, cy + 12); x.fillStyle = rgba('wh', .3); x.fillText('(illustrative)', cx, cy + 26);
+    x.textAlign = 'start';
+  }
+
   /* ---------- wiring ---------- */
   function sec(id) { return document.getElementById(id); }
   var u = sec('understand');
@@ -278,12 +294,13 @@
     if (!reduce) setInterval(function () { if (document.hidden) return; lis.forEach(function (l, k) { l.classList.toggle('cine-on', k === li0); l.classList.toggle('cine-done', k < li0); });
       li0 = (li0 + 1) % (lis.length + 2); }, 900); }
   var sH = byLabel('hHow'); if (sH) { sH.classList.add('cine-sec'); add(sH, 'cine-sec-art cine-band cine-chain', chainArt, { prepend: true }); }
+  var sJ = byLabel('hNow'); if (sJ && document.getElementById('vJp')) { sJ.classList.add('cine-sec'); add(sJ, 'cine-sec-art cine-band cine-orbit', orbitArt, { prepend: true }); }
   var sR = byLabel('hReq'); if (sR) { sR.classList.add('cine-sec'); add(sR, 'cine-sec-art cine-band cine-ram', ramArt, { prepend: true }); }
 
   // reveal: cards rise in with a stagger when their section enters
   if (!reduce && 'IntersectionObserver' in window) {
     var secs = document.querySelectorAll('section.sec');
-    var CARD = '.box,.pillar,.stack>li,.links>li';
+    var CARD = '.box,.pillar,.stat,.stack>li,.links>li';
     secs.forEach(function (s) { s.classList.add('cine-reveal'); });
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('cine-in'); io.unobserve(e.target); } }); },
       { rootMargin: '0px 0px -12% 0px' });
