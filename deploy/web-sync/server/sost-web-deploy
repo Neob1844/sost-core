@@ -8,6 +8,9 @@
 #   rollback <backup-name>    run that backup's ROLLBACK.sh (restores replaced files, removes files the deploy added)
 #   list                      last 15 backups and the last 15 deploy log lines
 #   hashes                    sha256 of every file in the web root (read-only; used by web-drift-check.sh)
+#   music-add <label>         read a tar of NEW audio files from stdin: only media/music/<slug>.mp3|.webm, never overwrites or
+#                             deletes, checks each file's real header, <= 300 MB / 130 files; the backup lists them and its
+#                             ROLLBACK.sh removes exactly those files
 #
 # What it can NOT do: touch anything outside the web root (and its own backup/log), write excluded paths (media/music,
 # generated api/*.json, internal pages), install symlinks/devices/executables, run arbitrary commands, read secrets.
@@ -92,6 +95,47 @@ EOF
     for f in "${FILES[@]}"; do install -D -o root -g root -m 644 "$T/x/$f" "$ROOT/$f"; done
     echo "$(date -u +%FT%TZ) $C $L (${#FILES[@]} files, ${#NEW[@]} new, via sostdeploy) backup $TS" >> "$LOG"
     echo "deployed ${#FILES[@]} files (${#NEW[@]} new); backup $TS"
+    ;;
+  music-add)
+    [ "${#A[@]}" -eq 2 ] || die "usage: music-add <label>"
+    L=${A[1]}; [[ "$L" =~ ^[a-z0-9-]{1,40}$ ]] || die "bad label"
+    MB=$((300 * 1024 * 1024))
+    T=$(mktemp -d /tmp/sost-music-add.XXXXXX); trap 'rm -rf "$T"' EXIT
+    head -c $((MB + 1)) > "$T/in.tar"
+    [ "$(stat -c %s "$T/in.tar")" -le "$MB" ] || die "payload too large"
+    mapfile -t NAMES < <(tar -tf "$T/in.tar")
+    FILES=()
+    for n in "${NAMES[@]}"; do
+      case "$n" in media/|media/music/) continue ;; esac
+      [[ "$n" =~ ^media/music/[a-z0-9][a-z0-9-]{0,63}\.(mp3|webm)$ ]] || die "not an allowed audio path: $n"
+      [ ! -e "$ROOT/$n" ] || die "already exists (music-add never overwrites): $n"
+      FILES+=("$n")
+    done
+    [ "${#FILES[@]}" -ge 1 ] && [ "${#FILES[@]}" -le 130 ] || die "file count out of range"
+    mkdir "$T/x"
+    tar -xf "$T/in.tar" -C "$T/x" --no-same-owner --no-same-permissions --no-overwrite-dir
+    BAD=$(find "$T/x" ! -type f ! -type d | head -1); [ -z "$BAD" ] || die "non-regular member"
+    for f in "${FILES[@]}"; do
+      [ -f "$T/x/$f" ] || die "missing member $f"
+      H=$(head -c 4 "$T/x/$f" | od -An -tx1 | tr -d ' \n')
+      case "$f" in
+        *.webm) [ "$H" = "1a45dfa3" ] || die "not a WebM file: $f" ;;
+        *.mp3)  [[ "$H" == 494433* || "$H" =~ ^ff[ef] ]] || die "not an MP3 file: $f" ;;
+      esac
+    done
+    TS=$(date -u +%Y%m%d_%H%M%S)-$L; D="$BK/$TS"; mkdir -p "$D"
+    printf '%s\n' "${FILES[@]}" > "$D/new-files.txt"
+    cat > "$D/ROLLBACK.sh" <<EOF
+#!/bin/sh
+set -e
+cd $ROOT
+while IFS= read -r f; do [ -n "\$f" ] && rm -f -- "\$f"; done < $D/new-files.txt
+echo restored $TS
+EOF
+    chmod 755 "$D/ROLLBACK.sh"
+    for f in "${FILES[@]}"; do install -D -o root -g root -m 644 "$T/x/$f" "$ROOT/$f"; done
+    echo "$(date -u +%FT%TZ) music-add $L (${#FILES[@]} new audio files, via sostdeploy) backup $TS" >> "$LOG"
+    echo "added ${#FILES[@]} audio files; backup $TS"
     ;;
   *) die "unknown command" ;;
 esac
