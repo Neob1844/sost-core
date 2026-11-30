@@ -34,7 +34,7 @@
       <a class="cta ghost" href="#create"><span lang="en">Simulate an asset</span><span lang="es">Simula un activo</span></a>
     </div>
     <div class="ban">
-      <div><b lang="en">ZERO special creation fees</b><b lang="es">CERO comisiones especiales de creación</b><span lang="en">No issuer fee, no licence, no protocol charge: only the SOST transaction fee to the miner.</span><span lang="es">Sin comisión de emisor, sin licencia, sin cargo del protocolo: solo la comisión de transacción en SOST al minero.</span></div>
+      <div><b lang="en">ZERO special creation fees</b><b lang="es">CERO comisiones especiales de creación</b><span lang="en">No issuer fee, no licence, no protocol charge: only the transaction fee, which on SOST is tiny.</span><span lang="es">Sin comisión de emisor, sin licencia, sin cargo del protocolo: solo la tarifa de transacción, que en SOST es minúscula.</span></div>
       <div><b lang="en">16 new assets per block</b><b lang="es">16 activos nuevos por bloque</b><span lang="en">A consensus cap that keeps creation open to everyone and limits chain growth.</span><span lang="es">Un límite de consenso que mantiene la creación abierta a todos y limita el crecimiento de la cadena.</span></div>
       <div><b lang="en">Native, not a contract</b><b lang="es">Nativo, no un contrato</b><span lang="en">Assets live in SOST outputs. No contract bugs per token, no Ethereum dependency.</span><span lang="es">Los activos viven en salidas de SOST. Sin fallos de contrato por token, sin dependencia de Ethereum.</span></div>
     </div>
@@ -54,7 +54,7 @@
     <div class="panel" style="border-color:color-mix(in srgb,var(--acc) 55%,transparent)"><h3 lang="en">SOST native asset</h3><h3 lang="es">Activo nativo de SOST</h3>
       <ul class="lst">
         <li lang="en">One set of rules for every asset, checked by every node like SOST itself.</li><li lang="es">Un único conjunto de reglas para todos los activos, comprobado por cada nodo como el propio SOST.</li>
-        <li lang="en">Creation costs only an ordinary SOST transaction fee to the miner (see the exact rule below).</li><li lang="es">Crear cuesta solo una comisión de transacción en SOST al minero (ver la regla exacta abajo).</li>
+        <li lang="en">Creation costs only the transaction fee, which on SOST is tiny.</li><li lang="es">Crear cuesta solo la tarifa de transacción, que en SOST es minúscula.</li>
         <li lang="en">Nobody can freeze, move or confiscate a holder's assets. Holders transfer and burn with their own signature.</li><li lang="es">Nadie puede congelar, mover ni confiscar los activos de un titular. Los titulares transfieren y queman con su propia firma.</li>
       </ul></div>
   </div>
@@ -109,8 +109,8 @@
   <h2 id="hFee"><span lang="en">What creating an asset costs</span><span lang="es">Qué cuesta crear un activo</span></h2>
   <div class="kpis reveal">
     <div class="kpi"><div class="k" lang="en">Special creation fee</div><div class="k" lang="es">Comisión especial de creación</div><div class="n">0</div><div class="s" lang="en">No issuer, licence or protocol charge. Nobody is paid for permission.</div><div class="s" lang="es">Sin cargo de emisor, licencia ni protocolo. Nadie cobra por dar permiso.</div></div>
-    <div class="kpi"><div class="k" lang="en">Transaction fee</div><div class="k" lang="es">Comisión de transacción</div><div class="n" lang="en">ordinary</div><div class="n" lang="es">ordinaria</div><div class="s" lang="en">The same network fee as any SOST transaction of that size, paid to the miner. No surcharge for creating an asset.</div><div class="s" lang="es">La misma comisión de red que cualquier transacción SOST de ese tamaño, para el minero. Sin recargo por crear un activo.</div></div>
-    <div class="kpi"><div class="k" lang="en">New assets per block</div><div class="k" lang="es">Activos nuevos por bloque</div><div class="n">16</div><div class="s" lang="en">Consensus cap against spam, together with the ordinary fee floor and the per-output dust rule.</div><div class="s" lang="es">Límite de consenso contra el spam, junto con el mínimo ordinario de comisión y la regla de polvo por salida.</div></div>
+    <div class="kpi"><div class="k" lang="en">Transaction fee</div><div class="k" lang="es">Tarifa de transacción</div><div class="n" lang="en">tiny</div><div class="n" lang="es">minúscula</div><div class="s" lang="en">Only the transaction fee, the same as any SOST transaction. No surcharge for creating an asset.</div><div class="s" lang="es">Solo la tarifa de transacción, igual que cualquier transacción SOST. Sin recargo por crear un activo.</div></div>
+    <div class="kpi"><div class="k" lang="en">New assets per block</div><div class="k" lang="es">Activos nuevos por bloque</div><div class="n">16</div><div class="s" lang="en">Consensus cap against spam, together with the minimum transaction fee and the per-output dust rule.</div><div class="s" lang="es">Límite de consenso contra el spam, junto con la tarifa mínima de transacción y la regla de polvo por salida.</div></div>
     <div class="kpi"><div class="k" lang="en">SOST supply</div><div class="k" lang="es">Suministro de SOST</div><div class="n" lang="en">unchanged</div><div class="n" lang="es">intacto</div><div class="s" lang="en">An asset is never new SOST; it travels in an output's payload.</div><div class="s" lang="es">Un activo nunca es SOST nuevo; viaja en la carga de una salida.</div></div>
   </div>
 </div></section>
@@ -159,7 +159,7 @@
     $('sOut').textContent = (ok ? '✓ ' + V.t('valid ASSET_GENESIS (simulated)', 'ASSET_GENESIS válido (simulado)') : '✗ ' + err.join('; ')) + '\n\n' +
       'symbol        ' + V.esc(sym) + '\nname          ' + V.esc(name) + '\ndecimals      ' + dec + '\npolicy        ' + (pol ? 'CAPPED_REISSUABLE' : 'FIXED') +
       '\nmax_supply    ' + base.toString() + ' ' + V.t('base units', 'unidades base') + '\ngenesis txid  ' + hex(txid).slice(0, 16) + '…  (' + V.t('simulated', 'simulado') + ')' +
-      '\nasset_id      ' + aid.slice(0, 32) + (aid.length > 32 ? '…' : '') + '\n\n' + V.t('fee', 'comisión') + '          ' + V.t('ordinary network fee → miner', 'comisión de red ordinaria → minero') + '\n' + V.t('creation fee', 'comisión de creación') + '  0' + (pol ? '\n' + V.t('authority     an ISSUE_AUTH output goes to you', 'autoridad     recibes una salida ISSUE_AUTH') : '');
+      '\nasset_id      ' + aid.slice(0, 32) + (aid.length > 32 ? '…' : '') + '\n\n' + V.t('fee', 'tarifa') + '          ' + V.t('transaction fee only (tiny on SOST)', 'solo tarifa de transacción (minúscula en SOST)') + '\n' + V.t('creation fee', 'comisión de creación') + '  0' + (pol ? '\n' + V.t('authority     an ISSUE_AUTH output goes to you', 'autoridad     recibes una salida ISSUE_AUTH') : '');
   }
   ['sSym', 'sName', 'sDec', 'sPol', 'sMax'].forEach(function (i) { $(i).addEventListener('input', render); });
   document.addEventListener('sost:lang', render); render();
