@@ -284,18 +284,31 @@
   }
   function viewLoop() { var cv = $('skView'); if (!cv) return; var c = cv.getContext('2d'), w = 0, h = 0, vis = true;
     function size() { var r = cv.getBoundingClientRect(), d = Math.min(root.devicePixelRatio || 1, 2); w = r.width; h = r.height; cv.width = Math.max(1, w * d); cv.height = Math.max(1, h * d); c.setTransform(d, 0, 0, d, 0, 0); }
-    size(); addEventListener('resize', size, { passive: true }); if ('IntersectionObserver' in root) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(cv);
+    size(); addEventListener('resize', size, { passive: true }); if ('ResizeObserver' in root) new ResizeObserver(size).observe(cv); if ('IntersectionObserver' in root) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(cv);
     var t0 = performance.now();
     (function loop(n) { if (vis && !document.hidden) { var t = (n - t0) / 1000; if (VIEW === '2d') draw2d(c, w, h, t); else if (VIEW === '3d') draw3d(c, w, h, t); else if (VIEW === 'wave') drawWave(c, w, h, t); else drawHarm(c, w, h); paintSeek(); }
       requestAnimationFrame(loop); })(t0);
     // interactions: 2D click = seek, hover = readout; 3D drag = rotate
     function rel(e) { var r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
-    cv.addEventListener('pointerdown', function (e) { var p = rel(e); if (VIEW === '3d') { ROT.drag = { x: p.x, y: p.y, ry: ROT.y, rx: ROT.x }; ROT.auto = false; cv.setPointerCapture(e.pointerId); return; }
-      if (VIEW === '2d' && A) ksTap(p.x, p.y, w, h); });
+    var PT = {}, PIN = null, PAN = null;
+    function npt() { return Object.keys(PT).length; }
+    cv.addEventListener('pointerdown', function (e) { var p = rel(e); try { cv.setPointerCapture(e.pointerId); } catch (x) {}
+      if (VIEW === '3d') { ROT.drag = { x: p.x, y: p.y, ry: ROT.y, rx: ROT.x }; ROT.auto = false; return; }
+      PT[e.pointerId] = { x: p.x, y: p.y, x0: p.x, y0: p.y, moved: false };
+      if (npt() === 2) { var k = Object.keys(PT), a1 = PT[k[0]], b1 = PT[k[1]]; PIN = { d: Math.max(20, Math.hypot(a1.x - b1.x, a1.y - b1.y)), mx: (a1.x + b1.x) / 2, z: { t0: Z.t0, t1: Z.t1, l0: Z.l0, l1: Z.l1 } }; a1.moved = b1.moved = true; }
+      else PAN = { x: p.x, y: p.y, z: { t0: Z.t0, t1: Z.t1, l0: Z.l0, l1: Z.l1 } }; });
     cv.addEventListener('pointermove', function (e) { var p = rel(e); if (ROT.drag) { ROT.y = ROT.drag.ry + (p.x - ROT.drag.x) * 0.01; ROT.x = Math.max(0.05, Math.min(1.2, ROT.drag.rx + (p.y - ROT.drag.y) * 0.006)); return; }
-      if (VIEW === '2d' && A) { var G = geo(w, h), tt = Z.t0 + (p.x - G.x0) / G.W * (Z.t1 - Z.t0), fr = Math.pow(2, Z.l0 + (G.y0 + G.H - p.y) / G.H * (Z.l1 - Z.l0)), inside = p.x >= G.x0 && p.x <= G.x0 + G.W && p.y >= G.y0 && p.y <= G.y0 + G.H;
-        KS.hov = KS.mode !== 'explore' && inside ? ksNear(p.x, p.y, G, MOB ? 34 : 26) : null; HOV2 = KS.mode === 'explore' && inside ? { x: Math.min(p.x, w - 196), y: Math.max(40, p.y), t: tt, hz: fr } : null; } });
-    cv.addEventListener('pointerup', function () { ROT.drag = null; }); cv.addEventListener('pointerleave', function () { HOV2 = null; KS.hov = null; });
+      var q = PT[e.pointerId]; if (q) { q.x = p.x; q.y = p.y; if (Math.hypot(p.x - q.x0, p.y - q.y0) > 10) q.moved = true; }
+      if (VIEW === '2d' && A) { var G = geo(w, h);
+        if (PIN && npt() >= 2) { var k = Object.keys(PT), a2 = PT[k[0]], b2 = PT[k[1]], d = Math.max(20, Math.hypot(a2.x - b2.x, a2.y - b2.y)), sp = PIN.z.t1 - PIN.z.t0, ns = Math.max(2, Math.min(A.span, sp * PIN.d / d)), tm = PIN.z.t0 + (PIN.mx - G.x0) / G.W * sp;
+          zSet(tm - (PIN.mx - G.x0) / G.W * ns, ns, Z.l0, Z.l1 - Z.l0); KS.hov = null; return; }
+        if (q && q.moved && PAN) { var sp2 = PAN.z.t1 - PAN.z.t0, fl = PAN.z.l1 - PAN.z.l0; zSet(PAN.z.t0 - (p.x - PAN.x) / G.W * sp2, sp2, PAN.z.l0 + (p.y - PAN.y) / G.H * fl, fl); KS.hov = null; return; }
+        var tt = Z.t0 + (p.x - G.x0) / G.W * (Z.t1 - Z.t0), fr = Math.pow(2, Z.l0 + (G.y0 + G.H - p.y) / G.H * (Z.l1 - Z.l0)), inside = p.x >= G.x0 && p.x <= G.x0 + G.W && p.y >= G.y0 && p.y <= G.y0 + G.H;
+        KS.hov = KS.mode !== 'explore' && inside ? ksNear(p.x, p.y, G, MOB ? 34 : 26) : null; HOV2 = KS.mode === 'explore' && inside && e.pointerType === 'mouse' ? { x: Math.min(p.x, w - 196), y: Math.max(40, p.y), t: tt, hz: fr } : null; } });
+    function up(e, cancel) { ROT.drag = null; var q = PT[e.pointerId]; delete PT[e.pointerId]; if (npt() < 2) PIN = null; if (!npt()) PAN = null;
+      if (!cancel && q && !q.moved && VIEW === '2d' && A) { var p = rel(e); ksTap(p.x, p.y, w, h); } }
+    cv.addEventListener('pointerup', function (e) { up(e, false); }); cv.addEventListener('pointercancel', function (e) { up(e, true); });
+    cv.addEventListener('pointerleave', function (e) { HOV2 = null; if (e.pointerType === 'mouse') KS.hov = null; });
   }
 
   // ------------------------------------------------------------------ transport + track list
@@ -710,11 +723,12 @@
     s.push(p); KS.bursts.push({ t: p.t, hz: p.hz, at: performance.now() }); if (P.kind) P.segment(Math.max(0, p.t - 0.2), 0.75);
     KS.msg = null; ksPaint();
   }
+  function zSet(t0, sp, l0, fl) { sp = Math.max(2, Math.min(A.span, sp)); fl = Math.max(1, Math.min(FHI - FLO, fl)); Z.t0 = Math.max(0, Math.min(A.span - sp, t0)); Z.t1 = Z.t0 + sp; Z.l0 = Math.max(FLO, Math.min(FHI - fl, l0)); Z.l1 = Z.l0 + fl; }
   function ksZoom(op) { if (!A) return; var sp = Z.t1 - Z.t0, mid = (Z.t0 + Z.t1) / 2, fl = Z.l1 - Z.l0, fm = (Z.l0 + Z.l1) / 2;
     if (op === 'all') return zAll();
     if (op === 't+') sp = Math.max(2, sp / 2); if (op === 't-') sp = Math.min(A.span, sp * 2); if (op === 'tl') mid -= sp * 0.4; if (op === 'tr') mid += sp * 0.4;
     if (op === 'f+') fl = Math.max(1, fl / 2); if (op === 'f-') fl = Math.min(FHI - FLO, fl * 2); if (op === 'fd') fm -= fl * 0.4; if (op === 'fu') fm += fl * 0.4;
-    Z.t0 = Math.max(0, Math.min(A.span - sp, mid - sp / 2)); Z.t1 = Z.t0 + sp; Z.l0 = Math.max(FLO, Math.min(FHI - fl, fm - fl / 2)); Z.l1 = Z.l0 + fl; }
+    zSet(mid - sp / 2, sp, fm - fl / 2, fl); }
   function ksMsg(k, html) { KS.msg = [k, html]; ksPaint(); }
   function ksStep() { if (!A && !KS.cred) return 1; if (!KS.cred) return KS.sel.length >= 4 ? 3 : 2; return 4; }
   function ksSetMode(m) { if (m !== 'explore' && !A) { ksMsg('info', L('First choose your music (step 1).', 'Primero elige tu música (paso 1).')); m = 'explore'; }
@@ -722,6 +736,13 @@
     KS.mode = m; KS.hov = null; if (m !== 'explore' && VIEW !== '2d') { VIEW = '2d'; var vb = $('skViews'); if (vb) vb.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-selected', String(x.dataset.view === '2d')); }); }
     var box = $('ksModes'); if (box) { box.dataset.m = m; box.querySelectorAll('[data-ksmode]').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.ksmode === m)); }); }
     ksPaint(); }
+  function ksMini() { var m = $('ksMini'); if (!m) return; var cred = !!KS.cred, s = cred ? KS.tryS : KS.sel, need = 4, n = s.length, pick = KS.mode !== 'explore';
+    var tip = !A ? L('Step 1 · generate or load a song below', 'Paso 1 · genera o carga una canción abajo') : !pick ? L('Press <b>' + (cred ? 'Unlock' : 'Create key') + '</b> to choose points', 'Pulsa <b>' + (cred ? 'Desbloquear' : 'Crear llave') + '</b> para elegir puntos') :
+      n < need ? L('Tap ' + (need - n) + ' more bright point' + (need - n > 1 ? 's' : ''), 'Toca ' + (need - n) + ' punto' + (need - n > 1 ? 's' : '') + ' brillante' + (need - n > 1 ? 's' : '') + ' más') : cred ? L('Ready: press Unlock', 'Listo: pulsa Desbloquear') : L('Ready: press Generate', 'Listo: pulsa Generar');
+    m.innerHTML = '<span class="cnt' + (n >= need ? ' ok' : '') + '"><b>' + n + '</b>/' + need + '+</span><span class="tip">' + tip + '</span>' +
+      '<button type="button" class="mb" data-ks="' + (cred ? 'undoU' : 'undo') + '"' + (n && pick ? '' : ' disabled') + ' aria-label="' + esc(T('Undo', 'Deshacer')) + '">↶</button>' +
+      '<button type="button" class="mb go' + (cred ? ' gold' : '') + '" data-ks="' + (cred ? 'unlock' : 'gen') + '"' + (n >= need && !KS.busy && (cred ? KS.mode === 'unlock' : !KS.cred) ? '' : ' disabled') + '>' + (KS.busy ? '…' : cred ? L('Unlock', 'Desbloquear') : L('Generate', 'Generar')) + '</button>' +
+      '<button type="button" class="mb fs" data-ks="fs" aria-label="' + esc(T('Full screen', 'Pantalla completa')) + '">' + (document.body.classList.contains('ksfs') ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>' : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>') + '</button>'; }
   function ksPulse(el) { if (!el) return; el.classList.remove('kspulse'); void el.offsetWidth; el.classList.add('kspulse'); el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); }
   function ksGo(n) { if (n === 1) return ksPulse($('skGen'));
     if (n === 2) { ksSetMode('create'); var cv = $('skView'); if (cv && A) cv.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); return; }
@@ -755,7 +776,7 @@
       return '<li class="' + cls + '"><button type="button" data-ks="go" data-v="' + k + '"><i>' + (cls === 'done' ? '✓' : k) + '</i><span><b>' + L(r[0], r[1]) + '</b><small>' + L(r[2], r[3]) + '</small></span></button></li>'; }).join('');
     var co = $('ksCoach'); if (co) co.innerHTML = '<span class="arr" aria-hidden="true">➜</span><span>' + ksCoach() + '</span>';
     var nt = $('ksNTracks'); if (nt) nt.textContent = TRACKS.length ? '(' + TRACKS.length + ')' : '';
-    var pn = $('ksPanel'); if (!pn) return; var h = '<h3>' + L('Your SpectralKey', 'Tu SpectralKey') + '</h3>', W = KS.wallet;
+    ksMini(); var pn = $('ksPanel'); if (!pn) return; var h = '<h3>' + L('Your SpectralKey', 'Tu SpectralKey') + '</h3>', W = KS.wallet;
     h += '<dl class="facts"><dt>' + L('song', 'canción') + '</dt><dd>' + (A ? esc(P.title) + ' · ' + fmtT(A.dur) : '—') + '</dd><dt>' + L('tappable points', 'puntos pulsables') + '</dt><dd>' + (A && A.lm ? fmtN(A.lm.length) + L(' real peaks', ' picos reales') : '—') + '</dd>' +
       (A && A.ffp ? '<dt class="advonly">' + L('file SHA-256', 'SHA-256 del archivo') + '</dt><dd class="advonly mono">' + hx(A.ffp, 8) + '…</dd>' : '') + (KS.cred ? '<dt>' + L('this file', 'este archivo') + '</dt><dd>' + (A && A.ffp && hx(A.ffp) === KS.cred.fpHex ? '<span class="ok">' + L('✓ same song as your key', '✓ la misma canción que tu llave') + '</span>' : '<span class="bad">' + L('✗ not the song of your key', '✗ no es la canción de tu llave') + '</span>') + '</dd>' : '') + '</dl>';
     if (!KS.cred) {
@@ -810,6 +831,7 @@
   function copy(txt) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast(L('Copied (DEMO data).', 'Copiado (datos DEMO).')); }, function () { toast(L('Copy is not allowed here.', 'Aquí no se permite copiar.'), true); }); }
   async function ksAct(a, v, el) {
     if (a === 'go') return ksGo(+v);
+    if (a === 'fs') { var on = !document.body.classList.contains('ksfs'); document.body.classList.toggle('ksfs', on); if (on && KS.mode === 'explore' && A) ksSetMode(KS.cred ? 'unlock' : 'create'); ksPaint(); return; }
     if (a === 'undo') { KS.sel.pop(); return ksPaint(); } if (a === 'clear') { KS.sel = []; return ksPaint(); }
     if (a === 'undoU') { KS.tryS.pop(); return ksPaint(); } if (a === 'clearU') { KS.tryS = []; return ksPaint(); }
     if (a === 'del') { (KS.cred ? KS.tryS : KS.sel).splice(+v, 1); return ksPaint(); }
@@ -830,7 +852,7 @@
         var s2 = rnd(16), k2 = await aesKey(await pbkdf2(enc.encode(words.join(' ')), s2, ITER)), iv2 = rnd(12), ct2 = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv2, additionalData: ksAad(W) }, k2, W.seed);
         W.env1 = { iv: iv, ct: ct }; W.env2 = { salt: s2, iv: iv2, ct: ct2 }; W.locked = true;
         KS.cred = cred; KS.wallet = W; KS.words = words; KS.pw = ksPwText(KS.sel); KS.fpr = r.fpr; KS.tryS = [];
-        flash('ok'); KS.msg = ['ok', L('Your SpectralKey is ready and the virtual wallet is locked with it. The key was erased from memory. Step 4: test it.', 'Tu SpectralKey está lista y la cartera virtual quedó bloqueada con ella. La clave se borró de la memoria. Paso 4: pruébala.')];
+        document.body.classList.remove('ksfs'); flash('ok'); KS.msg = ['ok', L('Your SpectralKey is ready and the virtual wallet is locked with it. The key was erased from memory. Step 4: test it.', 'Tu SpectralKey está lista y la cartera virtual quedó bloqueada con ella. La clave se borró de la memoria. Paso 4: pruébala.')];
       } catch (e) { KS.msg = ['bad', L('Generation failed: ', 'La generación falló: ') + esc(e && e.message || 'error')]; }
       KS.busy = false; return ksPaint(); }
     if (a === 'wrong') { if (!KS.cred || KS.busy) return; if (!A || hx(A.ffp) !== KS.cred.fpHex) return ksMsg('info', L('Load the song of your key first.', 'Carga primero la canción de tu llave.'));
@@ -842,7 +864,7 @@
         if (ok) { W2.locked = false; KS.done.unlock = true; flash('ok'); KS.msg = ['ok', L('Unlocked! Same song + same points in the same order = the same key. AES-256-GCM decrypted the wallet.', '¡Desbloqueada! Misma canción + mismos puntos en el mismo orden = la misma llave. AES-256-GCM descifró la cartera.')]; }
         else { KS.done.wrong = true; flash('bad'); KS.msg = ['bad', L('Refused: a different selection (or a different file) gives a completely different key, and AES-GCM authentication fails. Nothing was decrypted.', 'Rechazado: otra selección (u otro archivo) da una llave completamente distinta y falla la autenticación AES-GCM. No se descifró nada.')]; }
       } catch (e2) { flash('bad'); KS.msg = ['bad', e2 && e2.lock ? L('Too many failed attempts: the virtual guardians stopped answering. Use the recovery words.', 'Demasiados intentos fallidos: los guardianes virtuales dejaron de responder. Usa las palabras de recuperación.') : L('Error: ', 'Error: ') + esc(e2 && e2.message || 'error')]; }
-      KS.busy = false; KS.tryS = []; return ksPaint(); }
+      KS.busy = false; KS.tryS = []; document.body.classList.remove('ksfs'); ksPaint(); var pn2 = $('ksUnBtn'); if (pn2) pn2.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); return; }
     if (a === 'recover') { var W3 = KS.wallet, ta2 = $('ksWordsIn'), wd = (ta2 && ta2.value || '').trim().toLowerCase().split(/\s+/).filter(Boolean); if (!W3 || KS.busy) return; if (wd.length !== 12) return ksMsg('bad', L('Type exactly 12 words.', 'Escribe exactamente 12 palabras.'));
       KS.busy = true; ksMsg('info', L('Checking the words (PBKDF2 × 600,000)…', 'Comprobando las palabras (PBKDF2 × 600.000)…'));
       try { var k3 = await aesKey(await pbkdf2(enc.encode(wd.join(' ')), W3.env2.salt, ITER)), pt3 = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: W3.env2.iv, additionalData: ksAad(W3) }, k3, W3.env2.ct)), ok3 = hx(pt3) === hx(W3.seed); wipe(pt3);
@@ -852,6 +874,7 @@
   }
   function ksWipe() { if (KS.wallet) wipe(KS.wallet.seed); if (KS.cred) (KS.cred.shares || []).forEach(function (s) { wipe(s.y); }); KS.pw = ''; KS.words = null; }
   function ksOnComposition() { if (!A) { KS.hov = null; return ksPaint(); } zAll(true);
+    if (!KS.cred) { KS.msg = null; KS.sel = []; return ksSetMode('create'); }
     if (KS.cred) { var same = A.ffp && hx(A.ffp) === KS.cred.fpHex; if (same && (KS.dl || KS.reloading)) KS.done.reload = true; KS.reloading = false;
       KS.msg = same ? ['ok', L('Same song file: SHA-256 matches the one bound to your key. Now unlock with your points.', 'El mismo archivo: el SHA-256 coincide con el ligado a tu llave. Ahora desbloquea con tus puntos.')] : ['info', L('This is a different song file: the music path cannot open your wallet (exactly like losing the song). Use the recovery words, or load the original file.', 'Este es otro archivo de canción: la vía musical no puede abrir tu cartera (igual que perder la canción). Usa las palabras de recuperación o carga el archivo original.')]; }
     ksPaint(); }
@@ -869,6 +892,7 @@
       var m = e.target.closest('[data-ksmode]'); if (m) return ksSetMode(m.dataset.ksmode); var z = e.target.closest('[data-z]'); if (z) ksZoom(z.dataset.z); });
     st.addEventListener('change', function (e) { var t = e.target; if (t.matches('[data-ks="reload"]')) { var f = t.files && t.files[0]; t.value = ''; KS.reloading = true; loadLocal(f); } });
     st.addEventListener('toggle', function (e) { if (e.target.matches && e.target.matches('.ksrec')) KS.recOpen = e.target.open; }, true);
+    if ('IntersectionObserver' in root) new IntersectionObserver(function (e) { document.body.classList.toggle('ksin', e[0].isIntersecting); }, { threshold: 0.05 }).observe(st.querySelector('.ksstage') || st);
     ksWords(); ksPaint();
   }
 
