@@ -808,7 +808,6 @@
     for (i = 0; i < limit; i++) {
       var p = arr[i];
       var pct = Math.round(p.c * 100 / total);
-      var hue = hashHue(p.m);
       var row = el('div', 'display:flex;align-items:center;gap:8px;');
       var swatch = el('div',
         'width:10px;height:10px;border-radius:2px;flex:0 0 auto;' +
@@ -821,7 +820,7 @@
         'flex:1;height:12px;background:var(--bg3);border:1px solid var(--border);border-radius:2px;overflow:hidden;');
       var bar = el('div',
         'height:100%;width:' + Math.max(2, Math.round(p.c * 100 / maxC)) + '%;' +
-        'background:linear-gradient(90deg,hsl(' + hue + ',62%,46%),hsl(' + hue + ',62%,58%));' +
+        'background:linear-gradient(90deg,' + prodHsl(p.m, 62, 46) + ',' + prodHsl(p.m, 62, 58) + ');' +
         'transition:width .5s ease;');
       barWrap.appendChild(bar);
       var val = el('div',
