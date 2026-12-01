@@ -43,13 +43,19 @@
       reg: [], hist: [], notes: [], series: [[0, 10000]] };
   }
   var D = null, BOOTED = false, CONFLICT = false;
-  function demoLoad() { if (D) return D; try { D = JSON.parse(ls(DKEY) || 'null'); } catch (e) { D = null; } if (!D || D.v !== 1) D = demoNew(); migrate(); return D; }
+  function demoLoad() { if (D) return D; var raw = ls(DKEY); try { D = JSON.parse(raw || 'null'); } catch (e) { D = null; } if (!D || D.v !== 1) D = demoNew(); migrate();
+    // 1-Dec-2026: persist a migrated economy at once. Before, an economy saved without a sid got a NEW random sid on every load,
+    // so demoSync() reloaded it before each click and every sid-guarded DEMO action (bridge confirm, saves) was silently refused.
+    if (raw) { var now = JSON.stringify(D); if (now !== raw) { try { localStorage.setItem(DKEY, now); } catch (e) {} } }
+    return D; }
   // compare-and-set: a save only succeeds on top of the revision this tab loaded; otherwise the other tab's state wins
   function demoSave() {
     var raw = ls(DKEY), o = null; try { o = raw ? JSON.parse(raw) : null; } catch (e) { o = null; }
     // a conflict is ONLY a newer copy written elsewhere (another tab/window, or this page restored from the back/forward cache
     // after another instance saved). An older stored copy means our own previous write failed: writing again is correct.
-    if (o && (o.sid !== D.sid || (o.rev || 0) > (D.rev || 0))) {
+    // 1-Dec-2026: an economy saved before the multi-tab guard (30-Nov morning) has no sid; it is THIS economy, adopted here.
+    // Treating it as "another tab" refused every DEMO action for ever (migrate() gives a fresh random sid on every load).
+    if (o && ((o.sid && o.sid !== D.sid) || (o.rev || 0) > (D.rev || 0))) {
       D = null; demoLoad(); CONFLICT = true;
       toast(T('Another tab changed the DEMO at the same moment: your last action was not applied. Please repeat it.', 'Otra pestaña cambió la DEMO en el mismo instante: tu última acción no se aplicó. Repítela.'), 'bad');
       setTimeout(render, 0); return false;
