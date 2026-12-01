@@ -20,7 +20,7 @@
 <link rel="preload" href="../fonts/inter-latin-wght400-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../universe/core/u-type.css?v=id30000">
 <link rel="stylesheet" href="core/u-v17p.css?v=sk20261201b">
-<link rel="stylesheet" href="core/u-sk.css?v=sk20261201b">
+<link rel="stylesheet" href="core/u-sk.css?v=sk20261202a">
 </head>
 <body class="v17p sk">
 <nav class="u-nav" id="nav" aria-label="Primary"></nav>
@@ -37,8 +37,8 @@
     <p class="beyond"><span lang="en">Beyond conventional passwords.</span><span lang="es">Más allá de las contraseñas convencionales.</span></p>
     <div class="chips"><span data-st="dev|experimental research|investigación experimental"></span><span data-st="sim|isolated DEMO|DEMO aislada"></span><span data-st="disabled|no real keys or funds|sin claves ni fondos reales"></span></div>
     <div class="acts">
-      <a class="cta" href="#demo"><span lang="en">Start the 11-step DEMO</span><span lang="es">Empezar la DEMO en 11 pasos</span></a>
-      <a class="cta ghost" href="#studio"><span lang="en">Open the Spectral Studio</span><span lang="es">Abrir el Estudio Espectral</span></a>
+      <a class="cta" href="#studio"><span lang="en">Create your SpectralKey · 4 steps</span><span lang="es">Crea tu SpectralKey · 4 pasos</span></a>
+      <a class="cta ghost" href="#words"><span lang="en">What is what</span><span lang="es">Qué es cada cosa</span></a>
       <a class="cta ghost" href="dashboard.html#spectralkey"><span lang="en">SpectralKey in the Dashboard</span><span lang="es">SpectralKey en el Dashboard</span></a>
     </div>
   </div>
@@ -47,10 +47,81 @@
 <div class="modebar"><div class="in" role="group" aria-label="Detail level">
   <button type="button" data-mode="basic" aria-pressed="true"><span lang="en">BASIC</span><span lang="es">BÁSICO</span></button>
   <button type="button" data-mode="adv" aria-pressed="false"><span lang="en">ADVANCED</span><span lang="es">AVANZADO</span></button>
-  <a href="#studio"><span lang="en">STUDIO</span><span lang="es">ESTUDIO</span></a><a href="#demo">DEMO</a><a href="#status"><span lang="en">STATUS</span><span lang="es">ESTADO</span></a>
+  <a href="#studio"><span lang="en">CREATE</span><span lang="es">CREAR</span></a><a href="#demo" class="advonly">LAB</a><a href="#status"><span lang="en">STATUS</span><span lang="es">ESTADO</span></a>
 </div></div>
 
 <main id="main">
+
+<section class="vs ks" id="studio" aria-labelledby="hStudio"><div class="wrap">
+  <p class="eyebrow" lang="en">SpectralKey Studio · one tool, four steps</p><p class="eyebrow" lang="es">SpectralKey Studio · una herramienta, cuatro pasos</p>
+  <h2 id="hStudio"><span lang="en">Create your SpectralKey by tapping the music</span><span lang="es">Crea tu SpectralKey pulsando sobre la música</span></h2>
+  <p class="sub"><span lang="en">Choose a song, tap the bright spots of its spectrogram in an order only you know, and SpectralKey turns them into a key that locks a virtual wallet. Everything runs in this tab; no real keys or funds.</span><span lang="es">Elige una canción, pulsa los puntos brillantes de su espectrograma en un orden que solo tú conozcas y SpectralKey los convierte en una llave que bloquea una cartera virtual. Todo ocurre en esta pestaña; sin claves ni fondos reales.</span></p>
+  <ol class="ksrail" id="ksRail" aria-label="Four steps"></ol>
+  <div class="kscoach" id="ksCoach" role="status" aria-live="polite"></div>
+  <div class="ksgrid">
+    <div class="ksstage kshud">
+      <div class="kstop">
+        <div class="ksmodes" id="ksModes" role="tablist" aria-label="Mode">
+          <button type="button" role="tab" data-ksmode="explore" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span lang="en">Listen</span><span lang="es">Escuchar</span></button>
+          <button type="button" role="tab" data-ksmode="create" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span lang="en">Create key</span><span lang="es">Crear llave</span></button>
+          <button type="button" role="tab" data-ksmode="unlock" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.7-1.5"/></svg><span lang="en">Unlock</span><span lang="es">Desbloquear</span></button>
+          <i class="ind" aria-hidden="true"></i>
+        </div>
+        <div class="viewbar" id="skViews" role="tablist" aria-label="View">
+          <button type="button" role="tab" data-view="2d" aria-selected="true">2D</button>
+          <button type="button" role="tab" data-view="3d" aria-selected="false">3D</button>
+          <button type="button" role="tab" data-view="wave" aria-selected="false"><span lang="en">Waves</span><span lang="es">Ondas</span></button>
+          <button type="button" role="tab" data-view="harm" aria-selected="false"><span lang="en">Harmonics</span><span lang="es">Armónicos</span></button>
+        </div>
+      </div>
+      <div class="scr"><canvas id="skView" aria-label="Spectrogram of the loaded composition: in Create key and Unlock modes, tap it to choose points"></canvas><div class="busy" id="skBusy" hidden></div><div class="ksflash" id="ksFlash" aria-hidden="true"></div></div>
+      <div class="kszoom" id="ksZoom" role="group" aria-label="Zoom">
+        <span class="zl" lang="en">time</span><span class="zl" lang="es">tiempo</span>
+        <button type="button" data-z="t-" aria-label="Zoom out time">−</button><button type="button" data-z="t+" aria-label="Zoom in time">+</button><button type="button" data-z="tl" aria-label="Earlier">◀</button><button type="button" data-z="tr" aria-label="Later">▶</button>
+        <span class="zl" lang="en">pitch</span><span class="zl" lang="es">tono</span>
+        <button type="button" data-z="f-" aria-label="Zoom out pitch">−</button><button type="button" data-z="f+" aria-label="Zoom in pitch">+</button><button type="button" data-z="fd" aria-label="Lower">▼</button><button type="button" data-z="fu" aria-label="Higher">▲</button>
+        <button type="button" data-z="all" class="zall"><span lang="en">Whole song</span><span lang="es">Canción entera</span></button>
+        <label class="zstar"><input type="checkbox" id="ksStars" checked> <span lang="en">show tappable points</span><span lang="es">mostrar puntos pulsables</span></label>
+      </div>
+      <div class="transport">
+        <button type="button" class="pbtn" id="skPlay" disabled aria-label="Play"></button>
+        <div class="seek" id="skSeek" tabindex="0" role="slider" aria-label="Position"><div class="tr"></div><div class="fi" id="skFill"></div><div class="kn" id="skKnob"></div></div>
+        <span class="time" id="skTime">0:00 / 0:00</span>
+        <input type="range" class="vol" id="skVol" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+      </div>
+      <div class="kssrc" id="ksSrc">
+        <div class="srcnow" id="skNow"></div>
+        <div class="srcrow">
+          <div class="compose">
+            <b><span lang="en">Generate a private song</span><span lang="es">Generar una canción privada</span></b>
+            <div class="opts">
+              <label><span lang="en">Style</span><span lang="es">Estilo</span><select id="ksStyle"><option value="ambient">Ambient</option><option value="pulse">Pulse</option><option value="lyric">Lyric</option></select></label>
+              <label><span lang="en">Mood</span><span lang="es">Carácter</span><select id="ksMood"><option value="-1">Random</option><option value="0">Pentatonic</option><option value="1">Dorian</option><option value="2">Aeolian</option><option value="3">Lydian</option></select></label>
+              <label><span lang="en">Tempo</span><span lang="es">Tempo</span><select id="ksTempo"><option value="slow">Slow</option><option value="mid" selected>Medium</option><option value="fast">Fast</option></select></label>
+              <label><span lang="en">Length</span><span lang="es">Duración</span><select id="ksLen"><option value="20">20 s</option><option value="32" selected>32 s</option><option value="48">48 s</option><option value="64">64 s</option></select></label>
+            </div>
+            <button type="button" class="btn3 pri" id="skGen"><span lang="en">Generate private song</span><span lang="es">Generar canción privada</span></button>
+            <button type="button" class="btn3" id="skWav" hidden><span lang="en">Download song (WAV)</span><span lang="es">Descargar canción (WAV)</span></button>
+          </div>
+          <div class="load">
+            <b><span lang="en">Or use your own music</span><span lang="es">O usa tu propia música</span></b>
+            <label class="btn3 cy file"><input type="file" id="skFile" accept="audio/*,.wav" aria-label="Load a music file from this device"><span><span lang="en">Load a file (it never leaves this device)</span><span lang="es">Cargar un archivo (nunca sale de este dispositivo)</span></span></label>
+            <b class="mt"><span lang="en">Or pick a SOST Original</span><span lang="es">O elige un SOST Original</span> <span class="dim" id="ksNTracks"></span></b>
+            <div class="tlist" id="skTracks"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="kspanel kshud" id="ksPanel" aria-live="polite"></aside>
+  </div>
+</div></section>
+
+<section class="vs" id="words" aria-labelledby="hWords"><div class="wrap">
+  <p class="eyebrow" lang="en">Seven words, seven different things</p><p class="eyebrow" lang="es">Siete palabras, siete cosas distintas</p>
+  <h2 id="hWords"><span lang="en">What is what in SpectralKey</span><span lang="es">Qué es cada cosa en SpectralKey</span></h2>
+  <div class="kswords" id="ksWords"></div>
+</div></section>
+
 
 <section class="vs" id="what" aria-labelledby="hWhat"><div class="wrap">
   <p class="eyebrow" lang="en">What it is</p><p class="eyebrow" lang="es">Qué es</p>
@@ -81,38 +152,7 @@
   <p class="warn"><span lang="en">These are design goals being researched, not proven guarantees. The DEMO below lets you test each one yourself with real computations.</span><span lang="es">Son objetivos de diseño en investigación, no garantías demostradas. La DEMO de abajo te deja comprobar cada uno con cálculos reales.</span></p>
 </div></section>
 
-<section class="vs" id="studio" aria-labelledby="hStudio"><div class="wrap">
-  <p class="eyebrow" lang="en">Spectral Studio · real analysis in your browser</p><p class="eyebrow" lang="es">Estudio Espectral · análisis real en tu navegador</p>
-  <h2 id="hStudio"><span lang="en">See and hear the frequencies of a composition</span><span lang="es">Mira y escucha las frecuencias de una composición</span></h2>
-  <div class="tagrow"><span class="lb real"><span lang="en">real FFT · real audio</span><span lang="es">FFT real · audio real</span></span><span class="lb demo"><span lang="en">local files never leave your device</span><span lang="es">los archivos locales nunca salen de tu dispositivo</span></span></div>
-  <div class="studio">
-    <div class="glass">
-      <div class="viewbar" id="skViews" role="tablist" aria-label="View">
-        <button type="button" role="tab" data-view="2d" aria-selected="true"><span lang="en">2D spectrogram</span><span lang="es">Espectrograma 2D</span></button>
-        <button type="button" role="tab" data-view="3d" aria-selected="false"><span lang="en">3D waterfall</span><span lang="es">Cascada 3D</span></button>
-        <button type="button" role="tab" data-view="wave" aria-selected="false"><span lang="en">Waves</span><span lang="es">Ondas</span></button>
-        <button type="button" role="tab" data-view="harm" aria-selected="false"><span lang="en">Harmonics</span><span lang="es">Armónicos</span></button>
-      </div>
-      <div class="scr"><canvas id="skView" aria-label="Spectral view of the loaded composition"></canvas><div class="busy" id="skBusy" hidden></div></div>
-      <div class="transport">
-        <button type="button" class="pbtn" id="skPlay" disabled aria-label="Play"></button>
-        <div class="seek" id="skSeek" tabindex="0" role="slider" aria-label="Position"><div class="tr"></div><div class="fi" id="skFill"></div><div class="kn" id="skKnob"></div></div>
-        <span class="time" id="skTime">0:00 / 0:00</span>
-        <input type="range" class="vol" id="skVol" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
-      </div>
-      <p class="ana" style="padding:0 14px 14px;margin:0"><span lang="en">2D: click to jump, hover to read time · Hz · note. 3D: drag to rotate; while playing it becomes a live waterfall. Dashed box: the window the DEMO uses for credentials.</span><span lang="es">2D: haz clic para saltar, pasa el ratón para leer tiempo · Hz · nota. 3D: arrastra para girar; al reproducir se convierte en cascada en vivo. Recuadro discontinuo: la ventana que la DEMO usa para credenciales.</span></p>
-    </div>
-    <div class="glass trk">
-      <h3>SOST Originals</h3>
-      <div id="skNow" class="ana"></div>
-      <div class="tlist" id="skTracks"></div>
-      <label class="btn3 cy file"><input type="file" id="skFile" accept="audio/*" aria-label="Load a local music file"><span><span lang="en">Load a local file</span><span lang="es">Cargar archivo local</span></span></label>
-      <button type="button" class="btn3 pri" id="skGen"><span lang="en">Compose a private piece</span><span lang="es">Componer una pieza privada</span></button>
-      <button type="button" class="btn3" id="skWav" hidden><span lang="en">Download it (WAV)</span><span lang="es">Descargarla (WAV)</span></button>
-      <p class="ana" style="margin:0"><span lang="en">SOST Originals are the project's own music. The composer is an illustration generated from 256 random bits in your browser.</span><span lang="es">Los SOST Originals son la música propia del proyecto. El compositor es una ilustración generada a partir de 256 bits aleatorios en tu navegador.</span></p>
-    </div>
-  </div>
-</div></section>
+
 
 <section class="vs" id="layers" aria-labelledby="hLay"><div class="wrap">
   <p class="eyebrow" lang="en">The security layers, one by one</p><p class="eyebrow" lang="es">Las capas de seguridad, una a una</p>
@@ -141,8 +181,8 @@
   </div>
 </div></section>
 
-<section class="vs" id="demo" aria-labelledby="hDemo"><div class="wrap">
-  <p class="eyebrow" lang="en">Interactive DEMO · fully isolated</p><p class="eyebrow" lang="es">DEMO interactiva · totalmente aislada</p>
+<section class="vs advonly" id="demo" aria-labelledby="hDemo"><div class="wrap">
+  <p class="eyebrow" lang="en">Advanced laboratory · the full 11-step DEMO</p><p class="eyebrow" lang="es">Laboratorio avanzado · la DEMO completa en 11 pasos</p>
   <h2 id="hDemo"><span lang="en">Lock and unlock a virtual wallet with music</span><span lang="es">Bloquea y desbloquea una cartera virtual con música</span></h2>
   <p class="sub"><span lang="en">Eleven steps, every one computed for real in this tab: spectral analysis, SHA-256, PBKDF2, a memory-hard stretch, Shamir 2-of-3, HKDF and AES-256-GCM. The wallet, its 1,000 SOST, the guardians and the hardware key are virtual. Nothing is stored or sent; reloading the page erases everything.</span><span lang="es">Once pasos, todos calculados de verdad en esta pestaña: análisis espectral, SHA-256, PBKDF2, un estiramiento con memoria, Shamir 2 de 3, HKDF y AES-256-GCM. La cartera, sus 1.000 SOST, los guardianes y la llave física son virtuales. Nada se guarda ni se envía; recargar la página lo borra todo.</span></p>
   <div class="dwrap">
@@ -216,7 +256,7 @@
 <script src="core/u-ui.js?v=ns20261113"></script>
 <script src="core/u-nav.js?v=sk20261201b"></script>
 <script src="core/u-v17p.js?v=en20261130"></script>
-<script src="core/u-sk.js?v=sk20261201b"></script>
+<script src="core/u-sk.js?v=sk20261202a"></script>
 <script>SOSTU.sk.boot();</script>
 </body>
 </html>

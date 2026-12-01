@@ -42,7 +42,7 @@
 
   // ------------------------------------------------------------------ worker
   var WK = null, WID = 0, WCB = {};
-  function worker() { if (!WK) { WK = new Worker('core/u-sk-worker.js?v=sk20261201b');
+  function worker() { if (!WK) { WK = new Worker('core/u-sk-worker.js?v=sk20261202a');
       WK.onmessage = function (e) { var m = e.data, cb = WCB[m.id]; if (!cb) return; if (m.error) { delete WCB[m.id]; cb.rej(new Error(m.error)); } else if (m.done) { delete WCB[m.id]; cb.res(m); } else if (cb.prog) cb.prog(m); };
       WK.onerror = function (e) { Object.keys(WCB).forEach(function (k) { WCB[k].rej(new Error('worker: ' + (e.message || 'failed'))); delete WCB[k]; }); }; }
     return WK; }
@@ -79,7 +79,7 @@
   var A = null;        // analysis of the loaded composition: {samples, sr, frames, rows, db, gmax, peaks, grid, fp, start, env}
   var LOADSEQ = 0;
   function setBusy(msg) { var b = $('skBusy'); if (!b) return; b.hidden = !msg; if (msg) b.innerHTML = msg; var g = $('skGBusy'); if (g) { g.hidden = !msg; if (msg) g.innerHTML = msg; } }
-  async function analyse(samples, sr, dur, seq) {
+  async function analyse(samples, sr, dur, seq, fileFp) {
     var gStart = dur >= 60 ? 12 : 0, gSec = Math.min(32, Math.max(8, dur - gStart));
     var keep = samples.slice(0);
     setBusy(L('Computing the real spectrogram (FFT 2048) in your browser…', 'Calculando el espectrograma real (FFT 2048) en tu navegador…'));
@@ -92,8 +92,8 @@
     // waveform envelope (min/max per 512 samples) for the static wave view
     var E = 512, en = Math.floor(keep.length / E), env = new Float32Array(en * 2);
     for (i = 0; i < en; i++) { var lo = 1, hi = -1; for (var k = 0; k < E; k++) { var v = keep[i * E + k]; if (v < lo) lo = v; if (v > hi) hi = v; } env[2 * i] = lo; env[2 * i + 1] = hi; }
-    A = { sr: sr, dur: dur, span: keep.length / sr, frames: r.frames, rows: r.rows, db: r.db, gmax: r.gmax, peaks: r.peaks, peakDb: r.peakDb, hop: r.hop, grid: g, gmaxGrid: mx, fp: fp, env: env, envStep: E / sr, img: null };
-    setBusy(''); buildImg(); onComposition(); return A;
+    A = { ffp: fileFp || null, sr: sr, dur: dur, span: keep.length / sr, frames: r.frames, rows: r.rows, db: r.db, gmax: r.gmax, peaks: r.peaks, peakDb: r.peakDb, hop: r.hop, grid: g, gmaxGrid: mx, fp: fp, env: env, envStep: E / sr, img: null };
+    A.lm = landmarks(); setBusy(''); buildImg(); onComposition(); return A;
   }
   function buildImg() { if (!A) return; var c = document.createElement('canvas'); c.width = A.frames; c.height = A.rows; var x = c.getContext('2d'), im = x.createImageData(A.frames, A.rows), lo = A.gmax - 78;
     for (var f = 0; f < A.frames; f++) for (var r = 0; r < A.rows; r++) { var v = (A.db[f * A.rows + r] - lo) / 78; v = v < 0 ? 0 : v > 1 ? 1 : v; v = Math.pow(v, 1.35); var li = (v * 255 | 0) * 3, p = ((A.rows - 1 - r) * A.frames + f) * 4;
@@ -108,11 +108,11 @@
     AEL.src = url; P.kind = 'orig'; P.title = t.title; P.track = t.id; P.dur = t.duration_s || 0; P.src = T('SOST Originals', 'SOST Originals'); paintTransport(); paintTracks();
     setBusy(L('Downloading “', 'Descargando «') + esc(t.title) + L('” to analyse it…', '» para analizarla…'));
     try {
-      var ab = await (await fetch(url, { cache: 'force-cache' })).arrayBuffer(); if (seq !== LOADSEQ) return;
+      var ab = await (await fetch(url, { cache: 'force-cache' })).arrayBuffer(); if (seq !== LOADSEQ) return; var ffp = await sha(new Uint8Array(ab));
       setBusy(L('Decoding the audio…', 'Decodificando el audio…'));
       var buf = await decodeAt(ab, 22050); if (seq !== LOADSEQ) return;
       var dur = buf.duration; P.dur = P.dur || dur;
-      await analyse(mono(buf, Math.min(dur, 72)), 22050, dur, seq);
+      await analyse(mono(buf, Math.min(dur, 300)), 22050, dur, seq, ffp);
     } catch (e) { if (seq === LOADSEQ) { setBusy(''); toast(L('Could not load or decode this track: ', 'No se pudo cargar o decodificar esta pista: ') + esc(e.message || e), true); } }
   }
   async function loadLocal(file) {
@@ -120,11 +120,11 @@
     var seq = ++LOADSEQ; P.unload(); A = null; onComposition(); ac();
     setBusy(L('Reading your file locally (it never leaves this device)…', 'Leyendo tu archivo en local (nunca sale de este dispositivo)…'));
     try {
-      var ab = await file.arrayBuffer(), ab2 = ab.slice(0);
+      var ab = await file.arrayBuffer(), ab2 = ab.slice(0), ffp = await sha(new Uint8Array(ab.slice(0)));
       var play = await new Promise(function (res, rej) { var p = AC.decodeAudioData(ab, res, rej); if (p && p.then) p.then(res, rej); }); if (seq !== LOADSEQ) return;
       P.kind = 'buf'; P.buf = play; P.dur = play.duration; P.title = file.name.replace(/\.[^.]+$/, '').slice(0, 60); P.src = T('Your local file', 'Tu archivo local'); P.track = null; paintTransport(); paintTracks();
       var buf = await decodeAt(ab2, 22050); if (seq !== LOADSEQ) return;
-      await analyse(mono(buf, Math.min(buf.duration, 72)), 22050, buf.duration, seq);
+      await analyse(mono(buf, Math.min(buf.duration, 300)), 22050, buf.duration, seq, ffp);
     } catch (e) { if (seq === LOADSEQ) { setBusy(''); P.unload(); toast(L('This file could not be decoded as audio by your browser.', 'Tu navegador no pudo decodificar este archivo como audio.'), true); } }
   }
 
@@ -133,10 +133,10 @@
   function prng(seed) { var s = new Uint32Array(seed.buffer.slice(seed.byteOffset, seed.byteOffset + 16)), a = s[0] | 1, b = s[1] | 2, c = s[2] | 4, d = s[3] | 8;
     return function () { var t = b << 9, r = a * 5; r = ((r << 7) | (r >>> 25)) * 9; c ^= a; d ^= b; b ^= c; a ^= d; c ^= t; d = (d << 11) | (d >>> 21); return (r >>> 0) / 4294967296; }; }
   var MODES = [['minor pentatonic', 'pentatónica menor', [0, 3, 5, 7, 10]], ['dorian', 'dórico', [0, 2, 3, 5, 7, 9, 10]], ['aeolian', 'eólico', [0, 2, 3, 5, 7, 8, 10]], ['lydian', 'lidio', [0, 2, 4, 6, 7, 9, 11]]];
-  async function compose() {
-    var seq = ++LOADSEQ; P.unload(); A = null; onComposition();
-    var seed = rnd(32), R = prng(seed), root0 = 45 + Math.floor(R() * 8), M = MODES[Math.floor(R() * MODES.length)], sc = M[2], bpm = 84 + Math.floor(R() * 28);
-    var beat = 60 / bpm, DUR = 32, SR = 44100, C = root.OfflineAudioContext || root.webkitOfflineAudioContext, oc = new C(2, SR * DUR, SR), notes = [];
+  async function compose(o) {
+    o = o || {}; var seq = ++LOADSEQ; P.unload(); A = null; onComposition();
+    var seed = rnd(32), R = prng(seed), root0 = 45 + Math.floor(R() * 8), M = MODES[o.mood >= 0 && o.mood < MODES.length ? o.mood : Math.floor(R() * MODES.length)], sc = M[2], tb = o.tempo === 'slow' ? 62 : o.tempo === 'fast' ? 118 : 84, bpm = tb + Math.floor(R() * 24), sty = o.style || 'ambient';
+    var beat = 60 / bpm, DUR = [20, 32, 48, 64].indexOf(+o.len) >= 0 ? +o.len : 32, SR = 44100, C = root.OfflineAudioContext || root.webkitOfflineAudioContext, oc = new C(2, SR * DUR, SR), notes = [];
     setBusy(L('Composing a private demo piece from 256 random bits…', 'Componiendo una pieza privada de demostración a partir de 256 bits aleatorios…'));
     var master = oc.createGain(); master.gain.value = 0.55;
     var conv = oc.createConvolver(), ir = oc.createBuffer(2, SR * 2.4, SR);
@@ -149,16 +149,19 @@
       notes.push({ t: t, len: len, m: m, v: tag }); }
     var prog = [0, 3, 4, 2].map(function (x) { return (x + Math.floor(R() * 2)) % sc.length; }), bar = beat * 4, bars = Math.floor(DUR / bar);
     for (var b = 0; b < bars; b++) { var chd = prog[b % 4], t0 = b * bar;
-      [0, 2, 4].forEach(function (k, j) { voice('sawtooth', deg(chd + k) - 12, t0, bar * 1.02, 0.045, 1400, j - 1, 'pad'); voice('sawtooth', deg(chd + k) - 12 + 0.07, t0, bar * 1.02, 0.03, 1200, 1 - j, 'pad'); });
+      var pg = sty === 'pulse' ? 0.6 : 1, ag = sty === 'pulse' ? 0.11 : sty === 'lyric' ? 0.035 : 0.06, lg = sty === 'lyric' ? 0.14 : 0.09, na = sty === 'pulse' ? 16 : 8;
+      [0, 2, 4].forEach(function (k, j) { voice('sawtooth', deg(chd + k) - 12, t0, bar * 1.02, 0.045 * pg, 1400, j - 1, 'pad'); voice('sawtooth', deg(chd + k) - 12 + 0.07, t0, bar * 1.02, 0.03 * pg, 1200, 1 - j, 'pad'); });
       voice('sine', deg(chd) - 24, t0, bar * 0.95, 0.22, 400, 0, 'bass');
-      for (var s = 0; s < 8; s++) voice('triangle', deg(chd + [0, 2, 4, 7][s % 4]) + 12, t0 + s * beat / 2, beat * 0.45, 0.06, 5000, s % 2 ? 0.5 : -0.5, 'arp');
-      var mt = t0; while (mt < t0 + bar - 0.01) { var L2 = [0.5, 1, 1, 1.5, 2][Math.floor(R() * 5)] * beat; if (R() > 0.18) voice('sine', deg(chd + Math.floor(R() * 7)) + 24, mt, L2 * 0.95, 0.09, 8000, 0, 'lead'); mt += L2; } }
+      for (var s = 0; s < na; s++) voice('triangle', deg(chd + [0, 2, 4, 7][s % 4]) + 12, t0 + s * bar / na, bar / na * 0.9, ag, 5000, s % 2 ? 0.5 : -0.5, 'arp');
+      var mt = t0; while (mt < t0 + bar - 0.01) { var L2 = (sty === 'lyric' ? [1, 1.5, 2, 2, 3] : [0.5, 1, 1, 1.5, 2])[Math.floor(R() * 5)] * beat; if (R() > 0.18) voice(sty === 'lyric' ? 'triangle' : 'sine', deg(chd + Math.floor(R() * 7)) + 24, mt, L2 * 0.95, lg, 8000, 0, 'lead'); mt += L2; } }
     try {
       var buf = await oc.startRendering(); if (seq !== LOADSEQ) return;
-      GEN = { seed: seed, notes: notes.filter(function (n) { return n.v === 'lead' || n.v === 'bass'; }).sort(function (a, b) { return a.t - b.t; }), key: NOTES[root0 % 12], mode: M, bpm: bpm };
+      var blob = wav(buf), wb = await blob.arrayBuffer(), ffp = await sha(new Uint8Array(wb));
+      GEN = { blob: blob, fpHex: hx(ffp), seed: seed, notes: notes.filter(function (n) { return n.v === 'lead' || n.v === 'bass'; }).sort(function (a, b) { return a.t - b.t; }), key: NOTES[root0 % 12], mode: M, bpm: bpm };
       ac(); P.kind = 'buf'; P.buf = buf; P.dur = buf.duration; P.title = T('Private demo composition', 'Composición privada de demostración') + ' · ' + GEN.key + ' ' + T(M[0], M[1]) + ' · ' + bpm + ' BPM'; P.src = T('Generated in your browser', 'Generada en tu navegador'); P.track = null;
       paintTransport(); paintTracks();
-      await analyse(half(mono(buf)), 22050, buf.duration, seq);
+      var dec = await decodeAt(wb, 22050); if (seq !== LOADSEQ) return;
+      await analyse(mono(dec), 22050, dec.duration, seq, ffp);
     } catch (e) { if (seq === LOADSEQ) { setBusy(''); toast(L('The composer could not render audio in this browser.', 'El compositor no pudo generar audio en este navegador.'), true); } }
   }
   function wav(buf) { var ch = buf.numberOfChannels, n = buf.length, sr = buf.sampleRate, o = new DataView(new ArrayBuffer(44 + n * ch * 2)), p = 0;
@@ -199,20 +202,6 @@
       for (var k = a; k < b && k < fr.length; k++) if (fr[k] > m) m = fr[k]; o[r] = Math.max(0, Math.min(1, (m + 100) / 75)); } return o; }
   function frameAt(t) { if (!A) return -1; var f = Math.round(t * A.sr / A.hop); return f >= 0 && f < A.frames ? f : -1; }
   function yOfHz(hz, h, fmin, fmax) { return h - (Math.log(hz / fmin) / Math.log(fmax / fmin)) * h; }
-  function draw2d(c, w, h) {
-    c.fillStyle = '#020104'; c.fillRect(0, 0, w, h);
-    if (!A || !A.img) return placeholder(c, w, h);
-    var padL = 44, padB = 22, W2 = w - padL - 6, H2 = h - padB - 6;
-    c.imageSmoothingEnabled = true; c.drawImage(A.img, padL, 6, W2, H2);
-    c.font = '600 10px ui-monospace,monospace'; c.fillStyle = '#ffffff88'; c.strokeStyle = '#ffffff14'; c.lineWidth = 1;
-    [100, 250, 500, 1000, 2000, 4000, 8000].forEach(function (f) { var y = 6 + yOfHz(f, H2, 40, 10000); c.beginPath(); c.moveTo(padL, y); c.lineTo(w - 6, y); c.stroke(); c.fillText(f >= 1000 ? f / 1000 + 'k' : String(f), 6, y + 3); });
-    c.fillText('Hz', 6, 14);
-    for (var s = 0; s <= A.span; s += A.span > 40 ? 10 : 5) { var x = padL + s / A.span * W2; c.fillText(s + 's', x - 6, h - 6); }
-    var g = A.grid, gx0 = padL + g.start / A.span * W2, gx1 = padL + (g.start + g.sec) / A.span * W2, gy0 = 6 + yOfHz(g.fmax, H2, 40, 10000), gy1 = 6 + yOfHz(g.fmin, H2, 40, 10000);
-    c.setLineDash([5, 5]); c.strokeStyle = '#22d3eeaa'; c.strokeRect(gx0, gy0, gx1 - gx0, gy1 - gy0); c.setLineDash([]); c.fillStyle = '#67e8f9'; c.fillText(T('DEMO credential window', 'Ventana de credencial DEMO'), gx0 + 4, gy0 + 12);
-    var t = P.time(); if (t <= A.span) { var px = padL + t / A.span * W2; c.strokeStyle = '#fff'; c.shadowColor = '#f0abfc'; c.shadowBlur = 12; c.beginPath(); c.moveTo(px, 6); c.lineTo(px, 6 + H2); c.stroke(); c.shadowBlur = 0; }
-    if (HOV2) { c.fillStyle = '#000c'; c.fillRect(HOV2.x + 10, HOV2.y - 30, 170, 34); c.fillStyle = '#fff'; c.fillText(HOV2.t.toFixed(2) + ' s · ' + Math.round(HOV2.hz) + ' Hz · ' + note(HOV2.hz).name, HOV2.x + 16, HOV2.y - 10); }
-  }
   var HOV2 = null;
   function placeholder(c, w, h, t) { c.fillStyle = '#ffffff66'; c.font = '600 13px ui-monospace,monospace'; c.textAlign = 'center';
     c.fillText(T('Choose a SOST Original, load a local file or compose a private piece', 'Elige un SOST Original, carga un archivo local o compón una pieza privada'), w / 2, h / 2); c.textAlign = 'left'; }
@@ -297,15 +286,16 @@
     function size() { var r = cv.getBoundingClientRect(), d = Math.min(root.devicePixelRatio || 1, 2); w = r.width; h = r.height; cv.width = Math.max(1, w * d); cv.height = Math.max(1, h * d); c.setTransform(d, 0, 0, d, 0, 0); }
     size(); addEventListener('resize', size, { passive: true }); if ('IntersectionObserver' in root) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(cv);
     var t0 = performance.now();
-    (function loop(n) { if (vis && !document.hidden) { var t = (n - t0) / 1000; if (VIEW === '2d') draw2d(c, w, h); else if (VIEW === '3d') draw3d(c, w, h, t); else if (VIEW === 'wave') drawWave(c, w, h, t); else drawHarm(c, w, h); paintSeek(); }
+    (function loop(n) { if (vis && !document.hidden) { var t = (n - t0) / 1000; if (VIEW === '2d') draw2d(c, w, h, t); else if (VIEW === '3d') draw3d(c, w, h, t); else if (VIEW === 'wave') drawWave(c, w, h, t); else drawHarm(c, w, h); paintSeek(); }
       requestAnimationFrame(loop); })(t0);
     // interactions: 2D click = seek, hover = readout; 3D drag = rotate
     function rel(e) { var r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
     cv.addEventListener('pointerdown', function (e) { var p = rel(e); if (VIEW === '3d') { ROT.drag = { x: p.x, y: p.y, ry: ROT.y, rx: ROT.x }; ROT.auto = false; cv.setPointerCapture(e.pointerId); return; }
-      if (VIEW === '2d' && A && P.kind) { var padL = 44, W2 = w - padL - 6, tt = (p.x - padL) / W2 * A.span; if (tt >= 0 && tt <= A.span) { P.seek(tt); if (!P.playing) P.play(); } } });
+      if (VIEW === '2d' && A) ksTap(p.x, p.y, w, h); });
     cv.addEventListener('pointermove', function (e) { var p = rel(e); if (ROT.drag) { ROT.y = ROT.drag.ry + (p.x - ROT.drag.x) * 0.01; ROT.x = Math.max(0.05, Math.min(1.2, ROT.drag.rx + (p.y - ROT.drag.y) * 0.006)); return; }
-      if (VIEW === '2d' && A) { var padL = 44, W2 = w - padL - 6, H2 = h - 28, tt = (p.x - padL) / W2 * A.span, fr = 40 * Math.pow(10000 / 40, 1 - (p.y - 6) / H2); HOV2 = tt >= 0 && tt <= A.span && fr > 40 && fr < 10000 ? { x: Math.min(p.x, w - 190), y: Math.max(40, p.y), t: tt, hz: fr } : null; } });
-    cv.addEventListener('pointerup', function () { ROT.drag = null; }); cv.addEventListener('pointerleave', function () { HOV2 = null; });
+      if (VIEW === '2d' && A) { var G = geo(w, h), tt = Z.t0 + (p.x - G.x0) / G.W * (Z.t1 - Z.t0), fr = Math.pow(2, Z.l0 + (G.y0 + G.H - p.y) / G.H * (Z.l1 - Z.l0)), inside = p.x >= G.x0 && p.x <= G.x0 + G.W && p.y >= G.y0 && p.y <= G.y0 + G.H;
+        KS.hov = KS.mode !== 'explore' && inside ? ksNear(p.x, p.y, G, MOB ? 34 : 26) : null; HOV2 = KS.mode === 'explore' && inside ? { x: Math.min(p.x, w - 196), y: Math.max(40, p.y), t: tt, hz: fr } : null; } });
+    cv.addEventListener('pointerup', function () { ROT.drag = null; }); cv.addEventListener('pointerleave', function () { HOV2 = null; KS.hov = null; });
   }
 
   // ------------------------------------------------------------------ transport + track list
@@ -314,7 +304,7 @@
     pb.innerHTML = P.playing ? '<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
     pb.setAttribute('aria-label', P.playing ? T('Pause', 'Pausa') : T('Play', 'Reproducir'));
     var ti = $('skNow'); if (ti) ti.innerHTML = P.kind ? '<b>' + esc(P.title) + '</b><br><span class="dim">' + esc(P.src) + '</span>' : L('Nothing loaded yet', 'Aún no hay nada cargado');
-    var dl = $('skWav'); if (dl) dl.hidden = !(P.kind === 'buf' && GEN && P.buf);
+    var dl = $('skWav'); if (dl) dl.hidden = !(A && A.ffp && GEN && GEN.blob && hx(A.ffp) === GEN.fpHex);
   }
   function paintSeek() { var d = P.dur || 0, t = P.time(), f = $('skFill'), k = $('skKnob'), tm = $('skTime'); if (!f) return; var p = d ? Math.min(1, t / d) : 0; f.style.width = p * 100 + '%'; k.style.left = p * 100 + '%'; tm.textContent = fmtT(t) + ' / ' + fmtT(d);
     if (P.kind === 'orig' && AEL && P.playing !== !AEL.paused) { P.playing = !AEL.paused; paintTransport(); } }
@@ -486,12 +476,12 @@
     var h = '', W = D.wallet;
     if (n === 1) { h += '<p class="lead">' + L('Pick any of the nine SOST Originals, load a music file from your device (it never leaves it), or let your browser compose a private piece (next step). The analysis is a real FFT of the audio.', 'Elige cualquiera de los nueve SOST Originals, carga un archivo de música de tu dispositivo (nunca sale de él) o deja que tu navegador componga una pieza privada (siguiente paso). El análisis es una FFT real del audio.') + '</p>' +
         '<div class="drow"><button type="button" class="btn3 pri" data-a="go" data-v="studio">' + L('Open the SOST Originals list', 'Abrir la lista de SOST Originals') + '</button><label class="btn3 cy file"><input type="file" accept="audio/*" data-a="file" aria-label="' + esc(T('Load a local music file', 'Cargar un archivo de música local')) + '"><span>' + L('Load a local file', 'Cargar archivo local') + '</span></label><button type="button" class="btn3" data-a="step" data-v="2">' + L('Compose a private piece →', 'Componer una pieza privada →') + '</button></div>' +
-        '<div class="drow">' + TRACKS.slice(0, 9).map(function (t, i) { return '<button type="button" class="btn3" data-a="orig" data-v="' + i + '" aria-pressed="' + (P.track === t.id) + '">' + esc(t.title) + '</button>'; }).join('') + '</div>' +
+        '<div class="drow">' + TRACKS.map(function (t, i) { return '<button type="button" class="btn3" data-a="orig" data-v="' + i + '" aria-pressed="' + (P.track === t.id) + '">' + esc(t.title) + '</button>'; }).join('') + '</div>' +
         (A ? '<div class="dmsg ok">' + L('Ready: ', 'Lista: ') + '<b>' + esc(P.title) + '</b> · ' + L('credential window ', 'ventana de credencial ') + A.grid.start + '–' + (A.grid.start + A.grid.sec).toFixed(0) + ' s · ' + A.grid.cols + '×' + A.grid.rows + L(' cells', ' celdas') + '<span class="advonly"> · ' + L('composition fingerprint ', 'huella de la composición ') + hx(A.fp, 8) + '…</span></div>' : '<div class="dmsg info">' + L('No composition analysed yet.', 'Aún no hay composición analizada.') + '</div>'); }
     if (n === 2) { h += '<p class="lead">' + L('Your browser draws 256 random bits and turns them into a short private composition: key, mode, tempo, chords and melody all come from those bits. The same bits always give the same piece; nobody else can guess them.', 'Tu navegador extrae 256 bits aleatorios y los convierte en una breve composición privada: tonalidad, modo, tempo, acordes y melodía salen de esos bits. Los mismos bits dan siempre la misma pieza; nadie más puede adivinarlos.') + '</p>' +
         '<div class="tagrow"><span class="lb real">' + L('real randomness · real synthesis', 'azar real · síntesis real') + '</span><span class="lb sim">' + L('illustration: not the private research codec', 'ilustración: no es el códec privado de investigación') + '</span></div>' +
         '<div class="drow"><button type="button" class="btn3 pri" data-a="compose">' + L('Compose my private piece', 'Componer mi pieza privada') + '</button>' + (GEN && P.kind === 'buf' ? '<button type="button" class="btn3" data-a="play">' + L('Play / pause', 'Reproducir / pausa') + '</button><button type="button" class="btn3 cy" data-a="wav">' + L('Download the file (WAV)', 'Descargar el archivo (WAV)') + '</button>' : '') + '</div>';
-      if (GEN && P.kind === 'buf') { h += '<div class="dmsg ok">' + esc(P.title) + '</div><p class="advonly hexbox">seed = ' + hx(GEN.seed) + '</p><p class="dim" style="margin:10px 0 4px">' + L('Real frequencies of the first notes (equal temperament, f = 440 · 2^((n − 69)/12)):', 'Frecuencias reales de las primeras notas (temperamento igual, f = 440 · 2^((n − 69)/12)):') + '</p><div class="chips2">' +
+      if (GEN && P.kind === 'buf') { h += '<div class="dmsg ok">' + esc(P.title) + '</div><details class="advonly"><summary>' + L('Reveal the song seed (DEMO data only)', 'Mostrar la semilla de la canción (solo datos DEMO)') + '</summary><p class="hexbox">seed = ' + hx(GEN.seed) + '</p></details><p class="dim" style="margin:10px 0 4px">' + L('Real frequencies of the first notes (equal temperament, f = 440 · 2^((n − 69)/12)):', 'Frecuencias reales de las primeras notas (temperamento igual, f = 440 · 2^((n − 69)/12)):') + '</p><div class="chips2">' +
           GEN.notes.slice(0, 12).map(function (x) { return '<span class="chip">' + x.t.toFixed(1) + 's · ' + note(mhz(x.m)).name + ' · <b>' + mhz(x.m).toFixed(2) + ' Hz</b></span>'; }).join('') + '</div>'; }
       h += '<p class="dim">' + L('Optional step: you can also continue with a SOST Original or your own file.', 'Paso opcional: también puedes continuar con un SOST Original o con tu propio archivo.') + '</p>'; }
     if (n === 3) { h += '<p class="lead">' + L('This is the credential window of your composition: 16 time columns × 10 frequency bands (60 Hz – 8 kHz), computed from the real audio. Tap any cell to hear that moment and read its strongest frequency and note. Switch to 3D and drag to rotate.', 'Esta es la ventana de credencial de tu composición: 16 columnas de tiempo × 10 bandas de frecuencia (60 Hz – 8 kHz), calculadas a partir del audio real. Toca cualquier celda para oír ese instante y leer su frecuencia y nota más fuertes. Cambia a 3D y arrastra para girar.') + '</p>' + gridHTML(true); }
@@ -571,7 +561,7 @@
   }
   function go(n) { n = Math.max(1, Math.min(11, n)); if (!canGo(n)) { D.msg = ['info', why(n)]; return render(); } D.step = n; D.msg = null; if (n === 8 || n === 9) { if (!D.selU) D.selU = []; } render();
     var st = $('skStage'); if (st && st.getBoundingClientRect().top < 0) st.scrollIntoView({ block: 'start', behavior: RM ? 'auto' : 'smooth' }); }
-  function onComposition() { if (A) { D.done[1] = true; if (P.kind === 'buf' && GEN) D.done[2] = true; } paintTransport(); render(); }
+  function onComposition() { ksOnComposition(); if (A) { D.done[1] = true; if (P.kind === 'buf' && GEN) D.done[2] = true; } paintTransport(); render(); }
   async function act(a, v, el) {
     if (a === 'step') return go(+v); if (a === 'next') return go(D.step + 1); if (a === 'prev') return go(D.step - 1);
     if (a === 'reset') { P.stop(); demoWipe(); var keepView = D.view; D = demoNew(); D.view = keepView; D.adv = function () { return document.body.classList.contains('adv'); }; RUN.stages = {}; CXV.touch = null; CXV.phase = ''; if (A) D.done[1] = true; toast(L('DEMO reset: every demo secret was erased from memory.', 'DEMO reiniciada: se borraron de la memoria todos los secretos de demo.')); return render(); }
@@ -580,7 +570,7 @@
       return loadOriginal(t); }
     if (a === 'compose') return compose();
     if (a === 'play') { return P.playing ? P.pause() : P.play(); }
-    if (a === 'wav') { if (!P.buf) return; var u = URL.createObjectURL(wav(P.buf)), l = document.createElement('a'); l.href = u; l.download = 'spectralkey-demo-composition.wav'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); return; }
+    if (a === 'wav') { if (!GEN || !GEN.blob) return; var u = URL.createObjectURL(GEN.blob), l = document.createElement('a'); l.href = u; l.download = 'spectralkey-demo-composition.wav'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); return; }
     if (a === 'gview') { D.view = v; return render(); }
     if (a === 'undo') { D.sel.pop(); return render(); } if (a === 'clear') { D.sel = []; return render(); }
     if (a === 'undoU') { D.selU.pop(); return render(); } if (a === 'clearU') { D.selU = []; return render(); }
@@ -638,6 +628,249 @@
     render();
   }
 
+  // ------------------------------------------------------------------ SpectralKey Studio: the unified 4-step tool (1-Dec-2026, owner order)
+  // Points are not grid cells: every tap snaps to a REAL spectral peak (a local maximum of the FFT in time × frequency) of the
+  // whole song. A point is identified by (time slot of 1/8 s, nearest semitone of its measured frequency), so a tap anywhere
+  // near the same note selects the same point (tolerance to human error), and the identity comes from the audio itself.
+  // The key is bound to the SHA-256 of the exact audio FILE bytes: the downloaded WAV, loaded back, reproduces it bit for bit.
+  var KS = { mode: 'explore', sel: [], tryS: [], cred: null, wallet: null, words: null, pw: '', fpr: '', showPw: false, showW: false, busy: false, stages: {}, done: {}, hov: null, bursts: [], msg: null, last: null, fileOk: null };
+  var FLO = Math.log2(40), FHI = Math.log2(10000), Z = { t0: 0, t1: 1, l0: FLO, l1: FHI };
+  function zAll(first) { Z.t0 = 0; Z.t1 = A ? (first && MOB ? Math.min(A.span, 12) : A.span) : 1; Z.l0 = FLO; Z.l1 = FHI; }
+  function landmarks() {
+    var F = A.frames, R = A.rows, db = A.db, thr = A.gmax - 36, WF = 16, WR = 4, m1 = new Float32Array(F * R), m2 = new Float32Array(F * R), f, r, k, mx, v;
+    for (f = 0; f < F; f++) for (r = 0; r < R; r++) { mx = -1e9; for (k = Math.max(0, r - WR); k <= Math.min(R - 1, r + WR); k++) { v = db[f * R + k]; if (v > mx) mx = v; } m1[f * R + r] = mx; }
+    for (r = 0; r < R; r++) for (f = 0; f < F; f++) { mx = -1e9; for (k = Math.max(0, f - WF); k <= Math.min(F - 1, f + WF); k++) { v = m1[k * R + r]; if (v > mx) mx = v; } m2[f * R + r] = mx; }
+    var out = [], seen = {};
+    for (f = 0; f < F; f++) for (r = 1; r < R - 1; r++) { v = db[f * R + r]; if (v < thr || v < m2[f * R + r]) continue;
+      var a = db[f * R + r - 1], c = db[f * R + r + 1], den = a - 2 * v + c, d = den < 0 ? Math.max(-0.5, Math.min(0.5, 0.5 * (a - c) / den)) : 0;
+      var hz = 40 * Math.pow(250, (r + d + 0.5) / R), t = f * A.hop / A.sr, midi = Math.round(69 + 12 * Math.log2(hz / 440)), slot = Math.round(t * 8), key = slot * 256 + midi;
+      var p = { t: t, hz: hz, midi: midi, slot: slot, e: v - A.gmax };
+      if (seen[key] != null) { if (out[seen[key]].e < p.e) out[seen[key]] = p; continue; } seen[key] = out.length; out.push(p); }
+    // non-maximum suppression: no two points closer than 0.3 s AND 2 semitones (a human could not tell them apart)
+    var byE = out.slice().sort(function (x, y) { return y.e - x.e; }), keep = [];
+    byE.forEach(function (p) { if (!keep.some(function (q) { return Math.abs(q.t - p.t) < 0.3 && Math.abs(q.midi - p.midi) <= 2; })) keep.push(p); });
+    keep.sort(function (x, y) { return x.t - y.t || x.midi - y.midi; }); keep.forEach(function (p, i) { p.i = i; }); return keep;
+  }
+  function geo(w, h) { return { x0: 46, y0: 8, W: w - 52, H: h - 32 }; }
+  function tX(t, G) { return G.x0 + (t - Z.t0) / (Z.t1 - Z.t0) * G.W; }
+  function fY(hz, G) { return G.y0 + G.H - (Math.log2(hz) - Z.l0) / (Z.l1 - Z.l0) * G.H; }
+  function rowOf(hz) { return Math.log(hz / 40) / Math.log(250) * A.rows; }
+  function ksSel() { return KS.mode === 'unlock' ? KS.tryS : KS.mode === 'create' ? KS.sel : []; }
+  function ksNear(x, y, G, rad) { if (!A || !A.lm) return null; var best = null, bd = rad * rad;
+    A.lm.forEach(function (p) { if (p.t < Z.t0 || p.t > Z.t1) return; var dx = tX(p.t, G) - x, dy = fY(p.hz, G) - y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = p; } }); return best; }
+  function fmtTs(t) { var m = Math.floor(t / 60), s = t - 60 * m; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(2); }
+  function draw2d(c, w, h, t) {
+    c.fillStyle = '#020104'; c.fillRect(0, 0, w, h);
+    if (!A || !A.img) return placeholder(c, w, h);
+    var G = geo(w, h), sx = Z.t0 * A.sr / A.hop, sw = Math.max(1, (Z.t1 - Z.t0) * A.sr / A.hop), rTop = rowOf(Math.pow(2, Z.l1)), rBot = rowOf(Math.pow(2, Z.l0));
+    c.imageSmoothingEnabled = true; c.drawImage(A.img, sx, A.rows - rTop, sw, rTop - rBot, G.x0, G.y0, G.W, G.H);
+    // HUD grid + axes
+    c.font = '600 10px ui-monospace,monospace'; c.lineWidth = 1;
+    [50, 100, 200, 500, 1000, 2000, 4000, 8000].forEach(function (f) { var l = Math.log2(f); if (l < Z.l0 || l > Z.l1) return; var y = fY(f, G); c.strokeStyle = '#a78bfa1c'; c.beginPath(); c.moveTo(G.x0, y); c.lineTo(G.x0 + G.W, y); c.stroke(); c.fillStyle = '#c4b5fdaa'; c.fillText(f >= 1000 ? f / 1000 + 'k' : String(f), 6, y + 3); });
+    c.fillStyle = '#c4b5fd88'; c.fillText('Hz', 6, h - 8);
+    var span = Z.t1 - Z.t0, st = span > 120 ? 30 : span > 50 ? 10 : span > 20 ? 5 : span > 8 ? 2 : span > 3 ? 1 : 0.5;
+    for (var s = Math.ceil(Z.t0 / st) * st; s <= Z.t1 + 1e-6; s += st) { var x = tX(s, G); c.strokeStyle = '#a78bfa14'; c.beginPath(); c.moveTo(x, G.y0); c.lineTo(x, G.y0 + G.H); c.stroke(); c.fillStyle = '#c4b5fdaa'; c.fillText((st < 1 ? s.toFixed(1) : Math.round(s)) + 's', x - 8, h - 8); }
+    // HUD corner brackets
+    c.strokeStyle = '#22d3ee88'; c.lineWidth = 2; [[G.x0, G.y0, 1, 1], [G.x0 + G.W, G.y0, -1, 1], [G.x0, G.y0 + G.H, 1, -1], [G.x0 + G.W, G.y0 + G.H, -1, -1]].forEach(function (q) { c.beginPath(); c.moveTo(q[0] + 14 * q[2], q[1]); c.lineTo(q[0], q[1]); c.lineTo(q[0], q[1] + 14 * q[3]); c.stroke(); });
+    var sel = ksSel(), pick = KS.mode !== 'explore';
+    if (pick && !RM) { var sxl = G.x0 + ((t * 0.12) % 1) * G.W, gr = c.createLinearGradient(sxl - 60, 0, sxl, 0); gr.addColorStop(0, '#22d3ee00'); gr.addColorStop(1, '#22d3ee30'); c.fillStyle = gr; c.fillRect(sxl - 60, G.y0, 60, G.H); }
+    // tappable points: the real spectral peaks of the song
+    var stars = $('ksStars'); if (pick && A.lm && (!stars || stars.checked)) { A.lm.forEach(function (p) { if (p.t < Z.t0 || p.t > Z.t1 || Math.log2(p.hz) < Z.l0 || Math.log2(p.hz) > Z.l1) return; var x = tX(p.t, G), y = fY(p.hz, G), tw = RM ? 0.6 : 0.45 + 0.35 * Math.sin(t * 2.2 + p.i * 1.7);
+      c.fillStyle = 'rgba(224,242,254,' + (0.25 + 0.45 * tw) + ')'; c.beginPath(); c.arc(x, y, 1.4 + Math.max(0, (p.e + 42) / 42) * 1.8, 0, 7); c.fill(); }); }
+    // snap preview
+    if (pick && KS.hov) { var hx2 = tX(KS.hov.t, G), hy = fY(KS.hov.hz, G), pr = 13 + (RM ? 0 : 2 * Math.sin(t * 6)); c.strokeStyle = '#67e8f9'; c.lineWidth = 2; c.shadowColor = '#22d3ee'; c.shadowBlur = 14; c.beginPath(); c.arc(hx2, hy, pr, 0, 7); c.stroke(); c.shadowBlur = 0;
+      var lab = fmtTs(KS.hov.t) + ' · ' + Math.round(KS.hov.hz) + ' Hz · ' + note(KS.hov.hz).name, bw = c.measureText(lab).width + 16, bx = Math.min(hx2 + 16, w - bw - 4), by = Math.max(G.y0 + 2, hy - 34);
+      c.fillStyle = '#05010ce6'; c.fillRect(bx, by, bw, 22); c.strokeStyle = '#22d3ee66'; c.lineWidth = 1; c.strokeRect(bx, by, bw, 22); c.fillStyle = '#e0f2fe'; c.fillText(lab, bx + 8, by + 15); }
+    // the selection: luminous trajectory + numbered orbs
+    if (sel.length) { var pts = sel.map(function (p) { return [tX(p.t, G), fY(p.hz, G)]; });
+      if (pts.length > 1) { var lg = c.createLinearGradient(pts[0][0], pts[0][1], pts[pts.length - 1][0], pts[pts.length - 1][1]); lg.addColorStop(0, '#22d3ee'); lg.addColorStop(1, '#e879f9');
+        c.strokeStyle = lg; c.lineWidth = 3; c.shadowColor = '#22d3ee'; c.shadowBlur = 18; c.setLineDash([10, 7]); c.lineDashOffset = RM ? 0 : -t * 36; c.beginPath(); pts.forEach(function (q, i) { i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }); c.stroke(); c.setLineDash([]); c.shadowBlur = 0; }
+      pts.forEach(function (q, i) { var rr = MOB ? 12 : 13, hg = c.createRadialGradient(q[0], q[1], 2, q[0], q[1], rr * 2.6); hg.addColorStop(0, KS.mode === 'unlock' ? '#fbbf2477' : '#22d3ee77'); hg.addColorStop(1, '#22d3ee00'); c.fillStyle = hg; c.beginPath(); c.arc(q[0], q[1], rr * 2.6, 0, 7); c.fill();
+        c.fillStyle = KS.mode === 'unlock' ? '#fde68a' : '#a5f3fc'; c.strokeStyle = '#0b0214'; c.lineWidth = 2; c.beginPath(); c.arc(q[0], q[1], rr, 0, 7); c.fill(); c.stroke();
+        c.fillStyle = '#0b0214'; c.font = '800 ' + (rr + 1) + 'px ui-monospace,monospace'; c.textAlign = 'center'; c.fillText(String(i + 1), q[0], q[1] + rr * 0.4); c.textAlign = 'left'; });
+      c.font = '600 10px ui-monospace,monospace'; }
+    // bursts
+    KS.bursts = KS.bursts.filter(function (b) { var a = (performance.now() - b.at) / 700; if (a >= 1) return false; var x = tX(b.t, G), y = fY(b.hz, G); c.strokeStyle = 'rgba(103,232,249,' + (1 - a) + ')'; c.lineWidth = 2; c.beginPath(); c.arc(x, y, 12 + a * 40, 0, 7); c.stroke();
+      for (var k = 0; k < 10; k++) { var an = k / 10 * 6.283, d = 14 + a * 46; c.fillStyle = 'rgba(232,121,249,' + (1 - a) + ')'; c.fillRect(x + Math.cos(an) * d - 1.5, y + Math.sin(an) * d - 1.5, 3, 3); } return true; });
+    // playhead
+    var pt = P.time(); if (pt >= Z.t0 && pt <= Z.t1) { var px = tX(pt, G); c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.shadowColor = '#f0abfc'; c.shadowBlur = 12; c.beginPath(); c.moveTo(px, G.y0); c.lineTo(px, G.y0 + G.H); c.stroke(); c.shadowBlur = 0; }
+    // HUD status
+    c.fillStyle = '#05010cb3'; c.fillRect(G.x0 + 6, G.y0 + 6, MOB ? 172 : 236, 20); c.fillStyle = pick ? (KS.mode === 'unlock' ? '#fde68a' : '#67e8f9') : '#e9d5ff'; c.font = '700 10.5px ui-monospace,monospace';
+    c.fillText(pick ? (KS.mode === 'unlock' ? T('UNLOCK · tap the same points', 'DESBLOQUEAR · pulsa los mismos puntos') : T('CREATE KEY · tap bright points', 'CREAR LLAVE · pulsa puntos brillantes')) + ' (' + sel.length + ')' : T('LISTEN · tap to jump', 'ESCUCHAR · pulsa para saltar'), G.x0 + 12, G.y0 + 20);
+    if (HOV2 && !pick) { c.fillStyle = '#000c'; c.fillRect(HOV2.x + 10, HOV2.y - 30, 176, 24); c.fillStyle = '#fff'; c.fillText(HOV2.t.toFixed(2) + ' s · ' + Math.round(HOV2.hz) + ' Hz · ' + note(HOV2.hz).name, HOV2.x + 16, HOV2.y - 14); }
+  }
+  function ksTap(x, y, w, h) {
+    var G = geo(w, h); if (x < G.x0 || x > G.x0 + G.W || y < G.y0 || y > G.y0 + G.H) return;
+    if (KS.mode === 'explore') { var tt = Z.t0 + (x - G.x0) / G.W * (Z.t1 - Z.t0); if (P.kind) { P.seek(tt); if (!P.playing) P.play(); } return; }
+    if (KS.mode === 'create' && KS.cred) { ksMsg('info', L('Your SpectralKey is already generated from these points. Use “Unlock” to test it, or “Start again”.', 'Tu SpectralKey ya se generó con estos puntos. Usa «Desbloquear» para probarla o «Empezar de nuevo».')); return; }
+    if (KS.mode === 'unlock' && !KS.cred) { ksMsg('info', L('Create your key first (step 2 and 3).', 'Crea primero tu llave (pasos 2 y 3).')); return; }
+    var p = ksNear(x, y, G, MOB ? 34 : 26); if (!p) { ksMsg('info', L('Tap closer to one of the bright points — they are the real peaks of the music.', 'Pulsa más cerca de uno de los puntos brillantes: son los picos reales de la música.')); return; }
+    var s = ksSel(); if (s.some(function (q) { return q.i === p.i; })) { ksMsg('bad', L('That point is already in your sequence. Each point can be used once.', 'Ese punto ya está en tu secuencia. Cada punto solo se usa una vez.')); return; }
+    if (s.length >= 10) { ksMsg('bad', L('Maximum 10 points in this DEMO.', 'Máximo 10 puntos en esta DEMO.')); return; }
+    s.push(p); KS.bursts.push({ t: p.t, hz: p.hz, at: performance.now() }); if (P.kind) P.segment(Math.max(0, p.t - 0.2), 0.75);
+    KS.msg = null; ksPaint();
+  }
+  function ksZoom(op) { if (!A) return; var sp = Z.t1 - Z.t0, mid = (Z.t0 + Z.t1) / 2, fl = Z.l1 - Z.l0, fm = (Z.l0 + Z.l1) / 2;
+    if (op === 'all') return zAll();
+    if (op === 't+') sp = Math.max(2, sp / 2); if (op === 't-') sp = Math.min(A.span, sp * 2); if (op === 'tl') mid -= sp * 0.4; if (op === 'tr') mid += sp * 0.4;
+    if (op === 'f+') fl = Math.max(1, fl / 2); if (op === 'f-') fl = Math.min(FHI - FLO, fl * 2); if (op === 'fd') fm -= fl * 0.4; if (op === 'fu') fm += fl * 0.4;
+    Z.t0 = Math.max(0, Math.min(A.span - sp, mid - sp / 2)); Z.t1 = Z.t0 + sp; Z.l0 = Math.max(FLO, Math.min(FHI - fl, fm - fl / 2)); Z.l1 = Z.l0 + fl; }
+  function ksMsg(k, html) { KS.msg = [k, html]; ksPaint(); }
+  function ksStep() { if (!A && !KS.cred) return 1; if (!KS.cred) return KS.sel.length >= 4 ? 3 : 2; return 4; }
+  function ksSetMode(m) { if (m !== 'explore' && !A) { ksMsg('info', L('First choose your music (step 1).', 'Primero elige tu música (paso 1).')); m = 'explore'; }
+    if (m === 'unlock' && !KS.cred) { ksMsg('info', L('Create your key first (steps 2 and 3), then come back to unlock.', 'Crea primero tu llave (pasos 2 y 3) y después vuelve a desbloquear.')); m = KS.mode; }
+    KS.mode = m; KS.hov = null; if (m !== 'explore' && VIEW !== '2d') { VIEW = '2d'; var vb = $('skViews'); if (vb) vb.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-selected', String(x.dataset.view === '2d')); }); }
+    var box = $('ksModes'); if (box) { box.dataset.m = m; box.querySelectorAll('[data-ksmode]').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.ksmode === m)); }); }
+    ksPaint(); }
+  function ksPulse(el) { if (!el) return; el.classList.remove('kspulse'); void el.offsetWidth; el.classList.add('kspulse'); el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); }
+  function ksGo(n) { if (n === 1) return ksPulse($('skGen'));
+    if (n === 2) { ksSetMode('create'); var cv = $('skView'); if (cv && A) cv.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); return; }
+    if (n === 3) { if (KS.sel.length < 4) { ksMsg('info', L('Tap at least 4 points first (step 2).', 'Pulsa primero al menos 4 puntos (paso 2).')); return; } return ksPulse($('ksGenBtn')); }
+    if (n === 4) { ksSetMode('unlock'); var cv2 = $('skView'); if (cv2 && KS.cred) cv2.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); } }
+  var RAIL = [['Choose your music', 'Elige tu música', 'Generate a private song, load a file or pick a SOST Original.', 'Genera una canción privada, carga un archivo o elige un SOST Original.'],
+    ['Select your secret frequencies', 'Selecciona tus frecuencias secretas', 'Tap 4–10 bright points of the image, in an order only you know.', 'Pulsa entre 4 y 10 puntos brillantes de la imagen, en un orden que solo tú conozcas.'],
+    ['Generate your SpectralKey', 'Genera tu SpectralKey', 'One button: the points go through ConvergenceX-style hardening and lock a virtual wallet.', 'Un botón: los puntos pasan por un endurecimiento estilo ConvergenceX y bloquean una cartera virtual.'],
+    ['Test your SpectralKey', 'Prueba tu SpectralKey', 'Unlock with the same points, see a wrong point fail, reload the song, recover.', 'Desbloquea con los mismos puntos, comprueba que un punto erróneo falla, recarga la canción, recupera.']];
+  function ksCoach() { var n = ksStep(), d = KS.done;
+    if (n === 1) return L('Start here: press <b>Generate private song</b> below the image (or load a file / pick a SOST Original).', 'Empieza aquí: pulsa <b>Generar canción privada</b> debajo de la imagen (o carga un archivo / elige un SOST Original).');
+    if (n === 2) return KS.mode !== 'create' ? L('Now press <b>Create key</b> above the image, then tap the bright points.', 'Ahora pulsa <b>Crear llave</b> encima de la imagen y después pulsa los puntos brillantes.') :
+      L('Tap bright points on the image. Each tap plays that moment and adds a numbered point. ' + (4 - KS.sel.length) + ' more to go — remember the points <b>and their order</b>.', 'Pulsa puntos brillantes de la imagen. Cada pulsación reproduce ese instante y añade un punto numerado. Faltan ' + (4 - KS.sel.length) + ' — recuerda los puntos <b>y su orden</b>.');
+    if (n === 3) return L('Good. Add more points if you like (up to 10), then press the big <b>Generate my SpectralKey</b> button.', 'Bien. Añade más puntos si quieres (hasta 10) y pulsa el botón grande <b>Generar mi SpectralKey</b>.');
+    if (!d.unlock) return L('Your wallet is locked. Press <b>Unlock</b>, tap the same points in the same order, then <b>Unlock wallet</b>.', 'Tu cartera está bloqueada. Pulsa <b>Desbloquear</b>, toca los mismos puntos en el mismo orden y después <b>Desbloquear cartera</b>.');
+    if (!d.wrong) return L('Now test the security: press <b>Try one wrong point</b> — a single different point must fail.', 'Ahora prueba la seguridad: pulsa <b>Probar un punto erróneo</b>; un solo punto distinto debe fallar.');
+    if (!d.reload) return L('Download your song and load it back: the same file must give the same key.', 'Descarga tu canción y vuelve a cargarla: el mismo archivo debe dar la misma llave.');
+    if (!d.recover) return L('Last test: imagine you lost the song. Use your 12 recovery words to open the wallet.', 'Última prueba: imagina que perdiste la canción. Usa tus 12 palabras de recuperación para abrir la cartera.');
+    return L('All four tests passed. Remember: this is a DEMO — no real keys or funds. Switch to ADVANCED for the full 11-step laboratory.', 'Las cuatro pruebas superadas. Recuerda: es una DEMO, sin claves ni fondos reales. Cambia a AVANZADO para el laboratorio completo de 11 pasos.'); }
+  function ksBits(k) { var N = A && A.lm ? A.lm.length : 0, b = 0; for (var i = 0; i < k; i++) b += Math.log2(Math.max(1, N - i)); return b; }
+  function ksPts(s, edit) { if (!s.length) return '<p class="dim kse">' + L('No points yet.', 'Aún no hay puntos.') + '</p>';
+    return '<ol class="kspts">' + s.map(function (p, i) { return '<li><i>' + String(i + 1).padStart(2, '0') + '</i><span><b>' + Math.round(p.hz) + ' Hz</b> ' + esc(note(p.hz).name) + '<small>' + fmtTs(p.t) + '</small></span>' +
+      '<button type="button" data-ks="play" data-v="' + i + '" aria-label="' + esc(T('Play point ', 'Reproducir punto ') + (i + 1)) + '">▶</button>' + (edit ? '<button type="button" data-ks="del" data-v="' + i + '" aria-label="' + esc(T('Remove point ', 'Quitar punto ') + (i + 1)) + '">×</button>' : '') + '</li>'; }).join('') + '</ol>'; }
+  function ksStagesHTML() { var S = [['enc', 'Your points', 'Tus puntos'], ['fp', 'Bind to this exact song file', 'Ligar a este archivo de canción exacto'], ['pb', 'PBKDF2 × 600,000', 'PBKDF2 × 600.000'], ['cx', 'ConvergenceX-style memory hardening', 'Endurecimiento de memoria estilo ConvergenceX'], ['gd', 'Guardians 2 of 3 (virtual)', 'Guardianes 2 de 3 (virtuales)'], ['kd', 'HKDF → AES-256-GCM key', 'HKDF → clave AES-256-GCM']];
+    return '<div class="ksstg">' + S.map(function (s) { var st = KS.stages[s[0]] || {}; return '<div class="pst' + (st.st ? ' ' + st.st : '') + '" data-ksstg="' + s[0] + '"><b>' + L(s[1], s[2]) + '</b><small>' + (st.txt || '') + '</small><div class="bar" style="width:' + (st.st === 'done' ? 100 : (st.prog || 0) * 100) + '%"></div></div>'; }).join('') + '</div>'; }
+  function ksStage(k, st, txt, prog) { KS.stages[k] = { st: st, txt: txt, prog: prog }; var e = document.querySelector('[data-ksstg="' + k + '"]'); if (!e) return; e.className = 'pst' + (st ? ' ' + st : ''); var s = e.querySelector('small'); if (s && txt != null) s.innerHTML = txt; var b = e.querySelector('.bar'); if (b) b.style.width = (st === 'done' ? 100 : (prog || 0) * 100) + '%'; }
+  function mask(s) { return s.replace(/[^\s·→|]/g, '•'); }
+  function ksPaint() {
+    var rail = $('ksRail'), n = ksStep(), d = KS.done;
+    if (rail) rail.innerHTML = RAIL.map(function (r, i) { var k = i + 1, cls = k < n || (k === 4 && d.unlock && d.wrong && d.reload && d.recover) ? 'done' : k === n ? 'now' : 'todo';
+      return '<li class="' + cls + '"><button type="button" data-ks="go" data-v="' + k + '"><i>' + (cls === 'done' ? '✓' : k) + '</i><span><b>' + L(r[0], r[1]) + '</b><small>' + L(r[2], r[3]) + '</small></span></button></li>'; }).join('');
+    var co = $('ksCoach'); if (co) co.innerHTML = '<span class="arr" aria-hidden="true">➜</span><span>' + ksCoach() + '</span>';
+    var nt = $('ksNTracks'); if (nt) nt.textContent = TRACKS.length ? '(' + TRACKS.length + ')' : '';
+    var pn = $('ksPanel'); if (!pn) return; var h = '<h3>' + L('Your SpectralKey', 'Tu SpectralKey') + '</h3>', W = KS.wallet;
+    h += '<dl class="facts"><dt>' + L('song', 'canción') + '</dt><dd>' + (A ? esc(P.title) + ' · ' + fmtT(A.dur) : '—') + '</dd><dt>' + L('tappable points', 'puntos pulsables') + '</dt><dd>' + (A && A.lm ? fmtN(A.lm.length) + L(' real peaks', ' picos reales') : '—') + '</dd>' +
+      (A && A.ffp ? '<dt class="advonly">' + L('file SHA-256', 'SHA-256 del archivo') + '</dt><dd class="advonly mono">' + hx(A.ffp, 8) + '…</dd>' : '') + (KS.cred ? '<dt>' + L('this file', 'este archivo') + '</dt><dd>' + (A && A.ffp && hx(A.ffp) === KS.cred.fpHex ? '<span class="ok">' + L('✓ same song as your key', '✓ la misma canción que tu llave') + '</span>' : '<span class="bad">' + L('✗ not the song of your key', '✗ no es la canción de tu llave') + '</span>') + '</dd>' : '') + '</dl>';
+    if (!KS.cred) {
+      h += '<div class="kshdr"><b>' + L('Your selection', 'Tu selección') + '</b><span>' + KS.sel.length + ' / 4–10</span></div>' + ksPts(KS.sel, true) +
+        '<div class="drow"><button type="button" class="btn3" data-ks="undo"' + (KS.sel.length ? '' : ' disabled') + '>↶ ' + L('Undo', 'Deshacer') + '</button><button type="button" class="btn3" data-ks="clear"' + (KS.sel.length ? '' : ' disabled') + '>' + L('Clear all', 'Borrar todo') + '</button></div>' +
+        '<button type="button" class="ksbig" id="ksGenBtn" data-ks="gen"' + (KS.sel.length >= 4 && !KS.busy ? '' : ' disabled') + '><span>' + (KS.busy ? L('Generating…', 'Generando…') : L('Generate my SpectralKey', 'Generar mi SpectralKey')) + '</span><small>' + (KS.sel.length >= 4 ? KS.sel.length + L(' points · confirm selection', ' puntos · confirmar selección') : L('needs at least 4 points', 'necesita al menos 4 puntos')) + '</small></button>';
+      if (KS.sel.length) { var b = ksBits(KS.sel.length); h += '<div class="ksmeter"><div class="g"><i style="width:' + Math.min(100, b / 1.28) + '%"></i></div><small>' + L('Theoretical upper bound: ', 'Cota teórica superior: ') + '<b>' + b.toFixed(0) + ' bits</b>' + L(' (' + KS.sel.length + ' ordered points of ' + A.lm.length + ' real peaks). Demonstrated resistance to AI and brute force: <b>not yet</b> — human choices are predictable and an AI tries the loudest notes first.', ' (' + KS.sel.length + ' puntos ordenados de ' + A.lm.length + ' picos reales). Resistencia demostrada frente a IA y fuerza bruta: <b>todavía no</b>; las elecciones humanas son predecibles y una IA prueba primero las notas más fuertes.') + '</small></div>'; }
+    }
+    if (KS.busy || Object.keys(KS.stages).length) h += ksStagesHTML();
+    if (KS.cred) {
+      h += '<div class="ksres"><div class="kshdr"><b>' + L('Musical password', 'Contraseña musical') + '</b><span class="lb demo">DEMO</span></div><p class="kspw mono">' + esc(KS.showPw ? KS.pw : mask(KS.pw)) + '</p>' +
+        '<div class="drow"><button type="button" class="btn3" data-ks="showpw">' + (KS.showPw ? L('Hide', 'Ocultar') : L('Show', 'Mostrar')) + '</button><button type="button" class="btn3" data-ks="copypw">' + L('Copy', 'Copiar') + '</button></div>' +
+        '<p class="dim">' + L('This is what you must remember: these points, in this order, on this exact song. It is shown only because this is a DEMO; a real system never stores it. It is <b>not</b> a private key and <b>not</b> a recovery phrase.', 'Esto es lo que debes recordar: estos puntos, en este orden, en esta canción exacta. Se muestra solo porque es una DEMO; un sistema real nunca lo guarda. <b>No</b> es una clave privada ni una frase de recuperación.') + '</p>' +
+        '<div class="kshdr"><b>' + L('Credential fingerprint', 'Huella de la credencial') + '</b></div><p class="mono kfp">' + esc(KS.fpr) + '</p><p class="dim">' + L('A public check value of the derived credential — not a key. The AES-256-GCM key itself is non-extractable and never shown.', 'Un valor público de comprobación de la credencial derivada; no es una clave. La clave AES-256-GCM no es extraíble y nunca se muestra.') + '</p></div>';
+      h += '<div class="ksw ' + (W.locked ? 'lk' : 'op') + '"><div><b>' + L('Virtual wallet', 'Cartera virtual') + '</b><small class="mono">' + esc(W.addr.slice(0, 18)) + '…</small></div><div class="bal">1,000 SOST<small>' + L('virtual', 'virtual') + '</small></div><span class="st">' + (W.locked ? L('LOCKED', 'BLOQUEADA') : L('UNLOCKED', 'DESBLOQUEADA')) + '</span></div>';
+      h += '<div class="kshdr"><b>' + L('Unlock attempt', 'Intento de desbloqueo') + '</b><span>' + KS.tryS.length + '</span></div>' + ksPts(KS.tryS, KS.mode === 'unlock') +
+        '<div class="drow"><button type="button" class="btn3" data-ks="undoU"' + (KS.tryS.length ? '' : ' disabled') + '>↶ ' + L('Undo', 'Deshacer') + '</button><button type="button" class="btn3" data-ks="clearU"' + (KS.tryS.length ? '' : ' disabled') + '>' + L('Clear', 'Borrar') + '</button><button type="button" class="btn3" data-ks="wrong"' + (KS.busy ? ' disabled' : '') + '>' + L('Try one wrong point', 'Probar un punto erróneo') + '</button></div>' +
+        '<button type="button" class="ksbig gold" id="ksUnBtn" data-ks="unlock"' + (KS.tryS.length >= 4 && !KS.busy ? '' : ' disabled') + '><span>' + (KS.busy ? L('Checking…', 'Comprobando…') : L('Unlock wallet', 'Desbloquear cartera')) + '</span><small>' + (KS.mode === 'unlock' ? L('tap the same points on the image', 'toca los mismos puntos en la imagen') : L('press “Unlock” above the image first', 'pulsa antes «Desbloquear» encima de la imagen')) + '</small></button>' +
+        '<p class="dim">' + L('Guardians (virtual): ', 'Guardianes (virtuales): ') + KS.cred.guardians.map(function (g) { return g.name + ' ' + (g.max - g.used) + '/' + g.max; }).join(' · ') + '</p>';
+      h += '<ul class="kschk">' + [['unlock', 'Unlocked with the right points', 'Desbloqueada con los puntos correctos'], ['wrong', 'A wrong point was refused', 'Un punto erróneo fue rechazado'], ['reload', 'Song downloaded and loaded back', 'Canción descargada y cargada de nuevo'], ['recover', 'Recovered with the 12 words', 'Recuperada con las 12 palabras']].map(function (c) { return '<li class="' + (d[c[0]] ? 'ok' : '') + '">' + (d[c[0]] ? '✓ ' : '○ ') + L(c[1], c[2]) + '</li>'; }).join('') + '</ul>';
+      h += '<div class="drow">' + (GEN && GEN.blob && KS.cred.gen ? '<button type="button" class="btn3" data-ks="dl">' + L('Download my song (WAV)', 'Descargar mi canción (WAV)') + '</button>' : KS.cred.track != null ? '<button type="button" class="btn3" data-ks="reorig">' + L('Reload the song', 'Recargar la canción') + '</button>' : '') +
+        '<label class="btn3 cy file"><input type="file" accept="audio/*,.wav" data-ks="reload"><span>' + L('Load the song file back', 'Volver a cargar el archivo') + '</span></label></div>';
+      h += '<details class="ksrec"' + (KS.recOpen != null ? (KS.recOpen ? ' open' : '') : d.reload && !d.recover ? ' open' : '') + '><summary>' + L('Recovery: lost the song? Use your 12 words', 'Recuperación: ¿perdiste la canción? Usa tus 12 palabras') + '</summary><p class="dim">' + L('These 12 words were generated at random when you created the key. Keep them on paper, apart from the song. They open the wallet without the music.', 'Estas 12 palabras se generaron al azar al crear la llave. Guárdalas en papel, separadas de la canción. Abren la cartera sin la música.') + '</p>' +
+        '<p class="kspw mono">' + esc(KS.showW ? KS.words.join(' ') : mask(KS.words.join(' '))) + '</p><div class="drow"><button type="button" class="btn3" data-ks="showw">' + (KS.showW ? L('Hide', 'Ocultar') : L('Show', 'Mostrar')) + '</button><button type="button" class="btn3" data-ks="copyw">' + L('Copy', 'Copiar') + '</button></div>' +
+        '<textarea id="ksWordsIn" rows="2" class="mono" aria-label="' + esc(T('Recovery words', 'Palabras de recuperación')) + '" placeholder="' + esc(T('type the 12 words…', 'escribe las 12 palabras…')) + '"></textarea><div class="drow"><button type="button" class="btn3" data-ks="fillw">' + L('Fill in for me (DEMO)', 'Rellenar por mí (DEMO)') + '</button><button type="button" class="btn3 pri" data-ks="recover"' + (KS.busy ? ' disabled' : '') + '>' + L('Recover wallet', 'Recuperar cartera') + '</button></div></details>';
+      h += '<button type="button" class="btn3 rst" data-ks="reset">' + L('Start again (erase everything)', 'Empezar de nuevo (borrar todo)') + '</button>';
+    }
+    if (KS.msg) h = '<div class="dmsg ' + KS.msg[0] + '" role="status">' + KS.msg[1] + '</div>' + h;
+    var keep = $('ksWordsIn') ? $('ksWordsIn').value : ''; pn.innerHTML = h; if (keep && $('ksWordsIn')) $('ksWordsIn').value = keep;
+  }
+  function ksBytes(sel) { var o = new Uint8Array(2 + sel.length * 3); o[0] = 1; o[1] = sel.length; sel.forEach(function (p, i) { o[2 + 3 * i] = p.slot >> 8; o[3 + 3 * i] = p.slot & 255; o[4 + 3 * i] = p.midi & 255; }); return cat(enc.encode('SK-STUDIO-SEL-v1|'), o); }
+  async function hkdfBits(ikm, salt, info, n) { var k = await crypto.subtle.importKey('raw', ikm, 'HKDF', false, ['deriveBits']); return new Uint8Array(await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: salt, info: enc.encode(info) }, k, n)); }
+  async function ksDerive(sel, cred, fileFp) {
+    var T0 = performance.now(), t1; KS.stages = {}; ksPaint();
+    ksStage('enc', 'done', sel.length + L(' ordered points · time slot + semitone each', ' puntos ordenados · franja de tiempo + semitono cada uno'));
+    var m1 = await sha(cat(fileFp, ksBytes(sel))); ksStage('fp', 'done', L('SHA-256 of the file + points', 'SHA-256 del archivo + puntos') + '<span class="advonly"> = ' + hx(m1, 6) + '…</span>');
+    ksStage('pb', 'on', '…', 0.2); t1 = performance.now(); var p = await pbkdf2(m1, cred.salt, ITER); ksStage('pb', 'done', fmtN(performance.now() - t1, 0) + ' ms');
+    ksStage('cx', 'on', L('starting…', 'empezando…'), 0); t1 = performance.now();
+    var seed = await sha(cat(enc.encode('SK-DEMO-CX|'), p, cred.salt));
+    var r = await job({ job: 'stretch', seed: seed, memWords: MEMW, rounds: ROUNDS }, function (m) { ksStage('cx', 'on', (m.phase === 'fill' ? L('filling memory ', 'llenando memoria ') : L('sequential rounds ', 'rondas secuenciales ')) + Math.round(m.progress * 100) + ' %', m.phase === 'fill' ? m.progress * 0.4 : 0.4 + m.progress * 0.6); });
+    ksStage('cx', 'done', fmtN(r.memBytes / 1048576) + ' MiB · ' + fmtN(r.rounds) + L(' rounds · ', ' rondas · ') + fmtN(performance.now() - t1, 0) + ' ms');
+    var av = cred.guardians.filter(function (x) { return x.used < x.max; }); if (av.length < 2) { ksStage('gd', 'fail', L('guardians locked: too many attempts — use the recovery words', 'guardianes bloqueados: demasiados intentos; usa las palabras de recuperación')); wipe(p); wipe(m1); throw { lock: true }; }
+    var gA = av[0], gB = av[1]; gA.used++; gB.used++; var Gk = combine(cred.shares[gA.i], cred.shares[gB.i]); ksStage('gd', 'done', gA.name + ' + ' + gB.name);
+    var ikm = cat(p, r.digest, Gk), K = await hkdf(ikm, cred.salt, 'SK-DEMO-WRAP-v1'), fb = await hkdfBits(ikm, cred.salt, 'SK-STUDIO-FPR-v1', 64);
+    ksStage('kd', 'done', L('key ready (non-extractable) · total ', 'clave lista (no extraíble) · total ') + fmtN(performance.now() - T0, 0) + ' ms');
+    var fpr = 'SK-' + hx(fb).toUpperCase().match(/.{4}/g).join('-'); wipe(p); wipe(m1); wipe(Gk); wipe(ikm); wipe(seed); wipe(fb); return { K: K, fpr: fpr };
+  }
+  function ksAad(W) { return enc.encode('SK-STUDIO-v1|' + W.addr); }
+  function ksPwText(sel) { return sel.map(function (p, i) { return (i + 1) + ' · ' + fmtTs(p.t) + ' · ' + Math.round(p.hz) + ' Hz ' + note(p.hz).name; }).join('  →  '); }
+  function flash(kind) { var f = $('ksFlash'); if (!f) return; f.className = 'ksflash ' + kind; void f.offsetWidth; f.classList.add('go'); }
+  function copy(txt) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast(L('Copied (DEMO data).', 'Copiado (datos DEMO).')); }, function () { toast(L('Copy is not allowed here.', 'Aquí no se permite copiar.'), true); }); }
+  async function ksAct(a, v, el) {
+    if (a === 'go') return ksGo(+v);
+    if (a === 'undo') { KS.sel.pop(); return ksPaint(); } if (a === 'clear') { KS.sel = []; return ksPaint(); }
+    if (a === 'undoU') { KS.tryS.pop(); return ksPaint(); } if (a === 'clearU') { KS.tryS = []; return ksPaint(); }
+    if (a === 'del') { (KS.cred ? KS.tryS : KS.sel).splice(+v, 1); return ksPaint(); }
+    if (a === 'play') { var s = KS.cred ? KS.tryS : KS.sel, p = s[+v]; if (p && P.kind) P.segment(Math.max(0, p.t - 0.2), 0.75); return; }
+    if (a === 'showpw') { KS.showPw = !KS.showPw; return ksPaint(); } if (a === 'copypw') return copy(KS.pw);
+    if (a === 'showw') { KS.showW = !KS.showW; return ksPaint(); } if (a === 'copyw') return copy(KS.words.join(' '));
+    if (a === 'fillw') { var ta = $('ksWordsIn'); if (ta) ta.value = KS.words.join(' '); return; }
+    if (a === 'dl') { if (GEN && GEN.blob) { var u = URL.createObjectURL(GEN.blob), l = document.createElement('a'); l.href = u; l.download = 'spectralkey-private-song.wav'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); KS.dl = true; ksMsg('info', L('Downloaded. Now press “Load the song file back” and choose it.', 'Descargada. Ahora pulsa «Volver a cargar el archivo» y elígela.')); } return; }
+    if (a === 'reorig') { var t = TRACKS.filter(function (x) { return x.id === KS.cred.track; })[0]; if (t) { KS.reloading = true; return loadOriginal(t); } return; }
+    if (a === 'reset') { P.stop(); ksWipe(); KS = { mode: 'explore', sel: [], tryS: [], cred: null, wallet: null, words: null, pw: '', fpr: '', showPw: false, showW: false, busy: false, stages: {}, done: {}, hov: null, bursts: [], msg: null };
+      ksSetMode('explore'); toast(L('Erased: every demo secret was wiped from memory.', 'Borrado: todos los secretos de la demo se eliminaron de la memoria.')); return; }
+    if (a === 'gen') { if (KS.busy || KS.cred || KS.sel.length < 4 || !A || !A.ffp) return; KS.busy = true; ksPaint();
+      try { var salt = rnd(16), G = rnd(32), shares = split2of3(G); wipe(G);
+        var cred = { salt: salt, shares: shares, k: KS.sel.length, fpHex: hx(A.ffp), gen: P.kind === 'buf' && !!GEN && GEN.fpHex === hx(A.ffp), track: P.kind === 'orig' ? P.track : null, guardians: [{ i: 0, name: 'A', used: 0, max: 5 }, { i: 1, name: 'B', used: 0, max: 5 }, { i: 2, name: 'C', used: 0, max: 5 }] };
+        var r = await ksDerive(KS.sel, cred, A.ffp); cred.guardians.forEach(function (g) { g.used = 0; });
+        var W = await newWallet(), iv = rnd(12), ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv, additionalData: ksAad(W) }, r.K, W.seed);
+        var rb = rnd(12), words = []; for (var i = 0; i < 12; i++) words.push(WORDS[rb[i]]); wipe(rb);
+        var s2 = rnd(16), k2 = await aesKey(await pbkdf2(enc.encode(words.join(' ')), s2, ITER)), iv2 = rnd(12), ct2 = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv2, additionalData: ksAad(W) }, k2, W.seed);
+        W.env1 = { iv: iv, ct: ct }; W.env2 = { salt: s2, iv: iv2, ct: ct2 }; W.locked = true;
+        KS.cred = cred; KS.wallet = W; KS.words = words; KS.pw = ksPwText(KS.sel); KS.fpr = r.fpr; KS.tryS = [];
+        flash('ok'); KS.msg = ['ok', L('Your SpectralKey is ready and the virtual wallet is locked with it. The key was erased from memory. Step 4: test it.', 'Tu SpectralKey está lista y la cartera virtual quedó bloqueada con ella. La clave se borró de la memoria. Paso 4: pruébala.')];
+      } catch (e) { KS.msg = ['bad', L('Generation failed: ', 'La generación falló: ') + esc(e && e.message || 'error')]; }
+      KS.busy = false; return ksPaint(); }
+    if (a === 'wrong') { if (!KS.cred || KS.busy) return; if (!A || hx(A.ffp) !== KS.cred.fpHex) return ksMsg('info', L('Load the song of your key first.', 'Carga primero la canción de tu llave.'));
+      var base = KS.sel.slice(), last = base[base.length - 1], alt = A.lm.filter(function (p) { return !base.some(function (q) { return q.i === p.i; }); }).sort(function (x, y) { return Math.abs(x.t - last.t) + Math.abs(x.midi - last.midi) / 12 - Math.abs(y.t - last.t) - Math.abs(y.midi - last.midi) / 12; })[0];
+      base[base.length - 1] = alt; KS.tryS = base; ksSetMode('unlock'); ksMsg('info', L('Same points except the last one, moved to the nearest other peak (' + Math.round(alt.hz) + ' Hz at ' + fmtTs(alt.t) + '). Unlocking…', 'Los mismos puntos salvo el último, movido al pico más cercano (' + Math.round(alt.hz) + ' Hz en ' + fmtTs(alt.t) + '). Desbloqueando…')); return ksAct('unlock'); }
+    if (a === 'unlock') { var W2 = KS.wallet; if (!W2 || KS.busy || KS.tryS.length < 4 || !A) return; KS.busy = true; ksPaint();
+      try { var r2 = await ksDerive(KS.tryS, KS.cred, A.ffp), ok = false;
+        try { var pt = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: W2.env1.iv, additionalData: ksAad(W2) }, r2.K, W2.env1.ct)); ok = hx(pt) === hx(W2.seed); wipe(pt); } catch (e1) { ok = false; }
+        if (ok) { W2.locked = false; KS.done.unlock = true; flash('ok'); KS.msg = ['ok', L('Unlocked! Same song + same points in the same order = the same key. AES-256-GCM decrypted the wallet.', '¡Desbloqueada! Misma canción + mismos puntos en el mismo orden = la misma llave. AES-256-GCM descifró la cartera.')]; }
+        else { KS.done.wrong = true; flash('bad'); KS.msg = ['bad', L('Refused: a different selection (or a different file) gives a completely different key, and AES-GCM authentication fails. Nothing was decrypted.', 'Rechazado: otra selección (u otro archivo) da una llave completamente distinta y falla la autenticación AES-GCM. No se descifró nada.')]; }
+      } catch (e2) { flash('bad'); KS.msg = ['bad', e2 && e2.lock ? L('Too many failed attempts: the virtual guardians stopped answering. Use the recovery words.', 'Demasiados intentos fallidos: los guardianes virtuales dejaron de responder. Usa las palabras de recuperación.') : L('Error: ', 'Error: ') + esc(e2 && e2.message || 'error')]; }
+      KS.busy = false; KS.tryS = []; return ksPaint(); }
+    if (a === 'recover') { var W3 = KS.wallet, ta2 = $('ksWordsIn'), wd = (ta2 && ta2.value || '').trim().toLowerCase().split(/\s+/).filter(Boolean); if (!W3 || KS.busy) return; if (wd.length !== 12) return ksMsg('bad', L('Type exactly 12 words.', 'Escribe exactamente 12 palabras.'));
+      KS.busy = true; ksMsg('info', L('Checking the words (PBKDF2 × 600,000)…', 'Comprobando las palabras (PBKDF2 × 600.000)…'));
+      try { var k3 = await aesKey(await pbkdf2(enc.encode(wd.join(' ')), W3.env2.salt, ITER)), pt3 = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: W3.env2.iv, additionalData: ksAad(W3) }, k3, W3.env2.ct)), ok3 = hx(pt3) === hx(W3.seed); wipe(pt3);
+        if (ok3) { W3.locked = false; KS.done.recover = true; flash('ok'); KS.msg = ['ok', L('Recovered with the 12 words, without the music. In a real system you would now create a new SpectralKey.', 'Recuperada con las 12 palabras, sin la música. En un sistema real ahora crearías una SpectralKey nueva.')]; } else throw 0;
+      } catch (e3) { flash('bad'); KS.msg = ['bad', L('Wrong recovery words: AES-GCM authentication failed, nothing was decrypted.', 'Palabras de recuperación incorrectas: falló la autenticación AES-GCM, no se descifró nada.')]; }
+      KS.busy = false; return ksPaint(); }
+  }
+  function ksWipe() { if (KS.wallet) wipe(KS.wallet.seed); if (KS.cred) (KS.cred.shares || []).forEach(function (s) { wipe(s.y); }); KS.pw = ''; KS.words = null; }
+  function ksOnComposition() { if (!A) { KS.hov = null; return ksPaint(); } zAll(true);
+    if (KS.cred) { var same = A.ffp && hx(A.ffp) === KS.cred.fpHex; if (same && (KS.dl || KS.reloading)) KS.done.reload = true; KS.reloading = false;
+      KS.msg = same ? ['ok', L('Same song file: SHA-256 matches the one bound to your key. Now unlock with your points.', 'El mismo archivo: el SHA-256 coincide con el ligado a tu llave. Ahora desbloquea con tus puntos.')] : ['info', L('This is a different song file: the music path cannot open your wallet (exactly like losing the song). Use the recovery words, or load the original file.', 'Este es otro archivo de canción: la vía musical no puede abrir tu cartera (igual que perder la canción). Usa las palabras de recuperación o carga el archivo original.')]; }
+    ksPaint(); }
+  var GLOSS = [['Song seed', 'Semilla de la canción', '256 random bits your browser uses to compose a private song. It is the recipe of the music, not your password. This page never displays it in the main tool.', '256 bits aleatorios con los que tu navegador compone una canción privada. Es la receta de la música, no tu contraseña. Esta página no la muestra en la herramienta principal.', '#a78bfa'],
+    ['Selected frequencies', 'Frecuencias seleccionadas', 'The real peaks of the song you tap, each one a moment and a pitch (Hz).', 'Los picos reales de la canción que pulsas, cada uno un instante y un tono (Hz).', '#22d3ee'],
+    ['Musical password', 'Contraseña musical', 'What you remember: which points, in which order, on which song. In the DEMO you can show it; a real system never stores it.', 'Lo que recuerdas: qué puntos, en qué orden y en qué canción. En la DEMO puedes mostrarla; un sistema real nunca la guarda.', '#f0abfc'],
+    ['ConvergenceX processing', 'Procesamiento ConvergenceX', 'Hardening that makes every guess cost memory and sequential time, so an attacker cannot try billions quickly. The DEMO uses a ConvergenceX-style stretch; the real ConvergenceX-KDF is research.', 'Endurecimiento que hace que cada intento cueste memoria y tiempo secuencial, para que un atacante no pueda probar miles de millones rápido. La DEMO usa un estiramiento estilo ConvergenceX; el ConvergenceX-KDF real es investigación.', '#fbbf24'],
+    ['Cryptographic credential', 'Credencial criptográfica', 'The AES-256-GCM key derived from your points + the song file + guardians. Non-extractable: never shown, erased after use.', 'La clave AES-256-GCM derivada de tus puntos + el archivo + los guardianes. No extraíble: nunca se muestra y se borra tras usarla.', '#34d399'],
+    ['Wallet private key', 'Clave privada de la cartera', 'The secret that controls the (virtual) funds. SpectralKey only encrypts it; you never type or see it.', 'El secreto que controla los fondos (virtuales). SpectralKey solo la cifra; nunca la escribes ni la ves.', '#fb7185'],
+    ['Recovery phrase', 'Frase de recuperación', '12 random words, kept on paper apart from the song, that open the wallet if the music is lost.', '12 palabras aleatorias, en papel y separadas de la canción, que abren la cartera si se pierde la música.', '#e2e8f0']];
+  function ksWords() { var b = $('ksWords'); if (!b) return; b.innerHTML = GLOSS.map(function (g, i) { return '<div class="kw" style="--c:' + g[4] + '"><i>' + (i + 1) + '</i><b>' + L(g[0], g[1]) + '</b><p>' + L(g[2], g[3]) + '</p></div>'; }).join(''); }
+  function ksWire() {
+    var st = $('studio'); if (!st) return;
+    st.addEventListener('click', function (e) { var b = e.target.closest('[data-ks]'); if (b && !b.disabled && !b.matches('input')) { e.preventDefault(); ksAct(b.dataset.ks, b.dataset.v, b); return; }
+      var m = e.target.closest('[data-ksmode]'); if (m) return ksSetMode(m.dataset.ksmode); var z = e.target.closest('[data-z]'); if (z) ksZoom(z.dataset.z); });
+    st.addEventListener('change', function (e) { var t = e.target; if (t.matches('[data-ks="reload"]')) { var f = t.files && t.files[0]; t.value = ''; KS.reloading = true; loadLocal(f); } });
+    st.addEventListener('toggle', function (e) { if (e.target.matches && e.target.matches('.ksrec')) KS.recOpen = e.target.open; }, true);
+    ksWords(); ksPaint();
+  }
+
   // ------------------------------------------------------------------ brute-force calculator
   function calc() { var el = $('skCalc'); if (!el) return; var rate = Math.pow(10, +$('skRate').value), k = +$('skK').value;
     $('skRateV').textContent = rate >= 1e9 ? (rate / 1e9).toFixed(0) + ' G' : rate >= 1e6 ? (rate / 1e6).toFixed(0) + ' M' : rate >= 1e3 ? (rate / 1e3).toFixed(0) + ' k' : rate.toFixed(0); $('skKV').textContent = k;
@@ -655,10 +888,10 @@
   function setMode(m) { document.body.classList.toggle('adv', m === 'adv'); try { localStorage.setItem('sk-mode', m); } catch (e) {} document.querySelectorAll('[data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === m)); }); render(); }
   function boot() {
     V.boot('ecosystem');
-    var m = 'basic'; try { m = localStorage.getItem('sk-mode') === 'adv' ? 'adv' : 'basic'; } catch (e) {} setMode(m);
+    var m = 'basic'; try { m = localStorage.getItem('sk-mode') === 'adv' ? 'adv' : 'basic'; } catch (e) {} setMode(m); if (location.hash === '#demo') { setMode('adv'); setTimeout(function () { var d = $('demo'); if (d) d.scrollIntoView(); }, 50); }
     document.addEventListener('click', function (e) { var b = e.target.closest('[data-mode]'); if (b) setMode(b.dataset.mode); });
     if ($('skHero')) V.scene($('skHero'), hero);
-    viewLoop(); cineSetup(); wireDemo();
+    viewLoop(); cineSetup(); wireDemo(); ksWire();
     // studio controls
     var vb = $('skViews'); if (vb) vb.addEventListener('click', function (e) { var b = e.target.closest('button[data-view]'); if (!b) return; VIEW = b.dataset.view; vb.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); }); });
     $('skPlay').addEventListener('click', function () { P.playing ? P.pause() : P.play(); });
@@ -667,11 +900,12 @@
     $('skVol').addEventListener('input', function (e) { VOL = +e.target.value; if (OUT) OUT.gain.value = VOL; });
     $('skTracks').addEventListener('click', function (e) { var b = e.target.closest('[data-a="orig"]'); if (b) act('orig', b.dataset.v); });
     $('skFile').addEventListener('change', function (e) { var f = e.target.files && e.target.files[0]; e.target.value = ''; loadLocal(f); });
-    $('skGen').addEventListener('click', function () { compose(); });
+    $('skGen').addEventListener('click', function () { compose({ style: $('ksStyle') && $('ksStyle').value, mood: $('ksMood') ? +$('ksMood').value : -1, tempo: $('ksTempo') && $('ksTempo').value, len: $('ksLen') && $('ksLen').value }); });
     $('skWav').addEventListener('click', function () { act('wav'); });
     ['skRate', 'skK'].forEach(function (id) { var x = $(id); if (x) x.addEventListener('input', calc); }); calc();
-    document.addEventListener('sost:lang', function () { render(); calc(); paintTransport(); paintTracks(); });
+    document.addEventListener('sost:lang', function () { render(); calc(); paintTransport(); paintTracks(); ksPaint(); ksWords(); });
     loadManifest().then(render); paintTransport();
   }
-  U.sk = { boot: boot, _D: function () { return D; }, _A: function () { return A; }, _P: P };
+  U.sk = { boot: boot, _D: function () { return D; }, _A: function () { return A; }, _P: P, _KS: function () { return KS; }, _Z: Z,
+    _lmXY: function (i) { var cv = $('skView'), r = cv.getBoundingClientRect(), G = geo(r.width, r.height), p = A.lm[i]; return { x: r.left + tX(p.t, G), y: r.top + fY(p.hz, G), t: p.t, hz: p.hz }; } };
 })(window);
