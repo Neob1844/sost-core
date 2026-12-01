@@ -33,7 +33,9 @@
   // Owner order 4 Nov 2026 (global music player): the public Explorer, sost-explorer.html, plays the same soundtrack as the rest of
   // the site (ALLOW below); every other blocked path stays blocked.
   var BLOCK = /(wallet|vault|security|seed|keys?[-_.]|sign(er|ing)?[-_.]|login|swap|dex|otc|cli-tools|e2e|troubleshooter|explorer|control-room|sost-app)/i;
-  var ALLOW = /\/sost-explorer\.html$/i;
+  // Owner order 1-Dec-2026: the new portal sections play the soundtrack too. SpectralKey matches the key-tool pattern but is an
+  // isolated DEMO with no real keys; its studio calls SOSTAudio.hold() whenever it plays its own audio.
+  var ALLOW = /\/(sost-explorer|spectralkey)\.html$/i;
   function optedOut() { try { var m = doc.querySelector('meta[name="sost-audio"]'); return (m && /off|none|no/i.test(m.content)) || doc.documentElement.hasAttribute('data-no-audio'); } catch (e) { return false; } }
   if ((BLOCK.test(root.location.pathname) && !ALLOW.test(root.location.pathname)) || optedOut() || root.SOSTAudio) return;
 
@@ -456,6 +458,9 @@
   var API = {
     play: function (id) { pref.on = true; persist(); disarm(); return loadManifest().then(function () { if (id) { pref.picked = true; persist(); } return start(id || curId || pref.track || suggestion || M.tracks[0].id); }); },
     pause: function () { pref.on = false; persist(); disarm(); pause(); },
+    /** hold(): stop the soundtrack on THIS page only (a page that plays its own audio, e.g. the SpectralKey studio), without touching
+     *  the visitor's saved preference: the next page behaves exactly as before. */
+    hold: function () { disarm(); if (playing) pause(); },
     toggle: function () { return playing ? (API.pause(), Promise.resolve(false)) : API.play(); },
     next: function () { return loadManifest().then(function () { return start(nextId(1)); }); },
     prev: function () { return loadManifest().then(function () { return start(nextId(-1)); }); },

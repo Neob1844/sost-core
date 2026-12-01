@@ -62,7 +62,7 @@
   var P = { kind: null, title: '', buf: null, playing: false, startAt: 0, off: 0, dur: 0, segT: 0, track: null, src: '' };
   P.time = function () { if (P.kind === 'orig') return AEL ? AEL.currentTime : 0; return P.playing && AC ? AC.currentTime - P.startAt + P.off : P.off; };
   P.play = function () {
-    if (!P.kind) return; ac();
+    if (!P.kind) return; ac(); try { if (root.SOSTAudio && root.SOSTAudio.hold) root.SOSTAudio.hold(); } catch (e) {}
     if (P.kind === 'orig') { if (!MEN) { MEN = AC.createMediaElementSource(AEL); MEN.connect(OUT); } AEL.play().catch(function () {}); P.playing = true; }
     else { if (BSN) try { BSN.onended = null; BSN.stop(); } catch (e) {} BSN = AC.createBufferSource(); BSN.buffer = P.buf; BSN.connect(OUT);
       if (P.off >= P.dur - 0.05) P.off = 0; P.startAt = AC.currentTime; BSN.start(0, P.off); P.playing = true;
