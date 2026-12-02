@@ -9,6 +9,7 @@ Verification uses a **vendored**, version-pinned, hash-pinned copy of
 | File | Upstream | Version | Source URL | Purpose |
 |---|---|---|---|---|
 | `noble-secp256k1-2.2.3.js` | `@noble/secp256k1` | 2.2.3 | `https://cdn.jsdelivr.net/npm/@noble/secp256k1@2.2.3/index.js` | secp256k1 ECDSA verification (used by `website/js/beacon.js`) |
+| `three-0.160.0.module.min.js` | `three` (MIT, licence in `three-0.160.0.LICENSE`) | 0.160.0 | `npm pack three@0.160.0` → `build/three.module.min.js` | 3D simulation in Universal Assets "Design an asset" (`website/universe/core/u-ua3d.js`), loaded lazily |
 
 Pinned content hashes: see `HASHES.txt`.
 

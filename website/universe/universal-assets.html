@@ -99,10 +99,27 @@
       <label class="f"><span lang="en">Decimals (0–18)</span><span lang="es">Decimales (0–18)</span><input id="sDec" type="number" min="0" max="18" value="2" inputmode="numeric"></label>
       <label class="f"><span lang="en">Supply policy</span><span lang="es">Política de emisión</span><select id="sPol"><option value="0">FIXED</option><option value="1">CAPPED_REISSUABLE</option></select></label>
       <label class="f"><span lang="en">Maximum supply (whole units)</span><span lang="es">Suministro máximo (unidades enteras)</span><input id="sMax" type="number" min="1" value="1000000" inputmode="numeric"></label>
+      <label class="f"><span lang="en">3D model (simulation only)</span><span lang="es">Modelo 3D (solo simulación)</span><select id="sVis"><option value="auto">Auto</option><option value="solar">Solar farm / Parque solar</option><option value="wind">Wind farm / Parque eólico</option><option value="gold">Gold reserve / Reserva de oro</option><option value="property">Real estate / Inmobiliario</option><option value="generic">Token units / Unidades</option></select></label>
     </form>
     <div class="panel"><div class="out" id="sOut" aria-live="polite">—</div>
       <p class="simnote">◇ <span lang="en">Simulation in your browser. No transaction, no key, no network call. Universal Assets is disabled on mainnet.</span><span lang="es">Simulación en tu navegador. Sin transacción, sin clave, sin llamada de red. Universal Assets está desactivado en mainnet.</span></p></div>
   </div>
+  <div class="panel ua3d reveal" id="ua3d" aria-labelledby="hUa3d">
+    <div class="ua3d-head"><h3 id="hUa3d"><span lang="en">Your asset in 3D</span><span lang="es">Tu activo en 3D</span></h3>
+      <span class="ua3d-tag" lang="en">SIMULATED · not a real asset</span><span class="ua3d-tag" lang="es">SIMULADO · no es un activo real</span></div>
+    <div class="ua3d-stage" id="ua3dStage" role="img" aria-label="3D simulation of the designed asset"><div class="ua3d-ph" id="ua3dPh">…</div>
+      <div class="ua3d-hud"><span class="ua3d-phase" id="ua3dPhase">GENESIS</span><span id="ua3dInfo"></span></div></div>
+    <p class="simnote">◇ <span lang="en">Drag to turn it; Ctrl + wheel to zoom. Each object stands for a share of the maximum supply. The seal is closed for FIXED; for CAPPED_REISSUABLE it is open and the gold key is the ISSUE_AUTH output. The loop shows GENESIS, TRANSFER to three holders and BURN. Illustration only: no real farm, reserve or building is represented, and nothing is tokenized.</span><span lang="es">Arrastra para girarlo; Ctrl + rueda para acercar. Cada objeto representa una parte del suministro máximo. El sello está cerrado en FIXED; en CAPPED_REISSUABLE está abierto y la llave dorada es la salida ISSUE_AUTH. El ciclo muestra GENESIS, TRANSFER a tres titulares y BURN. Solo ilustración: no representa ningún parque, reserva ni edificio real, y no se tokeniza nada.</span></p>
+  </div>
+  <style>
+    .ua3d{margin-top:18px}.ua3d-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+    .ua3d-head h3{margin:0}.ua3d-tag{font:600 11px/1 ui-monospace,monospace;letter-spacing:.14em;color:#fca5a5;border:1px solid #7f1d1d;border-radius:999px;padding:6px 10px}
+    .ua3d-stage{position:relative;height:clamp(300px,52vw,520px);border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#062a1f 0,#000 70%)}
+    .ua3d-stage canvas{display:block;width:100%!important;height:100%!important}
+    .ua3d-ph{position:absolute;inset:0;display:grid;place-items:center;color:#6ee7b7aa;font:500 13px ui-monospace,monospace}
+    .ua3d-hud{position:absolute;left:12px;bottom:10px;right:12px;display:flex;flex-wrap:wrap;gap:6px 14px;font:500 12px/1.4 ui-monospace,monospace;color:#d1fae5;pointer-events:none;text-shadow:0 1px 3px #000}
+    .ua3d-phase{color:#6ee7b7;font-weight:700;letter-spacing:.12em}
+  </style>
 </div></section>
 
 <section class="vs" aria-labelledby="hFee"><div class="wrap">
@@ -161,8 +178,28 @@
       'symbol        ' + V.esc(sym) + '\nname          ' + V.esc(name) + '\ndecimals      ' + dec + '\npolicy        ' + (pol ? 'CAPPED_REISSUABLE' : 'FIXED') +
       '\nmax_supply    ' + base.toString() + ' ' + V.t('base units', 'unidades base') + '\ngenesis txid  ' + hex(txid).slice(0, 16) + '…  (' + V.t('simulated', 'simulado') + ')' +
       '\nasset_id      ' + aid.slice(0, 32) + (aid.length > 32 ? '…' : '') + '\n\n' + V.t('fee', 'tarifa') + '          ' + V.t('transaction fee only (tiny on SOST)', 'solo tarifa de transacción (minúscula en SOST)') + '\n' + V.t('creation fee', 'comisión de creación') + '  0' + (pol ? '\n' + V.t('authority     an ISSUE_AUTH output goes to you', 'autoridad     recibes una salida ISSUE_AUTH') : '');
+    ua3dPush(sym, name, dec, pol, mx, ok);
   }
-  ['sSym', 'sName', 'sDec', 'sPol', 'sMax'].forEach(function (i) { $(i).addEventListener('input', render); });
+  // 3D simulation (core/u-ua3d.js + pinned three.js in /vendor), loaded only when the stage scrolls into view
+  var ua3d = null, ua3dLast = null, ua3dLoading = false;
+  function ua3dPush(sym, name, dec, pol, mx, ok) {
+    ua3dLast = [sym, name, dec, pol, mx, ok]; if (!ua3d) return;
+    var vis = $('sVis').value, theme = vis === 'auto' ? ua3d.guessTheme(name, sym) : vis, cap = theme === 'wind' ? 60 : theme === 'property' ? 140 : 220;
+    var n = Math.max(12, Math.min(cap, Math.round(Math.log10(mx + 1) * 28))), per = mx / n;
+    ua3d.api.update({ theme: theme, n: n, sym: sym, name: name, ok: ok, capped: !!pol });
+    var tn = V.t(ua3d.api.themes[theme], ua3d.api.themesEs[theme]);
+    $('ua3dInfo').textContent = tn + ' · ' + n + ' ' + V.t('objects', 'objetos') + ' · 1 ≈ ' + (per >= 100 ? Math.round(per).toLocaleString() : per.toFixed(Math.min(dec, 2))) + ' ' + V.t('units', 'unidades') + ' · ' + (pol ? 'CAPPED_REISSUABLE' : 'FIXED') + (ok ? '' : ' · ' + V.t('INVALID', 'NO VÁLIDO'));
+  }
+  function ua3dLoad() {
+    if (ua3dLoading) return; ua3dLoading = true;
+    import('./core/u-ua3d.js?v=ua3d20261202d').then(function (m) {
+      $('ua3dPh').remove(); ua3d = { guessTheme: m.guessTheme, api: m.mount($('ua3dStage'), function (ph) { $('ua3dPhase').textContent = ph; }) };
+      if (ua3dLast) ua3dPush.apply(null, ua3dLast);
+    }).catch(function () { $('ua3dPh').textContent = V.t('3D view unavailable in this browser (WebGL / modules)', 'Vista 3D no disponible en este navegador (WebGL / módulos)'); });
+  }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); ua3dLoad(); } }, { rootMargin: '300px' }).observe($('ua3dStage'));
+  else ua3dLoad();
+  ['sSym', 'sName', 'sDec', 'sPol', 'sMax', 'sVis'].forEach(function (i) { $(i).addEventListener('input', render); });
   document.addEventListener('sost:lang', render); render();
   // hero: a chain of blocks; each block has 16 slots that fill with new assets (emerald) while units flow between holders
   V.scene($('cv'), function (c, w, h, t) {
