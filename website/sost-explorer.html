@@ -1080,7 +1080,7 @@ html.sx-loading #jackpotHint{visibility:hidden!important}
   <div id="jackpotCard" class="dash-card jackpot-gold-pulse" data-panel="dtd" onclick="try{if(window.SJP&&window.SJP.openDash)window.SJP.openDash();}catch(e){};return false;" title="DTD Jackpot — live since #25,290. The existing Gold-Vault + PoPC reserve is progressively returned to active miners: a supply-neutral treasury spend (no mint, no treasury, no founder spend). Base 100 SOST + rollover, cap 500, cadence 288 blocks. Until #30,000 it reuses the DTD winner and its eligibility; from #30,000 (V16.1) it becomes an INDEPENDENT draw — node-gated (NODE_BIND + heartbeats) and weighted linearly by SbPoW blocks in the previous 2,016 — with its own winner, no cooldown and no anti-dominance. First V2 draw #30,186." style="position:relative"><div class="dash-label" style="letter-spacing:.5px;color:var(--gold)"><span style="color:var(--gold)">◈</span> DTD JACKPOT</div><div class="dash-val" id="dJackReserve" style="background:linear-gradient(90deg,var(--gold),var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">—</div><div class="dash-sub" id="dJackSub" style="color:var(--gold)">LIVE · first #25,290 · 100 SOST</div><button type="button" class="elig-btn" onclick="event.stopPropagation();window.SostElig&&SostElig.open();return false;">CHECK ELIGIBILITY</button></div>
   <div class="dash-card" data-panel="dtd" onclick="toggleDashPanel('dtd')" title="SOST distributed via the DTD reward since V11 Phase 2 activation (block #7,100). Before V15: 50% of subsidy × triggered blocks (bootstrap 2-of-3 in [7100,12100), then 1-of-3 from #12100). From V15 (block 25,000): DTD receives 50% of EVERY block (the Gold-Vault + PoPC shares are redirected here) — 50% miner / 50% DTD. Click for the full DTD panel detail."><div class="dash-label" style="color:#ff00ff">⚡ DTD REWARD DISTRIBUTED BALANCE</div><div class="dash-val" id="dDtdBal" style="color:#ff00ff">—</div><div class="dash-sub" id="dDtdBalSub" style="color:#ff00ff">payouts · 50% of every block from V15</div></div>
   <div class="dash-card" data-panel="mempool" onclick="toggleDashPanel('mempool')"><div class="dash-label" style="color:var(--purple)">MEMPOOL</div><div class="dash-val purple" id="dMempool">0</div><div class="dash-sub" id="dMempoolSub">pending txs</div></div>
-  <div class="dash-card" data-panel="hashrate" onclick="toggleDashPanel('hashrate')" title="ConvergenceX attempt rate, measured from the chain: each block's nonce is about the number of attempts its miner made since the previous block. Per miner, the median of nonce / block interval; the card adds up the miners of the last 288 blocks. A lower bound. The secondary figure is the node's profile-based model. Attempts per second alone do not describe SOST&#39;s computational cost: read it together with bitsQ, the active Equalizer profile and the number/distribution of miners. It is not comparable to Bitcoin SHA-256 hashrate. Click for details."><div class="dash-label" style="color:var(--orange)">CONVERGENCEX ATTEMPT RATE</div><div class="dash-val orange" id="dHashrate">&mdash;</div><div class="dash-sub" id="dHashrateSub">H/s</div></div>
+  <div class="dash-card" data-panel="hashrate" onclick="toggleDashPanel('hashrate')" title="ConvergenceX attempt rate, measured from the chain: each block's nonce is about the number of attempts its miner made since the previous block. Per miner, the median of nonce / block interval; the card adds up the miners of the last 288 blocks. A lower bound. The secondary figure is the node's profile-based model. Attempts per second alone do not describe SOST&#39;s computational cost: read it together with bitsQ, the active Equalizer profile and the number/distribution of miners. It is not comparable to Bitcoin SHA-256 hashrate. Click for details."><div class="dash-label" style="color:var(--orange)">CONVERGENCEX ATTEMPT RATE · HISTORICAL</div><div class="dash-val orange" id="dHashrate">&mdash;</div><div class="dash-sub" id="dHashrateSub">H/s</div></div>
   <div class="dash-card" data-panel="nextblock" onclick="toggleDashPanel('nextblock')"><div class="dash-label" style="color:var(--blue)">NEXT BLOCK IN</div><div class="dash-val blue countdown-val" id="dCountdown">&mdash;</div><div class="dash-sub" id="dCountdownSub">estimated</div></div>
   <div class="dash-card" data-panel="distribution" onclick="toggleDashPanel('distribution')" title="Distinct addresses that have produced at least one accepted block since genesis — the all-time block-producer set. The sub-line shows how many of them were active in the last 288 blocks (~48h); 'Top 3' is the concentration of those recent 288 blocks among the three most active miners. Click for the per-address breakdown."><div class="dash-label" style="letter-spacing:.3px;color:var(--purple)">&#9874; BLOCK PRODUCERS &middot; ALL-TIME</div><div class="dash-val purple" id="dMiners">&mdash;</div><div class="dash-sub" id="dMinersSub">distinct since genesis</div><div class="dash-sub" id="dDistributionSub" style="color:var(--green);margin-top:2px">top 3: &mdash;</div><span id="dDistribution" style="display:none">&mdash;</span></div>
   <div class="dash-card" id="phase2ReadyMinersCard" data-panel="miners" onclick="toggleDashPanel('miners')" title="Cumulative, monotonic count of distinct addresses that have produced an accepted Phase II block since the #12100 (V13) update — it never decreases (all miners that have ever updated, active now or not). Accumulated across visits and floored at the full-chain DTD-eligibility count (PEAK ACTIVE MINERS). Card pulses red permanently as a standing centralisation reminder." style="color:#4488ff;position:relative"><div class="dash-label" style="color:#4488ff">&#9874; UPDATED MINERS</div><div class="dash-val" id="dPhase2Miners" style="color:#4488ff">—</div><div class="dash-sub" id="dPhase2MinersSub" style="color:#4488ff">since #12100 V13</div></div>
@@ -1936,7 +1936,7 @@ createCollapsibleProducerList('dwzJpListPanel','winner list');
       </div>
       <!-- Row 4: Nonce counter + progress bar -->
       <div style="margin-top:6px;font-size:10px;color:#c8c8c8;font-family:var(--code);">
-        <span class="pi" onclick="toggleParamInfo('nonce')" style="letter-spacing:1px;color:var(--text3);font-size:9px;">NONCE <span class="pi-i">ⓘ</span></span>
+        <span class="pi" onclick="toggleParamInfo('nonce')" style="letter-spacing:1px;color:var(--text3);font-size:9px;">EST. ATTEMPTS (MODEL, NOT MEASURED) <span class="pi-i">ⓘ</span></span>
         <span id="miningNonce" style="margin-left:8px;color:#c8c8c8;">~0</span>
         <span id="miningNonceMax" style="color:var(--text3);">/ —</span>
         <div id="nonceBarWrap" style="position:relative;height:8px;background:#1a1a1a;border-radius:4px;margin-top:6px;overflow:visible;cursor:crosshair;">
@@ -1949,13 +1949,13 @@ createCollapsibleProducerList('dwzJpListPanel','winner list');
       </div>
       <!-- Row 5: Anti-stall -->
       <div id="antiStallPanel" style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.04);font-size:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span class="pi" onclick="toggleParamInfo('antistall')" style="letter-spacing:1px;color:var(--text3);font-size:9px;">ANTI-STALL: <span class="pi-i">ⓘ</span></span>
+        <span class="pi" onclick="toggleParamInfo('antistall')" style="letter-spacing:1px;color:var(--text3);font-size:9px;" title="Projection by this page: the consensus rule applied to the time elapsed. It applies to the NEXT block when a miner finds it; it does not produce blocks.">ANTI-STALL (PROJECTION): <span class="pi-i">ⓘ</span></span>
         <span id="asIndicator" style="font-weight:600;"></span>
         <span id="asCountdown" style="color:#fbbf24;"></span>
       </div>
       <!-- Row 6: Slingshot v2 (V11 Phase 3) — single-shot bitsQ relief, dual-gate. -->
       <div id="slingshotPanel" style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.04);font-size:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span class="pi" onclick="toggleParamInfo('slingshot')" style="letter-spacing:1px;color:var(--text3);font-size:9px;">SLINGSHOT: <span class="pi-i">ⓘ</span></span>
+        <span class="pi" onclick="toggleParamInfo('slingshot')" style="letter-spacing:1px;color:var(--text3);font-size:9px;" title="Projection by this page: the consensus rule applied to the time elapsed. It eases the NEXT block for whoever mines it; without at least one miner running ConvergenceX no block appears.">SLINGSHOT (PROJECTION): <span class="pi-i">ⓘ</span></span>
         <span id="ssIndicator" style="font-weight:600;"></span>
         <span id="ssDetail" style="color:var(--text3);"></span>
       </div>
@@ -4481,7 +4481,7 @@ async function updateDashboard(info){
     var _hsub=document.getElementById('dHashrateSub');
     if(_meas&&_meas.rate>0){
         document.getElementById('dHashrate').textContent=_fmtRate(_meas.rate);
-        if(_hsub)_hsub.textContent='att/s measured · '+_meas.miners+' miner'+(_meas.miners>1?'s':'')+' · last '+_meas.window+' blocks'+(_netAtt>0?' · profile model '+_fmtRate(_netAtt):'');
+        if(_hsub)_hsub.textContent='att/s · historical average · '+_meas.miners+' producer'+(_meas.miners>1?'s':'')+' · last '+_meas.window+' blocks · not live activity'+(_netAtt>0?' · profile model '+_fmtRate(_netAtt):'');
     } else if(_netAtt>0){
         document.getElementById('dHashrate').textContent=_fmtRate(_netAtt);
         if(_hsub)_hsub.textContent='att/s est. · '+_fmtRate(_qualHps)+' qualified H/s · model-based';
@@ -6230,7 +6230,7 @@ function updateMiningPanel(elapsed){
     me.textContent=mm>0?mm+'m '+('0'+ss).slice(-2)+'s':ss+'s';
     me.style.color=es<600?'#4ade80':es<1200?'#fbbf24':'#fb010d';}
   var ms=document.getElementById('miningStatus');
-  if(ms){ms.textContent=elapsed<600?'searching nonce...':elapsed<1200?'slower than target':'block overdue';ms.style.color=elapsed<600?'var(--cyan)':elapsed<1200?'#fbbf24':'#fb010d';}
+  if(ms){ms.textContent=elapsed<600?'waiting for the next block':elapsed<1200?'slower than target':'block overdue';ms.style.color=elapsed<600?'var(--cyan)':elapsed<1200?'#fbbf24':'#fb010d';}
   // Lag: use RPC casert_lag if available (node truth), fallback to wall-clock.
   // C++ convention: positive = ahead, negative = behind (matches casert.cpp).
   var now_mp=Math.floor(Date.now()/1000);
@@ -6344,7 +6344,7 @@ function updateMiningPanel(elapsed){
     od.textContent='\u26A0 block overdue \u2014 variance, or no miner running (the explorer cannot see miners)';}
   // 3D: Nonce counter with progress bar
   var mn=document.getElementById('miningNonce');
-  if(mn){mn.textContent='~'+fComma(estNonce);mn.title='Assumed: elapsed \u00D7 '+attPerSec+' att/s. Not measured: the explorer has no miner telemetry, so this grows even when nobody is mining.';}
+  if(mn){mn.textContent='~'+fComma(estNonce)+' (time-based)';mn.title='Assumed: elapsed \u00D7 '+attPerSec+' att/s. Not measured: the explorer has no miner telemetry, so this grows even when nobody is mining.';}
   var mnMax=document.getElementById('miningNonceMax');
   if(mnMax)mnMax.innerHTML='/ E[n]: <span style="color:#fff">'+fComma(Math.round(enTheo))+'</span> \u00B7 E[288]: <span style="color:#ffd700">'+fComma(Math.round(enAdj))+'</span>';
   var mnBar=document.getElementById('miningNonceBar');
@@ -9360,6 +9360,19 @@ refresh();
     el.textContent=text;el.style.color=color;el.style.borderColor=color;
     el.style.background=color==='#00ff41'?'rgba(0,255,65,0.08)':color==='#ffaa00'?'rgba(255,170,0,0.08)':color==='#ff3333'?'rgba(255,0,0,0.08)':'transparent';
   }
+  // LIVE MINING (02-12-2026): the explorer has NO miner telemetry. A block is evidence that someone mined up to that
+  // moment; the absence of a block is NOT evidence that nobody is mining (it can be variance). So the badge only says
+  // what the chain shows: a recent block, or an overdue block with the network's mining activity UNKNOWN.
+  function liveMiningBadge(age){
+    var el=document.getElementById('minerStatusBadge');
+    if(age===null){setBadge('minerStatusBadge','MINING ACTIVITY DETECTED · new block seen','#00ff41');
+      if(el)el.title='A new block arrived while this page was open. The explorer receives no miner telemetry.';return;}
+    var m=Math.floor(age/60);
+    if(age<1200)setBadge('minerStatusBadge','MINING ACTIVITY DETECTED · last block '+m+'m ago','#00ff41');
+    else if(age<3600)setBadge('minerStatusBadge','NO RECENT BLOCK · NETWORK MINING UNKNOWN','#ffaa00');
+    else setBadge('minerStatusBadge','BLOCK OVERDUE · NETWORK MINING UNKNOWN','#ff3333');
+    if(el)el.title='Derived only from the age of the last block ('+m+' min). The explorer receives no miner telemetry: it cannot tell a network that is mining but unlucky from one where nobody mines.';
+  }
   function updateStatus(){
     var now=Date.now();
     // Node: H is the global block height set by the explorer's RPC calls
@@ -9370,42 +9383,28 @@ refresh();
       // any chain as "advancing" and showed MINING: ACTIVE for 30 min after every page load (seen with 7 h without blocks).
       if(_lastBlockTime>0){
         var tipAge=now/1000-_lastBlockTime;
-        if(tipAge<1800)setBadge('minerStatusBadge','MINING: ACTIVE','#00ff41');
-        else if(tipAge<7200)setBadge('minerStatusBadge','MINING: SLOW','#ffaa00');
-        else setBadge('minerStatusBadge','MINING: STALLED','#ff3333');
+        liveMiningBadge(tipAge);
         lastSeenH=H;firstCheck=false;
       }else if(H>lastSeenH){
         lastBlockChangeTime=now;
         lastSeenH=H;
-        setBadge('minerStatusBadge','MINING: ACTIVE','#00ff41');
+        liveMiningBadge(null);
         firstCheck=false;
       }else if(firstCheck){
         var elapsedEl=document.getElementById('miningElapsed');
         var elapsedText=elapsedEl?elapsedEl.textContent:'';
         var mins=0;
         var mm=elapsedText.match(/(\d+)m/);if(mm)mins=parseInt(mm[1]);
-        if(mins<30){
-          setBadge('minerStatusBadge','MINING: ACTIVE','#00ff41');
-        }else if(mins<120){
-          setBadge('minerStatusBadge','MINING: SLOW','#ffaa00');
-        }else{
-          setBadge('minerStatusBadge','MINING: STALLED','#ff3333');
-        }
+        liveMiningBadge(mins*60);
         lastSeenH=H;lastBlockChangeTime=now;
         firstCheck=false;
       }else{
         var secsSince=(now-lastBlockChangeTime)/1000;
-        if(secsSince<1800){
-          setBadge('minerStatusBadge','MINING: ACTIVE','#00ff41');
-        }else if(secsSince<7200){
-          setBadge('minerStatusBadge','MINING: SLOW','#ffaa00');
-        }else{
-          setBadge('minerStatusBadge','MINING: STALLED','#ff3333');
-        }
+        liveMiningBadge(secsSince);
       }
     }else{
       setBadge('nodeStatusBadge','NODE: OFFLINE','#ff3333');
-      setBadge('minerStatusBadge','MINER: OFFLINE','#ff3333');
+      setBadge('minerStatusBadge','NETWORK MINING: UNKNOWN','#ffaa00');
     }
   }
   // Also try reading node-status.json (written by cron on VPS)
