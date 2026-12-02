@@ -209,6 +209,12 @@ body.sk.adv .basiconly{display:none!important}
 @keyframes ksbeat{50%{transform:scale(1.1);box-shadow:0 0 34px #22d3eecc}}
 @media (max-width:860px){.sk .ksrail{grid-template-columns:1fr 1fr}.sk .ksrail:before{display:none}.sk .ksrail small{display:none}}
 .sk .kscoach{display:flex;gap:10px;align-items:center;margin:0 0 14px;padding:12px 16px;border-radius:14px;border:1px solid #22d3ee55;background:linear-gradient(90deg,#03202a,#0b0616);color:#cffafe;font:600 14.5px/1.45 var(--f-head,sans-serif)}
+/* 02-12: the coach line sits ABOVE the spectrogram; its text changes with the step, and a taller message pushed the canvas
+   down (measured +21 px on mobile after Generate). Reserve the tallest message per width (9 messages, EN + ES, measured). */
+.sk .kscoach{min-height:52px;box-sizing:border-box}
+@media (max-width:1100px){.sk .kscoach{min-height:68px}}
+@media (max-width:460px){.sk .kscoach{min-height:110px}}
+@media (max-width:379px){.sk .kscoach{min-height:131px}}
 .sk .kscoach .arr{flex:none;color:#67e8f9;font-size:18px;animation:ksnudge 1.2s ease-in-out infinite}
 .sk .kscoach b{color:#fff}
 @keyframes ksnudge{50%{transform:translateX(5px)}}

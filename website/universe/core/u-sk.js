@@ -754,11 +754,18 @@
       '<button type="button" class="mb" data-ks="' + (cred ? 'undoU' : 'undo') + '"' + (n && pick ? '' : ' disabled') + ' aria-label="' + esc(T('Undo', 'Deshacer')) + '">↶</button>' +
       '<button type="button" class="mb go' + (cred ? ' gold' : '') + '" data-ks="' + (cred ? 'unlock' : 'gen') + '"' + (n >= need && !KS.busy && (cred ? KS.mode === 'unlock' : !KS.cred) ? '' : ' disabled') + '>' + (KS.busy ? '…' : cred ? L('Unlock', 'Desbloquear') : L('Generate', 'Generar')) + '</button>' +
       '<button type="button" class="mb fs" data-ks="fs" aria-label="' + esc(T('Full screen', 'Pantalla completa')) + '">' + (document.body.classList.contains('ksfs') ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>' : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>') + '</button>'; }
-  function ksPulse(el) { if (!el) return; el.classList.remove('kspulse'); void el.offsetWidth; el.classList.add('kspulse'); el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); }
+  // 02-12-2026 (owner: "corrige definitivamente el desplazamiento involuntario"). Every automatic scroll goes through
+  // ksReveal, which does NOTHING when the element is already fully visible below the fixed site bar. Before, pressing
+  // Create key / Unlock / Generate always started a ~1.2 s smooth scroll, even with the spectrogram in full view, and a
+  // tap made during that animation landed on a moving canvas (measured: 4 of 819 automated taps hit the top bar).
+  function ksReveal(el) { if (!el) return; var r = el.getBoundingClientRect(), bar = 84, vh = root.innerHeight || document.documentElement.clientHeight;
+    if (r.top >= bar && r.bottom <= vh) return; if (r.height > vh - bar && r.top <= bar + 40 && r.top >= 0) return;
+    el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); }
+  function ksPulse(el) { if (!el) return; el.classList.remove('kspulse'); void el.offsetWidth; el.classList.add('kspulse'); ksReveal(el); }
   function ksGo(n) { if (n === 1) return ksPulse($('skGen'));
-    if (n === 2) { ksSetMode('create'); var cv = $('skView'); if (cv && A) cv.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); return; }
+    if (n === 2) { ksSetMode('create'); var cv = $('skView'); if (cv && A) ksReveal(cv); return; }
     if (n === 3) { if (KS.sel.length !== NPTS) { ksMsg('info', L('Tap your 10 points first (step 2).', 'Pulsa primero tus 10 puntos (paso 2).')); return; } return ksPulse($('ksGenBtn')); }
-    if (n === 4) { ksSetMode('unlock'); var cv2 = $('skView'); if (cv2 && KS.cred) cv2.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); } }
+    if (n === 4) { ksSetMode('unlock'); var cv2 = $('skView'); if (cv2 && KS.cred) ksReveal(cv2); } }
   var RAIL = [['Choose your audio or video', 'Elige tu audio o vídeo', 'Generate a private song, load a file or pick a SOST Original.', 'Genera una canción privada, carga un archivo o elige un SOST Original.'],
     ['Select your secret frequencies', 'Selecciona tus frecuencias secretas', 'Tap exactly 10 bright points of the image, in an order only you know: your Frequency Password.', 'Pulsa exactamente 10 puntos brillantes de la imagen, en un orden que solo tú conozcas: tu Frequency Password.'],
     ['Generate your SpectralKey', 'Genera tu SpectralKey', 'One button: the points go through an experimental memory-hard stretch (DEMO, not a security claim) and lock a virtual wallet.', 'Un botón: los puntos pasan por un endurecimiento experimental de memoria (DEMO, no es una garantía de seguridad) y bloquean una cartera virtual.'],
@@ -875,7 +882,7 @@
         if (ok) { W2.locked = false; KS.done.unlock = true; flash('ok'); KS.msg = ['ok', L('Unlocked! Same song + same points in the same order = the same key. AES-256-GCM decrypted the wallet.', '¡Desbloqueada! Misma canción + mismos puntos en el mismo orden = la misma llave. AES-256-GCM descifró la cartera.')]; }
         else { KS.done.wrong = true; flash('bad'); KS.msg = ['bad', L('Refused: a different selection (or a different file) gives a completely different key, and AES-GCM authentication fails. Nothing was decrypted.', 'Rechazado: otra selección (u otro archivo) da una llave completamente distinta y falla la autenticación AES-GCM. No se descifró nada.')]; }
       } catch (e2) { flash('bad'); KS.msg = ['bad', e2 && e2.lock ? L('Too many failed attempts: the virtual guardians stopped answering. Use the recovery words.', 'Demasiados intentos fallidos: los guardianes virtuales dejaron de responder. Usa las palabras de recuperación.') : L('Error: ', 'Error: ') + esc(e2 && e2.message || 'error')]; }
-      KS.busy = false; KS.tryS = []; document.body.classList.remove('ksfs'); ksPaint(); var pn2 = $('ksUnBtn'); if (pn2) pn2.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); return; }
+      KS.busy = false; KS.tryS = []; document.body.classList.remove('ksfs'); ksPaint(); var pn2 = $('ksUnBtn'); if (pn2) ksReveal(pn2); return; }
     if (a === 'recover') { var W3 = KS.wallet, ta2 = $('ksWordsIn'), wd = (ta2 && ta2.value || '').trim().toLowerCase().split(/\s+/).filter(Boolean); if (!W3 || KS.busy) return; if (wd.length !== 12) return ksMsg('bad', L('Type exactly 12 words.', 'Escribe exactamente 12 palabras.'));
       KS.busy = true; ksMsg('info', L('Checking the words (PBKDF2 × 600,000)…', 'Comprobando las palabras (PBKDF2 × 600.000)…'));
       try { var k3 = await aesKey(await pbkdf2(enc.encode(wd.join(' ')), W3.env2.salt, ITER)), pt3 = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: W3.env2.iv, additionalData: ksAad(W3) }, k3, W3.env2.ct)), ok3 = hx(pt3) === hx(W3.seed); wipe(pt3);
