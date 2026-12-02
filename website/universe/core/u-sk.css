@@ -330,3 +330,20 @@ body.sk.ksfs .modebar,body.sk.ksfs nav.u-nav,body.sk.ksfs .lang{display:none!imp
 @media (max-width:700px){body.sk{padding-bottom:84px}.sk .modebar{bottom:10px}.sk .modebar a{display:none}}
 @media (max-width:700px){body.sk.ksin .modebar,body.sk.ksin .lang{opacity:0;pointer-events:none;transition:opacity .25s}}
 body.sk.ksfs .ksstage{background:#05030a}
+/* 02-12-2026: new system section */
+.sk .beyond.any{color:#67e8f9;font-weight:600;letter-spacing:.02em}
+.skflow{margin:8px 0 26px;padding:14px;border:1px solid #ffffff1f;border-radius:18px;background:#0b0214b3}
+.skflow figcaption{margin-top:8px;color:#c4b5fd;font:600 13px/1.4 ui-monospace,monospace;text-align:center}
+.skh3{margin:30px 0 8px;font:700 clamp(18px,2.2vw,24px)/1.25 var(--f-head,sans-serif);color:#fde68a}
+.skfl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px}
+.skfl li{position:relative;border:2px solid currentColor;border-radius:14px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:118px;justify-content:center}
+.skfl li svg{width:100%;max-width:150px;height:40px}
+.skfl li b{font:700 14px/1.25 ui-monospace,monospace;color:#f5f3ff;letter-spacing:.04em}
+.skfl li small{font:500 11px/1.3 ui-monospace,monospace;color:#a78bfa}
+.skfl .c1{color:#f0abfc}.skfl .c2{color:#c4b5fd}.skfl .c3{color:#67e8f9}.skfl .c4{color:#fde68a}
+.skfl li+li::before{content:"";position:absolute;left:-34px;top:50%;width:26px;border-top:2px solid #67e8f9}
+.skfl li+li::after{content:"";position:absolute;left:-12px;top:calc(50% - 6px);border:6px solid transparent;border-left-color:#67e8f9;border-right:0}
+@media (max-width:760px){.skfl{grid-template-columns:1fr;gap:30px}.skfl li{min-height:0}
+ .skfl li+li::before{left:50%;top:-28px;width:0;height:20px;border-top:0;border-left:2px solid #67e8f9}
+ .skfl li+li::after{left:calc(50% - 5px);top:-12px;border:6px solid transparent;border-top-color:#67e8f9;border-bottom:0}}
+.sk #system .grid+.skh3{margin-top:44px}
