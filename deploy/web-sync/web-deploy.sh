@@ -19,11 +19,17 @@ SSHD=(ssh -i "$K" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=15 "s
 [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "uncommitted changes: commit first"; exit 1; }
 git fetch -q origin main
 git merge-base --is-ancestor origin/main HEAD || { echo "HEAD is not ahead of origin/main: rebase first (never force)"; exit 1; }
-OUT=$(git diff --name-only origin/main HEAD | grep -v -E '^(website/|deploy/web-sync/)' || true)
+# BASE (02-12): the commit production is known to match. Default origin/main. WEB_DEPLOY_BASE=<commit> covers a run whose
+# push succeeded but whose upload failed (origin/main then already contains undeployed commits); it must be an ancestor
+# of origin/main, and the drift check below still refuses any prod difference outside BASE..HEAD.
+BASE=${WEB_DEPLOY_BASE:-origin/main}
+git merge-base --is-ancestor "$BASE" origin/main || { echo "WEB_DEPLOY_BASE $BASE is not an ancestor of origin/main"; exit 1; }
+[ "$BASE" = origin/main ] || echo "base: $BASE (declared last deployed commit)"
+OUT=$(git diff --name-only "$BASE" HEAD | grep -v -E '^(website/|deploy/web-sync/)' || true)
 [ -z "$OUT" ] && echo "scope OK: only website/ and deploy/web-sync/" || { echo "REFUSED: non-web files in the change:"; echo "$OUT"; exit 1; }
-DEL=$(git diff --name-only --diff-filter=D origin/main HEAD -- website/ || true)
+DEL=$(git diff --name-only --diff-filter=D "$BASE" HEAD -- website/ || true)
 [ -z "$DEL" ] || { echo "REFUSED: file deletions are not deployed by this script:"; echo "$DEL"; exit 1; }
-mapfile -t CHG < <(git diff --name-only origin/main HEAD -- website/ | sed 's#^website/##')
+mapfile -t CHG < <(git diff --name-only "$BASE" HEAD -- website/ | sed 's#^website/##')
 
 drift() { WEB_DRIFT_TARGET="sostdeploy@$HOST" WEB_DRIFT_KEY="$K" "$HERE/web-drift-check.sh" > "$1" 2>&1; }
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
