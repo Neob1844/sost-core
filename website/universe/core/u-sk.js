@@ -71,8 +71,15 @@
     paintTransport();
   };
   P.pause = function () { if (P.kind === 'orig') { if (AEL) AEL.pause(); } else if (BSN) { P.off = P.time(); try { BSN.onended = null; BSN.stop(); } catch (e) {} BSN = null; } P.playing = false; paintTransport(); };
-  P.seek = function (t) { t = Math.max(0, Math.min(P.dur || 0, t)); if (P.kind === 'orig') { if (AEL) AEL.currentTime = t; } else { var was = P.playing; if (was) P.pause(); P.off = t; if (was) P.play(); } paintTransport(); };
-  P.segment = function (t, len) { if (!P.kind) return; clearTimeout(P.segT); P.seek(t); if (!P.playing) P.play(); P.segT = setTimeout(function () { P.pause(); }, (len || 1.4) * 1000); };
+  P.seek = function (t) { t = Math.max(0, Math.min(Math.max(0, (P.dur || 0) - 0.05), t)); P.seeks = (P.seeks || 0) + 1;
+    if (P.kind === 'orig') { if (AEL) AEL.currentTime = t; }
+    else { P.off = t; if (P.playing) P.play(); }   // play() swaps the source node at the new offset; playing never goes false
+    paintTransport(); };
+  // 02-12-2026 (owner: "selecting a frequency must never stop the music"). ROOT CAUSE of the stops: selecting a cell
+  // (BASIC grid) or replaying a point (ADVANCED list) went through P.segment, which armed a timer that PAUSED the
+  // player 0.75–1.4 s later, even when the music was already playing. P.jump replaces it: it moves the playhead
+  // forward or back and never pauses. keepPaused: a voluntary pause is respected (only the cursor moves).
+  P.jump = function (t, keepPaused) { if (!P.kind) return; clearTimeout(P.segT); P.seek(t); if (!P.playing && !keepPaused) P.play(); };
   P.stop = function () { clearTimeout(P.segT); if (P.playing) P.pause(); };
   P.unload = function () { P.stop(); if (AEL) { AEL.removeAttribute('src'); AEL.load(); } P.kind = null; P.buf = null; P.dur = 0; P.off = 0; P.title = ''; P.track = null; paintTransport(); };
 
@@ -419,7 +426,7 @@
     cv.addEventListener('pointerup', function () { drag = null; });
     cv.addEventListener('pointerdown', function (e) { if (D.view === '3d') { drag = { x: e.clientX, y: e.clientY, ry: ROT.y, rx: ROT.x }; ROT.auto = false; return; }
       var p = cellAt(e); if (!p) return; G2.hov = p; var g = A.grid, t0 = g.start + p.c * g.sec / g.cols;
-      if (P.kind) P.segment(t0, g.sec / g.cols);
+      if (P.kind) P.jump(t0, selOpen());   // never pauses (see P.jump)
       if (D.step === 3) { D.msg = ['info', L('Cell ', 'Celda ') + (p.c + 1) + '·' + (p.r + 1) + ': ' + Math.round(g.peakHz[p.c * g.rows + p.r]) + ' Hz (' + note(g.peakHz[p.c * g.rows + p.r]).name + ')' + L(' — playing that moment.', ' — reproduciendo ese instante.')]; D.done[3] = true; return render(); }
       if (!selOpen()) { D.msg = ['info', D.step === 4 && D.cred ? L('This credential is already created: reset the DEMO to choose new points.', 'Esta credencial ya está creada: reinicia la DEMO para elegir otros puntos.') : L('Selection is not open in this step.', 'En este paso no se seleccionan puntos.')]; return render(); }
       var s = selFor(); if (s.some(function (q) { return q.c === p.c && q.r === p.r; })) { D.msg = ['bad', L('Each point can be used only once.', 'Cada punto solo puede usarse una vez.')]; return render(); }
@@ -715,7 +722,7 @@
   }
   function ksTap(x, y, w, h) {
     var G = geo(w, h); if (x < G.x0 || x > G.x0 + G.W || y < G.y0 || y > G.y0 + G.H) return;
-    if (KS.mode === 'explore') { var tt = Z.t0 + (x - G.x0) / G.W * (Z.t1 - Z.t0); if (P.kind) { P.seek(tt); if (!P.playing) P.play(); } return; }
+    if (KS.mode === 'explore') { var tt = Z.t0 + (x - G.x0) / G.W * (Z.t1 - Z.t0); if (P.kind) P.jump(tt); return; }
     if (KS.mode === 'create' && KS.cred) { ksMsg('info', L('Your SpectralKey is already generated from these points. Use “Unlock” to test it, or “Start again”.', 'Tu SpectralKey ya se generó con estos puntos. Usa «Desbloquear» para probarla o «Empezar de nuevo».')); return; }
     if (KS.mode === 'unlock' && !KS.cred) { ksMsg('info', L('Create your key first (step 2 and 3).', 'Crea primero tu llave (pasos 2 y 3).')); return; }
     var p = ksNear(x, y, G, MOB ? 34 : 26); if (!p) { ksMsg('info', L('Tap closer to one of the bright points — they are the real peaks of the music.', 'Pulsa más cerca de uno de los puntos brillantes: son los picos reales de la música.')); return; }
@@ -724,7 +731,7 @@
     s.push(p); KS.bursts.push({ t: p.t, hz: p.hz, at: performance.now() });
     // §08 (02-12-2026): if the audio is playing, jump to the selected instant (forward or back) and KEEP playing;
     // if the user had paused it, respect the pause and only move the cursor. No second source is ever started.
-    if (P.kind) { clearTimeout(P.segT); var tp = Math.max(0, p.t - 0.2); if (P.playing) P.seek(tp); else { P.seek(tp); } }
+    if (P.kind) P.jump(Math.max(0, p.t - 0.2), true);
     KS.msg = null; ksPaint();
   }
   function zSet(t0, sp, l0, fl) { sp = Math.max(2, Math.min(A.span, sp)); fl = Math.max(1, Math.min(FHI - FLO, fl)); Z.t0 = Math.max(0, Math.min(A.span - sp, t0)); Z.t1 = Z.t0 + sp; Z.l0 = Math.max(FLO, Math.min(FHI - fl, l0)); Z.l1 = Z.l0 + fl; }
@@ -839,7 +846,7 @@
     if (a === 'undo') { KS.sel.pop(); return ksPaint(); } if (a === 'clear') { KS.sel = []; return ksPaint(); }
     if (a === 'undoU') { KS.tryS.pop(); return ksPaint(); } if (a === 'clearU') { KS.tryS = []; return ksPaint(); }
     if (a === 'del') { (KS.cred ? KS.tryS : KS.sel).splice(+v, 1); return ksPaint(); }
-    if (a === 'play') { var s = KS.cred ? KS.tryS : KS.sel, p = s[+v]; if (p && P.kind) P.segment(Math.max(0, p.t - 0.2), 0.75); return; }
+    if (a === 'play') { var s = KS.cred ? KS.tryS : KS.sel, p = s[+v]; if (p && P.kind) P.jump(Math.max(0, p.t - 0.2)); return; }
     if (a === 'showpw') { KS.showPw = !KS.showPw; return ksPaint(); } if (a === 'copypw') return copy(KS.pw);
     if (a === 'showw') { KS.showW = !KS.showW; return ksPaint(); } if (a === 'copyw') return copy(KS.words.join(' '));
     if (a === 'fillw') { var ta = $('ksWordsIn'); if (ta) ta.value = KS.words.join(' '); return; }
