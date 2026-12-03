@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="core/u-section.css">
 <link rel="stylesheet" href="core/u-cine.css?v=cine20261130c">
 <link rel="stylesheet" href="core/u-audio.css?v=gm-20261104">
+<link rel="stylesheet" href="core/u-cx3d.css?v=cx20261203a">
 <style>.sx{--acc:#e879f9;--acc2:#8b5cf6}
 .stack{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .stack li{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:center;padding:12px 16px;border:1px solid var(--line-2);border-radius:10px;background:#050505e6}
@@ -54,6 +55,57 @@
     <div class="pillar"><h3>Consensus</h3><blockquote>Integer-only arithmetic · Zero floating point · Deterministic across all nodes</blockquote></div>
   </div>
   <p class="src" style="margin-top:12px">All four quotes: <a href="../sost-technology.html">sost-technology.html</a> (verbatim).</p>
+</section>
+<section class="sec" aria-labelledby="hCx" id="convergencex-simulator">
+  <p class="eyebrow">Interactive · ConvergenceX</p><h2 id="hCx">Inside a mining attempt</h2>
+  <p class="lede" style="max-width:860px">Every point is one attempt (one nonce). It starts far from the solution of a 32-unknown linear system, descends the gradient, and every round reads the memory, which keeps stirring four of its coordinates. After its last round it must pass the stability-basin test, and its commitment must fall below the target. A winning attempt becomes a certificate that other nodes check by replaying only a few challenged rounds.</p>
+  <div class="cx-sim" id="cxSim">
+    <div class="cx-head"><span class="cx-f">Seed <b class="cx-seed">…</b> · the same seed always gives the same attempts</span><span class="cx-tag">DEMO · reproducible mini-model, not a mining computation</span></div>
+    <div class="cx-grid">
+      <div class="cx-stage" role="img" aria-label="3D residual landscape of a linear system with attempts descending into the basin of its solution">
+        <div class="cx-ph">Loading the simulator…</div>
+        <div class="cx-over"><span>height = residual ‖A·x − b‖₁ (log) · slice through the solution x*</span><span>drag to rotate · pinch / ctrl+wheel to zoom</span></div>
+        <div class="cx-legend"><span><i style="background:#e879f9"></i>descent</span><span><i style="background:#a78bfa"></i>memory mixing</span><span><i style="background:#94a3b8"></i>stable, above target</span><span><i style="background:#475569"></i>unstable</span><span><i style="background:#fff"></i>certificate</span><span><i style="background:#fbbf24"></i>basin test</span></div>
+      </div>
+      <div class="cx-side">
+        <div class="cx-card"><h4>Network of attempts</h4><div class="cx-stats">
+          <span>Attempts<b data-k="att">0</b></span><span>Rounds<b data-k="rounds">0</b></span>
+          <span>Memory reads<b data-k="reads">0</b></span><span>Stable<b data-k="stable">—</b></span>
+          <span>Certificates<b data-k="wins">0</b></span><span>Replayed by nodes<b data-k="ver">0</b></span></div></div>
+        <div class="cx-card"><h4>Followed attempt</h4><div class="cx-f">nonce <b data-k="fn">0</b> · round <b data-k="fr">0</b><br>residual <b data-k="fres">—</b><br><b data-k="fph">—</b><br><span style="color:#94a3b8">basin test (d₀ → 4 steps):</span><br><span data-k="fst">—</span></div></div>
+        <div class="cx-card"><h4>Memory of the followed attempt</h4><canvas class="cx-mem" aria-hidden="true"></canvas><div class="cx-memk"><span>scratchpad · 4 reads / round</span><span style="color:#fbbf24">dataset · 1 read</span></div></div>
+      </div>
+    </div>
+    <div class="cx-ctl">
+      <label>Stability difficulty (cASERT profile) <span data-k="mname">Medium</span><input id="cxMargin" type="range" min="0" max="4" step="1" value="2" aria-label="Stability margin"></label>
+      <label>Target (bitsQ) <span data-k="tname">1 in 8</span><input id="cxTarget" type="range" min="0" max="6" step="1" value="3" aria-label="Commitment target"></label>
+      <label>Speed <span data-k="sname">6 rounds / frame</span><input id="cxSpeed" type="range" min="1" max="24" step="1" value="6" aria-label="Rounds per frame"></label>
+    </div>
+    <div class="cx-btns"><button id="cxPlay" type="button">Pause</button><button id="cxStep" type="button">Step 64 rounds</button><button id="cxNext" type="button">Follow another attempt</button><button id="cxSeed" type="button">New block (seed)</button><button id="cxReset" type="button">Replay this seed</button></div>
+    <div class="cx-cert" aria-live="polite"></div>
+    <div class="cx-truth">
+      <div class="cx-card"><h4>Same rules as consensus</h4><ul>
+        <li>32 unknowns, one gradient step per round (<code>CX_N = 32</code>).</li>
+        <li>4 scratchpad reads and 1 dataset read per round, mixed into 4 coordinates, chained into the state.</li>
+        <li>Rounds grouped in segments committed in a Merkle tree; 6 segments × 2 rounds challenged, chosen from the commitment.</li>
+        <li>Stability basin: 4 perturbations, 4 steps, distance may not grow beyond the margin and must end ≤ 7/10 of the start + margin.</li>
+        <li>Valid only if stable <b>and</b> the commitment is below the target.</li></ul></div>
+      <div class="cx-card"><h4>Simplified in this demo</h4><ul>
+        <li>Floating point here; consensus is integer-only and identical on every node.</li>
+        <li>A 32-bit mixing hash instead of SHA-256.</li>
+        <li>1,536 rounds in 16 segments instead of 100,000 rounds in 98; a 64 K-word scratchpad instead of 4 GB (and a 4 GB dataset).</li>
+        <li>The 3-D picture is a 2-D slice of a 32-D space: points float above it by the residual of their other 30 dimensions.</li>
+        <li>Rates here say nothing about real hash rate or block times.</li></ul></div>
+    </div>
+    <noscript><p class="src">The simulator needs JavaScript and WebGL.</p></noscript>
+  </div>
+  <script type="module">
+    const el = document.getElementById('cxSim');
+    let started = false;
+    const go = () => { if (started) return; started = true;
+      import('./core/u-cx3d.js?v=cx20261203a').then(m => m.mount(el)).catch(() => { el.querySelector('.cx-ph').textContent = 'The 3D simulator needs WebGL, which is not available here.'; }); };
+    if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); go(); } }, { rootMargin: '300px' }).observe(el); else go();
+  </script>
 </section>
 <section class="sec" aria-labelledby="hS">
   <p class="eyebrow">The consensus stack</p><h2 id="hS">Five layers, vertically integrated</h2>
