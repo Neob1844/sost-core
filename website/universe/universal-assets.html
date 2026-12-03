@@ -92,6 +92,26 @@
 <section class="vs" id="create" aria-labelledby="hSim"><div class="wrap">
   <p class="eyebrow" lang="en">Interactive · simulated, nothing is sent</p><p class="eyebrow" lang="es">Interactivo · simulado, no se envía nada</p>
   <h2 id="hSim"><span lang="en">Design an asset</span><span lang="es">Diseña un activo</span></h2>
+  <div class="panel uaex reveal" id="uaEx" aria-labelledby="hUaEx">
+    <div class="ua3d-head"><h3 id="hUaEx"><span lang="en">Example asset</span><span lang="es">Activo de ejemplo</span> <span class="uaex-n" id="uaExN"></span></h3>
+      <span class="ua3d-tag" lang="en">SIMULATED · not a real asset</span><span class="ua3d-tag" lang="es">SIMULADO · no es un activo real</span></div>
+    <div class="uaex-stage"><video id="uaExV" muted loop playsinline preload="none" aria-describedby="uaExCap"></video>
+      <div class="uaex-hud"><span class="uaex-sym" id="uaExSym"></span><span class="uaex-name" id="uaExName"></span><span class="ua3d-phase" id="uaExPh">GENESIS</span></div>
+      <button type="button" class="uaex-play" id="uaExPlay" hidden>▶</button></div>
+    <div class="uaex-bar"><p class="simnote" id="uaExCap">◇ <span lang="en">One of 15 fictional examples, chosen at random on each visit and rendered with Unreal Engine 5. The emerald scan mints the units (GENESIS), gold tokens move to three holders (TRANSFER) and red units are destroyed (BURN). The form below is filled with this example; edit it freely. No real farm, building, reserve or company is shown, and nothing is tokenized.</span><span lang="es">Uno de 15 ejemplos ficticios, elegido al azar en cada visita y renderizado con Unreal Engine 5. El escaneo esmeralda emite las unidades (GENESIS), las fichas doradas pasan a tres titulares (TRANSFER) y las unidades rojas se destruyen (BURN). El formulario de abajo se rellena con este ejemplo; puedes editarlo. No se muestra ningún parque, edificio, reserva ni empresa real, y no se tokeniza nada.</span></p>
+      <button type="button" class="uaex-next" id="uaExNext"><span lang="en">Another example ↻</span><span lang="es">Otro ejemplo ↻</span></button></div>
+  </div>
+  <style>
+    .uaex{margin-bottom:18px}.uaex-n{font:500 13px ui-monospace,monospace;color:#6ee7b7;margin-left:6px}
+    .uaex-stage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+    .uaex-stage video{display:block;width:100%;height:100%;object-fit:cover}
+    .uaex-hud{position:absolute;left:12px;right:12px;bottom:10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;pointer-events:none;text-shadow:0 1px 4px #000,0 0 12px #000}
+    .uaex-sym{font:700 clamp(18px,3vw,30px)/1 ui-monospace,monospace;color:#6ee7b7;letter-spacing:.06em}.uaex-name{font:500 clamp(12px,1.6vw,16px)/1.3 system-ui,sans-serif;color:#ecfdf5}
+    .uaex-play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:1px solid #6ee7b7;background:#000a;color:#6ee7b7;font-size:22px;cursor:pointer}
+    .uaex-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-start;justify-content:space-between;margin-top:10px}.uaex-bar .simnote{flex:1 1 380px;margin:0}
+    .uaex-next{flex:0 0 auto;font:600 13px system-ui,sans-serif;color:#d1fae5;background:#052e22;border:1px solid #10b981;border-radius:999px;padding:9px 16px;cursor:pointer}
+    .uaex-next:hover{background:#064e3b}
+  </style>
   <div class="two reveal">
     <form class="panel" id="sim" autocomplete="off" onsubmit="return false">
       <label class="f"><span lang="en">Symbol (≤ 12)</span><span lang="es">Símbolo (≤ 12)</span><input id="sSym" maxlength="12" value="GREEN"></label>
@@ -199,6 +219,43 @@
   }
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); ua3dLoad(); } }, { rootMargin: '300px' }).observe($('ua3dStage'));
   else ua3dLoad();
+  // 15 fictional example assets rendered with Unreal Engine 5 (media/ua/ua-Sxx.mp4); one is picked at random per visit
+  var UAEX = [
+    ['S01', 'GREEN', 'Solar Farm Shares (demo)', 'Participaciones de parque solar (demo)', 2, 0, 1000000, 'solar'],
+    ['S02', 'WINDX', 'Wind Park Units (demo)', 'Unidades de parque eólico (demo)', 2, 1, 5000000, 'wind'],
+    ['S03', 'GOLDV', 'Vaulted Gold Bar Units (demo)', 'Unidades de lingotes de oro en cámara (demo)', 4, 1, 120000, 'gold'],
+    ['S04', 'TOWER', 'Office Tower Shares (demo)', 'Participaciones de torre de oficinas (demo)', 0, 0, 250000, 'property'],
+    ['S05', 'VINO', 'Vineyard Harvest Units (demo)', 'Unidades de cosecha de viñedo (demo)', 2, 0, 400000, 'generic'],
+    ['S06', 'CARBN', 'Forest Carbon Credits (demo)', 'Créditos de carbono forestal (demo)', 3, 1, 2000000, 'generic'],
+    ['S07', 'AQUA', 'Reservoir Water Rights (demo)', 'Derechos de agua de embalse (demo)', 2, 0, 750000, 'generic'],
+    ['S08', 'PORTX', 'Container Fleet Units (demo)', 'Unidades de flota de contenedores (demo)', 0, 0, 90000, 'generic'],
+    ['S09', 'GPUX', 'Data Center Compute Units (demo)', 'Unidades de cómputo de centro de datos (demo)', 2, 1, 3000000, 'generic'],
+    ['S10', 'WHEAT', 'Grain Warehouse Receipts (demo)', 'Certificados de depósito de grano (demo)', 3, 1, 600000, 'generic'],
+    ['S11', 'ARTX', 'Fine Art Fractions (demo)', 'Fracciones de obra de arte (demo)', 0, 0, 10000, 'generic'],
+    ['S12', 'OLIVE', 'Olive Grove Shares (demo)', 'Participaciones de olivar (demo)', 2, 0, 300000, 'generic'],
+    ['S13', 'HYDRO', 'Hydrogen Storage Units (demo)', 'Unidades de almacén de hidrógeno (demo)', 2, 1, 1500000, 'generic'],
+    ['S14', 'SILVR', 'Silver Bullion Units (demo)', 'Unidades de lingotes de plata (demo)', 4, 1, 800000, 'gold'],
+    ['S15', 'HOMES', 'Residential Housing Units (demo)', 'Unidades de vivienda residencial (demo)', 0, 0, 50000, 'property']];
+  var exI = -1, exV = $('uaExV'), exOn = false, rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function exShow(i) {
+    exI = i; var e = UAEX[i], base = '../media/ua/ua-' + e[0];
+    $('uaExN').textContent = (i + 1) + ' / ' + UAEX.length; $('uaExSym').textContent = e[1]; $('uaExName').textContent = V.t(e[2], e[3]);
+    exV.poster = base + '.jpg'; exV.setAttribute('data-src', base + '.mp4');
+    if (exOn) exLoad();
+    $('sSym').value = e[1]; $('sName').value = e[2]; $('sDec').value = e[4]; $('sPol').value = String(e[5]); $('sMax').value = e[6]; $('sVis').value = e[7]; render();
+  }
+  function exLoad() {
+    var src = exV.getAttribute('data-src'); if (exV.getAttribute('src') !== src) { exV.src = src; }
+    if (rm) { $('uaExPlay').hidden = false; return; }
+    var p = exV.play(); if (p && p.catch) p.catch(function () { $('uaExPlay').hidden = false; });
+  }
+  $('uaExPlay').addEventListener('click', function () { $('uaExPlay').hidden = true; rm = false; exV.play(); });
+  $('uaExNext').addEventListener('click', function () { exShow((exI + 1 + Math.floor(Math.random() * (UAEX.length - 1))) % UAEX.length); });
+  exV.addEventListener('timeupdate', function () { var t = exV.currentTime; $('uaExPh').textContent = t < 4 ? 'GENESIS' : t < 8 ? 'TRANSFER' : 'BURN'; });
+  document.addEventListener('sost:lang', function () { if (exI >= 0) $('uaExName').textContent = V.t(UAEX[exI][2], UAEX[exI][3]); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { exOn = true; exLoad(); } else if (exOn) exV.pause(); }); }, { rootMargin: '200px' }).observe($('uaEx'));
+  else { exOn = true; }
+  exShow(Math.floor(Math.random() * UAEX.length));
   ['sSym', 'sName', 'sDec', 'sPol', 'sMax', 'sVis'].forEach(function (i) { $(i).addEventListener('input', render); });
   document.addEventListener('sost:lang', render); render();
   // hero: a chain of blocks; each block has 16 slots that fill with new assets (emerald) while units flow between holders
