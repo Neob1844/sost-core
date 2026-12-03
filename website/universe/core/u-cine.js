@@ -283,13 +283,13 @@
   function node(x, X, Y, r, c, label, a) { light(x, X, Y, r * 2.6, c, .35 * (a == null ? 1 : a)); x.strokeStyle = rgba(c, .9); x.lineWidth = 1.5; x.beginPath(); x.arc(X, Y, r, 0, Math.PI * 2); x.stroke();
     if (label) { x.font = '600 10px ui-monospace,Menlo,monospace'; x.textAlign = 'center'; x.fillStyle = rgba('wh', .75); x.fillText(label, X, Y + r + 14); x.textAlign = 'start'; } }
   function lerp(a, b, t) { return a + (b - a) * t; }
-  // Useful Compute economics: customer locks Compute Credits -> bonded providers + auditor are paid for verified work, unearned part returns
+  // Useful Compute economics: customer locks Compute Credits -> bonded providers + verifier nodes are paid for verified work, unearned part returns
   function ucEcoArt(it, now) {
     var x = it.ctx, W = it.W, H = it.H, y = H * .58, C = { x: W * .08, y: y }, L = { x: W * .34, y: y }, P = [0, 1, 2].map(function (k) { return { x: W * .66, y: y - 34 + k * 34 }; }), A = { x: W * .9, y: y };
     var per = 6000, t = (now % per) / per; x.clearRect(0, 0, W, H);
     x.strokeStyle = rgba('bl', .2); x.lineWidth = 1; x.beginPath(); x.moveTo(C.x, C.y); x.lineTo(L.x, L.y); P.forEach(function (p) { x.moveTo(L.x, L.y); x.lineTo(p.x, p.y); x.moveTo(p.x, p.y); x.lineTo(A.x, A.y); }); x.stroke();
     node(x, C.x, C.y, 9, 'wh', 'customer'); x.strokeStyle = rgba('go', .9); x.strokeRect(L.x - 12, L.y - 10, 24, 20); x.fillStyle = rgba('wh', .75); x.font = '600 10px ui-monospace,Menlo,monospace'; x.textAlign = 'center'; x.fillText('locked deposit', L.x, L.y + 26); x.textAlign = 'start';
-    P.forEach(function (p, k) { node(x, p.x, p.y, 6, 'cy', k === 2 ? 'bonded providers' : null); }); node(x, A.x, A.y, 8, 'gr', 'auditor');
+    P.forEach(function (p, k) { node(x, p.x, p.y, 6, 'cy', k === 2 ? 'bonded providers' : null); }); node(x, A.x, A.y, 8, 'gr', 'verifiers');
     if (t < .25) light(x, lerp(C.x, L.x, t / .25), y, 9, 'go', 1);
     else if (t < .5) P.forEach(function (p) { light(x, lerp(L.x, p.x, (t - .25) / .25), lerp(L.y, p.y, (t - .25) / .25), 6, 'cy', .9); });
     else if (t < .7) P.forEach(function (p) { light(x, lerp(p.x, A.x, (t - .5) / .2), lerp(p.y, A.y, (t - .5) / .2), 5, 'wh', .8); });

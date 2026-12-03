@@ -110,7 +110,7 @@
       if (j.step === 2) log('auc', 'info', T('Providers committed result hashes (' + j.mode + ').', 'Los proveedores comprometieron los hashes del resultado (' + j.mode + ').'), 0);
       if (j.step === 3) log('auc', j.scen === 'silent' ? 'warn' : 'info', j.scen === 'silent' ? T('One provider did not reveal: counted as a rejection.', 'Un proveedor no reveló: cuenta como rechazo.') : T('All results revealed.', 'Todos los resultados revelados.'), 0);
       if (j.step === 4) log('auc', j.scen === 'fraud' ? 'bad' : 'ok', j.scen === 'fraud' ? T('Audit: a sampled leaf does not match → provider REJECTED, its bond is penalised.', 'Auditoría: una hoja muestreada no coincide → proveedor RECHAZADO, su fianza es penalizada.') : T('Audit: every sampled leaf matches.', 'Auditoría: todas las hojas muestreadas coinciden.'), 0);
-      if (j.step === 5) {   // settle: pay honest providers + auditors + keeper tip; refund the rest to the customer
+      if (j.step === 5) {   // settle: pay honest providers + verifier nodes + keeper tip; refund the rest to the customer
         var bad = j.scen === 'fraud' || j.scen === 'silent' ? 1 : 0, per = j.q.work / j.prov, paid = r2(per * (j.prov - bad) + j.q.audit + j.q.tip), refund = r2(j.q.total - FEE - paid);
         D.aucLocked = r2(D.aucLocked - (j.q.total - FEE)); j.out = bad ? 'SETTLED · PARTIAL' : 'SETTLED';
         log('auc', 'ok', T('SETTLE by a keeper: providers and verification nodes paid ' + num(paid, 4) + ' SOST; refund to you ' + num(refund, 4) + ' SOST' + (bad ? ' (share of the rejected provider).' : '.'), 'SETTLE por un keeper: proveedores y nodos verificadores cobran ' + num(paid, 4) + ' SOST; se te devuelven ' + num(refund, 4) + ' SOST' + (bad ? ' (la parte del proveedor rechazado).' : '.')), refund);
@@ -630,7 +630,7 @@
     var pulse = (t * 0.6) % 1; Q.slice().sort(function (a, b) { return a[2] - b[2]; }).forEach(function (q, i) { var r = 1.6 + (q[2] + 1) * 1.6; c.globalAlpha = 0.35 + (q[2] + 1) * 0.32; c.fillStyle = q[3]; c.beginPath(); c.arc(q[0], q[1], r, 0, 7); c.fill(); });
     c.globalAlpha = 1; c.strokeStyle = 'rgba(167,139,250,' + (0.5 * (1 - pulse)).toFixed(3) + ')'; c.beginPath(); c.arc(cx, cy, R * (0.3 + pulse * 0.9), 0, 7); c.stroke();
   }
-  function flow(c, w, h, t, ds) {   // a compute job: customer → drawn providers → auditors → settlement
+  function flow(c, w, h, t, ds) {   // a compute job: customer → drawn providers → verifier nodes → settlement
     var np = Math.max(1, Math.min(7, +ds.prov || 3)), bad = ds.scen === 'fraud' || ds.scen === 'silent', mode = ds.mode || 'FULL', col = mode === 'CPU_ONLY' ? '#60a5fa' : mode === 'GPU_ONLY' ? '#f472b6' : '#a78bfa';
     var C = [w * 0.1, h / 2], A = [[w * 0.86, h * 0.34], [w * 0.86, h * 0.66]], Pp = []; for (var i = 0; i < np; i++) Pp.push([w * 0.48, h * (0.14 + 0.72 * (np === 1 ? 0.5 : i / (np - 1)))]);
     c.font = '600 11px ui-monospace,monospace'; c.textAlign = 'center';
