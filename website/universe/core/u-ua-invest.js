@@ -349,6 +349,31 @@
     rcpt: ['When a holder redeems units for the physical goods, those units are BURNED so the receipts in circulation keep matching what is in custody.', 'Cuando un titular canjea unidades por el bien físico, esas unidades se QUEMAN para que los certificados en circulación sigan cuadrando con lo custodiado.'],
     use: ['When the right is used (hours consumed, water delivered), the units are BURNED, so the outstanding prepaid rights are public.', 'Cuando se usa el derecho (horas consumidas, agua entregada), las unidades se QUEMAN, de modo que los derechos prepagados pendientes son públicos.']
   };
+  var RIGHTS = {
+    div: [['A share of the profit the company decides to distribute, pro rata to the units held.', 'Una parte del beneficio que la empresa decida repartir, en proporción a las unidades.'],
+          ['No right to force a distribution: reserves and the payout ratio are decided by the issuer under the contract.', 'Ningún derecho a forzar el reparto: las reservas y el porcentaje repartido los decide el emisor según el contrato.'],
+          ['On liquidation, the residual value after all creditors, if the contract grants it.', 'En liquidación, el valor residual tras pagar a todos los acreedores, si el contrato lo concede.']],
+    rev: [['{r} % of the revenue, paid before the operator’s costs and profit.', 'El {r} % de los ingresos, pagado antes de los costes y del beneficio del operador.'],
+          ['Information on the revenue figures the percentage is calculated on.', 'Información sobre las cifras de ingresos sobre las que se calcula el porcentaje.']],
+    roy: [['{r} % of the gross sales of the product, whatever the operator’s costs.', 'El {r} % de las ventas brutas del producto, sean cuales sean los costes del operador.'],
+          ['No ownership of the mine or the product: only the royalty claim.', 'Ninguna propiedad sobre la mina ni el producto: solo el derecho a la regalía.']],
+    debt: [['A coupon of {r} % a year on the principal.', 'Un cupón del {r} % anual sobre el principal.'],
+           ['Repayment of the principal at maturity; the units are burned when repaid.', 'Devolución del principal al vencimiento; las unidades se queman al devolverse.'],
+           ['Creditor rank and any security over the asset as written in the bond terms.', 'Rango de acreedor y garantías sobre el activo según las condiciones del bono.']],
+    rcpt: [['Redeem each unit for the stated quantity held by the custodian.', 'Canjear cada unidad por la cantidad indicada que guarda el custodio.'],
+           ['No income: the return is only the change in price, minus custody fees.', 'Sin ingresos: el rendimiento es solo la variación del precio, menos la custodia.']],
+    use: [['Use the service or resource the units represent (hours, volume, access).', 'Usar el servicio o recurso que representan las unidades (horas, volumen, acceso).'],
+          ['No cash payment and no share of the operator’s profit.', 'Ningún pago en dinero ni participación en el beneficio del operador.']]
+  };
+  var FREQ = { 1: ['once a year', 'una vez al año'], 2: ['twice a year', 'dos veces al año'], 4: ['every quarter', 'cada trimestre'], 12: ['every month', 'cada mes'] };
+  var PAY = {
+    div: ['Dividends', 'Dividendos', 'Paid {f}, only if there is distributable profit after tax and reserves; a bad year can mean zero.', 'Se pagan {f}, solo si hay beneficio repartible tras impuestos y reservas; un mal año puede significar cero.'],
+    rev: ['Revenue-share payments', 'Pagos por participación en ingresos', 'Paid {f} as a fixed percentage of the revenue actually collected.', 'Se pagan {f} como porcentaje fijo de los ingresos realmente cobrados.'],
+    roy: ['Royalties', 'Royalties (regalías)', 'Paid {f} on the gross sales of the period; no sales means no royalty.', 'Se pagan {f} sobre las ventas brutas del periodo; sin ventas no hay regalía.'],
+    debt: ['Interest (coupons) and principal', 'Intereses (cupones) y principal', 'Coupons are paid {f}; the principal is repaid at maturity.', 'Los cupones se pagan {f}; el principal se devuelve al vencimiento.'],
+    rcpt: ['Redemption', 'Canje', 'No periodic payments: the holder can redeem the units for the goods held in custody (paying delivery costs).', 'Sin pagos periódicos: el titular puede canjear las unidades por los bienes en custodia (pagando el envío).'],
+    use: ['Use rights', 'Derechos de uso', 'No payments: the units are redeemed for the service; used units are burned.', 'Sin pagos: las unidades se canjean por el servicio; las usadas se queman.']
+  };
   function dossier() {
     var box = $('uaExCase'); if (!box) return;
     var sym = ($('sSym') || {}).value, c = null; for (var i = 0; i < CASES.length; i++) if (CASES[i].sym === sym) c = CASES[i];
@@ -362,6 +387,21 @@
     var h = '';
     h += sec(T('Business model', 'Modelo de negocio'), p(x.model[0], x.model[1]), true);
     h += sec(T('What is tokenized?', '¿Qué se tokeniza?'), '<p><b>' + E(T(RT[c.rt][0], RT[c.rt][1])) + '.</b> ' + E(T(RT[c.rt][2], RT[c.rt][3])) + '</p>' + p('1 ' + c.sym + ' = ' + c.u + '. Holding a unit is not legal ownership of the ' + c.n[0].toLowerCase() + ': the rights come only from the contract whose hash is fixed in the asset definition.', '1 ' + c.sym + ' = ' + c.u + '. Tener una unidad no es ser propietario jurídico del ' + c.n[1].toLowerCase() + ': los derechos vienen solo del contrato cuyo hash queda fijado en la definición del activo.'));
+    var R = RIGHTS[c.rt], fq = FREQ[f.freq] || FREQ[1];
+    h += sec(T('Holder rights', 'Derechos del titular'), '<ul class="ui-list">' + R.map(function (q) { return '<li>' + E(T(q[0].replace('{r}', num(f.rate)), q[1].replace('{r}', num(f.rate)))) + '</li>'; }).join('') + '</ul>' +
+      p('Rights not written in the contract do not exist: voting, information or liquidation rights must be stated there.', 'Los derechos que no estén escritos en el contrato no existen: el voto, la información o la liquidación deben figurar en él.'));
+    var own = [[T('Capital raised from investors (financing, not profit)', 'Capital obtenido de los inversores (financiación, no beneficio)'), M(r.raised)],
+      [T('Units kept by the owner', 'Unidades que conserva el propietario'), num(f.keep) + ' %']];
+    if (r.cash) {
+      if (r.ownPool) own.push([T('Owner’s share of the payments to holders', 'Parte del propietario en los pagos a titulares'), M(r.ownPool)]);
+      own.push([c.rt === 'div' ? T('Profit kept in the company (reserves and not distributed)', 'Beneficio que queda en la empresa (reservas y no repartido)') : T('Profit after tax and after paying holders', 'Beneficio después de impuestos y de pagar a los titulares'), M(r.retained)]);
+    } else own.push([T('Income of the operator', 'Ingresos del operador'), c.rt === 'use' ? T('sales of the service or resource', 'ventas del servicio o recurso') : T('custody and storage fees', 'comisiones de custodia y almacenaje')]);
+    h += sec(T('How the owner earns', 'Cómo gana dinero el propietario'), rows(own) + p('The money raised is a liability or a sale of rights, never income: it must be used for the project described in the contract.', 'El dinero obtenido es un pasivo o una venta de derechos, nunca un ingreso: debe destinarse al proyecto descrito en el contrato.'));
+    var invr = r.cash ? [[T('Gross payment to a holder of ', 'Pago bruto a un titular de ') + num(hold) + ' ' + E(c.sym), M(r.gross)],
+        [T('Withholding 19 % (illustrative)', 'Retención del 19 % (ilustrativa)'), '−' + M(r.wht)], [T('Net a year', 'Neto al año'), M(r.gross - r.wht - r.feeCost), 'hi'],
+        [T('Net yield on ', 'Rendimiento neto sobre ') + M(inv), (inv ? (100 * (r.gross - r.wht - r.feeCost) / inv).toFixed(2) : '0') + ' %']]
+      : [[T('Cash income', 'Ingresos en dinero'), T('none', 'ninguno')], [T('Possible gain', 'Ganancia posible'), c.rt === 'use' ? T('the use value of the service', 'el valor de uso del servicio') : T('only a rise in the price of the underlying', 'solo una subida del precio del subyacente')]];
+    h += sec(T('How the investor could earn', 'Cómo podría obtener ingresos el inversor'), rows(invr) + p(x.inv[0], x.inv[1]) + p('Selling the units later may give a gain or a loss; there may be no buyer at all.', 'Vender las unidades más adelante puede dar ganancia o pérdida; puede que no haya comprador.'));
     h += sec(T('Token issuance (fictional figures)', 'Emisión (cifras ficticias)'), rows([
       [T('Value of the asset or project', 'Valor del activo o proyecto'), M(f.val)],
       [T('Maximum units', 'Unidades máximas'), num(f.N) + ' ' + E(c.sym) + (dec ? ' · ' + dec + T(' decimals', ' decimales') : '')],
@@ -369,6 +409,17 @@
       [T('Policy', 'Política'), pol ? 'CAPPED_REISSUABLE' : 'FIXED'],
       [T('Kept by the owner / offered', 'Conservado / ofrecido'), num(f.keep) + ' % / ' + num(100 - f.keep) + ' %'],
       [T('Capital raised (financing, not profit)', 'Capital obtenido (financiación, no beneficio)'), M(r.raised), 'hi']]) + p(x.iss[0], x.iss[1]));
+    h += sec(T('Operating costs (a year, fictional)', 'Costes de explotación (al año, ficticios)'), rows([
+      [T('Operating expenses', 'Gastos operativos'), M(f.opex)], [T('Maintenance', 'Mantenimiento'), M(f.mnt)], [T('Insurance', 'Seguros'), M(f.ins)],
+      [T('Interest on debt', 'Intereses de la deuda'), M(f.intr)], [T('Depreciation', 'Amortización'), M(f.dep)], [T('Total', 'Total'), M(r.costs), 'hi']]));
+    h += sec(T('Taxes (illustrative rates)', 'Impuestos (tipos ilustrativos)'), rows(r.cash ? [
+      [T('Corporate tax 25 % on the company’s profit', 'Impuesto sobre Sociedades 25 % sobre el beneficio de la empresa'), M(r.tax)],
+      [T('Withholding 19 % on what a holder of ', 'Retención del 19 % sobre lo que cobra un titular de ') + num(hold) + T(' units receives', ' unidades'), M(r.wht)]] : [
+      [T('Corporate tax on the operator', 'Impuesto sobre Sociedades del operador'), T('on its own fees or sales', 'sobre sus propias comisiones o ventas')],
+      [T('Holder', 'Titular'), T('taxed on the gain when selling or redeeming', 'tributa por la ganancia al vender o canjear')]]) +
+      p('Withholding is a payment on account, not the final tax: the holder declares the income in their own return. Rates depend on the country and date (example: Spain, AEAT 2026 withholding table) and can be changed in the simulator. No personal data is ever written on the chain.', 'La retención es un pago a cuenta, no la tributación definitiva: el titular declara la renta en su propia declaración. Los tipos dependen del país y la fecha (ejemplo: España, cuadro de retenciones de la AEAT 2026) y se pueden cambiar en el simulador. Nunca se escriben datos personales en la cadena.'));
+    h += sec(T(PAY[c.rt][0], PAY[c.rt][1]), p(PAY[c.rt][2].replace('{f}', fq[0]), PAY[c.rt][3].replace('{f}', fq[1])) +
+      p('Not guaranteed: even payments calculated on gross revenue (royalties, revenue shares) stop if there are no sales, if the issuer does not pay or if it becomes insolvent.', 'No está garantizado: incluso los pagos calculados sobre ingresos brutos (royalties, participación en ingresos) se detienen si no hay ventas, si el emisor no paga o si entra en insolvencia.'));
     var rev;
     if (r.cash) {
       var lines = [[T('Revenue', 'Ingresos'), M(f.rev)], [T('Operating and other costs', 'Gastos operativos y otros'), '−' + M(r.costs)]];
@@ -382,14 +433,14 @@
         [c.rt === 'use' ? T('Use value per unit', 'Valor de uso por unidad') : T('Custody / storage cost a year', 'Coste anual de custodia / almacenaje'), c.rt === 'use' ? M(f.use, 2) + (f.once ? T(' (once)', ' (una vez)') : T(' a year', ' al año')) : num(f.fee, 2) + ' %'],
         [T('Holder of ', 'Titular de ') + num(hold) + ' ' + E(c.sym), c.rt === 'use' ? M(r.useV) + T(' of use value', ' de valor de uso') : '−' + M(r.feeCost) + T(' a year; gain or loss only from the price', ' al año; ganancia o pérdida solo por el precio')]]);
     }
-    h += sec(T('Revenue model', 'Modelo de ingresos'), rev + p(x.inv[0], x.inv[1]) + p('Nothing here is guaranteed. Even payments calculated on gross revenue (royalties, revenue shares) can stop: no sales, non-payment or insolvency of the issuer.', 'Nada de esto está garantizado. Incluso los pagos calculados sobre ingresos brutos (royalties, participación en ingresos) pueden detenerse: falta de ventas, impago o insolvencia del emisor.'));
+    h += sec(T('Numeric example (fictional)', 'Ejemplo económico (ficticio)'), rev + p('Nothing here is guaranteed. Even payments calculated on gross revenue (royalties, revenue shares) can stop: no sales, non-payment or insolvency of the issuer.', 'Nada de esto está garantizado. Incluso los pagos calculados sobre ingresos brutos (royalties, participación en ingresos) pueden detenerse: falta de ventas, impago o insolvencia del emisor.'));
     h += sec(T('Blockchain operations', 'Operaciones en la blockchain'), '<ul class="ui-list">' +
       '<li><b>GENESIS</b> — ' + E(T((pol ? 'Creates the first units (up to ' : 'Creates all ') + num(f.N) + ' ' + c.sym + (pol ? ') and an ISSUE_AUTH output' : ' at once; the supply can never grow') + '. The definition, with the contract hash, is fixed for ever.', (pol ? 'Crea las primeras unidades (hasta ' : 'Crea las ') + num(f.N) + ' ' + c.sym + (pol ? ') y una salida ISSUE_AUTH' : ' de una vez; el suministro nunca puede crecer') + '. La definición, con el hash del contrato, queda fijada para siempre.')) + '</li>' +
       '<li><b>ISSUE</b> — ' + E(pol ? T('Only the holder of ISSUE_AUTH can add units, never above the maximum; it can be sealed for ever.', 'Solo quien tiene ISSUE_AUTH puede añadir unidades, nunca por encima del máximo; se puede sellar para siempre.') : T('Not possible: the asset is FIXED.', 'No es posible: el activo es FIXED.')) + '</li>' +
       '<li><b>TRANSFER</b> — ' + E(T('Units move between wallets like SOST; the network fee is paid in SOST; the payment for the units may be in another currency.', 'Las unidades pasan de una cartera a otra como SOST; la comisión de red se paga en SOST; el pago por las unidades puede hacerse en otra moneda.')) + '</li>' +
       '<li><b>BURN</b> — ' + E(T(BURN[c.rt][0], BURN[c.rt][1])) + ' ' + E(T('Burning units never destroys the physical asset.', 'Quemar unidades nunca destruye el activo físico.')) + '</li></ul>');
-    h += sec(T('Verification and traceability', 'Verificación y trazabilidad'), p('Evidence: ' + x.back[0], 'Pruebas: ' + x.back[1]) + p(x.ver[0], x.ver[1]) + p('The blockchain cannot check by itself that the asset exists, that the figures are complete or that the contract will be honoured; that depends on external sources, audits and the courts.', 'La blockchain no puede comprobar por sí sola que el activo exista, que las cifras estén completas ni que se cumpla el contrato; eso depende de fuentes externas, auditorías y tribunales.'));
-    h += sec(T('Risks and legal requirements', 'Riesgos y requisitos legales'), p(x.risk[0], x.risk[1]) + p(/div|rev|roy|debt/.test(c.rt) ? 'Units with profit, revenue, royalty or debt rights are likely to be financial instruments: an offer to the public needs a prospectus or an exemption, and trading may need authorized entities.' : 'Custody receipts and use rights may fall outside securities law, but consumer, custody, commodity and anti-money-laundering rules still apply.', /div|rev|roy|debt/.test(c.rt) ? 'Las unidades con derechos sobre beneficios, ingresos, regalías o deuda probablemente son instrumentos financieros: una oferta al público requiere folleto o exención, y su negociación puede exigir entidades autorizadas.' : 'Los certificados de custodia y los derechos de uso pueden quedar fuera de la ley de valores, pero siguen aplicando las normas de consumo, custodia, materias primas y prevención del blanqueo.'));
+    h += sec(T('Backing verification', 'Verificación del respaldo'), p('Evidence: ' + x.back[0], 'Pruebas: ' + x.back[1]) + p(x.ver[0], x.ver[1]) + p('The blockchain cannot check by itself that the asset exists, that the figures are complete or that the contract will be honoured; that depends on external sources, audits and the courts.', 'La blockchain no puede comprobar por sí sola que el activo exista, que las cifras estén completas ni que se cumpla el contrato; eso depende de fuentes externas, auditorías y tribunales.'));
+    h += sec(T('Specific risks', 'Riesgos específicos'), p(x.risk[0], x.risk[1]) + p(/div|rev|roy|debt/.test(c.rt) ? 'Units with profit, revenue, royalty or debt rights are likely to be financial instruments: an offer to the public needs a prospectus or an exemption, and trading may need authorized entities.' : 'Custody receipts and use rights may fall outside securities law, but consumer, custody, commodity and anti-money-laundering rules still apply.', /div|rev|roy|debt/.test(c.rt) ? 'Las unidades con derechos sobre beneficios, ingresos, regalías o deuda probablemente son instrumentos financieros: una oferta al público requiere folleto o exención, y su negociación puede exigir entidades autorizadas.' : 'Los certificados de custodia y los derechos de uso pueden quedar fuera de la ley de valores, pero siguen aplicando las normas de consumo, custodia, materias primas y prevención del blanqueo.'));
     h += '<p class="uax-go"><a href="#invest" data-case="' + E(c.sym) + '">' + E(T('Change the figures in the investment simulator →', 'Cambia las cifras en el simulador de inversión →')) + '</a></p>';
     box.innerHTML = h;
   }

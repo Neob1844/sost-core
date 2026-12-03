@@ -707,7 +707,7 @@
   }
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); ua3dLoad(); } }, { rootMargin: '300px' }).observe($('ua3dStage'));
   else ua3dLoad();
-  // 15 fictional example assets rendered with Unreal Engine 5 (media/ua/ua-Sxx.mp4); one is picked at random per visit
+  // fictional example asset videos (media/ua/ua-Sxx.mp4); one is picked at random per visit
   var UAEX = [
     ['S01', 'GREEN', 'Solar Farm Shares (demo)', 'Participaciones de parque solar (demo)', 2, 0, 1000000, 'solar', 'Each GREEN unit could stand for a share of the electricity income of a solar farm, as defined in its investment contract.', 'Cada unidad GREEN podría representar una parte de los ingresos por electricidad de un parque solar, según su contrato de inversión.'],
     ['S02', 'WINDX', 'Wind Park Units (demo)', 'Unidades de parque eólico (demo)', 2, 1, 5000000, 'wind', 'WINDX units could represent participation in the output of a wind park; CAPPED_REISSUABLE lets the operator add units when new turbines are financed, up to the maximum.', 'Las unidades WINDX podrían representar participación en la producción de un parque eólico; CAPPED_REISSUABLE permite al operador añadir unidades cuando se financian turbinas nuevas, hasta el máximo.'],
@@ -720,7 +720,7 @@
     ['S09', 'GPUX', 'Data Center Compute Units (demo)', 'Unidades de cómputo de centro de datos (demo)', 2, 1, 3000000, 'generic', 'GPUX units could be prepaid compute hours in a data center, redeemable with the operator.', 'Las unidades GPUX podrían ser horas de cómputo prepagadas en un centro de datos, canjeables con el operador.'],
     ['S10', 'WHEAT', 'Grain Warehouse Receipts (demo)', 'Certificados de depósito de grano (demo)', 3, 1, 600000, 'generic', 'WHEAT units could be warehouse receipts for stored grain, each redeemable for a quantity at the warehouse.', 'Las unidades WHEAT podrían ser certificados de depósito de grano almacenado, cada uno canjeable por una cantidad en el almacén.'],
     ['S11', 'ARTX', 'Fine Art Fractions (demo)', 'Fracciones de obra de arte (demo)', 0, 0, 10000, 'generic', 'ARTX units could be fractions of the economic rights of an artwork held by a gallery or a company.', 'Las unidades ARTX podrían ser fracciones de los derechos económicos de una obra de arte que custodia una galería o una sociedad.'],
-    ['S12', 'OLIVE', 'Olive Grove Shares (demo)', 'Participaciones de olivar (demo)', 2, 0, 2000000, 'generic', 'OLIVE units could stand for a share of an olive grove’s oil production or of its income.', 'Las unidades OLIVE podrían representar una parte de la producción de aceite de un olivar o de sus ingresos.'],
+    ['S12b', 'OLIVE', 'Olive Grove Shares (demo)', 'Participaciones de olivar (demo)', 2, 0, 2000000, 'generic', 'OLIVE units could stand for a share of an olive grove’s oil production or of its income.', 'Las unidades OLIVE podrían representar una parte de la producción de aceite de un olivar o de sus ingresos.'],
     ['S13', 'HYDRO', 'Hydrogen Storage Units (demo)', 'Unidades de almacén de hidrógeno (demo)', 2, 1, 1500000, 'generic', 'HYDRO units could represent stored hydrogen capacity contracted with an operator.', 'Las unidades HYDRO podrían representar capacidad de almacenamiento de hidrógeno contratada con un operador.'],
     ['S14', 'SILVR', 'Silver Bullion Units (demo)', 'Unidades de lingotes de plata (demo)', 4, 1, 800000, 'gold', 'SILVR units could be custody receipts for silver bullion, with 4 decimals for fractions.', 'Las unidades SILVR podrían ser certificados de custodia de lingotes de plata, con 4 decimales para fracciones.'],
     ['S15', 'HOMES', 'Residential Housing Units (demo)', 'Unidades de vivienda residencial (demo)', 0, 0, 50000, 'property', 'HOMES units could be contractual participations in the rents of a residential building.', 'Las unidades HOMES podrían ser participaciones contractuales en las rentas de un edificio residencial.']];
@@ -777,7 +777,7 @@
   });
 })();
 </script>
-<script src="core/u-ua-invest.js?v=uai20261203b" defer></script>
+<script src="core/u-ua-invest.js?v=uai20261203c" defer></script>
 <script src="core/u-cine.js?v=cine20261130c" defer></script>
 <script src="core/u-audio.js?v=gm-20261130" data-autoplay defer></script>
 </body>
