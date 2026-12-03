@@ -101,10 +101,10 @@
         back: ['Provenance, authenticity certificate, condition report, fine-art insurance.', 'Procedencia, certificado de autenticidad, informe de estado, seguro de arte.'],
         ver: ['Appraisals are opinions, not prices: only an actual sale proves the value.', 'Las tasaciones son opiniones, no precios: solo una venta real demuestra el valor.'],
         risk: ['Illiquid market, disputed attribution, damage, a sale below the purchase price.', 'Mercado poco líquido, atribución discutida, daños, venta por debajo del precio de compra.'] } }),
-    P({ id: 'S12', sym: 'OLIVE', n: ['Olive grove', 'Olivar'], rt: 'div', u: 'unit', f: { val: 3000000, N: 300000, price: 10, keep: 55, rev: 420000, opex: 230000, mnt: 40000, ins: 15000, intr: 20000, dep: 0, res: 15, pay: 100, rate: 0, freq: 1, g: 1, fee: 0, use: 0 },
-      x: { model: ['A farm sells olive oil; harvests alternate between strong and weak years.', 'Una finca vende aceite de oliva; las cosechas alternan años fuertes y débiles (vecería).'],
-        iss: ['Raises 1.35 M€ to install drip irrigation, which should lift yields.', 'Obtiene 1,35 M€ para instalar riego por goteo, que debería aumentar la producción.'],
-        inv: ['One dividend a year after the oil is sold; zero in a drought year.', 'Un dividendo al año tras vender el aceite; cero en un año de sequía.'],
+    P({ id: 'S12', sym: 'OLIVE', n: ['Olive grove', 'Olivar'], rt: 'div', u: 'unit', f: { val: 2000000, N: 2000000, price: 1, keep: 60, rev: 400000, opex: 250000, mnt: 15000, ins: 15000, intr: 0, dep: 40000, res: 0, pay: 100, rate: 0, freq: 1, g: 1, fee: 0, use: 0 },
+      x: { model: ['A 100-hectare farm with 20,000 olive trees grows olives, presses them into oil and sells it; harvests alternate between strong and weak years. Costs: irrigation, fertiliser, staff, harvesting, machinery, transport, milling, insurance, maintenance.', 'Una finca de 100 hectáreas con 20.000 olivos cultiva aceituna, la transforma en aceite y lo vende; las cosechas alternan años fuertes y débiles (vecería). Costes: riego, fertilizantes, personal, recolección, maquinaria, transporte, almazara, seguros, mantenimiento.'],
+        iss: ['Sells 40 % of 2,000,000 units at 1 € (800,000 €) to install drip irrigation, keeping 60 %.', 'Vende el 40 % de 2.000.000 de unidades a 1 € (800.000 €) para instalar riego por goteo, y conserva el 60 %.'],
+        inv: ['One dividend a year after the oil is sold; zero in a drought year. If the contract shared the whole 80,000 € result before corporate tax, that would be 0.04 € per unit (400 € for 10,000 units); after an illustrative 25 % tax it is 0.03 € (300 €).', 'Un dividendo al año tras vender el aceite; cero en un año de sequía. Si el contrato repartiera íntegro el resultado de 80.000 € antes del Impuesto sobre Sociedades, serían 0,04 € por unidad (400 € por 10.000 unidades); tras un impuesto ilustrativo del 25 % son 0,03 € (300 €).'],
         back: ['Land titles, agricultural registry, mill delivery records.', 'Títulos de las fincas, registro agrario, registros de entrega en almazara.'],
         ver: ['Mill delivery tickets and oil sales invoices can be matched to declared revenue.', 'Los tiques de entrega en almazara y las facturas de venta se pueden casar con los ingresos declarados.'],
         risk: ['Drought, oil price swings, pests, water restrictions.', 'Sequía, oscilaciones del precio del aceite, plagas, restricciones de agua.'] } }),
@@ -340,6 +340,60 @@
     distDraw(T('Paid ', 'Pagado ') + num(amt, 2) + '. ' + T('Proof checked: ', 'Prueba comprobada: ') + pr.length + T(' hashes instead of the whole holder list.', ' hashes en lugar de la lista completa de titulares.') + (adv() ? '<br><code>leaf ' + leaf.slice(0, 32) + '…</code>' : ''), 'ok');
   }
 
+  // ---------- per-example dossier under the video (same data as the simulator) ----------
+  var BURN = {
+    div: ['BURN would be used if the company buys units back and cancels them; it reduces the units in circulation, so each remaining unit gets a larger share.', 'BURN se usaría si la empresa recompra unidades y las cancela; reduce las unidades en circulación, así que a cada unidad restante le corresponde una parte mayor.'],
+    rev: ['BURN would retire units bought back by the operator; the revenue percentage is then shared among fewer units.', 'BURN retiraría unidades recompradas por el operador; el porcentaje de ingresos se reparte entonces entre menos unidades.'],
+    roy: ['BURN would retire royalty units bought back by the mine; the royalty percentage itself is fixed by the contract.', 'BURN retiraría unidades de regalía recompradas por la mina; el porcentaje de la regalía lo fija el contrato.'],
+    debt: ['At maturity the principal is repaid and the units are BURNED: the debt no longer exists.', 'Al vencimiento se devuelve el principal y las unidades se QUEMAN: la deuda deja de existir.'],
+    rcpt: ['When a holder redeems units for the physical goods, those units are BURNED so the receipts in circulation keep matching what is in custody.', 'Cuando un titular canjea unidades por el bien físico, esas unidades se QUEMAN para que los certificados en circulación sigan cuadrando con lo custodiado.'],
+    use: ['When the right is used (hours consumed, water delivered), the units are BURNED, so the outstanding prepaid rights are public.', 'Cuando se usa el derecho (horas consumidas, agua entregada), las unidades se QUEMAN, de modo que los derechos prepagados pendientes son públicos.']
+  };
+  function dossier() {
+    var box = $('uaExCase'); if (!box) return;
+    var sym = ($('sSym') || {}).value, c = null; for (var i = 0; i < CASES.length; i++) if (CASES[i].sym === sym) c = CASES[i];
+    if (!c) { box.innerHTML = ''; return; }
+    var f = c.f, x = c.x, pol = +(($('sPol') || {}).value || 0), dec = +(($('sDec') || {}).value || 0);
+    var hold = 10000, inv = hold * f.price, r = model(c, f, inv, 5, 25, 19), per = f.N ? r.pool / f.N : 0;
+    var M = function (v, d) { var k = CUR; CUR = 'EUR'; var o = money(v, d); CUR = k; return o; };
+    var rows = function (a) { return '<table class="ui-t">' + a.map(function (q) { return '<tr' + (q[2] ? ' class="' + q[2] + '"' : '') + '><td>' + q[0] + '</td><td>' + q[1] + '</td></tr>'; }).join('') + '</table>'; };
+    var sec = function (t, body, open) { return '<details' + (open ? ' open' : '') + '><summary>' + E(t) + '</summary><div class="uax-b">' + body + '</div></details>'; };
+    var p = function (en, es) { return '<p>' + E(T(en, es)) + '</p>'; };
+    var h = '';
+    h += sec(T('Business model', 'Modelo de negocio'), p(x.model[0], x.model[1]), true);
+    h += sec(T('What is tokenized?', '¿Qué se tokeniza?'), '<p><b>' + E(T(RT[c.rt][0], RT[c.rt][1])) + '.</b> ' + E(T(RT[c.rt][2], RT[c.rt][3])) + '</p>' + p('1 ' + c.sym + ' = ' + c.u + '. Holding a unit is not legal ownership of the ' + c.n[0].toLowerCase() + ': the rights come only from the contract whose hash is fixed in the asset definition.', '1 ' + c.sym + ' = ' + c.u + '. Tener una unidad no es ser propietario jurídico del ' + c.n[1].toLowerCase() + ': los derechos vienen solo del contrato cuyo hash queda fijado en la definición del activo.'));
+    h += sec(T('Token issuance (fictional figures)', 'Emisión (cifras ficticias)'), rows([
+      [T('Value of the asset or project', 'Valor del activo o proyecto'), M(f.val)],
+      [T('Maximum units', 'Unidades máximas'), num(f.N) + ' ' + E(c.sym) + (dec ? ' · ' + dec + T(' decimals', ' decimales') : '')],
+      [T('Indicative price per unit', 'Precio orientativo por unidad'), M(f.price, 2)],
+      [T('Policy', 'Política'), pol ? 'CAPPED_REISSUABLE' : 'FIXED'],
+      [T('Kept by the owner / offered', 'Conservado / ofrecido'), num(f.keep) + ' % / ' + num(100 - f.keep) + ' %'],
+      [T('Capital raised (financing, not profit)', 'Capital obtenido (financiación, no beneficio)'), M(r.raised), 'hi']]) + p(x.iss[0], x.iss[1]));
+    var rev;
+    if (r.cash) {
+      var lines = [[T('Revenue', 'Ingresos'), M(f.rev)], [T('Operating and other costs', 'Gastos operativos y otros'), '−' + M(r.costs)]];
+      if (c.rt !== 'div') lines.push([T(c.rt === 'debt' ? 'Coupons to holders' : 'Paid to holders (before profit)', c.rt === 'debt' ? 'Cupones a los titulares' : 'Pagado a titulares (antes del beneficio)'), M(r.pool), 'hi']);
+      lines.push([T('Profit before tax', 'Beneficio antes de impuestos'), M(r.coEBT)], [T('Corporate tax 25 % (illustrative)', 'Impuesto sobre Sociedades 25 % (ilustrativo)'), '−' + M(r.tax)], [T('Profit after tax', 'Beneficio después de impuestos'), M(r.coNet)]);
+      if (c.rt === 'div') { if (r.reserve) lines.push([T('Reserves', 'Reservas'), '−' + M(r.reserve)]); lines.push([T('Distributed to holders', 'Repartido a los titulares'), M(r.pool), 'hi']); }
+      lines.push([T('Per unit per year', 'Por unidad al año'), M(per, 4)], [T('Holder of ', 'Titular de ') + num(hold) + ' ' + E(c.sym) + T(': gross / after 19 % withholding', ': bruto / tras retención del 19 %'), M(r.gross) + ' / ' + M(r.gross - r.wht), 'hi']);
+      rev = rows(lines);
+    } else {
+      rev = rows([[T('Cash income for holders', 'Rendimientos en dinero para los titulares'), T('none', 'ninguno')],
+        [c.rt === 'use' ? T('Use value per unit', 'Valor de uso por unidad') : T('Custody / storage cost a year', 'Coste anual de custodia / almacenaje'), c.rt === 'use' ? M(f.use, 2) + (f.once ? T(' (once)', ' (una vez)') : T(' a year', ' al año')) : num(f.fee, 2) + ' %'],
+        [T('Holder of ', 'Titular de ') + num(hold) + ' ' + E(c.sym), c.rt === 'use' ? M(r.useV) + T(' of use value', ' de valor de uso') : '−' + M(r.feeCost) + T(' a year; gain or loss only from the price', ' al año; ganancia o pérdida solo por el precio')]]);
+    }
+    h += sec(T('Revenue model', 'Modelo de ingresos'), rev + p(x.inv[0], x.inv[1]) + p('Nothing here is guaranteed. Even payments calculated on gross revenue (royalties, revenue shares) can stop: no sales, non-payment or insolvency of the issuer.', 'Nada de esto está garantizado. Incluso los pagos calculados sobre ingresos brutos (royalties, participación en ingresos) pueden detenerse: falta de ventas, impago o insolvencia del emisor.'));
+    h += sec(T('Blockchain operations', 'Operaciones en la blockchain'), '<ul class="ui-list">' +
+      '<li><b>GENESIS</b> — ' + E(T((pol ? 'Creates the first units (up to ' : 'Creates all ') + num(f.N) + ' ' + c.sym + (pol ? ') and an ISSUE_AUTH output' : ' at once; the supply can never grow') + '. The definition, with the contract hash, is fixed for ever.', (pol ? 'Crea las primeras unidades (hasta ' : 'Crea las ') + num(f.N) + ' ' + c.sym + (pol ? ') y una salida ISSUE_AUTH' : ' de una vez; el suministro nunca puede crecer') + '. La definición, con el hash del contrato, queda fijada para siempre.')) + '</li>' +
+      '<li><b>ISSUE</b> — ' + E(pol ? T('Only the holder of ISSUE_AUTH can add units, never above the maximum; it can be sealed for ever.', 'Solo quien tiene ISSUE_AUTH puede añadir unidades, nunca por encima del máximo; se puede sellar para siempre.') : T('Not possible: the asset is FIXED.', 'No es posible: el activo es FIXED.')) + '</li>' +
+      '<li><b>TRANSFER</b> — ' + E(T('Units move between wallets like SOST; the network fee is paid in SOST; the payment for the units may be in another currency.', 'Las unidades pasan de una cartera a otra como SOST; la comisión de red se paga en SOST; el pago por las unidades puede hacerse en otra moneda.')) + '</li>' +
+      '<li><b>BURN</b> — ' + E(T(BURN[c.rt][0], BURN[c.rt][1])) + ' ' + E(T('Burning units never destroys the physical asset.', 'Quemar unidades nunca destruye el activo físico.')) + '</li></ul>');
+    h += sec(T('Verification and traceability', 'Verificación y trazabilidad'), p('Evidence: ' + x.back[0], 'Pruebas: ' + x.back[1]) + p(x.ver[0], x.ver[1]) + p('The blockchain cannot check by itself that the asset exists, that the figures are complete or that the contract will be honoured; that depends on external sources, audits and the courts.', 'La blockchain no puede comprobar por sí sola que el activo exista, que las cifras estén completas ni que se cumpla el contrato; eso depende de fuentes externas, auditorías y tribunales.'));
+    h += sec(T('Risks and legal requirements', 'Riesgos y requisitos legales'), p(x.risk[0], x.risk[1]) + p(/div|rev|roy|debt/.test(c.rt) ? 'Units with profit, revenue, royalty or debt rights are likely to be financial instruments: an offer to the public needs a prospectus or an exemption, and trading may need authorized entities.' : 'Custody receipts and use rights may fall outside securities law, but consumer, custody, commodity and anti-money-laundering rules still apply.', /div|rev|roy|debt/.test(c.rt) ? 'Las unidades con derechos sobre beneficios, ingresos, regalías o deuda probablemente son instrumentos financieros: una oferta al público requiere folleto o exención, y su negociación puede exigir entidades autorizadas.' : 'Los certificados de custodia y los derechos de uso pueden quedar fuera de la ley de valores, pero siguen aplicando las normas de consumo, custodia, materias primas y prevención del blanqueo.'));
+    h += '<p class="uax-go"><a href="#invest" data-case="' + E(c.sym) + '">' + E(T('Change the figures in the investment simulator →', 'Cambia las cifras en el simulador de inversión →')) + '</a></p>';
+    box.innerHTML = h;
+  }
+
   // ---------- wiring ----------
   function setMode(m) { document.body.dataset.uamode = m; document.querySelectorAll('.uas-mode button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.mode === m)); }); }
   function tab(k) {
@@ -366,10 +420,12 @@
     document.addEventListener('ua:ledger', function (e) { ledger = e.detail; });
     document.addEventListener('ua:invest', function () { var i = window.__uaInvest; if (i && i.cash && $('udAmt') && !$('udAmt').dataset.touched) $('udAmt').value = Math.round(i.perPayment * 100) / 100; });
     $('udAmt').addEventListener('input', function () { this.dataset.touched = '1'; });
+    document.addEventListener('ua:example', dossier);
+    document.addEventListener('click', function (e) { var a = e.target.closest('[data-case]'); if (!a) return; for (var i = 0; i < CASES.length; i++) if (CASES[i].sym === a.dataset.case) { $('uiSel').value = String(i); load(i); $('uiFreq').value = String(F.freq); calc(); tab('sim'); } });
     document.addEventListener('ua:example', function () { var sym = ($('sSym') || {}).value; for (var i = 0; i < CASES.length; i++) if (CASES[i].sym === sym) { $('uiSel').value = String(i); load(i); $('uiFreq').value = String(F.freq); calc(); break; } });
-    document.addEventListener('sost:lang', function () { $('uiSel').innerHTML = CASES.map(function (c, i) { return '<option value="' + i + '">' + E(c.sym) + ' — ' + E(T(c.n[0], c.n[1])) + '</option>'; }).join(''); $('uiSel').value = String(cur); buildForm(); calc(); caseFile(); curCalc(); if (D) distDraw('', ''); });
+    document.addEventListener('sost:lang', function () { $('uiSel').innerHTML = CASES.map(function (c, i) { return '<option value="' + i + '">' + E(c.sym) + ' — ' + E(T(c.n[0], c.n[1])) + '</option>'; }).join(''); $('uiSel').value = String(cur); buildForm(); calc(); caseFile(); curCalc(); if (D) distDraw('', ''); dossier(); });
     var s0 = ($('sSym') || {}).value; for (var j = 0; j < CASES.length; j++) if (CASES[j].sym === s0) cur = j;
-    $('uiSel').value = String(cur); load(cur); $('uiFreq').value = String(F.freq); calc(); curCalc(); tab('sim');
+    $('uiSel').value = String(cur); load(cur); $('uiFreq').value = String(F.freq); calc(); curCalc(); tab('sim'); dossier();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

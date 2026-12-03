@@ -94,14 +94,14 @@
   <h2 id="hSim"><span lang="en">Design an asset</span><span lang="es">Diseña un activo</span></h2>
   <div class="panel uaex reveal" id="uaEx" aria-labelledby="hUaEx">
     <div class="ua3d-head"><h3 id="hUaEx"><span lang="en">Example asset</span><span lang="es">Activo de ejemplo</span> <span class="uaex-n" id="uaExN"></span></h3>
-      <span class="ua3d-tag" lang="en">SIMULATED · not a real asset</span><span class="ua3d-tag" lang="es">SIMULADO · no es un activo real</span></div>
+      <span class="ua3d-tag" lang="en">SIMULATED ASSET — ILLUSTRATIVE BUSINESS MODEL</span><span class="ua3d-tag" lang="es">ACTIVO SIMULADO — MODELO DE NEGOCIO ILUSTRATIVO</span></div>
     <div class="uaex-stage"><video id="uaExV" muted loop playsinline preload="none" aria-describedby="uaExCap"></video>
       <div class="uaex-hud"><span class="uaex-sym" id="uaExSym"></span><span class="uaex-name" id="uaExName"></span><span class="ua3d-phase" id="uaExPh">GENESIS</span></div>
       <button type="button" class="uaex-play" id="uaExPlay" hidden>▶</button></div>
-    <div class="uaex-bar"><p class="simnote" id="uaExCap">◇ <span lang="en">One of 15 fictional examples, chosen at random on each visit and rendered with Unreal Engine 5. The emerald scan mints the units (GENESIS), gold tokens move to three holders (TRANSFER) and red units are destroyed (BURN). The form below is filled with this example; edit it freely. No real farm, building, reserve or company is shown, and nothing is tokenized.</span><span lang="es">Uno de 15 ejemplos ficticios, elegido al azar en cada visita y renderizado con Unreal Engine 5. El escaneo esmeralda emite las unidades (GENESIS), las fichas doradas pasan a tres titulares (TRANSFER) y las unidades rojas se destruyen (BURN). El formulario de abajo se rellena con este ejemplo; puedes editarlo. No se muestra ningún parque, edificio, reserva ni empresa real, y no se tokeniza nada.</span></p>
-      <button type="button" class="uaex-next" id="uaExNext"><span lang="en">Another example ↻</span><span lang="es">Otro ejemplo ↻</span></button></div>
+    <div class="uaex-bar"><p class="simnote" id="uaExCap">◇ <span lang="en">One of 15 fictional examples, chosen at random on each visit. The emerald scan mints the units (GENESIS), gold tokens move to three holders (TRANSFER) and red units are destroyed (BURN). The form below is filled with this example; edit it freely. No real farm, building, reserve or company is shown, and nothing is tokenized.</span><span lang="es">Uno de 15 ejemplos ficticios, elegido al azar en cada visita. El escaneo esmeralda emite las unidades (GENESIS), las fichas doradas pasan a tres titulares (TRANSFER) y las unidades rojas se destruyen (BURN). El formulario de abajo se rellena con este ejemplo; puedes editarlo. No se muestra ningún parque, edificio, reserva ni empresa real, y no se tokeniza nada.</span></p>
+      <label class="uaex-pick"><select id="uaExSel" aria-label="Example asset"></select></label><button type="button" class="uaex-next" id="uaExNext"><span lang="en">Another example ↻</span><span lang="es">Otro ejemplo ↻</span></button></div>
 
-    <div class="uaex-econ"><p class="k" lang="en">What these units could represent</p><p class="k" lang="es">Qué podrían representar estas unidades</p><p id="uaExEcon"></p>
+    <div class="uaex-econ"><p class="k" lang="en">How tokenizing this asset could work</p><p class="k" lang="es">Cómo podría funcionar la tokenización de este activo</p><p id="uaExEcon"></p><div id="uaExCase" class="uax-case"></div>
       <p class="uaex-legal" lang="en">Hypothetical. Creating digital units does not by itself give any legal right over a physical asset, nor guarantee that it exists, its value or any backing: that needs separate contracts, custody and, where applicable, regulatory authorisation.</p><p class="uaex-legal" lang="es">Hipotético. Crear unidades digitales no concede por sí mismo ningún derecho legal sobre un activo físico, ni garantiza su existencia, su valor ni ningún respaldo: eso requiere contratos, custodia y, cuando proceda, autorización regulatoria aparte.</p></div>
   </div>
   <style>
@@ -112,6 +112,10 @@
     .uaex-sym{font:700 clamp(18px,3vw,30px)/1 ui-monospace,monospace;color:#6ee7b7;letter-spacing:.06em}.uaex-name{font:500 clamp(12px,1.6vw,16px)/1.3 system-ui,sans-serif;color:#ecfdf5}
     .uaex-play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:1px solid #6ee7b7;background:#000a;color:#6ee7b7;font-size:22px;cursor:pointer}
     .uaex-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-start;justify-content:space-between;margin-top:10px}.uaex-bar .simnote{flex:1 1 380px;margin:0}
+    .uaex-pick select{font:600 13px system-ui,sans-serif;color:#e2e8f0;background:#000;border:1px solid #1f2937;border-radius:999px;padding:9px 12px;max-width:100%}
+    .uax-case{margin-top:10px;display:grid;gap:8px}.uax-case details{border:1px solid #1f2937;border-radius:12px;background:#030806}
+    .uax-case summary{cursor:pointer;padding:11px 14px;font:600 12px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#6ee7b7}
+    .uax-b{padding:0 14px 12px}.uax-b p{margin:6px 0;font-size:13.5px;line-height:1.6;color:#cbd5e1}.uax-go a{color:#6ee7b7;font-weight:600}
     .uaex-next{flex:0 0 auto;font:600 13px system-ui,sans-serif;color:#d1fae5;background:#052e22;border:1px solid #10b981;border-radius:999px;padding:9px 16px;cursor:pointer}
     .uaex-next:hover{background:#064e3b}
     .uaex-econ{margin-top:12px;border:1px solid #14532d;border-radius:12px;padding:12px 14px;background:#02100b}.uaex-econ .k{margin:0 0 6px;font:600 11px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#6ee7b7}
@@ -716,7 +720,7 @@
     ['S09', 'GPUX', 'Data Center Compute Units (demo)', 'Unidades de cómputo de centro de datos (demo)', 2, 1, 3000000, 'generic', 'GPUX units could be prepaid compute hours in a data center, redeemable with the operator.', 'Las unidades GPUX podrían ser horas de cómputo prepagadas en un centro de datos, canjeables con el operador.'],
     ['S10', 'WHEAT', 'Grain Warehouse Receipts (demo)', 'Certificados de depósito de grano (demo)', 3, 1, 600000, 'generic', 'WHEAT units could be warehouse receipts for stored grain, each redeemable for a quantity at the warehouse.', 'Las unidades WHEAT podrían ser certificados de depósito de grano almacenado, cada uno canjeable por una cantidad en el almacén.'],
     ['S11', 'ARTX', 'Fine Art Fractions (demo)', 'Fracciones de obra de arte (demo)', 0, 0, 10000, 'generic', 'ARTX units could be fractions of the economic rights of an artwork held by a gallery or a company.', 'Las unidades ARTX podrían ser fracciones de los derechos económicos de una obra de arte que custodia una galería o una sociedad.'],
-    ['S12', 'OLIVE', 'Olive Grove Shares (demo)', 'Participaciones de olivar (demo)', 2, 0, 300000, 'generic', 'OLIVE units could stand for a share of an olive grove’s oil production or of its income.', 'Las unidades OLIVE podrían representar una parte de la producción de aceite de un olivar o de sus ingresos.'],
+    ['S12', 'OLIVE', 'Olive Grove Shares (demo)', 'Participaciones de olivar (demo)', 2, 0, 2000000, 'generic', 'OLIVE units could stand for a share of an olive grove’s oil production or of its income.', 'Las unidades OLIVE podrían representar una parte de la producción de aceite de un olivar o de sus ingresos.'],
     ['S13', 'HYDRO', 'Hydrogen Storage Units (demo)', 'Unidades de almacén de hidrógeno (demo)', 2, 1, 1500000, 'generic', 'HYDRO units could represent stored hydrogen capacity contracted with an operator.', 'Las unidades HYDRO podrían representar capacidad de almacenamiento de hidrógeno contratada con un operador.'],
     ['S14', 'SILVR', 'Silver Bullion Units (demo)', 'Unidades de lingotes de plata (demo)', 4, 1, 800000, 'gold', 'SILVR units could be custody receipts for silver bullion, with 4 decimals for fractions.', 'Las unidades SILVR podrían ser certificados de custodia de lingotes de plata, con 4 decimales para fracciones.'],
     ['S15', 'HOMES', 'Residential Housing Units (demo)', 'Unidades de vivienda residencial (demo)', 0, 0, 50000, 'property', 'HOMES units could be contractual participations in the rents of a residential building.', 'Las unidades HOMES podrían ser participaciones contractuales en las rentas de un edificio residencial.']];
@@ -727,7 +731,7 @@
     exV.poster = base + '.jpg'; exV.setAttribute('data-src', base + '.mp4');
     if (exOn) exLoad();
     $('sSym').value = e[1]; $('sName').value = e[2]; $('sDec').value = e[4]; $('sPol').value = String(e[5]); $('sMax').value = e[6]; $('sVis').value = e[7]; render();
-    $('uaExEcon').innerHTML = '<b>' + V.esc(e[1]) + '</b> · ' + V.esc(V.t(e[8], e[9])); document.dispatchEvent(new Event('ua:example'));
+    $('uaExEcon').innerHTML = '<b>' + V.esc(e[1]) + '</b> · ' + V.esc(V.t(e[8], e[9])); if ($('uaExSel')) $('uaExSel').value = String(i); document.dispatchEvent(new Event('ua:example'));
   }
   function exLoad() {
     var src = exV.getAttribute('data-src'); if (exV.getAttribute('src') !== src) { exV.src = src; }
@@ -735,6 +739,7 @@
     var p = exV.play(); if (p && p.catch) p.catch(function () { $('uaExPlay').hidden = false; });
   }
   $('uaExPlay').addEventListener('click', function () { $('uaExPlay').hidden = true; rm = false; exV.play(); });
+  (function () { var s = $('uaExSel'); if (!s) return; var fill = function () { s.innerHTML = UAEX.map(function (e, k) { return '<option value="' + k + '">' + (k + 1) + '. ' + V.esc(e[1]) + ' — ' + V.esc(V.t(e[2], e[3]).replace(/ \(demo\)$/, '')) + '</option>'; }).join(''); if (exI >= 0) s.value = String(exI); }; fill(); s.addEventListener('change', function () { exShow(+s.value); }); document.addEventListener('sost:lang', fill); })();
   $('uaExNext').addEventListener('click', function () { exShow((exI + 1 + Math.floor(Math.random() * (UAEX.length - 1))) % UAEX.length); });
   exV.addEventListener('timeupdate', function () { var t = exV.currentTime; $('uaExPh').textContent = t < 4 ? 'GENESIS' : t < 8 ? 'TRANSFER' : 'BURN'; });
   document.addEventListener('sost:lang', function () { if (exI >= 0) { $('uaExName').textContent = V.t(UAEX[exI][2], UAEX[exI][3]); $('uaExEcon').innerHTML = '<b>' + V.esc(UAEX[exI][1]) + '</b> · ' + V.esc(V.t(UAEX[exI][8], UAEX[exI][9])); } });
@@ -772,7 +777,7 @@
   });
 })();
 </script>
-<script src="core/u-ua-invest.js?v=uai20261203a" defer></script>
+<script src="core/u-ua-invest.js?v=uai20261203b" defer></script>
 <script src="core/u-cine.js?v=cine20261130c" defer></script>
 <script src="core/u-audio.js?v=gm-20261130" data-autoplay defer></script>
 </body>
