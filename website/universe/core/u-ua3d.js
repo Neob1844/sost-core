@@ -98,6 +98,28 @@ export function mount(host, hud) {
     seal.rotation.z = capped ? Math.PI * 0.15 : 0; emb.add(seal); keyG.visible = capped;
   }
 
+  // Studio (ledger) mode: the platform shows the virtual ledger instead of the demo loop.
+  // tiles = maximum supply; dim = not issued yet, white = issuer, blue/green/pink = holders A/B/C, burned = gone.
+  const HCOL = [0xffffff, 0x7dd3fc, 0xa7f3d0, 0xf0abfc];
+  let led = null, burst = null;
+  function ledger(x) {
+    if (!x) { if (led && tiles && led.mc != null) tiles.material.color.setHex(led.mc); led = null; lastPhase = ''; return; }
+    const n = tiles ? tiles.count : 0, max = Number(x.max), share = v => Number(v) / max;
+    const nIss = x.issued > 0n ? Math.max(1, Math.round(n * share(x.issued))) : 0, nBurn = x.burned > 0n ? Math.max(1, Math.round(n * share(x.burned))) : 0;
+    const circ = Math.max(0, nIss - nBurn), bal = x.balances.map(Number), tot = bal.reduce((a, b) => a + b, 0) || 1;
+    const q = bal.map(b => circ * b / tot), cnt = q.map(Math.floor); let rest = circ - cnt.reduce((a, b) => a + b, 0);
+    q.map((v, k) => [v - Math.floor(v), k]).sort((a, b) => b[0] - a[0]).slice(0, rest).forEach(([, k]) => cnt[k]++);
+    const cls = new Int8Array(n).fill(-1); let p = 0;
+    cnt.forEach((c, k) => { for (let j = 0; j < c && p < n; j++) cls[p++] = k; });
+    for (let j = 0; j < nBurn && p < n; j++) cls[p++] = -2;
+    const prev = led, mc = prev && prev.mat === tiles.material ? prev.mc : tiles.material.color.getHex();
+    tiles.material.color.setHex(0xf1f5f9);   // neutral base so the holder colours read clearly
+    led = { cls, shares: bal.map(b => b / tot), label: x.label, prevCls: prev && prev.cls.length === n ? prev.cls : null, mc, mat: tiles.material };
+    if (x.op) burst = { kind: x.op, k: x.to ?? 0, t0: performance.now() / 1000 };
+    if (hud) hud(x.label); lastPhase = x.label;
+    if (RM) frame(performance.now() / 1000, true);
+  }
+
   // public API: called by the page every time the form changes
   function update(s) {
     st = s; const key = s.theme + ':' + s.n;
@@ -118,22 +140,43 @@ export function mount(host, hud) {
     const dd = dist * Math.max(1, Math.min(1.9, 1.55 / cam.aspect));   // narrow / portrait stages: step back so the whole platform fits
     cam.position.set(dd * Math.cos(pitch) * Math.cos(yaw), dd * Math.sin(pitch), dd * Math.cos(pitch) * Math.sin(yaw)); cam.lookAt(0, 2, 0);
     const shown = ph === 'GENESIS' ? Math.floor(f * n) : n, burnN = Math.max(1, Math.round(n * 0.06));
-    for (let i = 0; i < n; i++) { const d = tileData[i]; let y = 0, s = 1, burning = false;
+    const bt = burst ? (now - burst.t0) / 2.2 : 9;
+    for (let i = 0; i < n; i++) { const d = tileData[i]; let y = 0, s = 1, burning = false, tint = 0xffffff;
+      if (led) { const c = led.cls[i], was = led.prevCls ? led.prevCls[i] : c;
+        if (c === -1) { s = 0.32; tint = 0x334155; }                                   // capacity not issued yet
+        else if (c === -2) { if (was !== -2 && bt < 1 && !still) { burning = true; y = -bt * 1.4; s = 1 - bt * 0.9; } else s = 0.0001; }
+        else { tint = HCOL[c]; if (was === -1 && bt < 1 && !still) s = Math.max(0.32, bt); } }
+      else {
       if (i >= shown) s = 0.0001; else if (ph === 'GENESIS' && i > shown - 6) s = Math.max(0.05, (shown - i) / 6);   // newest units grow in
-      if (ph === 'BURN' && i >= n - burnN) { burning = true; y = -f * 1.4; s = 1 - f * 0.9; }
+      if (ph === 'BURN' && i >= n - burnN) { burning = true; y = -f * 1.4; s = 1 - f * 0.9; } }
       dummy.position.set(d.x, y, d.z); dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(s);
       if (st.theme === 'solar') { dummy.position.y = y + 0.55; dummy.rotation.set(-0.5 + 0.15 * Math.sin(t * 0.2), 0.3, 0); }
       else if (st.theme === 'gold') { dummy.position.y = y + 0.15 + (i % 3) * 0.3; }
       else if (st.theme === 'property') { dummy.scale.set(s, s * d.h, s); }
       else if (st.theme === 'generic') { dummy.position.y = y + 0.3 + 0.15 * Math.sin(t * 1.2 + d.ph); dummy.rotation.set(Math.PI / 2, 0, t * 0.6 + d.ph); }
       dummy.updateMatrix(); tiles.setMatrixAt(i, dummy.matrix);
-      col.set(burning ? 0xef4444 : 0xffffff); tiles.setColorAt(i, col);
+      col.set(burning ? 0xef4444 : tint); tiles.setColorAt(i, col);
       if (blades) for (let b = 0; b < 3; b++) { dummy.position.set(d.x, y + 3 * s, d.z + 0.14); dummy.rotation.set(0, 0, t * 2.2 + d.ph + b * 2.094); dummy.scale.setScalar(s);
         dummy.updateMatrix(); blades.setMatrixAt(i * 3 + b, dummy.matrix); }
     }
     if (tiles) { tiles.instanceMatrix.needsUpdate = true; if (tiles.instanceColor) tiles.instanceColor.needsUpdate = true; }
     if (blades) blades.instanceMatrix.needsUpdate = true;
-    holders.forEach((m, k) => { const a = k * 2.094 + t * 0.15; m.position.set(14.5 * Math.cos(a), 2.5 + Math.sin(t + k), 14.5 * Math.sin(a)); m.rotation.y = t; });
+    holders.forEach((m, k) => { const a = k * 2.094 + t * 0.15; m.position.set(14.5 * Math.cos(a), 2.5 + Math.sin(t + k), 14.5 * Math.sin(a)); m.rotation.y = t;
+      m.scale.setScalar(led ? 0.45 + 1.6 * Math.sqrt(led.shares[k + 1] || 0) : 1); });
+    if (led) {   // one burst of particles per Studio operation: to a holder (TRANSFER), up from the ground (GENESIS/ISSUE), down (BURN)
+      parts.material.color.set(burst && burst.kind === 'BURN' ? 0xef4444 : burst && burst.kind !== 'TRANSFER' ? 0xfacc15 : 0x6ee7b7);
+      for (let p = 0; p < NP; p++) { const [r0, , r1] = partSeed[p];
+        if (!burst || bt >= 1 || still) { partPos[p * 3 + 1] = -50; continue; }
+        const u = Math.min(1, Math.max(0, bt * 1.4 - r0 * 0.4)), sx = Math.cos(r1 * 6.28) * 6 * r0, sz = Math.sin(r1 * 6.28) * 6 * r0;
+        if (burst.kind === 'TRANSFER') { const h = burst.k > 0 ? holders[burst.k - 1].position : { x: 0, y: 7, z: 0 };
+          partPos[p * 3] = sx + (h.x - sx) * u; partPos[p * 3 + 1] = 1 + (h.y - 1) * u + Math.sin(u * Math.PI) * 3; partPos[p * 3 + 2] = sz + (h.z - sz) * u; }
+        else if (burst.kind === 'BURN') { partPos[p * 3] = sx; partPos[p * 3 + 1] = 1.5 - u * 4; partPos[p * 3 + 2] = sz; }
+        else { partPos[p * 3] = sx; partPos[p * 3 + 1] = -3 + u * 4.5; partPos[p * 3 + 2] = sz; } }
+      partGeo.attributes.position.needsUpdate = true;
+      emb.rotation.y = still ? 0 : t * 0.35; keyG.rotation.x = t * 0.8;
+      renderer.render(scene, cam); return;
+    }
+    parts.material.color.set(0x6ee7b7);
     for (let p = 0; p < NP; p++) { const [r0, k, r1] = partSeed[p], h = holders[k].position;
       if (ph !== 'TRANSFER') { partPos[p * 3 + 1] = -50; continue; }
       const u = (f * 2 + r0) % 1, sx = Math.cos(r1 * 6.28) * 6 * r0, sz = Math.sin(r1 * 6.28) * 6 * r0;
@@ -158,5 +201,5 @@ export function mount(host, hud) {
     raf = requestAnimationFrame(function tick(now) { frame(now / 1000, false); raf = requestAnimationFrame(tick); }); }
   new ResizeObserver(() => { renderer.setSize(W(), H()); cam.aspect = W() / H(); cam.updateProjectionMatrix(); if (RM) frame(0, true); }).observe(host);
   loop();
-  return { update, themes: THEMES, themesEs: THEMES_ES };
+  return { update, ledger, themes: THEMES, themesEs: THEMES_ES };
 }
