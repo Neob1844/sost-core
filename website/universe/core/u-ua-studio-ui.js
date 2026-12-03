@@ -38,9 +38,14 @@ async function reset() {
   result(null); draw(); push();
 }
 function push(opName, to) {   // reflect the ledger on the 3D platform
-  const api = window.__ua3d; if (!api || !api.ledger) return;
-  if (!aid) { api.ledger(null); return; }
+  const api = window.__ua3d, has3d = !!(api && api.ledger);
+  if (!aid) { document.dispatchEvent(new CustomEvent('ua:ledger', { detail: { total: 0 } })); if (has3d) api.ledger(null); return; }
   const st = L.assets.get(aid), b = U.balances(L, aid);
+  try {   // share the holders with the Investment section's distribution demo (plain numbers, display only)
+    const sc = 10 ** def.decimals, rows = NAMES.map(n => [n, Number(b[n].amt) / sc]);
+    document.dispatchEvent(new CustomEvent('ua:ledger', { detail: { symbol: def.symbol, decimals: def.decimals, rows, total: rows.reduce((a, r) => a + r[1], 0) } }));
+  } catch (e) { /* display only */ }
+  if (!has3d) return;
   api.ledger({ max: st.def.max, issued: st.issued, burned: st.burned, balances: NAMES.map(n => b[n].amt), op: opName, to, label: opName || 'STUDIO' });
 }
 function fu(v) { return U.fmtUnits(v, def ? def.decimals : 0); }

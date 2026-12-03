@@ -305,6 +305,327 @@
     @media (max-width:860px){.uah-steps{grid-template-columns:1fr 1fr}}@media (max-width:520px){.uah-steps{grid-template-columns:1fr}}
   </style>
 </div></section>
+<section class="vs" id="invest" aria-labelledby="hInv"><div class="wrap">
+  <p class="eyebrow" lang="en">Investing</p><p class="eyebrow" lang="es">Invertir</p>
+  <h2 id="hInv"><span lang="en">Who earns, who pays tax, in what currency</span><span lang="es">Quién gana, quién paga impuestos y en qué moneda</span></h2>
+  <div class="uah-mode"><div class="uas-mode" role="group" aria-label="Detail level"><button type="button" data-mode="basic" aria-pressed="true">BASIC</button><button type="button" data-mode="adv" aria-pressed="false">ADVANCED</button></div>
+    <span lang="en">ADVANCED adds every cost line, the formulas, the regulation and the cryptography.</span><span lang="es">ADVANCED añade todas las partidas de gastos, las fórmulas, la regulación y la criptografía.</span></div>
+  <p class="ui-lead" lang="en">Creating units is the easy part. What matters is what each unit gives the right to, how the issuer raises money, how the investor is paid, who pays which tax and what protects both. Every asset, company, figure and return below is <b>hypothetical</b>, chosen to teach; none is an offer or a forecast.</p>
+  <p class="ui-lead" lang="es">Crear unidades es lo fácil. Lo importante es a qué da derecho cada unidad, cómo obtiene dinero el emisor, cómo cobra el inversor, quién paga cada impuesto y qué protege a ambos. Todos los activos, empresas, cifras y rentabilidades de abajo son <b>hipotéticos</b> y tienen fin didáctico; ninguno es una oferta ni una previsión.</p>
+
+  <div class="ui-tabs" id="uiTabs" role="tablist">
+    <button type="button" role="tab" data-t="sim"><span lang="en">Simulator</span><span lang="es">Simulador</span></button>
+    <button type="button" role="tab" data-t="tax"><span lang="en">Taxes</span><span lang="es">Impuestos</span></button>
+    <button type="button" role="tab" data-t="cur"><span lang="en">Currencies</span><span lang="es">Monedas</span></button>
+    <button type="button" role="tab" data-t="dist"><span lang="en">Dividends &amp; royalties</span><span lang="es">Dividendos y royalties</span></button>
+    <button type="button" role="tab" data-t="rights"><span lang="en">Investor rights</span><span lang="es">Derechos</span></button>
+    <button type="button" role="tab" data-t="back"><span lang="en">Backing &amp; proof</span><span lang="es">Respaldo y pruebas</span></button>
+    <button type="button" role="tab" data-t="sec"><span lang="en">Security &amp; risk</span><span lang="es">Seguridad y riesgo</span></button>
+    <button type="button" role="tab" data-t="mkt"><span lang="en">Buying &amp; selling</span><span lang="es">Compraventa</span></button>
+    <button type="button" role="tab" data-t="law"><span lang="en">Law</span><span lang="es">Marco legal</span></button>
+    <button type="button" role="tab" data-t="sost"><span lang="en">What SOST gains</span><span lang="es">Qué gana SOST</span></button>
+    <button type="button" role="tab" data-t="status"><span lang="en">Status</span><span lang="es">Estado</span></button>
+  </div>
+
+  <!-- 1 · SIMULATOR -->
+  <div class="ui-p" data-p="sim">
+    <div class="ui-top">
+      <label class="f"><span lang="en">Hypothetical asset (16 cases)</span><span lang="es">Activo hipotético (16 casos)</span><select id="uiSel"></select></label>
+      <label class="f"><span lang="en">Your investment</span><span lang="es">Tu inversión</span><input id="uiInv" type="number" step="100" value="10000" inputmode="decimal"></label>
+      <label class="f"><span lang="en">Years held</span><span lang="es">Años de tenencia</span><input id="uiYears" type="number" min="1" max="30" value="5" inputmode="numeric"></label>
+      <label class="f"><span lang="en">Payments</span><span lang="es">Pagos</span><select id="uiFreq"><option value="12">monthly · mensual</option><option value="4">quarterly · trimestral</option><option value="2">half-yearly · semestral</option><option value="1">yearly · anual</option></select></label>
+      <label class="f"><span lang="en">Corporate tax %</span><span lang="es">Impuesto sobre Sociedades %</span><input id="uiCit" type="number" step="0.5" value="25" inputmode="decimal"></label>
+      <label class="f"><span lang="en">Withholding %</span><span lang="es">Retención %</span><input id="uiWht" type="number" step="0.5" value="19" inputmode="decimal"></label>
+      <label class="f"><span lang="en">Display currency</span><span lang="es">Moneda mostrada</span><select id="uiCurSel"><option>EUR</option><option>USD</option><option>USDC</option><option>SOST</option></select></label>
+      <button type="button" class="uas-btn" id="uiReset"><span lang="en">Reset</span><span lang="es">Reiniciar</span></button>
+    </div>
+    <p class="ui-rt" id="uiRt"></p>
+    <div class="ui-case" id="uiCase"></div>
+    <div class="ui-grid">
+      <div class="uas-card"><h4 lang="en">The asset's numbers</h4><h4 lang="es">Las cifras del activo</h4><div class="ui-form" id="uiF"></div></div>
+      <div class="uas-card"><h4 lang="en">The company and the owner, per year</h4><h4 lang="es">La empresa y el propietario, al año</h4><div id="uiCo"></div></div>
+      <div class="uas-card"><h4 lang="en">You, the investor</h4><h4 lang="es">Tú, el inversor</h4><div id="uiIv"></div></div>
+    </div>
+    <div class="uas-card"><h4 lang="en">Scenarios — returns are never guaranteed</h4><h4 lang="es">Escenarios — la rentabilidad nunca está garantizada</h4><div id="uiSc"></div></div>
+    <p class="simnote" lang="en">◇ The figure in the display currency is the same number relabelled, not a conversion. Changing the 3D example above also changes the case here. The amounts per payment feed the dividend demo in “Dividends &amp; royalties”. Corporate tax and withholding are illustrative Spanish rates (see “Taxes”); set your own.</p>
+    <p class="simnote" lang="es">◇ La cifra en la moneda mostrada es el mismo número con otra etiqueta, no una conversión. Al cambiar el ejemplo 3D de arriba cambia también el caso aquí. Los importes por pago alimentan la demo de “Dividendos y royalties”. El Impuesto sobre Sociedades y la retención son tipos españoles ilustrativos (ver “Impuestos”); pon los tuyos.</p>
+    <div class="adv-only ui-note"><h4 lang="en">Formulas</h4><h4 lang="es">Fórmulas</h4>
+      <p lang="en"><code>profit before tax = revenue − operating − maintenance − insurance − interest − depreciation − (payments to holders, for revenue-share, royalty and debt units)</code>. Dividend units: <code>pool = (profit after tax − reserves) × distributed %</code>. Revenue share and royalty: <code>pool = rate × revenue</code> (deductible for the company, paid even in a loss year). Debt: <code>pool = coupon × units × price</code>. Each unit receives <code>pool / units</code>. Your share = units bought / total units. The issuer’s <b>capital raised</b> (units sold × price) is financing, not profit: it is not in the profit line and, for debt, it must be repaid.</p>
+      <p lang="es"><code>beneficio antes de impuestos = ingresos − operativos − mantenimiento − seguros − intereses − amortización − (pagos a titulares, en unidades de ingresos, royalty y deuda)</code>. Unidades de dividendo: <code>bolsa = (beneficio después de impuestos − reservas) × % repartido</code>. Participación en ingresos y royalty: <code>bolsa = tipo × ingresos</code> (deducible para la empresa, se paga incluso en un año de pérdidas). Deuda: <code>bolsa = cupón × unidades × precio</code>. Cada unidad recibe <code>bolsa / unidades</code>. Tu parte = unidades compradas / unidades totales. El <b>capital obtenido</b> por el emisor (unidades vendidas × precio) es financiación, no beneficio: no está en la línea de beneficio y, en la deuda, hay que devolverlo.</p></div>
+  </div>
+
+  <!-- 2 · TAXES -->
+  <div class="ui-p" data-p="tax" hidden>
+    <h3 lang="en">Each party pays tax on what it receives</h3><h3 lang="es">Cada parte tributa por lo que recibe</h3>
+    <table class="ui-t"><thead><tr><th lang="en">Who</th><th lang="es">Quién</th><th lang="en">Tax obligation (Spanish example)</th><th lang="es">Obligación fiscal (ejemplo español)</th></tr></thead><tbody>
+      <tr><td lang="en">The company that owns the containers</td><td lang="es">La empresa propietaria de los contenedores</td><td lang="en">Corporate income tax on its profit.</td><td lang="es">Impuesto sobre Sociedades por su beneficio.</td></tr>
+      <tr><td lang="en">The owner, as shareholder / unit holder</td><td lang="es">El propietario, como socio o titular</td><td lang="en">Personal income tax on the dividends or income received, when applicable.</td><td lang="es">IRPF por los dividendos o rendimientos que reciba, cuando corresponda.</td></tr>
+      <tr><td lang="en">Investors</td><td lang="es">Inversores</td><td lang="en">Tax on the income received and, when they sell units, on the gain or loss.</td><td lang="es">Tributan por los rendimientos y, al vender unidades, por la ganancia o pérdida.</td></tr>
+      <tr><td>SOST</td><td lang="en">The blockchain is infrastructure: it does not take on users’ personal taxes. The issuer may have withholding and reporting duties.</td><td lang="es">La blockchain es infraestructura: no asume los impuestos personales de los usuarios. El emisor puede tener obligaciones de retención e información.</td></tr>
+    </tbody></table>
+    <h3 lang="en">PORTX worked example</h3><h3 lang="es">Ejemplo completo con PORTX</h3>
+    <div class="ui-flow">
+      <div><span lang="en">Profit before tax</span><span lang="es">Beneficio antes de impuestos</span><b>90,000 €</b></div>
+      <div><span lang="en">Corporate tax 25 %</span><span lang="es">Impuesto sobre Sociedades 25 %</span><b class="neg">−22,500 €</b></div>
+      <div><span lang="en">Profit after tax</span><span lang="es">Beneficio después de impuestos</span><b>67,500 €</b></div>
+      <div><span lang="en">Owner 60 %</span><span lang="es">Propietario 60 %</span><b>40,500 €</b></div>
+      <div><span lang="en">Investors 40 %</span><span lang="es">Inversores 40 %</span><b>27,000 €</b></div>
+    </div>
+    <table class="ui-t"><thead><tr><th></th><th lang="en">Owner</th><th lang="es">Propietario</th><th lang="en">Investors</th><th lang="es">Inversores</th></tr></thead><tbody>
+      <tr><td lang="en">Gross dividend</td><td lang="es">Dividendo bruto</td><td>40,500 €</td><td>27,000 €</td></tr>
+      <tr><td lang="en">Withholding 19 %</td><td lang="es">Retención 19 %</td><td>−7,695 €</td><td>−5,130 €</td></tr>
+      <tr><td><b lang="en">Received</b><b lang="es">Recibido</b></td><td><b>32,805 €</b></td><td><b>21,870 €</b></td></tr>
+    </tbody></table>
+    <p lang="en">This assumes all the after-tax profit is legally distributable and that the units are shares with dividend rights. <b>Withholding is an advance payment, not necessarily the final tax</b>: each person settles their own tax return, and may pay more or get money back.</p>
+    <p lang="es">Esto supone que todo el beneficio después de impuestos es legalmente distribuible y que las unidades son participaciones con derecho a dividendo. <b>La retención es un pago a cuenta, no necesariamente el impuesto definitivo</b>: cada persona regulariza en su declaración y puede pagar más o recuperar dinero.</p>
+    <div class="ui-cards">
+      <div><h4 lang="en">Not every unit pays dividends</h4><h4 lang="es">No toda unidad paga dividendos</h4><p lang="en">Interest on debt units, royalties, revenue shares, use rights and gains on sale are different kinds of income and may be taxed differently. A custody receipt for gold pays nothing: only its sale can produce a gain or loss.</p><p lang="es">Los intereses de las unidades de deuda, los royalties, la participación en ingresos, los derechos de uso y las ganancias por venta son rentas distintas y pueden tributar de forma distinta. Un certificado de custodia de oro no paga nada: solo su venta puede producir ganancia o pérdida.</p></div>
+      <div><h4 lang="en">Paid in crypto, still taxed</h4><h4 lang="es">Cobrar en cripto no exime</h4><p lang="en">Receiving income in SOST or a stablecoin does not remove the tax: its value in euros at the moment of payment must be recorded.</p><p lang="es">Recibir rendimientos en SOST o en una stablecoin no elimina el impuesto: hay que registrar su valor en euros en el momento del pago.</p></div>
+      <div><h4 lang="en">Rates are dated and editable</h4><h4 lang="es">Tipos fechados y editables</h4><p lang="en">The simulator uses 25 % (Spain’s general corporate rate; reduced rates exist for some companies) and 19 % (the withholding on dividends and interest in the Spanish Tax Agency’s 2026 retention table). Check the official source for your case.</p><p lang="es">El simulador usa el 25 % (tipo general del Impuesto sobre Sociedades en España; existen tipos reducidos para algunas empresas) y el 19 % (retención sobre dividendos e intereses en el cuadro de retenciones 2026 de la Agencia Tributaria). Comprueba la fuente oficial para tu caso.</p></div>
+    </div>
+    <div class="adv-only ui-note">
+      <p lang="en"><b>More detail (Spain, illustrative).</b> For individuals, dividends, interest and gains on sale go into the savings base, taxed on a progressive scale (19 % on the first tranche, rising for higher amounts); the 19 % withholding is credited against it. Corporate holders include dividends in their corporate tax, with exemptions for qualifying stakes. Non-residents are subject to non-resident income tax, possibly reduced by a double-tax treaty. The annual withholding summary (form 193) and the quarterly returns (form 123) are the issuer’s duty, not SOST’s. Sources: <a href="https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2026/CUADRO_TIPOS_RETENCION_IRPF_2026.pdf" rel="noopener" target="_blank">AEAT retention table 2026</a>, <a href="https://sede.agenciatributaria.gob.es/" rel="noopener" target="_blank">sede.agenciatributaria.gob.es</a>.</p>
+      <p lang="es"><b>Más detalle (España, ilustrativo).</b> Para personas físicas, dividendos, intereses y ganancias por venta van a la base del ahorro, que tributa por una escala progresiva (19 % en el primer tramo, más en importes mayores); la retención del 19 % se descuenta de esa cuota. Las sociedades titulares integran los dividendos en su Impuesto sobre Sociedades, con exenciones para participaciones cualificadas. Los no residentes tributan por el IRNR, que un convenio de doble imposición puede reducir. El resumen anual de retenciones (modelo 193) y las declaraciones trimestrales (modelo 123) son obligación del emisor, no de SOST. Fuentes: <a href="https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2026/CUADRO_TIPOS_RETENCION_IRPF_2026.pdf" rel="noopener" target="_blank">cuadro de retenciones AEAT 2026</a>, <a href="https://sede.agenciatributaria.gob.es/" rel="noopener" target="_blank">sede.agenciatributaria.gob.es</a>.</p>
+      <p lang="en"><b>Tax tools we plan</b> (RESEARCH, not implemented): versioned rate tables linked to the official source and date; per-holder withholding by jurisdiction and profile; payment receipts and annual income certificates; exports for accounting; euro value of crypto payments at payment time. <b>Personal tax data never goes on the public chain</b> — it stays with the issuer or the holder.</p>
+      <p lang="es"><b>Herramientas fiscales previstas</b> (RESEARCH, no implementadas): tablas de tipos versionadas y vinculadas a su fuente oficial y fecha; retención por titular según jurisdicción y perfil; justificantes de pago y certificados anuales de rendimientos; exportación contable; valor en euros de los pagos en cripto en el momento del pago. <b>Los datos fiscales personales nunca van a la cadena pública</b>: se quedan en el emisor o en el titular.</p></div>
+  </div>
+
+  <!-- 3 · CURRENCIES -->
+  <div class="ui-p" data-p="cur" hidden>
+    <h3 lang="en">SOST pays the network fee. It does not have to be the money you invest or receive.</h3><h3 lang="es">SOST paga la comisión de red. No tiene por qué ser el dinero que inviertes o cobras.</h3>
+    <p lang="en">An investor should not have to carry SOST’s price swings to own a share of a container fleet. The issuer fixes the contract currency and the payment options; the investor picks among them.</p>
+    <p lang="es">Un inversor no debería tener que soportar las oscilaciones del precio de SOST para tener una parte de una flota de contenedores. El emisor fija la moneda del contrato y las formas de pago; el inversor elige entre ellas.</p>
+    <table class="ui-t"><thead><tr><th lang="en">Currency role</th><th lang="es">Papel de la moneda</th><th lang="en">Meaning</th><th lang="es">Significado</th><th lang="en">PORTX example</th><th lang="es">Ejemplo PORTX</th></tr></thead><tbody>
+      <tr><td lang="en">Denomination</td><td lang="es">Denominación</td><td lang="en">The currency the contract counts in</td><td lang="es">La moneda en que cuenta el contrato</td><td>EUR</td></tr>
+      <tr><td lang="en">Purchase</td><td lang="es">Compra</td><td lang="en">What the investor pays with</td><td lang="es">Con qué paga el inversor</td><td>EUR, USDC, SOST</td></tr>
+      <tr><td lang="en">Distribution</td><td lang="es">Distribución</td><td lang="en">What income is paid in</td><td lang="es">En qué se pagan los rendimientos</td><td lang="en">EUR by bank, or USDC, or SOST</td><td lang="es">EUR por banco, o USDC, o SOST</td></tr>
+      <tr><td lang="en">Settlement</td><td lang="es">Liquidación</td><td lang="en">Where the payment becomes final</td><td lang="es">Dónde el pago se vuelve definitivo</td><td lang="en">Bank, stablecoin chain or SOST chain</td><td lang="es">Banco, cadena de la stablecoin o cadena SOST</td></tr>
+      <tr><td lang="en">Network fee</td><td lang="es">Comisión de red</td><td lang="en">Always SOST, the native coin</td><td lang="es">Siempre SOST, la moneda nativa</td><td lang="en">a few thousandths of a SOST per transaction</td><td lang="es">unas milésimas de SOST por transacción</td></tr>
+    </tbody></table>
+    <table class="ui-t"><thead><tr><th lang="en">Paid in</th><th lang="es">Pagado en</th><th lang="en">How</th><th lang="es">Cómo</th><th lang="en">Who must be trusted</th><th lang="es">En quién hay que confiar</th></tr></thead><tbody>
+      <tr><td>SOST</td><td lang="en">Native transfer on the SOST chain — can be automated end to end</td><td lang="es">Transferencia nativa en la cadena SOST — automatizable de principio a fin</td><td lang="en">Only the chain’s rules (plus a price source if the contract is in euros)</td><td lang="es">Solo las reglas de la cadena (más una fuente de precios si el contrato es en euros)</td></tr>
+      <tr><td>USDC / USDT</td><td lang="en">Transfer on the stablecoin’s chain; USDT only where it is legally admissible</td><td lang="es">Transferencia en la cadena de la stablecoin; USDT solo donde sea legalmente admisible</td><td lang="en">The stablecoin issuer and that chain</td><td lang="es">El emisor de la stablecoin y esa cadena</td></tr>
+      <tr><td>EUR / USD</td><td lang="en">Bank transfer</td><td lang="es">Transferencia bancaria</td><td lang="en">The banks or a licensed payment provider; a bank transfer cannot be verified by a blockchain without a trusted external source</td><td lang="es">Los bancos o un proveedor de pagos autorizado; una blockchain no puede verificar una transferencia bancaria sin una fuente externa fiable</td></tr>
+    </tbody></table>
+    <div class="uas-card"><h4 lang="en">Try it: convert a payment with independent prices</h4><h4 lang="es">Pruébalo: convertir un pago con precios independientes</h4>
+      <div class="ui-form">
+        <label class="f"><span lang="en">Amount owed (EUR)</span><span lang="es">Importe debido (EUR)</span><input id="ucAmt" type="number" value="1000" step="10" inputmode="decimal"></label>
+        <label class="f"><span lang="en">Pay in</span><span lang="es">Pagar en</span><select id="ucTo"><option>EUR</option><option>USD</option><option>USDC</option><option>SOST</option></select></label>
+        <label class="f"><span lang="en">Price source 1 (units per EUR)</span><span lang="es">Fuente de precio 1 (unidades por EUR)</span><input id="ucS1" type="number" value="1.08" step="any" inputmode="decimal"></label>
+        <label class="f"><span lang="en">Price source 2</span><span lang="es">Fuente de precio 2</span><input id="ucS2" type="number" value="1.081" step="any" inputmode="decimal"></label>
+        <label class="f"><span lang="en">Price source 3</span><span lang="es">Fuente de precio 3</span><input id="ucS3" type="number" value="1.079" step="any" inputmode="decimal"></label>
+        <label class="f"><span lang="en">Maximum disagreement %</span><span lang="es">Discrepancia máxima %</span><input id="ucDev" type="number" value="1" step="0.1" inputmode="decimal"></label>
+      </div>
+      <div class="ui-res" id="ucOut" aria-live="polite"></div>
+      <p class="fh" lang="en">All prices here are made up. Type a very different third price to see the payment refused. For SOST, enter SOST per euro from real markets; the SOST Gold Reference is a reference, not a market price, and is never used to convert payments.</p>
+      <p class="fh" lang="es">Todos los precios aquí son inventados. Escribe un tercer precio muy distinto para ver el pago rechazado. Para SOST, introduce SOST por euro de mercados reales; la SOST Gold Reference es una referencia, no un precio de mercado, y nunca se usa para convertir pagos.</p></div>
+    <div class="adv-only ui-note"><p lang="en"><b>Design (RESEARCH).</b> Median of at least three independent quotes, signed by their sources, with a maximum spread and a maximum age; if they disagree, the payment waits instead of using a price that could be manipulated. The quotes and median are committed together with the payment batch, so anyone can recompute the conversion. Nothing here is consensus: it is a wallet- and issuer-side rule.</p><p lang="es"><b>Diseño (RESEARCH).</b> Mediana de al menos tres cotizaciones independientes, firmadas por sus fuentes, con dispersión y antigüedad máximas; si discrepan, el pago espera en lugar de usar un precio que podría estar manipulado. Las cotizaciones y la mediana se comprometen junto con el lote de pagos, para que cualquiera pueda recalcular la conversión. Nada de esto es consenso: es una regla de la cartera y del emisor.</p></div>
+  </div>
+
+  <!-- 4 · DISTRIBUTION -->
+  <div class="ui-p" data-p="dist" hidden>
+    <h3 lang="en">Paying thousands of holders without thousands of transactions</h3><h3 lang="es">Pagar a miles de titulares sin miles de transacciones</h3>
+    <ol class="ui-steps">
+      <li lang="en"><b>The issuer deposits</b> the amount to distribute (in SOST on-chain; in euros or stablecoins through a payment provider).</li><li lang="es"><b>El emisor deposita</b> el importe a repartir (en SOST en cadena; en euros o stablecoins mediante un proveedor de pagos).</li>
+      <li lang="en"><b>Snapshot at a height:</b> who holds how many units at block <i>h</i>, taken only once <i>h</i> is deep enough that a reorganization cannot change it.</li><li lang="es"><b>Instantánea a una altura:</b> quién tiene cuántas unidades en el bloque <i>h</i>, tomada solo cuando <i>h</i> es lo bastante profundo para que una reorganización no la cambie.</li>
+      <li lang="en"><b>One root for everybody:</b> each line (holder, units, amount) becomes a leaf of a Merkle tree; only the 32-byte root is published.</li><li lang="es"><b>Una raíz para todos:</b> cada línea (titular, unidades, importe) es una hoja de un árbol Merkle; solo se publica la raíz de 32 bytes.</li>
+      <li lang="en"><b>Each holder claims</b> with a short proof. A forged amount does not lead to the root; a second claim of the same line is refused.</li><li lang="es"><b>Cada titular cobra</b> con una prueba corta. Un importe falsificado no lleva a la raíz; un segundo cobro de la misma línea se rechaza.</li>
+    </ol>
+    <div class="uas-card"><h4 lang="en">Try it (virtual)</h4><h4 lang="es">Pruébalo (virtual)</h4>
+      <div class="ui-form">
+        <label class="f"><span lang="en">Amount to distribute this period</span><span lang="es">Importe a repartir en este periodo</span><input id="udAmt" type="number" value="16875" step="any" inputmode="decimal"></label>
+        <label class="f"><span lang="en">Reference height</span><span lang="es">Altura de referencia</span><input id="udH" type="number" value="52000" inputmode="numeric"></label>
+      </div>
+      <button type="button" class="uas-btn pri" id="udBuild"><span lang="en">Take the snapshot and publish the root</span><span lang="es">Tomar la instantánea y publicar la raíz</span></button>
+      <div id="udTbl"></div><div class="ui-res" id="udOut" aria-live="polite"></div></div>
+    <div class="adv-only ui-note"><p lang="en"><b>What this solves and what it does not.</b> Holder lists cannot be edited after the root is published; payment is pull-based, so cost does not grow with one transaction per holder; a spent claim marker prevents double payment; a deep snapshot height avoids reorg effects. It does <b>not</b> prove that the issuer deposited the right total: that depends on the declared profit (see “Backing &amp; proof”). On the SOST chain this needs no new consensus rule for SOST payments if done by a claim service holding the deposit, but trust-minimised claims (the chain itself checking the proof) would need a new output type — a consensus change that requires validation and explicit authorization. Status: <b>RESEARCH</b>; the demo above is a <b>SIMULATION</b> in your browser.</p>
+      <p lang="es"><b>Qué resuelve y qué no.</b> La lista de titulares no se puede editar una vez publicada la raíz; el cobro es a demanda, así que el coste no crece con una transacción por titular; una marca de cobro gastada impide el pago doble; una altura de instantánea profunda evita los efectos de una reorganización. <b>No</b> demuestra que el emisor depositara el total correcto: eso depende del beneficio declarado (ver “Respaldo y pruebas”). En la cadena SOST no hace falta una regla de consenso nueva para pagos en SOST si lo hace un servicio de cobro que guarda el depósito, pero los cobros con confianza mínima (que la propia cadena compruebe la prueba) necesitarían un tipo de salida nuevo — un cambio de consenso que requiere validación y autorización expresa. Estado: <b>RESEARCH</b>; la demo de arriba es una <b>SIMULACIÓN</b> en tu navegador.</p></div>
+  </div>
+
+  <!-- 5 · RIGHTS -->
+  <div class="ui-p" data-p="rights" hidden>
+    <h3 lang="en">A unit gives exactly the rights its contract says — nothing automatically</h3><h3 lang="es">Una unidad da exactamente los derechos que dice su contrato — nada automáticamente</h3>
+    <table class="ui-t"><thead><tr><th lang="en">Type</th><th lang="es">Tipo</th><th lang="en">Gives the right to</th><th lang="es">Da derecho a</th><th lang="en">Example</th><th lang="es">Ejemplo</th></tr></thead><tbody>
+      <tr><td lang="en">Tokenized share</td><td lang="es">Acción tokenizada</td><td lang="en">Part of a company: dividends, votes, liquidation</td><td lang="es">Parte de una sociedad: dividendos, voto, liquidación</td><td lang="en">TOWER as shares of the property company</td><td lang="es">TOWER como acciones de la sociedad patrimonial</td></tr>
+      <tr><td lang="en">Company participation</td><td lang="es">Participación societaria</td><td lang="en">Same, for limited companies (Spanish SL)</td><td lang="es">Igual, en sociedades limitadas (SL)</td><td lang="en">VINO as participations of the winery</td><td lang="es">VINO como participaciones de la bodega</td></tr>
+      <tr><td>Revenue share</td><td lang="en">A % of revenue, paid before profit</td><td lang="es">Un % de los ingresos, antes del beneficio</td><td>WINDX 35 %</td></tr>
+      <tr><td>Profit share</td><td lang="en">A % of profit, no ownership</td><td lang="es">Un % del beneficio, sin propiedad</td><td>PORTX</td></tr>
+      <tr><td>Royalty token</td><td lang="en">A % of a product’s sales</td><td lang="es">Un % de las ventas de un producto</td><td lang="en">MROY 2 % of a mine’s sales</td><td lang="es">MROY 2 % de las ventas de una mina</td></tr>
+      <tr><td>Debt token</td><td lang="en">Principal back plus agreed interest</td><td lang="es">Devolución del principal más el interés pactado</td><td lang="en">HYDRO 6 % bond</td><td lang="es">Bono HYDRO al 6 %</td></tr>
+      <tr><td>Asset-backed token</td><td lang="en">A defined claim on a backing asset</td><td lang="es">Un derecho definido sobre un activo de respaldo</td><td>GOLDV, SILVR, WHEAT</td></tr>
+      <tr><td>Utility token</td><td lang="en">Access to a product or service</td><td lang="es">Acceso a un producto o servicio</td><td lang="en">GPUX compute hours</td><td lang="es">Horas de cómputo GPUX</td></tr>
+      <tr><td lang="en">Use right</td><td lang="es">Derecho de uso</td><td lang="en">Using a resource, not owning it</td><td lang="es">Usar un recurso, sin ser dueño</td><td lang="en">AQUA water allocation</td><td lang="es">Asignación de agua AQUA</td></tr>
+      <tr><td lang="en">Ownership right</td><td lang="es">Derecho de propiedad</td><td lang="en">Title to the thing itself (rarely direct; usually through a company or a custodian)</td><td lang="es">La titularidad de la cosa (rara vez directa; normalmente mediante una sociedad o un custodio)</td><td lang="en">Allocated gold bars</td><td lang="es">Lingotes de oro asignados</td></tr>
+      <tr><td lang="en">Payment right</td><td lang="es">Derecho de cobro</td><td lang="en">Collecting a receivable</td><td lang="es">Cobrar un crédito</td><td lang="en">Invoices of a lessee</td><td lang="es">Facturas de un arrendatario</td></tr>
+      <tr><td lang="en">Voting right</td><td lang="es">Derecho de voto</td><td lang="en">Deciding in meetings, if the contract or statutes grant it</td><td lang="es">Decidir en juntas, si lo conceden el contrato o los estatutos</td><td lang="en">TOWER shares</td><td lang="es">Acciones TOWER</td></tr>
+      <tr><td lang="en">Liquidation right</td><td lang="es">Derecho de liquidación</td><td lang="en">A share of what is left if the business is wound up, after creditors</td><td lang="es">Una parte de lo que quede si se liquida el negocio, después de los acreedores</td><td lang="en">HOMES if the building is sold</td><td lang="es">HOMES si se vende el edificio</td></tr>
+    </tbody></table>
+    <div class="ui-cards">
+      <div><h4 lang="en">The chain records units, not rights</h4><h4 lang="es">La cadena registra unidades, no derechos</h4><p lang="en">Creating digital units does not by itself give any right over a physical asset. The legal validity depends on the contract, the applicable law and the regulatory requirements. Universal Assets provides the technology; the issuer defines, and is responsible for, what each unit means.</p><p lang="es">Crear unidades digitales no da por sí mismo ningún derecho sobre un activo físico. La validez jurídica depende del contrato, la ley aplicable y los requisitos regulatorios. Universal Assets aporta la tecnología; el emisor define qué significa cada unidad y responde de ello.</p></div>
+      <div><h4 lang="en">Linking the legal document to the asset</h4><h4 lang="es">Vincular el documento jurídico al activo</h4><p lang="en">In the V17 candidate code the asset definition already carries a <code>manifest_hash</code>: the SHA-256 of a document package (contract, terms, rights). It is written once at GENESIS and can never change, so anyone can check that the document they were given is the one the asset was created with. It proves <i>which</i> document, not that its content is true or enforceable.</p><p lang="es">En el código del candidato V17 la definición del activo ya lleva un <code>manifest_hash</code>: el SHA-256 de un paquete documental (contrato, condiciones, derechos). Se escribe una vez en GENESIS y nunca puede cambiar, así que cualquiera puede comprobar que el documento recibido es aquel con el que se creó el activo. Demuestra <i>qué</i> documento es, no que su contenido sea cierto o exigible.</p></div>
+    </div>
+    <div class="adv-only ui-note"><p lang="en"><b>Contract amendments (RESEARCH).</b> Since the definition is immutable, later amendments would be published as signed, timestamped documents that reference the original hash, forming a chain of versions; electronic signatures (eIDAS qualified signatures in the EU), a verifiable issuer identity and a named jurisdiction and court close the loop. What software can check: the document, its signatures, its date, its sequence. What needs the outside world: whether the issuer really owns the asset and whether a court will enforce the rights.</p><p lang="es"><b>Modificaciones del contrato (RESEARCH).</b> Como la definición es inmutable, las modificaciones posteriores se publicarían como documentos firmados y sellados en el tiempo que hacen referencia al hash original, formando una cadena de versiones; las firmas electrónicas (firmas cualificadas eIDAS en la UE), una identidad verificable del emisor y una jurisdicción y tribunal designados cierran el círculo. Lo que el software puede comprobar: el documento, sus firmas, su fecha, su secuencia. Lo que necesita el mundo exterior: si el emisor es realmente dueño del activo y si un tribunal hará cumplir los derechos.</p></div>
+  </div>
+
+  <!-- 6 · BACKING -->
+  <div class="ui-p" data-p="back" hidden>
+    <h3 lang="en">What if the issuer lies?</h3><h3 lang="es">¿Y si el emisor miente?</h3>
+    <p lang="en">Even with a perfect blockchain, an issuer could: not own the 900 containers; declare less profit than it made; not pay what it promised; sell or mortgage the containers; go bankrupt. The chain protects the digital record. It cannot see the physical world by itself.</p>
+    <p lang="es">Aunque la blockchain funcione perfectamente, un emisor podría: no tener los 900 contenedores; declarar menos beneficio del obtenido; no pagar lo prometido; vender o hipotecar los contenedores; entrar en concurso. La cadena protege el registro digital. Por sí sola no puede ver el mundo físico.</p>
+    <table class="ui-t"><thead><tr><th lang="en">Asset</th><th lang="es">Activo</th><th lang="en">Evidence that helps</th><th lang="es">Pruebas que ayudan</th><th lang="en">Its limit</th><th lang="es">Su límite</th></tr></thead><tbody>
+      <tr><td lang="en">Gold, silver</td><td lang="es">Oro, plata</td><td lang="en">Bar list (refiner, serial, weight), vault audit, insurance</td><td lang="es">Lista de lingotes (refinador, serie, peso), auditoría de cámara, seguro</td><td lang="en">The same bar can be pledged elsewhere unless liabilities are proved too</td><td lang="es">El mismo lingote puede estar pignorado en otro sitio si no se prueban también los pasivos</td></tr>
+      <tr><td lang="en">Buildings, homes</td><td lang="es">Edificios, viviendas</td><td lang="en">Land registry extract, cadastre, charges, leases</td><td lang="es">Nota registral, catastro, cargas, contratos</td><td lang="en">Valid on its date; new mortgages can appear later</td><td lang="es">Válida en su fecha; pueden aparecer hipotecas después</td></tr>
+      <tr><td lang="en">Mines</td><td lang="es">Minas</td><td lang="en">Concession, qualified reserve report, smelter statements</td><td lang="es">Concesión, informe de reservas cualificado, liquidaciones de fundición</td><td lang="en">Reserves are estimates</td><td lang="es">Las reservas son estimaciones</td></tr>
+      <tr><td lang="en">Containers, machinery</td><td lang="es">Contenedores, maquinaria</td><td lang="en">Serial numbers (ISO 6346), GPS/IoT trackers, depot records</td><td lang="es">Números de serie (ISO 6346), rastreadores GPS/IoT, registros de depósito</td><td lang="en">A tracker proves a device moves, not who owns the box</td><td lang="es">Un rastreador demuestra que un aparato se mueve, no de quién es la caja</td></tr>
+      <tr><td lang="en">Crops, grain</td><td lang="es">Cosechas, grano</td><td lang="en">Weighbridge tickets, silo sensors, satellite imagery, crop insurance</td><td lang="es">Tiques de báscula, sensores de silo, imágenes satelitales, seguro agrario</td><td lang="en">Sensors can be tampered with; counts are periodic</td><td lang="es">Los sensores se pueden manipular; los recuentos son periódicos</td></tr>
+      <tr><td lang="en">Energy plants</td><td lang="es">Instalaciones energéticas</td><td lang="en">Grid-operator metering, permits, power purchase agreements</td><td lang="es">Medidas del operador de red, permisos, contratos PPA</td><td lang="en">Meters show output, not net profit</td><td lang="es">Los contadores muestran producción, no beneficio neto</td></tr>
+      <tr><td lang="en">Receivables</td><td lang="es">Derechos de cobro</td><td lang="en">E-invoices signed by the debtor, payment records</td><td lang="es">Facturas electrónicas firmadas por el deudor, registros de cobro</td><td lang="en">The same invoice can be sold twice (factoring fraud)</td><td lang="es">La misma factura se puede vender dos veces (fraude de factoring)</td></tr>
+      <tr><td lang="en">Carbon credits</td><td lang="es">Créditos de carbono</td><td lang="en">Registry serials locked or retired for the asset</td><td lang="es">Números de serie del registro bloqueados o retirados para el activo</td><td lang="en">Only as good as the registry and the methodology</td><td lang="es">Vale lo que valgan el registro y la metodología</td></tr>
+    </tbody></table>
+    <div class="ui-cards">
+      <div><h4 lang="en">Proof of reserves is not solvency</h4><h4 lang="es">Prueba de reservas no es solvencia</h4><p lang="en">Showing 120 kg of gold means little if the custodian owes 150 kg to others. A useful proof covers reserves <i>and</i> liabilities and charges, at the same date.</p><p lang="es">Enseñar 120 kg de oro significa poco si el custodio debe 150 kg a otros. Una prueba útil cubre reservas <i>y</i> pasivos y cargas, en la misma fecha.</p></div>
+      <div><h4 lang="en">A signed document can still be false</h4><h4 lang="es">Un documento firmado puede ser falso</h4><p lang="en">A hash proves a document was not changed; a signature proves who signed it. Neither proves the content is true. That is why evidence should come from several independent sources.</p><p lang="es">Un hash demuestra que un documento no se modificó; una firma demuestra quién lo firmó. Ninguno demuestra que el contenido sea cierto. Por eso las pruebas deben venir de varias fuentes independientes.</p></div>
+      <div><h4 lang="en">Declared profit vs. real profit</h4><h4 lang="es">Beneficio declarado frente a real</h4><p lang="en">Cryptography can show that accounts were not altered after being committed, and match revenue to signed invoices and bank or smelter statements. It cannot prove that no income was hidden. Cross-checking independent records (meters, registries, counterparties) and audit rights in the contract reduce under-reporting; they do not eliminate it.</p><p lang="es">La criptografía puede demostrar que las cuentas no se alteraron tras comprometerlas, y casar los ingresos con facturas firmadas y extractos bancarios o de fundición. No puede demostrar que no se ocultaron ingresos. El cruce de registros independientes (contadores, registros públicos, contrapartes) y el derecho de auditoría en el contrato reducen la infradeclaración; no la eliminan.</p></div>
+    </div>
+    <h3 lang="en">Evidence levels (proposal)</h3><h3 lang="es">Niveles de evidencia (propuesta)</h3>
+    <ol class="ui-steps">
+      <li lang="en">Digital asset with no evidence</li><li lang="es">Activo digital sin respaldo acreditado</li>
+      <li lang="en">Contract document committed (<code>manifest_hash</code>)</li><li lang="es">Documento contractual comprometido (<code>manifest_hash</code>)</li>
+      <li lang="en">Physical title evidenced (registry, serials)</li><li lang="es">Titularidad física acreditada (registro, números de serie)</li>
+      <li lang="en">Custody verified by a third party</li><li lang="es">Custodia verificada por un tercero</li>
+      <li lang="en">Reserves <i>and</i> liabilities verified</li><li lang="es">Reservas <i>y</i> pasivos verificados</li>
+      <li lang="en">Verifiable financial information</li><li lang="es">Información financiera verificable</li>
+      <li lang="en">Under a stated regulatory regime</li><li lang="es">Sujeto a un régimen regulatorio declarado</li>
+    </ol>
+    <p class="fh" lang="en">Each piece of evidence would carry its source, date, validity period, signature or hash, limits, how to check it and whether it is current, expired, contradicted or revoked. A level describes what was evidenced; it is not a rating, a guarantee of solvency or returns, or a recommendation. Status: RESEARCH.</p>
+    <p class="fh" lang="es">Cada prueba llevaría su fuente, fecha, vigencia, firma o hash, limitaciones, cómo comprobarla y si está vigente, caducada, contradicha o revocada. Un nivel describe lo que se acreditó; no es una calificación, ni garantía de solvencia o rentabilidad, ni una recomendación. Estado: RESEARCH.</p>
+    <div class="adv-only ui-note"><p lang="en"><b>Research lines.</b> Merkle-committed ledgers and inventories (each container ID a leaf, so a holder can check one without seeing the rest); zero-knowledge proofs that a revenue total matches a set of signed invoices without revealing customers; TLS-notarized bank statements (zkTLS) as an emerging technique; preventing double tokenization by committing the physical identifier (cadastral reference, bar serial, registry serial) in a public index so a second asset on the same identifier is visible. None of these is implemented; each still depends on the honesty or accountability of the source that signs the data.</p><p lang="es"><b>Líneas de investigación.</b> Contabilidades e inventarios comprometidos con Merkle (cada contenedor una hoja, para que un titular compruebe uno sin ver el resto); pruebas de conocimiento cero de que un total de ingresos cuadra con un conjunto de facturas firmadas sin revelar clientes; extractos bancarios notarizados por TLS (zkTLS) como técnica emergente; evitar la doble tokenización comprometiendo el identificador físico (referencia catastral, serie del lingote, serie del registro) en un índice público, para que un segundo activo sobre el mismo identificador sea visible. Nada de esto está implementado; todo sigue dependiendo de la honestidad o responsabilidad de la fuente que firma los datos.</p></div>
+  </div>
+
+  <!-- 7 · SECURITY -->
+  <div class="ui-p" data-p="sec" hidden>
+    <h3 lang="en">Native assets: the rules are in every node</h3><h3 lang="es">Activos nativos: las reglas están en cada nodo</h3>
+    <p lang="en">An ERC-20 token lives in one smart contract; a bug in that contract can drain it. A Universal Asset is checked by the same consensus code that checks SOST. That removes the per-token contract risk and concentrates the risk in the consensus rules, which therefore must be extremely well tested.</p>
+    <p lang="es">Un token ERC-20 vive en un contrato inteligente; un fallo en ese contrato puede vaciarlo. Un Universal Asset lo comprueba el mismo código de consenso que comprueba SOST. Eso elimina el riesgo de un contrato por token y concentra el riesgo en las reglas de consenso, que por eso deben estar probadísimas.</p>
+    <table class="ui-t"><thead><tr><th lang="en">Attack</th><th lang="es">Ataque</th><th lang="en">Protection</th><th lang="es">Protección</th><th lang="en">Status</th><th lang="es">Estado</th></tr></thead><tbody>
+      <tr><td lang="en">Units out of nothing</td><td lang="es">Unidades de la nada</td><td lang="en">Conservation rule in consensus</td><td lang="es">Regla de conservación en el consenso</td><td>IMPLEMENTED · TESTED (V17 candidate)</td></tr>
+      <tr><td lang="en">Issuing above the maximum</td><td lang="es">Emitir sobre el máximo</td><td lang="en">Cap checked by every node (burned units count)</td><td lang="es">Tope comprobado por cada nodo (las quemadas cuentan)</td><td>IMPLEMENTED · TESTED</td></tr>
+      <tr><td lang="en">Issuing without authority</td><td lang="es">Emitir sin autoridad</td><td lang="en">Only a transaction spending ISSUE_AUTH</td><td lang="es">Solo una transacción que gasta ISSUE_AUTH</td><td>IMPLEMENTED · TESTED</td></tr>
+      <tr><td lang="en">Double spend</td><td lang="es">Doble gasto</td><td lang="en">UTXO validation</td><td lang="es">Validación UTXO</td><td>IMPLEMENTED · TESTED</td></tr>
+      <tr><td lang="en">Forged transfer</td><td lang="es">Transferencia falsificada</td><td lang="en">Signatures</td><td lang="es">Firmas</td><td>IMPLEMENTED</td></tr>
+      <tr><td lang="en">Changing the definition or contract hash</td><td lang="es">Cambiar la definición o el hash del contrato</td><td lang="en">Definition immutable after GENESIS</td><td lang="es">Definición inmutable tras GENESIS</td><td>IMPLEMENTED</td></tr>
+      <tr><td lang="en">Fake symbol (two “GOLD”s)</td><td lang="es">Símbolo falso (dos “GOLD”)</td><td lang="en">The asset_id is unique, the symbol is not: wallets must show the asset_id</td><td lang="es">El asset_id es único, el símbolo no: las carteras deben mostrar el asset_id</td><td lang="en">by design · wallet warnings in development</td><td lang="es">por diseño · avisos de cartera en desarrollo</td></tr>
+      <tr><td lang="en">Theft of ISSUE_AUTH</td><td lang="es">Robo de ISSUE_AUTH</td><td lang="en">Keep it in a multisig address; seal the asset (spend it to nobody) when no more issuance is needed</td><td lang="es">Guardarla en una dirección multifirma; sellar el activo (gastarla a nadie) cuando no haga falta emitir más</td><td>IMPLEMENTED (seal) · RESEARCH (key protection)</td></tr>
+      <tr><td lang="en">Reorganizations</td><td lang="es">Reorganizaciones</td><td lang="en">Confirmations; SACS recovery work</td><td lang="es">Confirmaciones; trabajos de recuperación SACS</td><td>LAB</td></tr>
+      <tr><td lang="en">51 % attack</td><td lang="es">Ataque del 51 %</td><td lang="en">Depends on how decentralized mining really is — today one producer mines most blocks</td><td lang="es">Depende de lo descentralizada que esté la minería — hoy un productor mina la mayoría de bloques</td><td lang="en">open risk</td><td lang="es">riesgo abierto</td></tr>
+      <tr><td lang="en">Unknown bugs</td><td lang="es">Fallos desconocidos</td><td lang="en">AEGIS monitoring (observes, never controls keys, funds or consensus)</td><td lang="es">Vigilancia AEGIS (observa; nunca controla claves, fondos ni consenso)</td><td lang="en">partly running</td><td lang="es">funcionando en parte</td></tr>
+      <tr><td lang="en">Key theft</td><td lang="es">Robo de claves</td><td lang="en">Wallet protection; SpectralKey (future)</td><td lang="es">Protección de cartera; SpectralKey (futuro)</td><td>RESEARCH</td></tr>
+      <tr><td lang="en">Quantum computers, new mathematics</td><td lang="es">Ordenadores cuánticos, matemáticas nuevas</td><td lang="en">Post-quantum signatures as a future migration</td><td lang="es">Firmas post-cuánticas como migración futura</td><td>RESEARCH</td></tr>
+      <tr><td lang="en">Manipulated dividends, fake reserves, oracle manipulation, collusion</td><td lang="es">Dividendos manipulados, reservas falsas, oráculos manipulados, colusión</td><td lang="en">Merkle snapshots, several independent sources, deviation limits — see the other tabs</td><td lang="es">Instantáneas Merkle, varias fuentes independientes, límites de desviación — ver las otras pestañas</td><td>RESEARCH</td></tr>
+    </tbody></table>
+    <p class="fh" lang="en">No system is absolutely secure. Not every protection above is proven or running; an adversarial audit specific to Universal Assets is part of the open work.</p>
+    <p class="fh" lang="es">Ningún sistema es absolutamente seguro. No todas las protecciones de arriba están demostradas ni en funcionamiento; una auditoría adversarial específica de Universal Assets forma parte del trabajo pendiente.</p>
+    <h3 lang="en">What can go wrong for an investor</h3><h3 lang="es">Qué le puede salir mal al inversor</h3>
+    <ul class="ui-list"><li lang="en">Losses in the business, so no dividends.</li><li lang="es">Pérdidas en el negocio, y por tanto sin dividendos.</li><li lang="en">The asset loses value.</li><li lang="es">El activo pierde valor.</li><li lang="en">The issuer becomes insolvent; holders may rank behind other creditors.</li><li lang="es">El emisor entra en insolvencia; los titulares pueden ir detrás de otros acreedores.</li><li lang="en">Nobody wants to buy the units.</li><li lang="es">Nadie quiere comprar las unidades.</li><li lang="en">Partial or total loss of the money invested.</li><li lang="es">Pérdida parcial o total del dinero invertido.</li></ul>
+  </div>
+
+  <!-- 8 · MARKET -->
+  <div class="ui-p" data-p="mkt" hidden>
+    <h3 lang="en">Selling your units to someone else</h3><h3 lang="es">Vender tus unidades a otra persona</h3>
+    <div class="ui-cards">
+      <div><h4 lang="en">Units for SOST, in one step</h4><h4 lang="es">Unidades por SOST, en un solo paso</h4><p lang="en">Both legs live on the same chain, so one transaction can move the units to the buyer and the SOST to the seller: either both happen or neither (delivery versus payment). The V17 candidate also has hash-locked outputs (HTLC) for swaps across chains.</p><p lang="es">Las dos partes viven en la misma cadena, así que una transacción puede llevar las unidades al comprador y los SOST al vendedor: o pasan las dos cosas o ninguna (entrega contra pago). El candidato V17 tiene además salidas con bloqueo hash (HTLC) para intercambios entre cadenas.</p></div>
+      <div><h4 lang="en">Paid in euros or stablecoins</h4><h4 lang="es">Pagado en euros o stablecoins</h4><p lang="en">The payment happens off the SOST chain, so something external must confirm it: an escrow, a licensed payment provider or a stablecoin bridge. A bank transfer cannot be verified in a decentralized way without a reliable external source.</p><p lang="es">El pago ocurre fuera de la cadena SOST, así que algo externo debe confirmarlo: un escrow, un proveedor de pagos autorizado o un puente de stablecoins. Una transferencia bancaria no se puede verificar de forma descentralizada sin una fuente externa fiable.</p></div>
+      <div><h4 lang="en">Rules of the market</h4><h4 lang="es">Reglas del mercado</h4><p lang="en">If the units are financial instruments, an organized secondary market needs authorized entities, and some assets restrict who can buy (investor type, country). Today the chain does not enforce such restrictions; they would be a contract and wallet layer.</p><p lang="es">Si las unidades son instrumentos financieros, un mercado secundario organizado requiere entidades autorizadas, y algunos activos restringen quién puede comprar (tipo de inversor, país). Hoy la cadena no aplica esas restricciones; serían una capa de contrato y de cartera.</p></div>
+    </div>
+    <p class="fh" lang="en">Status: single-transaction swap — each input is signed on its own, so a two-party transaction is possible in principle (LAB check pending); the wallet flow for asset-for-SOST trades is NOT IMPLEMENTED; HTLC — IMPLEMENTED in the V17 candidate, use with assets LAB/RESEARCH; order book — NOT IMPLEMENTED.</p>
+    <p class="fh" lang="es">Estado: intercambio en una transacción — cada entrada se firma por separado, así que una transacción de dos partes es posible en principio (comprobación LAB pendiente); el flujo de cartera para cambiar activos por SOST NO ESTÁ IMPLEMENTADO; HTLC — IMPLEMENTADO en el candidato V17, su uso con activos LAB/RESEARCH; libro de órdenes — NO IMPLEMENTADO.</p>
+  </div>
+
+  <!-- 9 · LAW -->
+  <div class="ui-p" data-p="law" hidden>
+    <h3 lang="en">The same token can be a security in one country and something else in another</h3><h3 lang="es">El mismo token puede ser un valor en un país y otra cosa en otro</h3>
+    <p lang="en">What a unit is legally depends on the rights it gives, not on the technology. Shares, profit rights and debt units are usually financial instruments; custody receipts, use rights and utility units may fall under other rules. Overview only — not legal advice; every item needs checking against current official sources before any real use.</p>
+    <p lang="es">Lo que una unidad es jurídicamente depende de los derechos que da, no de la tecnología. Las acciones, los derechos sobre beneficios y las unidades de deuda suelen ser instrumentos financieros; los certificados de custodia, los derechos de uso y las unidades de utilidad pueden caer bajo otras normas. Solo es un resumen — no es asesoramiento jurídico; cada punto debe comprobarse con fuentes oficiales actuales antes de cualquier uso real.</p>
+    <table class="ui-t"><thead><tr><th lang="en">Where</th><th lang="es">Dónde</th><th lang="en">Main frameworks to check</th><th lang="es">Marcos principales a revisar</th></tr></thead><tbody>
+      <tr><td lang="en">Spain</td><td lang="es">España</td><td lang="en">Securities Markets Law 6/2023 (allows securities represented on distributed ledgers), CNMV; tokenized financial instruments follow securities law, not MiCA</td><td lang="es">Ley 6/2023 de los Mercados de Valores (admite valores representados en registros distribuidos), CNMV; los instrumentos financieros tokenizados siguen la ley de valores, no MiCA</td></tr>
+      <tr><td lang="en">European Union</td><td lang="es">Unión Europea</td><td>MiCA (Reg. 2023/1114), MiFID II, DLT Pilot Regime (Reg. 2022/858), AML rules and the transfer-of-funds “travel rule” (Reg. 2023/1113), GDPR, eIDAS</td></tr>
+      <tr><td lang="en">United States</td><td lang="es">Estados Unidos</td><td lang="en">Federal securities law (SEC); offering exemptions (Reg D, Reg S, Reg A+); FinCEN AML rules</td><td lang="es">Ley federal de valores (SEC); exenciones de oferta (Reg D, Reg S, Reg A+); normas AML de FinCEN</td></tr>
+      <tr><td lang="en">United Kingdom</td><td lang="es">Reino Unido</td><td lang="en">FSMA 2000 and the FCA; Digital Securities Sandbox</td><td lang="es">FSMA 2000 y la FCA; Digital Securities Sandbox</td></tr>
+      <tr><td lang="en">Switzerland</td><td lang="es">Suiza</td><td lang="en">DLT Act (ledger-based securities), FINMA</td><td lang="es">Ley DLT (valores registrados en libro distribuido), FINMA</td></tr>
+      <tr><td lang="en">United Arab Emirates</td><td lang="es">Emiratos Árabes Unidos</td><td>VARA (Dubai), FSRA (ADGM), DFSA (DIFC)</td></tr>
+      <tr><td lang="en">Singapore</td><td lang="es">Singapur</td><td lang="en">Securities and Futures Act, MAS (Project Guardian)</td><td lang="es">Securities and Futures Act, MAS (Project Guardian)</td></tr>
+    </tbody></table>
+    <div class="ui-cards">
+      <div><h4 lang="en">Modular compliance</h4><h4 lang="es">Cumplimiento modular</h4><p lang="en">Rules change faster than blockchains should. The plan is to keep consensus neutral (units, cap, authority) and put jurisdiction-specific rules — investor checks, transfer restrictions, withholding, reporting — in versioned modules of the wallet and the issuer’s services.</p><p lang="es">Las normas cambian más deprisa de lo que debería cambiar una blockchain. El plan es mantener el consenso neutral (unidades, tope, autoridad) y poner las reglas de cada jurisdicción — comprobación de inversores, restricciones de transmisión, retenciones, información — en módulos versionados de la cartera y de los servicios del emisor.</p></div>
+      <div><h4 lang="en">What may need licensed entities</h4><h4 lang="es">Lo que puede requerir entidades autorizadas</h4><p lang="en">Public offers, custody of financial instruments, organized trading, payment services, fiat conversion, and anti-money-laundering identification. Regulated functions stay off until their requirements are met.</p><p lang="es">Las ofertas públicas, la custodia de instrumentos financieros, la negociación organizada, los servicios de pago, la conversión a dinero fiduciario y la identificación contra el blanqueo. Las funciones reguladas siguen apagadas hasta cumplir sus requisitos.</p></div>
+    </div>
+  </div>
+
+  <!-- 10 · SOST -->
+  <div class="ui-p" data-p="sost" hidden>
+    <h3 lang="en">PORTX is not SOST — it runs on SOST</h3><h3 lang="es">PORTX no es SOST — funciona sobre SOST</h3>
+    <table class="ui-t"><tbody>
+      <tr><td>SOST</td><td lang="en">The native coin of the network</td><td lang="es">La moneda nativa de la red</td></tr>
+      <tr><td>PORTX</td><td lang="en">A digital asset created by a company</td><td lang="es">Un activo digital creado por una empresa</td></tr>
+      <tr><td>ConvergenceX</td><td lang="en">Mining and network security</td><td lang="es">Minería y seguridad de la red</td></tr>
+      <tr><td>Universal Assets</td><td lang="en">The technology to create and manage assets</td><td lang="es">La tecnología para crear y gestionar activos</td></tr>
+    </tbody></table>
+    <ul class="ui-list">
+      <li lang="en">Every native asset operation pays the normal network fee in SOST. In the current design there is no extra fee for creating an asset.</li><li lang="es">Cada operación nativa con activos paga la comisión de red normal en SOST. En el diseño actual no hay una comisión adicional por crear un activo.</li>
+      <li lang="en">If many companies use the infrastructure, they need SOST for fees: more demand for SOST and more fees for those the protocol rules pay them to.</li><li lang="es">Si muchas empresas usan la infraestructura, necesitan SOST para comisiones: más demanda de SOST y más comisiones para quienes las reciben según las reglas del protocolo.</li>
+      <li lang="en">That does not guarantee any rise in the SOST price.</li><li lang="es">Eso no garantiza ninguna subida del precio de SOST.</li>
+      <li lang="en">The founder does not receive personal income from each tokenization.</li><li lang="es">El fundador no recibe ingresos personales por cada tokenización.</li>
+    </ul>
+  </div>
+
+  <!-- 11 · STATUS -->
+  <div class="ui-p" data-p="status" hidden>
+    <h3 lang="en">What exists, and what does not yet</h3><h3 lang="es">Qué existe y qué todavía no</h3>
+    <table class="ui-t"><thead><tr><th lang="en">Piece</th><th lang="es">Pieza</th><th lang="en">Status</th><th lang="es">Estado</th></tr></thead><tbody>
+      <tr><td lang="en">Create, transfer, issue, burn (consensus)</td><td lang="es">Crear, transferir, emitir, quemar (consenso)</td><td lang="en">IMPLEMENTED · TESTED in the V17 candidate; OFF on mainnet</td><td lang="es">IMPLEMENTADO · PROBADO en el candidato V17; APAGADO en mainnet</td></tr>
+      <tr><td lang="en">Contract document hash in the definition</td><td lang="es">Hash del documento contractual en la definición</td><td>IMPLEMENTED</td></tr>
+      <tr><td lang="en">Escrow and hash-locked (HTLC) outputs</td><td lang="es">Salidas de escrow y con bloqueo hash (HTLC)</td><td>IMPLEMENTED</td></tr>
+      <tr><td lang="en">Studio, simulator and distribution demo on this page</td><td lang="es">Studio, simulador y demo de reparto en esta página</td><td>SIMULATED</td></tr>
+      <tr><td lang="en">Automatic dividend and royalty distribution</td><td lang="es">Reparto automático de dividendos y royalties</td><td>RESEARCH</td></tr>
+      <tr><td lang="en">Choice of payment currency, price sources</td><td lang="es">Elección de moneda de pago, fuentes de precios</td><td>RESEARCH</td></tr>
+      <tr><td lang="en">Asset-for-SOST trades in the wallet</td><td lang="es">Compraventa de activos por SOST en la cartera</td><td>NOT IMPLEMENTED</td></tr>
+      <tr><td lang="en">Evidence levels, proof of reserves and liabilities</td><td lang="es">Niveles de evidencia, prueba de reservas y pasivos</td><td>RESEARCH</td></tr>
+      <tr><td lang="en">Tax tools (withholding, certificates)</td><td lang="es">Herramientas fiscales (retenciones, certificados)</td><td>NOT IMPLEMENTED</td></tr>
+      <tr><td lang="en">Adversarial audit specific to Universal Assets</td><td lang="es">Auditoría adversarial específica de Universal Assets</td><td lang="en">pending</td><td lang="es">pendiente</td></tr>
+      <tr><td lang="en">Real offers to the public</td><td lang="es">Ofertas reales al público</td><td>REGULATORY VALIDATION PENDING</td></tr>
+    </tbody></table>
+    <p class="fh" lang="en">Everything on this page is a virtual demonstration. Universal Assets is off on mainnet and real operations stay off until the technical, cryptographic, legal and regulatory requirements are met.</p>
+    <p class="fh" lang="es">Todo lo que ves en esta página es una demostración virtual. Universal Assets está apagado en mainnet y las operaciones reales siguen apagadas hasta cumplir los requisitos técnicos, criptográficos, jurídicos y regulatorios.</p>
+  </div>
+</div>
+<style>
+  #invest .ui-lead{color:#cbd5e1;font-size:14.5px;line-height:1.6;max-width:920px;margin:0 0 14px}
+  .ui-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px}.ui-tabs button{font:600 12px ui-monospace,monospace;letter-spacing:.04em;padding:8px 11px;border-radius:999px;border:1px solid #1f2937;background:#000;color:#a7f3d0;cursor:pointer}
+  .ui-tabs button[aria-selected=true]{border-color:#10b981;background:#052e22;color:#fff}
+  .ui-p h3{margin:18px 0 10px;font-size:17px;color:#fff}.ui-p>p{color:#cbd5e1;font-size:14px;line-height:1.6;max-width:920px}
+  .ui-top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end;margin-bottom:10px}.ui-top .f:first-child{grid-column:span 2}
+  .ui-top select,.ui-top input,.ui-form input,.ui-form select{width:100%}
+  .ui-rt{font-size:13.5px;color:#cbd5e1;margin:6px 0 10px}.ui-rt b{color:#6ee7b7}
+  .ui-case{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:14px}.ui-case>div,.ui-cards>div{border:1px solid #1f2937;border-radius:12px;padding:12px;background:#030806}
+  .ui-case h4,.ui-cards h4,.ui-note h4{margin:0 0 6px;font:600 11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#6ee7b7}.ui-case p,.ui-cards p{margin:0;font-size:13px;line-height:1.55;color:#cbd5e1}
+  .ui-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px;margin-bottom:14px}.ui-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ui-r{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #0f172a;font-size:13px;color:#cbd5e1}.ui-r b{font:600 13px ui-monospace,monospace;color:#fff;text-align:right;white-space:nowrap}
+  .ui-r.hi b{color:#6ee7b7}.ui-r.neg b,.ui-t tr.neg td,.ui-flow b.neg{color:#fca5a5}
+  .ui-t{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 12px}.ui-t th{text-align:left;font:600 11px ui-monospace,monospace;letter-spacing:.08em;color:#6ee7b7;border-bottom:1px solid #1f2937;padding:7px 8px}
+  .ui-t td{border-bottom:1px solid #0f172a;padding:7px 8px;color:#e2e8f0;vertical-align:top}.ui-t .ok{color:#6ee7b7;font-weight:600}
+  .ui-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 12px}.ui-flow div{border:1px solid #1f2937;border-radius:12px;padding:12px;background:#030806;font-size:12.5px;color:#94a3b8}.ui-flow b{display:block;font:700 18px ui-monospace,monospace;color:#fff;margin-top:4px}
+  .ui-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:12px 0}
+  .ui-note{border-left:3px solid #10b981;padding:10px 14px;margin:12px 0;background:#02140d;border-radius:0 10px 10px 0}.ui-note p{font-size:13px;line-height:1.6;color:#cbd5e1;margin:0 0 8px}
+  .ui-note code,.ui-p code{font-size:12px;color:#a7f3d0;word-break:break-word}
+  .ui-steps{margin:8px 0 12px;padding-left:22px;color:#e2e8f0;font-size:13.5px;line-height:1.6}.ui-list{color:#e2e8f0;font-size:13.5px;line-height:1.7}
+  .ui-res{margin:10px 0;border-radius:12px;padding:10px 12px;border:1px solid #1f2937;color:#e2e8f0;font-size:13.5px;line-height:1.55;min-height:20px}.ui-res.ok{border-color:#10b981;background:#02140d}.ui-res.bad{border-color:#b91c1c;background:#160404}
+  .ud-root{display:flex;flex-direction:column;gap:4px;margin:10px 0;font-size:12.5px;color:#94a3b8}.ud-root code{color:#a7f3d0;word-break:break-all;font-size:11.5px}
+  #invest .uas-card{margin-bottom:12px}#invest .ui-t .uas-btn{padding:5px 12px;font-size:12px}
+  @media (max-width:980px){.ui-grid{grid-template-columns:1fr}.ui-top{grid-template-columns:1fr 1fr}.ui-flow{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.ui-form,.ui-top{grid-template-columns:1fr}.ui-top .f:first-child{grid-column:auto}.ui-t{display:block;overflow-x:auto}}
+</style>
+</section>
+
 <section class="vs" aria-labelledby="hFee"><div class="wrap">
   <p class="eyebrow" lang="en">Economics</p><p class="eyebrow" lang="es">Economía</p>
   <h2 id="hFee"><span lang="en">What creating an asset costs</span><span lang="es">Qué cuesta crear un activo</span></h2>
@@ -418,7 +739,7 @@
   exV.addEventListener('timeupdate', function () { var t = exV.currentTime; $('uaExPh').textContent = t < 4 ? 'GENESIS' : t < 8 ? 'TRANSFER' : 'BURN'; });
   document.addEventListener('sost:lang', function () { if (exI >= 0) { $('uaExName').textContent = V.t(UAEX[exI][2], UAEX[exI][3]); $('uaExEcon').innerHTML = '<b>' + V.esc(UAEX[exI][1]) + '</b> · ' + V.esc(V.t(UAEX[exI][8], UAEX[exI][9])); } });
   // Studio: loaded when it scrolls near the viewport
-  (function () { var go = function () { import('./core/u-ua-studio-ui.js?v=uas20261203a').then(function (m) { return m.init(); }).catch(function (e) { $('uasRes').textContent = 'Studio unavailable: ' + e.message; }); };
+  (function () { var go = function () { import('./core/u-ua-studio-ui.js?v=uas20261203b').then(function (m) { return m.init(); }).catch(function (e) { $('uasRes').textContent = 'Studio unavailable: ' + e.message; }); };
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); go(); } }, { rootMargin: '400px' }).observe($('uaStudio')); else go(); })();
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { exOn = true; exLoad(); } else if (exOn) exV.pause(); }); }, { rootMargin: '200px' }).observe($('uaEx'));
   else { exOn = true; }
@@ -451,6 +772,7 @@
   });
 })();
 </script>
+<script src="core/u-ua-invest.js?v=uai20261203a" defer></script>
 <script src="core/u-cine.js?v=cine20261130c" defer></script>
 <script src="core/u-audio.js?v=gm-20261130" data-autoplay defer></script>
 </body>
