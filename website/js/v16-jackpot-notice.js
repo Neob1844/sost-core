@@ -22,7 +22,9 @@
     status: 'IN DEVELOPMENT',
     statusLong: 'IN DEVELOPMENT — NOT ACTIVE',
     released: false,                       // no official V17 binaries, tag or checksums exist
-    candidate: 'RC15',                     // main V17 candidate (owner 28-Nov-2026): in validation, not frozen, not a release
+    candidate: 'RC16',                     // main V17 candidate (05-Dec-2026): in validation, not frozen, not a release
+    altTarget: 50000,                      // owner 05-Dec-2026: #45,000 preferred, #50,000 alternative; security before any date
+    securityHold: true,                    // activation on hold until the post-quantum / post-AI security review is complete
     allocation: [                          // PROPOSED V17 allocation of the block subsidy
       { pct: 70, key: 'pow', label: 'PoW', long: 'Proof-of-Work miners (+ all fees)' },
       { pct: 5,  key: 'dtd', label: 'DTD', long: 'Deterministic Token Distribution' },
@@ -35,7 +37,41 @@
     lines: [                               // V17 strategic direction (announcement 27-Nov-2026)
       { key: 'uc', label: 'SOST Autonomous Useful Compute', status: 'LAB TESTING' },
       { key: 'aegis', label: 'SOST AEGIS — Dynamic Adaptive Security', status: 'PROTOTYPE IN VALIDATION' },
-      { key: 'bridge', label: 'SOST–wSOST Atomic Bridge', status: 'REAL FUNDS: NO-GO' }
+      { key: 'bridge', label: 'SOST–wSOST Atomic Bridge', status: 'REAL FUNDS: NO-GO' },
+      { key: 'pq', label: 'Post-Quantum & Post-AI Security', status: 'TOP PRIORITY · LAB' }
+    ],
+    // Progress equalizer (owner 05-Dec-2026). Each bar = milestones COMPLETED with verifiable evidence / milestones on the
+    // published roadmap. Not a percentage of finished work and not a time estimate. Updated BY HAND with the evidence.
+    progress: [
+      { key: 'pq', label: 'Post-Quantum', long: 'Post-Quantum & Post-AI signatures', state: 'LAB', m: [
+        ['Cryptographic inventory of the candidate', 1], ['Public-key exposure measured on the public chain (re-measured every 6 h)', 1],
+        ['NIST test vectors: ML-DSA and SLH-DSA', 1], ['ML-DSA cross-test between two independent implementations', 1],
+        ['SLH-DSA cross-test between two independent implementations', 1], ['Size, CPU, RAM and sync measurements', 0],
+        ['Architecture decision (incl. two mandatory signature families)', 0], ['Post-quantum addresses and transactions, no downgrade path', 0],
+        ['Post-quantum wallets', 0], ['SbPoW: separate block-signing, mining-identity, reward and custody keys', 0],
+        ['Voluntary migration of existing coins', 0], ['Adversarial validation', 0]] },
+      { key: 'aegis', label: 'AEGIS', long: 'SOST AEGIS — Dynamic Adaptive Security', state: 'PARTLY LIVE', m: [
+        ['WATCH network monitor (every 5 min, read-only)', 1], ['Quantum-exposure monitor', 1], ['Secret scanning on every GitHub push', 1],
+        ['Full test suite mandatory in CI', 1], ['Health-monitor SSH hardening', 1], ['Daily vulnerability watch (OSV, CISA KEV, NVD)', 1],
+        ['Second independent observer', 0], ['Continuous fuzzing', 0], ['SENTRY review of every change', 0], ['Security Control Room', 0],
+        ['Coordinated disclosure process', 0]] },
+      { key: 'v17', label: 'V17 core', long: 'V17 candidate (' + 'RC16' + ')', state: 'VALIDATION', m: [
+        ['Regression battery 205/205', 1], ['Reproducible build', 1], ['Replay from genesis (35,815 blocks)', 1],
+        ['Full sync from genesis', 0], ['Post-quantum security gate', 0], ['Consensus freeze', 0], ['Official release', 0], ['Activation', 0]] },
+      { key: 'vdf', label: 'Jackpot VDF', long: 'Jackpot resolved by a VDF', state: 'IN CANDIDATE', m: [
+        ['VDF implementation', 1], ['VDF tests', 1], ['Included in the RC16 candidate', 1], ['Independent review', 0], ['Activation', 0]] },
+      { key: 'uc', label: 'Compute', long: 'SOST Autonomous Useful Compute', state: 'LAB', m: [
+        ['Useful Compute market (lab)', 1], ['Wallet-signed jobs on a 3-node devnet', 1], ['CPU ONLY / GPU ONLY / FULL executor on real hardware', 1],
+        ['Included in the RC16 candidate', 1], ['Public testnet', 0], ['Real commercial payments', 0]] },
+      { key: 'bridge', label: 'Bridge', long: 'SOST–wSOST Atomic Bridge', state: 'LAB · NO REAL FUNDS', m: [
+        ['1:1 mint/burn contracts (lab)', 1], ['Keyless relay end-to-end (lab)', 1], ['Contract size and limit checks (lab)', 1],
+        ['Integration into the V17 candidate', 0], ['Critical reviews closed', 0], ['Real funds', 0]] },
+      { key: 'ua', label: 'Assets', long: 'Universal Assets', state: 'ISSUANCE OFF', m: [
+        ['Issuance, freeze and recovery rules', 1], ['Included in the RC16 candidate', 1], ['Studio simulator on the web', 1],
+        ['Regulatory GO', 0], ['Public issuance', 0]] },
+      { key: 'sk', label: 'SpectralKey', long: 'SpectralKey — Powered by ConvergenceX', state: 'RESEARCH', m: [
+        ['Research prototype', 1], ['Web Studio demo', 1], ['Zero-knowledge authentication research', 0], ['Security criteria met', 0],
+        ['Wallet integration', 0]] }
     ],
     bridgeLevels: [2000, 20000, 200000],
     computeModes: ['CPU ONLY', 'GPU ONLY', 'FULL / HYBRID'],   // mandatory design requirement; not yet operational    // PROPOSED renewable live-exposure levels (SOST); not production limits
@@ -90,7 +126,30 @@
 '.sost-v17-line.aegis{border-color:rgba(167,139,250,.45)}.sost-v17-line.aegis s{color:#c4b5fd}' +
 '.sost-v17-line.bridge{border-color:rgba(96,165,250,.45)}.sost-v17-line.bridge s{color:#f87171}' +
 '.sost-v17-foot{margin-top:10px;font-size:11px;color:#8b95a5}' +
-'@media (max-width:640px){.sost-v17-lines{padding:0 11px 8px}.sost-v17-line{white-space:normal}' +
+'.sost-v17-line.pq{border-color:rgba(244,114,182,.5)}.sost-v17-line.pq s{color:#f9a8d4}' +
+'.sost-v17-eq{display:flex;align-items:flex-end;gap:10px 14px;flex-wrap:wrap;padding:2px 14px 10px}' +
+'.sost-v17-eq .t{flex:0 0 auto;align-self:center;font-size:10px;letter-spacing:.8px;color:#94a3b8;text-transform:uppercase;max-width:120px;line-height:1.3}' +
+'.sost-v17-eq .t b{display:block;color:#e2e8f0;letter-spacing:.4px}' +
+'.sost-v17-bars{display:flex;align-items:flex-end;gap:7px;flex-wrap:wrap}' +
+'.sost-v17-bar{display:flex;flex-direction:column;align-items:center;gap:3px;width:52px;cursor:help;background:none;border:0;padding:0;color:inherit;font:inherit}' +
+'.sost-v17-bar .col{display:flex;flex-direction:column-reverse;gap:2px;height:62px;width:20px}' +
+'.sost-v17-bar .seg{flex:1 1 0;border-radius:2px;background:rgba(148,163,184,.13)}' +
+'.sost-v17-bar .seg.on{background:var(--c);box-shadow:0 0 6px var(--c)}' +
+'.sost-v17-bar .seg.top{animation:sostEq 1.6s ease-in-out infinite alternate}' +
+'.sost-v17-bar .seg.next{animation:sostEqN 1.9s ease-in-out infinite alternate}' +
+'.sost-v17-bar .n{font-size:10.5px;font-weight:800;color:#e2e8f0;font-variant-numeric:tabular-nums}' +
+'.sost-v17-bar .l{font-size:9.5px;color:#94a3b8;text-align:center;line-height:1.15;white-space:nowrap}' +
+'.sost-v17-bar:focus-visible{outline:2px solid #5eead4;outline-offset:3px;border-radius:6px}' +
+'@keyframes sostEq{from{opacity:1}to{opacity:.55}}@keyframes sostEqN{from{background:rgba(148,163,184,.13)}to{background:rgba(148,163,184,.30)}}' +
+'@media (prefers-reduced-motion:reduce){.sost-v17-bar .seg.top,.sost-v17-bar .seg.next{animation:none}}' +
+'.sost-v17-prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:10px}' +
+'.sost-v17-prog .p{padding:10px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.18);background:rgba(15,23,42,.55)}' +
+'.sost-v17-prog h4{margin:0 0 6px;font-size:11.5px;letter-spacing:.5px;display:flex;justify-content:space-between;gap:8px}' +
+'.sost-v17-prog h4 span{color:#94a3b8;font-weight:700;font-size:10px;letter-spacing:.8px}' +
+'.sost-v17-prog ul{list-style:none;margin:0;padding:0}.sost-v17-prog li{margin:2px 0;padding-left:18px;position:relative;font-size:12px;color:#94a3b8}' +
+'.sost-v17-prog li:before{content:"\\25CB";position:absolute;left:2px;color:#64748b}' +
+'.sost-v17-prog li.d{color:#e2e8f0}.sost-v17-prog li.d:before{content:"\\2713";color:#4ade80;font-weight:800}' +
+'@media (max-width:640px){.sost-v17-eq{padding:2px 11px 9px}.sost-v17-eq .t{max-width:none;flex-basis:100%}.sost-v17-bars{gap:5px}.sost-v17-bar{width:34px}.sost-v17-bar .l{font-size:8.5px;white-space:normal}.sost-v17-lines{padding:0 11px 8px}.sost-v17-line{white-space:normal}' +
 '  .sost-v17{margin:8px}.sost-v17-row{padding:10px 11px;gap:8px}.sost-v17-title{font-size:12.5px;white-space:normal}' +
 '  .sost-v17-sp{display:none}.sost-v17-msg{padding:0 11px 10px;font-size:12px}.sost-v17-body{padding:4px 11px 13px;font-size:12.5px}}';
 
@@ -100,6 +159,22 @@
 
   var lines = V17.lines.map(function (l) {
     return '<span class="sost-v17-line ' + l.key + '">' + l.label + ' <s>' + l.status + '</s></span>';
+  }).join('');
+
+  var COL = { pq: '#f472b6', aegis: '#a78bfa', v17: '#38bdf8', vdf: '#fbbf24', uc: '#5eead4', bridge: '#60a5fa', ua: '#34d399', sk: '#e879f9' };
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  var SEG = 10;
+  var bars = V17.progress.map(function (p) {
+    var done = p.m.filter(function (x) { return x[1]; }).length, tot = p.m.length, lit = Math.round(done / tot * SEG), seg = '';
+    for (var i = 0; i < SEG; i++) seg += '<i class="seg' + (i < lit ? ' on' : '') + (i === lit - 1 ? ' top' : '') + (i === lit ? ' next' : '') + '"></i>';
+    var tip = p.long + ' — ' + done + ' of ' + tot + ' milestones completed (' + p.state + ')';
+    return '<button type="button" class="sost-v17-bar" style="--c:' + COL[p.key] + '" data-eq="' + p.key + '" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' +
+      '<span class="col" aria-hidden="true">' + seg + '</span><span class="n">' + done + '/' + tot + '</span><span class="l">' + esc(p.label) + '</span></button>';
+  }).join('');
+  var prog = V17.progress.map(function (p) {
+    var done = p.m.filter(function (x) { return x[1]; }).length;
+    return '<div class="p" id="sostV17p-' + p.key + '"><h4 style="color:' + COL[p.key] + '">' + esc(p.long) + ' <span>' + done + '/' + p.m.length + ' &middot; ' + esc(p.state) + '</span></h4><ul>' +
+      p.m.map(function (x) { return '<li class="' + (x[1] ? 'd' : '') + '">' + esc(x[0]) + '</li>'; }).join('') + '</ul></div>';
   }).join('');
 
   var HTML = '' +
@@ -114,9 +189,10 @@
 '   <button type="button" class="sost-v17-more" aria-expanded="false" aria-controls="sostV17Body">Details<i>&#9662;</i></button></span>' +
 ' </div>' +
 ' <div class="sost-v17-lines" aria-label="V17 strategic direction">' + lines + '</div>' +
-' <div class="sost-v17-msg"><b>A new strategic direction.</b> V17 is targeting block <b>#' + fmt(V17.target) + '</b> ' +
-'  (original target #' + fmt(V17.previousTarget) + '), subject to final security validation and coordinated release; #' + fmt(V17.previousTarget) +
-'  could only be kept if every validation finishes early and is announced well in advance &mdash; never silently. ' +
+' <div class="sost-v17-eq" aria-label="Progress of each V17 security update and tool: completed milestones of the published roadmap">' +
+'  <span class="t"><b>Security &amp; V17 progress</b>completed milestones</span><span class="sost-v17-bars">' + bars + '</span></div>' +
+' <div class="sost-v17-msg"><b>Security first.</b> Activation of V17 is <b>on hold</b> until the post-quantum and post-AI security review is complete: ' +
+'  wallets, signatures, mining identity and the migration of existing coins. Block <b>#' + fmt(V17.target) + '</b> remains the preferred target and <b>#' + fmt(V17.altTarget) + '</b> the alternative &mdash; neither is a mandatory deadline, and any change is announced well in advance, never silently. ' +
 '  Current V16 mining continues normally. <b>No official V17 binaries are available yet.</b> ' +
 '  <span class="sost-v17-live" data-v17-live></span></div>' +
 ' <div class="sost-v17-body" id="sostV17Body" hidden>' +
@@ -141,13 +217,19 @@
 '    <li>Proposed live-exposure levels <b>' + V17.bridgeLevels.map(fmt).join(' / ') + ' SOST</b>, plus per-operation and time-window limits</li>' +
 '    <li>Each increase: multi-key authorisation <b>and</b> a clean operating period; never automatic at a block height (final governance under review)</li>' +
 '    <li>No key can mint, move or freeze funds. <b>Real funds: NO-GO.</b> The fork does not open the bridge</li></ul></div>' +
+'   <div class="sost-v17-box dev"><h4>Post-Quantum &amp; Post-AI security &middot; top priority</h4><ul>' +
+'    <li>Two NIST signature families under evaluation: <b>ML-DSA</b> (lattices) and <b>SLH-DSA</b> (hash-based)</li>' +
+'    <li>Both passed cross-tests between two independent implementations (lab)</li>' +
+'    <li>Goal: post-quantum wallets, separate mining and custody keys, and a voluntary migration of existing coins &mdash; no reset, no change to the supply, no master key</li>' +
+'    <li>Nothing is active on mainnet; lab results are not a security proof</li></ul></div>' +
 '   <div class="sost-v17-box dev"><h4>SOST AEGIS &middot; Dynamic Adaptive Security</h4><ul>' +
 '    <li><b>Preventive &middot; Adaptive &middot; Continuous &middot; Verifiable</b></li>' +
 '    <li>Six subsystems: INTEL, SENTRY, LAB, WATCH, VERIFY, GUARD</li>' +
-'    <li>Six modules implemented as a prototype, in validation; not yet fully operational</li>' +
+'    <li>Live today: network monitor, quantum-exposure monitor, secret scanning on every push, daily vulnerability watch; the other modules are prototypes in validation</li>' +
 '    <li>No access to keys or funds, no consensus changes; an AI alert can never halt the chain</li></ul></div>' +
 '  </div>' +
-'  <div class="sost-v17-foot">The status changes only with an authorised, published release &mdash; never automatically at a block height. ' +
+'  <div class="sost-v17-prog" aria-label="Milestones of each track">' + prog + '</div>' +
+'  <div class="sost-v17-foot">Progress bars count completed milestones with verifiable evidence; they are not percentages of finished work and not time estimates. The status changes only with an authorised, published release &mdash; never automatically at a block height. ' +
 '   Internal reviews are not independent audits. <a href="' + V17.links.news + '" style="color:#7dd3fc">Read the announcement</a> &middot; ' +
 '   <a href="news.html#historical-network-upgrades" style="color:#7dd3fc">Historical upgrades</a></div>' +
 ' </div>' +
@@ -157,7 +239,7 @@
     function paint(h) {
       if (!(h > 0)) return;
       var left = V17.target - h;
-      el.innerHTML = '&middot; Current height <b>' + fmt(h) + '</b>' + (left > 0 ? ' (' + fmt(left) + ' blocks below the target)' : '');
+      el.innerHTML = '&middot; Current height <b>' + fmt(h) + '</b>' + (left > 0 ? ' (' + fmt(left) + ' blocks below #' + fmt(V17.target) + ')' : '');
     }
     function get() {
       try {
@@ -183,6 +265,12 @@
       box.style.width = 'calc(100% - 32px)'; box.style.marginLeft = 'auto'; box.style.marginRight = 'auto';
     }
     var more = box.querySelector('.sost-v17-more'), body = box.querySelector('.sost-v17-body');
+    box.querySelectorAll('.sost-v17-bar').forEach(function (b) {   // a bar opens Details at that track's milestone list
+      b.addEventListener('click', function () {
+        body.hidden = false; more.setAttribute('aria-expanded', 'true');
+        var t = box.querySelector('#sostV17p-' + b.getAttribute('data-eq')); if (t && t.scrollIntoView) t.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      });
+    });
     more.addEventListener('click', function () {
       var open = more.getAttribute('aria-expanded') === 'true';
       more.setAttribute('aria-expanded', open ? 'false' : 'true'); body.hidden = open;
