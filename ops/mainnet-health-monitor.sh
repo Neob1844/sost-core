@@ -6,8 +6,8 @@
 #
 #   LOCAL   — the autossh tunnel on 127.0.0.1:<LOCAL_PORT> (default 18232) on
 #             THIS host, which forwards to the mainnet node's RPC.
-#   STRATO  — the production node on the VPS (root@212.132.108.244 via
-#             ~/.ssh/sost_vps), queried over SSH against its own
+#   STRATO  — the production node on the VPS ($SSH_HOST, an ~/.ssh/config alias,
+#             key $SSH_KEY), queried over SSH against its own
 #             127.0.0.1:<STRATO_PORT> (default 18232).
 #
 # Per observer it collects: node-alive, rpc-alive, height, tip hash, chainwork
@@ -37,7 +37,10 @@
 #
 # Env overrides (all optional):
 #   LOCAL_PORT=18232  STRATO_PORT=18232
-#   SSH_HOST=root@212.132.108.244  SSH_KEY=~/.ssh/sost_vps  SSH_TIMEOUT=10
+#   SSH_HOST=<ssh alias, REQUIRED unless --local-only>  SSH_KEY=~/.ssh/sost_vps  SSH_TIMEOUT=10
+#   SSH_KNOWN_HOSTS=~/.ssh/known_hosts   (the VPS host key must already be pinned there: StrictHostKeyChecking=yes)
+#   AEGIS H6/H7/H8: no host, IP or account in this file; strict host-key checking; prefer a dedicated non-root
+#   account whose key is restricted in authorized_keys (command=..., no-pty, no-port-forwarding) to this read-only RPC.
 #   RPC_USER=<from /etc/sost/rpc.env>  RPC_PASS_FILE=/etc/sost/rpc.pass   (STRATO-side, for chainwork)
 #   STALL_SECS=1800  MIN_PEERS=1  MAX_HEIGHT_GAP=2  EXPECTED_VERSION=
 #   HISTORY=~/.sost/mainnet-health-history.jsonl   (rolling, light, append-only)
@@ -51,9 +54,11 @@ DETECT="$HERE/mainnet_health_detect.py"
 
 LOCAL_PORT="${LOCAL_PORT:-18232}"
 STRATO_PORT="${STRATO_PORT:-18232}"
-SSH_HOST="${SSH_HOST:-root@212.132.108.244}"
+SSH_HOST="${SSH_HOST:-}"
 SSH_KEY="${SSH_KEY:-$HOME/.ssh/sost_vps}"
 SSH_TIMEOUT="${SSH_TIMEOUT:-10}"
+SSH_KNOWN_HOSTS="${SSH_KNOWN_HOSTS:-$HOME/.ssh/known_hosts}"
+SSH_OPTS=(-i "$SSH_KEY" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$SSH_KNOWN_HOSTS" -o ConnectTimeout="$SSH_TIMEOUT")
 RPC_USER="${RPC_USER:-$(sed -n "s/^RPC_USER=//p" /etc/sost/rpc.env 2>/dev/null)}"   # from the private rpc.env, never hard-coded (AEGIS H11)
 RPC_PASS_FILE="${RPC_PASS_FILE:-/etc/sost/rpc.pass}"
 STALL_SECS="${STALL_SECS:-1800}"
@@ -153,11 +158,11 @@ run_local() { # $1 method  $2 params-json
 # (chainwork) can answer. The password is read remotely and never leaves the
 # VPS / never printed here.
 run_strato() { # $1 method  $2 params-json
-  ssh -i "$SSH_KEY" -o BatchMode=yes -o StrictHostKeyChecking=accept-new \
-      -o ConnectTimeout="$SSH_TIMEOUT" "$SSH_HOST" \
+  # the credential goes to curl on stdin (-K -), never on a command line visible in the VPS process list
+  ssh "${SSH_OPTS[@]}" "$SSH_HOST" \
       "pass=\$(cat '$RPC_PASS_FILE' 2>/dev/null); \
-       auth=''; [ -n \"\$pass\" ] && auth=\"-u $RPC_USER:\$pass\"; \
-       curl -s --max-time 8 \$auth -H 'content-type: application/json' \
+       { [ -n \"\$pass\" ] && printf 'user = \"%s:%s\"\\n' '$RPC_USER' \"\$pass\"; } | \
+       curl -s --max-time 8 -K - -H 'content-type: application/json' \
          --data '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"$1\",\"params\":$2}' \
          'http://127.0.0.1:$STRATO_PORT/'" 2>/dev/null
 }
@@ -167,8 +172,10 @@ OBS_LOCAL="$(build_observer LOCAL run_local)"
 OBSERVERS="$OBS_LOCAL"
 if [ "$LOCAL_ONLY" -eq 0 ]; then
   # Pre-check SSH reachability so a down VPS reads as NODE_DOWN, not a crash.
-  if ssh -i "$SSH_KEY" -o BatchMode=yes -o StrictHostKeyChecking=accept-new \
-         -o ConnectTimeout="$SSH_TIMEOUT" "$SSH_HOST" true >/dev/null 2>&1; then
+  if [ -z "$SSH_HOST" ]; then
+    echo "mainnet-health-monitor: SSH_HOST is not set (use an ~/.ssh/config alias) or run with --local-only" >&2; exit 2
+  fi
+  if ssh "${SSH_OPTS[@]}" "$SSH_HOST" true >/dev/null 2>&1; then
     OBS_STRATO="$(build_observer STRATO run_strato)"
   else
     OBS_STRATO="$(printf '{"observer":"STRATO","reachable":false,"rpc_alive":false,"node_alive":false,"height":null,"tip_hash":null,"chainwork":null,"last_block_age_secs":null,"peers":null,"mempool":null,"version":null,"block_acceptance":null,"error":"SSH to %s unavailable (BatchMode/ConnectTimeout failed)"}' "$SSH_HOST")"
