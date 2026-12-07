@@ -22,7 +22,7 @@
     status: 'IN DEVELOPMENT',
     statusLong: 'IN DEVELOPMENT — NOT ACTIVE',
     released: false,                       // no official V17 binaries, tag or checksums exist
-    candidate: 'RC16',                     // main V17 candidate (05-Dec-2026): in validation, not frozen, not a release
+    candidate: 'RC17',                     // main V17 candidate (07-Dec-2026): in validation, not frozen, not a release
     altTarget: 50000,                      // owner 05-Dec-2026: #45,000 preferred, #50,000 alternative; security before any date
     securityHold: true,                    // activation on hold until the post-quantum / post-AI security review is complete
     allocation: [                          // PROPOSED V17 allocation of the block subsidy
@@ -47,30 +47,32 @@
         ['Cryptographic inventory of the candidate', 1], ['Public-key exposure measured on the public chain (re-measured every 6 h)', 1],
         ['NIST test vectors: ML-DSA and SLH-DSA', 1], ['ML-DSA cross-test between two independent implementations', 1],
         ['SLH-DSA cross-test between two independent implementations', 1], ['Size, CPU, RAM and sync measurements', 0],
-        ['Architecture decision (incl. two mandatory signature families)', 0], ['Post-quantum addresses and transactions, no downgrade path', 0],
+        ['Architecture decision (incl. two mandatory signature families)', 0], ['Post-quantum addresses and transactions, no downgrade path (lab tests passed)', 1],
         ['Post-quantum wallets', 0], ['SbPoW: separate block-signing, mining-identity, reward and custody keys', 0],
         ['Voluntary migration of existing coins', 0], ['Adversarial validation', 0]] },
       { key: 'aegis', label: 'AEGIS', long: 'SOST AEGIS — Dynamic Adaptive Security', state: 'PARTLY LIVE', m: [
         ['WATCH network monitor (every 5 min, read-only)', 1], ['Quantum-exposure monitor', 1], ['Secret scanning on every GitHub push', 1],
         ['Full test suite mandatory in CI', 1], ['Health-monitor SSH hardening', 1], ['Daily vulnerability watch (OSV, CISA KEV, NVD)', 1],
-        ['Second independent observer', 0], ['Continuous fuzzing', 0], ['SENTRY review of every change', 0], ['Security Control Room', 0],
+        ['Second independent observer', 0], ['Continuous fuzzing', 0], ['SENTRY review of every change', 0], ['Security Control Room (lab tests passed)', 1],
+        ['Entropy and signature nonce-reuse watch (lab tests passed)', 1], ['Release mirror watch against the signed manifest (lab tests passed)', 1],
         ['Coordinated disclosure process', 0]] },
-      { key: 'v17', label: 'V17 core', long: 'V17 candidate (' + 'RC16' + ')', state: 'VALIDATION', m: [
-        ['Regression battery 205/205', 1], ['Reproducible build', 1], ['Replay from genesis (35,815 blocks)', 1],
+      { key: 'v17', label: 'V17 core', long: 'V17 candidate (' + 'RC17' + ')', state: 'VALIDATION', m: [
+        ['Regression battery 220/220 (RC17)', 1], ['Reproducible build (RC17)', 1], ['Replay from genesis, 35,815 blocks (passed on RC16; RC17 re-run pending)', 1],
+        ['Post-quantum signed official binaries: ML-DSA-87 + SLH-DSA (lab tests passed)', 1],
         ['Full sync from genesis', 0], ['Post-quantum security gate', 0], ['Consensus freeze', 0], ['Official release', 0], ['Activation', 0]] },
       { key: 'vdf', label: 'Jackpot VDF', long: 'Jackpot resolved by a VDF', state: 'IN CANDIDATE', m: [
-        ['VDF implementation', 1], ['VDF tests', 1], ['Included in the RC16 candidate', 1], ['Independent review', 0], ['Activation', 0]] },
+        ['VDF implementation', 1], ['VDF tests', 1], ['Included in the V17 candidate', 1], ['Independent review', 0], ['Activation', 0]] },
       { key: 'uc', label: 'Compute', long: 'SOST Autonomous Useful Compute', state: 'LAB', m: [
         ['Useful Compute market (lab)', 1], ['Wallet-signed jobs on a 3-node devnet', 1], ['CPU ONLY / GPU ONLY / FULL executor on real hardware', 1],
-        ['Included in the RC16 candidate', 1], ['Public testnet', 0], ['Real commercial payments', 0]] },
+        ['Included in the V17 candidate', 1], ['Public testnet', 0], ['Real commercial payments', 0]] },
       { key: 'bridge', label: 'Bridge', long: 'SOST–wSOST Atomic Bridge', state: 'LAB · NO REAL FUNDS', m: [
         ['1:1 mint/burn contracts (lab)', 1], ['Keyless relay end-to-end (lab)', 1], ['Contract size and limit checks (lab)', 1],
         ['Integration into the V17 candidate', 0], ['Critical reviews closed', 0], ['Real funds', 0]] },
       { key: 'ua', label: 'Assets', long: 'Universal Assets', state: 'ISSUANCE OFF', m: [
-        ['Issuance, freeze and recovery rules', 1], ['Included in the RC16 candidate', 1], ['Studio simulator on the web', 1],
+        ['Issuance, freeze and recovery rules', 1], ['Included in the V17 candidate', 1], ['Studio simulator on the web', 1],
         ['Regulatory GO', 0], ['Public issuance', 0]] },
       { key: 'sk', label: 'SpectralKey', long: 'SpectralKey — Powered by ConvergenceX', state: 'RESEARCH', m: [
-        ['Research prototype', 1], ['Web Studio demo', 1], ['Zero-knowledge authentication research', 0], ['Security criteria met', 0],
+        ['Research prototype', 1], ['Web Studio demo', 1], ['Post-quantum key wrap with ML-KEM-1024 (lab tests passed)', 1], ['Zero-knowledge authentication research', 0], ['Security criteria met', 0],
         ['Wallet integration', 0]] }
     ],
     bridgeLevels: [2000, 20000, 200000],
@@ -132,8 +134,8 @@
 '.sost-v17-eq .t b{display:block;color:#e2e8f0;letter-spacing:.4px}' +
 '.sost-v17-bars{display:flex;align-items:flex-end;gap:7px;flex-wrap:wrap}' +
 '.sost-v17-bar{display:flex;flex-direction:column;align-items:center;gap:3px;width:52px;cursor:help;background:none;border:0;padding:0;color:inherit;font:inherit}' +
-'.sost-v17-bar .col{display:flex;flex-direction:column-reverse;gap:2px;height:62px;width:20px}' +
-'.sost-v17-bar .seg{flex:1 1 0;border-radius:2px;background:rgba(148,163,184,.13)}' +
+'.sost-v17-bar .col{display:flex;flex-direction:column-reverse;gap:2px;width:20px}' +
+'.sost-v17-bar .seg{flex:none;height:4px;border-radius:2px;background:rgba(148,163,184,.13)}' +
 '.sost-v17-bar .seg.on{background:var(--c);box-shadow:0 0 6px var(--c)}' +
 '.sost-v17-bar .seg.top{animation:sostEq 1.6s ease-in-out infinite alternate}' +
 '.sost-v17-bar .seg.next{animation:sostEqN 1.9s ease-in-out infinite alternate}' +
@@ -163,10 +165,9 @@
 
   var COL = { pq: '#f472b6', aegis: '#a78bfa', v17: '#38bdf8', vdf: '#fbbf24', uc: '#5eead4', bridge: '#60a5fa', ua: '#34d399', sk: '#e879f9' };
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
-  var SEG = 10;
-  var bars = V17.progress.map(function (p) {
-    var done = p.m.filter(function (x) { return x[1]; }).length, tot = p.m.length, lit = Math.round(done / tot * SEG), seg = '';
-    for (var i = 0; i < SEG; i++) seg += '<i class="seg' + (i < lit ? ' on' : '') + (i === lit - 1 ? ' top' : '') + (i === lit ? ' next' : '') + '"></i>';
+    var bars = V17.progress.map(function (p) {
+    var done = p.m.filter(function (x) { return x[1]; }).length, tot = p.m.length, lit = done, seg = '';      // one segment per milestone: the lit count IS the number shown
+    for (var i = 0; i < tot; i++) seg += '<i class="seg' + (i < lit ? ' on' : '') + (i === lit - 1 ? ' top' : '') + (i === lit ? ' next' : '') + '"></i>';
     var tip = p.long + ' — ' + done + ' of ' + tot + ' milestones completed (' + p.state + ')';
     return '<button type="button" class="sost-v17-bar" style="--c:' + COL[p.key] + '" data-eq="' + p.key + '" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' +
       '<span class="col" aria-hidden="true">' + seg + '</span><span class="n">' + done + '/' + tot + '</span><span class="l">' + esc(p.label) + '</span></button>';
