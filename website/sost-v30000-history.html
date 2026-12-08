@@ -219,7 +219,7 @@ sha256sum sost-node sost-miner sost-cli
         <li>Verify that subsequent heartbeats are associated with that node.</li>
         <li>If the registered owner is not yours, stop relying on Jackpot eligibility and report it to the SOST developers.</li>
       </ol>
-      <div style="margin:8px 0;padding:8px 11px;border:2px solid #39ff14;border-radius:7px;background:rgba(57,255,20,.07)"><b style="color:#39ff14">&#10004; NODE_BIND IS OPEN &mdash; GO-AHEAD GIVEN (11 OCT 2026).</b> The first two-signature NODE_BIND confirmed in block <b>#30,194</b>, its first automatic NODE_HEARTBEAT in <b>#30,196</b>, and the chain has kept building on both. Miners on <b>V30000 FINAL</b> can register now: create the bind with the command above, broadcast it, and run your node with <code>--node-key-file</code> so it emits its own heartbeat once per 288-block epoch. Eligibility for each draw is decided by consensus &mdash; check it with <code>checkhistoricaljackpoteligibility</code>.</div>
+      <div style="margin:8px 0;padding:8px 11px;border:2px solid #39ff14;border-radius:7px;background:rgba(57,255,20,.07)"><b style="color:#39ff14">&#10004; NODE_BIND IS OPEN &mdash; GO-AHEAD GIVEN (11 OCT 2026).</b> The first two-signature NODE_BIND confirmed in block <b>#30,194</b>, its first automatic NODE_HEARTBEAT in <b>#30,196</b>, and the chain has kept building on both. Miners on <b>V30000 FINAL</b> can register now: create the bind with the command above, broadcast it, and run your node with <code>--node-key-file</code> so it emits its own heartbeat once per 288-block epoch. Eligibility for each entropic selection is decided by consensus &mdash; check it with <code>checkhistoricaljackpoteligibility</code>.</div>
       <b>New ownership protection, active from #30,000:</b> a NODE_BIND must be signed by <b>both</b> your mining key and
       your <b>node key</b>, so only the holder of a node key can bind it, and a bind cannot be copied to another miner.
       NODE_BIND affects <b>Jackpot eligibility only</b>. It does <b>NOT</b> give access to your wallet, does <b>NOT</b> allow
@@ -235,7 +235,7 @@ sha256sum sost-node sost-miner sost-cli
 
     <div class="sost-v16-alert">
       <span class="k">WHAT #30,000 ACTIVATES ON MAINNET.</span><br>
-      <b>DTD Jackpot V2</b> (the DTD jackpot draw that rewards real Proof-of-Work plus verified node participation)
+      <b>DTD Jackpot V2</b> (the DTD jackpot entropic selection that rewards real Proof-of-Work plus verified node participation)
       activates by block height at #30,000. <b>The native-asset / tokenization / DEX layer does NOT activate on mainnet</b>
       &mdash; it is <b>deferred and fail-closed</b> in the V30000 FINAL SECURITY BUILD: asset transactions and asset outputs are
       rejected by consensus. Technical availability does not constitute regulatory authorization. Normal DTD and
@@ -245,7 +245,7 @@ sha256sum sost-node sost-miner sost-cli
     <div class="sost-v16-nums">
       <div class="sost-v16-num"><span class="n">V30000</span><span class="l"><b>FINAL SECURITY BUILD</b> &mdash; swap node, miner and cli</span></div>
       <div class="sost-v16-num"><span class="n">#30,000</span><span class="l">V30000 activates automatically by block height</span></div>
-      <div class="sost-v16-num"><span class="n">#30,186</span><span class="l">First DTD Jackpot V2 draw</span></div>
+      <div class="sost-v16-num"><span class="n">#30,186</span><span class="l">First DTD Jackpot V2 entropic selection</span></div>
       <div class="sost-v16-num"><span class="n">ALL THREE</span><span class="l">node, miner &amp; cli all changed &mdash; verify each SHA-256</span></div>
       <div class="sost-v16-num"><span class="n">DEFERRED</span><span class="l">native assets / tokenization / DEX &mdash; fail-closed on mainnet</span></div>
       <div class="sost-v16-num"><span class="n">288</span><span class="l">Jackpot cadence &amp; heartbeat epoch (unchanged)</span></div>
@@ -263,7 +263,7 @@ sha256sum sost-node sost-miner sost-cli
       <li>At least <b>3 valid mined blocks</b> in the previous <b>2,016 blocks</b> (~14 days).</li>
       <li>A <b>NODE_BIND</b>: your node key cryptographically authorised by your mining key, on-chain. No registry, no whitelist, no approval.</li>
       <li>Verified node participation through periodic signed <b>NODE_HEARTBEAT</b> messages (~every 288 blocks, referencing recent chain state).
-          <b style="color:#39ff14">For the FIRST draw at #30,186 this requirement is 0/0</b> &mdash; NODE_BIND only becomes available at #30,000, so no epoch has completed yet and nobody can be excluded for lacking heartbeat history. The requirement then ramps 1/1 &rarr; 2/2 &rarr; 3/3 and settles at the permanent 3-of-4 from #31,338. That ramp is the same rule counting completed epochs, <b>not</b> a second fork.</li>
+          <b style="color:#39ff14">For the FIRST entropic selection at #30,186 this requirement is 0/0</b> &mdash; NODE_BIND only becomes available at #30,000, so no epoch has completed yet and nobody can be excluded for lacking heartbeat history. The requirement then ramps 1/1 &rarr; 2/2 &rarr; 3/3 and settles at the permanent 3-of-4 from #31,338. That ramp is the same rule counting completed epochs, <b>not</b> a second fork.</li>
     </ol>
     <p>Then: <b>Jackpot weight = number of valid SbPoW blocks you mined in the previous 2,016 blocks.</b> A miner with 10 eligible blocks has twice the probability of one with 5 &mdash; not a guaranteed win. DTD Jackpot V2 has <b>no cooldown and no anti-dominance</b> on purpose: ~20% of eligible work should mean ~20% of the probability. With no eligible participants the prize <b>rolls over</b> (up to the 500 SOST cap) &mdash; no fallback winner is invented.</p>
 
@@ -294,7 +294,7 @@ sha256sum sost-node sost-miner sost-cli
     </div>
 
     <div class="sost-v16-h">First-Jackpot bootstrap &mdash; the heartbeat ramp is NOT a second activation</div>
-    <p><b>#30,000 is the only activation.</b> It happens once, automatically, by block height &mdash; the ramp below is that one rule counting completed epochs, not a further fork and not a second update. NODE_BIND only becomes available once V2 activates, so there is no completed heartbeat epoch for the first draw. The requirement ramps deterministically from the number of completed V2 epochs:</p>
+    <p><b>#30,000 is the only activation.</b> It happens once, automatically, by block height &mdash; the ramp below is that one rule counting completed epochs, not a further fork and not a second update. NODE_BIND only becomes available once V2 activates, so there is no completed heartbeat epoch for the first entropic selection. The requirement ramps deterministically from the number of completed V2 epochs:</p>
     <div class="sost-v16-code">#30,186   NODE_BIND required   heartbeats 0/0
 #30,474   NODE_BIND required   heartbeats 1/1
 #30,762   NODE_BIND required   heartbeats 2/2
@@ -334,7 +334,7 @@ sha256sum sost-node sost-miner sost-cli
 </div></div>
 <main class="v17"><p class="foot">Archived 14 November 2026 &middot; <a href="news.html#historical-network-upgrades">Historical Network Upgrades</a> &middot; <a href="sost-v17.html">SOST V17</a></p></main>
 <script>window.SOSTU_NAV_FROM_ROOT=true;window.SOSTU_SECTION='mining'</script>
-<script src="universe/core/u-nav.js?v=sk20261201b"></script>
+<script src="universe/core/u-nav.js?v=er1208"></script>
 <script src="universe/core/u-legacy-skin.js?v=rs20261112g"></script>
 </body>
 </html>

@@ -242,7 +242,7 @@
 
 <h2><span style="color:hsl(240,85%,65%)">C</span><span style="color:hsl(220,85%,60%)">o</span><span style="color:hsl(190,85%,55%)">n</span><span style="color:hsl(160,85%,50%)">v</span><span style="color:hsl(130,85%,50%)">e</span><span style="color:hsl(100,85%,50%)">r</span><span style="color:hsl(70,85%,50%)">g</span><span style="color:hsl(50,85%,50%)">e</span><span style="color:hsl(35,85%,50%)">n</span><span style="color:hsl(20,85%,50%)">c</span><span style="color:hsl(5,85%,45%)">e</span><span style="color:#fb010d">X</span> v2.0 &mdash; Technical Details</h2>
 
-<p>ConvergenceX is not a hash lottery. Each mining attempt requires solving a 32&times;32 linear system A(x) = b through 100,000 sequential rounds of integer-only gradient descent, then proving the solution sits in a stable basin of attraction. The proof is a verifiable mathematical certificate, not a lucky hash.</p>
+<p>ConvergenceX is not a hash entropic reward. Each mining attempt requires solving a 32&times;32 linear system A(x) = b through 100,000 sequential rounds of integer-only gradient descent, then proving the solution sits in a stable basin of attraction. The proof is a verifiable mathematical certificate, not a lucky hash.</p>
 
 <p><b>Memory-hard dataset:</b> A 4GB persistent dataset (512M uint64_t entries) is generated once per block from the previous block hash. Combined with the 4GB scratchpad, total mining memory is ~8GB. It is reused across all nonce attempts for that block. CPU miners benefit from L3 cache reuse. ASICs cannot reduce the memory requirement &mdash; checkpoints every 6,250 rounds commit intermediate state to a Merkle tree, catching any attempt to shortcut memory reads. Node validation requires only ~500MB RAM (no dataset or scratchpad needed).</p>
 
@@ -557,7 +557,7 @@ cmake .. -DCMAKE_BUILD_TYPE=Release &amp;&amp; make -j$(nproc)</pre>
 </script>
 <!-- u-skin (DIRECTIVA 4D §5-E) -->
 <script>window.SOSTU_NAV_FROM_ROOT=true;window.SOSTU_SECTION='ecosystem'</script>
-<script src="universe/core/u-nav.js?v=sk20261201b"></script>
+<script src="universe/core/u-nav.js?v=er1208"></script>
 <script src="universe/core/u-legacy-skin.js?v=rs20261112g"></script>
 <!-- site soundtrack player (owner order 4 Nov 2026): replaces the NES chiptune button, js/retro-sounds.js and js/sost-music.js -->
 <link rel="stylesheet" href="universe/core/u-audio.css?v=gm-20261104">

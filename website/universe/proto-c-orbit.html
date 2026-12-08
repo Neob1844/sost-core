@@ -109,11 +109,11 @@ table{width:100%;border-collapse:collapse;font:11.5px var(--f-mono)} th,td{paddi
 <div class="u-offline" id="uOffline"></div>
 <div class="u-bar"><span id="uStatus"><span class="st loading">LOADING</span></span><span class="sp"><span id="earnProv"></span></span></div>
 
-<script src="../control-room/state.js"></script>
+<script src="../control-room/state.js?v=er1208"></script>
 <script src="../control-room/adapter.js"></script>
 <script src="core/u-data.js"></script>
 <script src="core/u-ui.js?v=ns20261113"></script>
-<script src="core/u-nav.js?v=sk20261201b"></script>
+<script src="core/u-nav.js?v=er1208"></script>
 <script>SOSTU.nav.render(document.getElementById('nav'),'dtd','288 Orbit');</script>
 <script>
 (function(){
@@ -190,7 +190,7 @@ function nextPanel(){var j=S.state.active.jackpot,tip=S.state.meta.height,kind=S
   $('nextTag').innerHTML=UI.pv('projected','PENDING · PROJECTION');
   var bars='';el2.sort(function(a,b){return b.weight-a.weight;}).forEach(function(c,i){bars+='<i title="weight '+c.weight+'" style="background:'+PAL[i%PAL.length]+';flex:'+c.weight+'"></i>';});
   $('next').innerHTML='<dl class="kv"><dt>jackpot height</dt><dd>#'+UI.num(j.nextHeight.value)+'</dd><dt>blocks remaining</dt><dd>'+UI.num(j.blocksRemaining.value)+' (≈ '+UI.dur(j.etaSeconds.value)+', estimate)</dd><dt>prize if paid</dt><dd>'+UI.num(j.pot.value,0)+' SOST '+UI.pv('projected')+'</dd><dt>reserve</dt><dd>'+UI.num(j.reserve.value,2)+' SOST '+UI.pv(kind)+'</dd><dt>eligible now</dt><dd>'+UI.num(j.eligible.value)+' of '+UI.num(j.candidates.value)+' candidates '+UI.pv('projected')+'</dd></dl>'+
-    (tw?'<div class="wbar" aria-hidden="true">'+bars+'</div><p class="def" style="margin:0">Relative weights of the currently eligible candidates (blocks in the last 2,016). Weight is a share of the draw, not a promise: the 16 seed hashes do not exist yet.</p>':'<p class="def">No candidate is eligible at the moment. If that holds at the jackpot height, 100 SOST rolls over.</p>')+
+    (tw?'<div class="wbar" aria-hidden="true">'+bars+'</div><p class="def" style="margin:0">Relative weights of the currently eligible candidates (blocks in the last 2,016). Weight is a share of the entropic selection, not a promise: the 16 seed hashes do not exist yet.</p>':'<p class="def">No candidate is eligible at the moment. If that holds at the jackpot height, 100 SOST rolls over.</p>')+
     '<p class="def" style="margin:6px 0 0">The node\'s projection uses chain data up to the current tip only, so it can change with every new block. No projected winner is shown.</p>';}
 SOSTU.data.wantEarnings();
 SOSTU.data.subscribe(function(s){

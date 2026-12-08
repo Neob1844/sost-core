@@ -10,7 +10,7 @@
  ['Wallet','active','Self-custody web wallet (separate, protected).','../sost-wallet.html'],
  ['Mining','active','ConvergenceX on CPU, solo mining.','proto-d-launchpad.html'],
  ['DTD (every block)','active','Deterministic draw, 50 % of the subsidy.','#dtd'],
- ['DTD Jackpot V2','active','Every 288 blocks since #30,000 (first draw #30,186).','proto-c-orbit.html'],
+ ['DTD Jackpot V2','active','Every 288 blocks since #30,000 (first entropic selection #30,186).','proto-c-orbit.html'],
  ['SOST app (web)','active','Installable app (PWA) that opens the SOST Explorer. No Android app on Google Play.','install.html'],
  ['Native assets & tokenization','blocked','Deferred / fail-closed on mainnet; admin-gated (S14 restricted developer mode).','../sost-universal-assets.html'],
  ['SOST-layer DEX','blocked','Native-asset DEX deferred (fail-closed); EVM mainnet not deployed; public trading disabled.','../sost-gold-dex.html'],

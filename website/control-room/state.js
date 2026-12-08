@@ -202,7 +202,7 @@
         powWindow: m(jv2.pow_window != null ? jv2.pow_window : null, 'live', 'getjackpotv2audit.pow_window'),
         reserve: m(jv2.reserve_stocks != null ? jv2.reserve_stocks / STOCKS : (hj.reserve != null ? hj.reserve : null), 'live', 'getjackpotv2audit.reserve_stocks'),
         pot: m(jv2.current_pot_stocks != null ? jv2.current_pot_stocks / STOCKS : null, 'live', 'getjackpotv2audit.current_pot_stocks'),
-        rolloverIfNoneEligible: m(jv2.eligible_count === 0, 'live', 'eligible_count = 0 → rollover at the draw'),
+        rolloverIfNoneEligible: m(jv2.eligible_count === 0, 'live', 'eligible_count = 0 → rollover at the entropic selection'),
       },
       nodeBind: {
         bound: m(v2c.filter((c) => c.node_bound).length, 'live', 'getjackpotv2audit.candidates[].node_bound'),

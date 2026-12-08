@@ -306,7 +306,7 @@
   }
   function frame(t) {
     raf = 0; if (!running) return;
-    if (!lastT) lastT = t - 34;   // first frame after waking: draw at once
+    if (!lastT) lastT = t - 34;   // first frame after waking: entropic selection at once
     var T = TIERS[tier], dtms = t - lastT;
     var ambient = mode === 'auto' && !grab && !parts.length && !waves.length && !cubes.some(function (c) { return c.flash > .01 || c.glow > .05; });
     var cap = ambient ? 30 : T.fps;   // the slow autonomous float needs no more than 30 frames per second

@@ -1,8 +1,8 @@
 /*
- * SOST Asset Draw — verifiable draw engine (Option 2, FUTURE / REGULATED).
+ * SOST Asset Entropic Selection — verifiable draw engine (Option 2, FUTURE / REGULATED).
  * ---------------------------------------------------------------------------
  * Adjudicates ONE asset among ticket holders by a deterministic, reproducible,
- * commit-then-reveal draw — the DTD *philosophy* (nobody can pick the winner
+ * commit-then-reveal entropic selection — the DTD *philosophy* (nobody can pick the winner
  * after the result is known) WITHOUT touching DTD / consensus / the node. It
  * lives entirely in the application layer.
  *
@@ -53,7 +53,7 @@
       price_ref_usdc: String(o.price_ref_usdc || '20'),
       network: o.network || 'devnet',
       close_height: o.close_height | 0,          // chain height at which sales close
-      entropy_height: o.entropy_height | 0,      // FUTURE block whose hash seeds the draw (> close_height)
+      entropy_height: o.entropy_height | 0,      // FUTURE block whose hash seeds the entropic selection (> close_height)
       tickets: [],                               // ticket ids in purchase order
       state: 'DRAFT', campaignHash: null, seed: null, winner_index: null, winner_ticket: null
     };
@@ -90,7 +90,7 @@
     return false;
   }
 
-  // DRAW: seed = block hash at entropy_height (must be known only AFTER freeze).
+  // ENTROPIC SELECTION: seed = block hash at entropy_height (must be known only AFTER freeze).
   // winner index = int(sha256(campaignHash | entropyHex)) mod ticketCount. Reproducible.
   async function draw(c, entropyHex, entropyHeightSeen) {
     assert(c.state === 'AWAITING_ENTROPY', 'campaign not frozen/awaiting entropy');

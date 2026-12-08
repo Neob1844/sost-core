@@ -428,7 +428,7 @@
         <div class="faq-a"><div class="faq-a-inner">
           <ul>
             <li><b>DTD eligibility tightens:</b> 288-block recency, conditional cooldown and anti-dominance.</li>
-            <li><b>DTD Jackpot V2:</b> an independent, node-gated, PoW-weighted draw. First V2 draw at <b>#30,186</b>.</li>
+            <li><b>DTD Jackpot V2:</b> an independent, node-gated, PoW-weighted entropic selection. First V2 entropic selection at <b>#30,186</b>.</li>
             <li><b>Native-asset layer</b>, <b>tokenization</b> and the <b>SOST-layer DEX</b>: <b>deferred / fail-closed</b> on mainnet (not activated at #30,000).</li>
             <li><b>SACS V2</b> (deep-reorg recovery): <b>deferred</b> on 8 October 2026, before #30,000. Not active on mainnet; the 500-block reorg limit is unchanged.</li>
           </ul>
@@ -464,7 +464,7 @@
           <ul>
             <li><b>Future-timestamp drift cap 60 s &rarr; 30 s.</b> Blocks more than 30 s ahead of validator time are rejected. NTP is strongly recommended (not consensus-mandatory).</li>
             <li><b>SbPoW hardening.</b> The non-outsourceable signature now also binds timestamp, difficulty, merkle root, and a chain-specific genesis hash &mdash; closes timestamp-restamp, difficulty-fork, tx-set mutation, and cross-chain replay seams. See <code>docs/V13_SBPOW_HARDENING.md</code>.</li>
-            <li><b>cASERT E7-H35</b> active (all 43 profiles) and <b>DTD lottery cooldown 5 &rarr; 6</b>.</li>
+            <li><b>cASERT E7-H35</b> active (all 43 profiles) and <b>DTD entropic reward cooldown 5 &rarr; 6</b>.</li>
             <li><b>Beacon Phase II-A, II-B, and III</b> all activate at V13_HEIGHT (advisory only &mdash; see Beacon questions below).</li>
           </ul>
           <p><b>NOT activated in V13:</b> PoPC automated lifecycle and Gold Vault spend-side governance. They were deferred at the time and are now <b>paused / legacy</b>, superseded by the DTD / DTD Jackpot architecture.</p>
@@ -673,7 +673,7 @@ document.querySelectorAll('.faq-q').forEach(function(q) {
 </script>
 <!-- u-skin (DIRECTIVA 4D §5-E) -->
 <script>window.SOSTU_NAV_FROM_ROOT=true;window.SOSTU_SECTION='technology'</script>
-<script src="universe/core/u-nav.js?v=sk20261201b"></script>
+<script src="universe/core/u-nav.js?v=er1208"></script>
 <script src="universe/core/u-legacy-skin.js?v=rs20261112g"></script>
 <!-- site soundtrack player (owner order 4 Nov 2026): replaces the NES chiptune button, js/retro-sounds.js and js/sost-music.js -->
 <link rel="stylesheet" href="universe/core/u-audio.css?v=gm-20261104">

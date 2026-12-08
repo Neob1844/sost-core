@@ -4,7 +4,7 @@
  * The links of that old menu are NOT lost: they are listed at the end of the page under "Previous menu of this page". The header
  * emblem animation loads after the page load (u-nav.js?v=rs20261112g). Section highlighted: window.SOSTU_SECTION = 'technology' | 'blockchain' | 'mining' | 'ecosystem'.
  * Include (root pages): <link rel="stylesheet" href="universe/core/u-legacy-skin.css"> in <head>, and before </body>:
- *   <script>window.SOSTU_NAV_FROM_ROOT=true;window.SOSTU_SECTION='technology'</script><script src="universe/core/u-nav.js?v=rs20261112g"></script><script src="universe/core/u-legacy-skin.js?v=rs20261112g"></script>
+ *   <script>window.SOSTU_NAV_FROM_ROOT=true;window.SOSTU_SECTION='technology'</script><script src="universe/core/u-nav.js?v=er1208"></script><script src="universe/core/u-legacy-skin.js?v=rs20261112g"></script>
  */
 (function (root) {
   'use strict';

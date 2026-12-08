@@ -57,7 +57,7 @@
       ['Decentralization', P + 'sost-decentralization.html', null, 'concentration producers'],
       ['Transactions', P + 'sost-transactions.html', null, 'tx format'],
       ['Genesis', P + 'sost-genesis.html', null, 'block 0 history'],
-      ['DTD & Jackpot: 288 Orbit', 'proto-c-orbit.html', 'active', 'lottery dtd jackpot'],
+      ['DTD & Jackpot: 288 Orbit', 'proto-c-orbit.html', 'active', 'entropic reward dtd jackpot'],
       ['Markets (gold reference)', P + 'sost-markets.html', null, 'xaut paxg reference not a price'],
       ['Beacon', P + 'beacon.html', null, 'beacon'],
     ] },

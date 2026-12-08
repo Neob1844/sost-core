@@ -1,7 +1,7 @@
 /* SOST Universe — section pages helper (DIRECTIVA 4D §5).
  * SOSTU.section.scene(canvas, draw(ctx, w, h, t, dt), opts) runs a Canvas 2D scene with: DPR cap 2, resize, pause when the tab is hidden
  * or the hero is off screen, one static frame under prefers-reduced-motion, and a perf record (frames, worst frame).
- * SOSTU.section.links(el, sectionId, overrides) renders the section's items from the ONE nav map (core/u-nav.js?v=rs20261112g), so links and
+ * SOSTU.section.links(el, sectionId, overrides) renders the section's items from the ONE nav map (core/u-nav.js?v=er1208), so links and
  * status badges cannot drift from the header and the footer directory. */
 (function (root) {
   'use strict';

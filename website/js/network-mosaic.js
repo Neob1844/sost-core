@@ -33,7 +33,7 @@
   var blockCache = {};             // height -> enriched getblock result
   // LIVE NETWORK PULSE (v2). Every visual channel encodes a real block property:
   //   colour = producer · glow = recency · border = bitsQ · texture = Equalizer profile
-  //   symbol = block type (R = DTD reward, J = Jackpot draw height) · side mark = slow block
+  //   symbol = block type (R = DTD reward, J = Jackpot entropic selection height) · side mark = slow block
   //   pulse  = a block that arrived while the page is open (LIVE only).
   var colorMode = 'producer';      // producer | difficulty | timing
   var live = true;
@@ -287,7 +287,7 @@
           : 'colour = producer';
       foot.innerHTML = 'Each tile = one block, newest top-left · ' + head +
         ' · glow = recency · border = bitsQ (thicker = higher) · texture = Equalizer profile (hatch density rises with H level, dots = E easing profiles, plain = B0) · ' +
-        chip('#c9b3ff', 'R') + ' DTD reward · ' + chip('#ffd166', 'J') + ' Jackpot draw height · ' +
+        chip('#c9b3ff', 'R') + ' DTD reward · ' + chip('#ffd166', 'J') + ' Jackpot entropic selection height · ' +
         '<span style="color:#f97316">▌</span> side mark = block took &gt;45 min · ' +
         Object.keys(uniqueMiners).length + ' producers in view · hover = that producer\'s blocks · tap/click = producer card';
     }
@@ -480,7 +480,7 @@
         ctx.stroke();
         ctx.restore();
       }
-      // Jackpot draw heights: a discreet animated gold border.
+      // Jackpot entropic selection heights: a discreet animated gold border.
       for (var ji = 0; ji < n; ji++) {
         if (!isJackpotHeight(lastBlocks[ji].h)) continue;
         var jr = tileRectForOrder(n - 1 - ji, L);
@@ -647,7 +647,7 @@
         put(cs.l.charAt(0) + cs.l.slice(1).toLowerCase() + (cs.n ? ' (' + cs.n + ')' : ''), cs.c);
       }).catch(function () { put('open the DTD panel', 'var(--text3)'); });
     })();
-    // Jackpot V2: the node's own audit for the next draw (read-only).
+    // Jackpot V2: the node's own audit for the next entropic selection (read-only).
     (function () {
       var put = function (txt, col) { var e3 = myPanel.querySelector('[data-jp]'); if (e3) { e3.textContent = txt; e3.style.color = col; } };
       if (typeof window.rpc !== 'function' || !lastTipSeen) { put('\u2014', 'var(--text3)'); return; }
@@ -670,7 +670,7 @@
     if (enr && enr.hash) lines.push('hash&nbsp;&nbsp;&nbsp;' + shortHash(enr.hash));
     lines.push('miner&nbsp;&nbsp;' + (b.miner ? shortAddr(b.miner) : '<i>unknown</i>'));
     lines.push('time&nbsp;&nbsp;&nbsp;' + fmtAgo(b.t) + (dtByH[b.h] != null ? ' &middot; ' + fmtDur(dtByH[b.h]) + ' after previous' : ''));
-    if (isJackpotHeight(b.h)) lines.push('<span style="color:#ffd166">&#9670; Jackpot draw height' + (b.h >= 30186 ? ' (V2)' : ' (V15)') + '</span>');
+    if (isJackpotHeight(b.h)) lines.push('<span style="color:#ffd166">&#9670; Jackpot entropic selection height' + (b.h >= 30186 ? ' (V2)' : ' (V15)') + '</span>');
     if (enr && enr.tx_count != null) lines.push('txs&nbsp;&nbsp;&nbsp;&nbsp;' + enr.tx_count);
     if (enr && enr.subsidy != null) lines.push('reward&nbsp;' + fmtSost(enr.subsidy) + ' SOST');
     else if (b.lp > 0) lines.push('reward&nbsp;' + fmtSost(b.lp) + ' SOST');

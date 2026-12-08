@@ -1072,12 +1072,12 @@ html.sx-loading #jackpotHint{visibility:hidden!important}
   <div class="dash-card" id="avgTime1000Card" onclick="toggleDashPanel('avgtime')" style="color:#fb010d" title="Maturity-window informational metric. Not used by consensus. avg288 is the consensus-relevant average."><div class="dash-label" style="color:#fb010d">LAST 1,000 BLOCKS</div><div class="dash-val" id="dAvgTime1000" style="color:#fb010d">&mdash;</div><div class="dash-sub" id="dAvgTime1000Sub" style="color:#fb010d">loading &hellip;</div><div class="dash-lag" id="dAvgTime1000Lag" title="Schedule deviation accumulated INSIDE this window: intervals × (600 s − window average) / 600 s. Historical, from block timestamps; it is not the chain's current lag (see AVG · GENESIS, NOW line)." style="font-size:9px;letter-spacing:0.5px;margin-top:2px;color:#9CA3AF">&mdash;</div></div>
   <div class="dash-card" id="avgTimeGenesisCard" onclick="toggleDashPanel('avgtime')" style="color:#ec4899" title="All-time average since genesis. O(1) computed as (tip_time - GENESIS_TIME) / tip_height. Not used by consensus. avg288 is the consensus-relevant average."><div class="dash-label" style="color:#ec4899">AVG &middot; GENESIS</div><div class="dash-val" id="dAvgTimeGenesis" style="color:#ec4899">&mdash;</div><div class="dash-sub" id="dAvgTimeGenesisSub" style="color:#ec4899">since block 0 &middot; visual</div><div class="dash-lag" id="dAvgTimeGenesisLag" style="font-size:9px;letter-spacing:0.5px;margin-top:2px;color:#9CA3AF" title="Schedule deviation at the TIP BLOCK's timestamp: tip height minus (tip time − genesis) / 600 s. It does not move while no block is found.">&mdash;</div><div class="dash-lag" id="dScheduleNow" style="font-size:9px;letter-spacing:0.5px;margin-top:2px;color:#9CA3AF" title="CURRENT SCHEDULE LAG: tip height minus (now − genesis) / 600 s, using this device's clock. Unlike the window cards, it keeps growing while no block is found, so it shows a stalled chain.">&mdash;</div></div>
   <div class="dash-card" data-panel="supply" onclick="toggleDashPanel('supply')"><div class="dash-label" style="color:var(--green)">TOTAL SUPPLY</div><div class="dash-val green" id="dSupply">—</div><div class="dash-sub" id="dSupplySub">SOST emitted</div></div>
-  <div class="dash-card" data-panel="supply" onclick="toggleDashPanel('supply')" title="True circulating SOST = TOTAL SUPPLY − GOLD VAULT BALANCE − POPC POOL BALANCE. Counts all SOST currently in user wallets (miners + reward recipients). The DTD reward payouts ARE circulating — they sit in winners' wallets. The CIRCULATING MINING card next to this one shows only the miner-side share (excluding lottery)."><div class="dash-label" style="color:#FFFF00">CIRCULATING SUPPLY</div><div class="dash-val" id="dCircReal" style="color:#FFFF00">—</div><div class="dash-sub" id="dCircRealSub" style="color:#FFFF00">total − vault − pool</div></div>
+  <div class="dash-card" data-panel="supply" onclick="toggleDashPanel('supply')" title="True circulating SOST = TOTAL SUPPLY − GOLD VAULT BALANCE − POPC POOL BALANCE. Counts all SOST currently in user wallets (miners + reward recipients). The DTD reward payouts ARE circulating — they sit in winners' wallets. The CIRCULATING MINING card next to this one shows only the miner-side share (excluding entropic reward)."><div class="dash-label" style="color:#FFFF00">CIRCULATING SUPPLY</div><div class="dash-val" id="dCircReal" style="color:#FFFF00">—</div><div class="dash-sub" id="dCircRealSub" style="color:#FFFF00">total − vault − pool</div></div>
   <div class="dash-card" data-panel="supply" onclick="toggleDashPanel('supply')" title="Miner-side circulating SOST = TOTAL SUPPLY − GOLD VAULT BALANCE − POPC POOL BALANCE − DTD REWARD BALANCE. Excludes DTD reward payouts (those are shown as part of TRUE CIRCULATING SUPPLY to the left). Computed deterministically from consensus constants (V11 Phase 2 activation #7100, bootstrap cadence 2-of-3 until #12100, then 1-of-3 permanent; 50% of subsidy per triggered block). No background scan required."><div class="dash-label" style="color:var(--red)">CIRCULATING MINING</div><div class="dash-val red" id="dCirc">—</div><div class="dash-sub" id="dCircSub">total − vault − pool − reward</div></div>
   <div class="dash-card auth-only" style="display:none" id="dMinerCard" onclick="if(_activeMiner)showAddress(_activeMiner)"><div class="dash-label">⛏ MINER BALANCE</div><div class="dash-val orange" id="dMinerBal">loading...</div><div class="dash-sub" id="dMinerSub">loading data…</div></div>
   <div class="dash-card" onclick="showAddress('sost11a9c6fe1de076fc31c8e74ee084f8e5025d2bb4d')" title="Gold Vault reserve. Until block 25,000 it received 25% of every block reward. At V15 (#25,000) that emission ENDED and the accumulated reserve is progressively returned to active miners through the DTD Jackpot — not a treasury, not founder spend."><div class="dash-label" style="color:var(--gold)">◆ GOLD VAULT BALANCE</div><div class="dash-val gold" id="dGoldBal">—</div><div class="dash-sub" id="dGoldBalSub">V15: emission ended (#25,000)</div></div>
   <div class="dash-card" onclick="showAddress('sost1d876c5b8580ca8d2818ab0fed393df9cb1c3a30f')" title="PoPC Pool reserve. Until block 25,000 it received 25% of every block reward. At V15 (#25,000) that emission ENDED and the accumulated reserve is progressively returned to active miners through the DTD Jackpot — not a treasury, not founder spend."><div class="dash-label" style="color:var(--cyan)">◇ POPC POOL BALANCE</div><div class="dash-val cyan" id="dPopcBal">—</div><div class="dash-sub" id="dPopcBalSub">V15: emission ended (#25,000)</div></div>
-  <div id="jackpotCard" class="dash-card jackpot-gold-pulse" data-panel="dtd" onclick="try{if(window.SJP&&window.SJP.openDash)window.SJP.openDash();}catch(e){};return false;" title="DTD Jackpot — live since #25,290. The existing Gold-Vault + PoPC reserve is progressively returned to active miners: a supply-neutral treasury spend (no mint, no treasury, no founder spend). Base 100 SOST + rollover, cap 500, cadence 288 blocks. Until #30,000 it reuses the DTD winner and its eligibility; from #30,000 (V16.1) it becomes an INDEPENDENT draw — node-gated (NODE_BIND + heartbeats) and weighted linearly by SbPoW blocks in the previous 2,016 — with its own winner, no cooldown and no anti-dominance. First V2 draw #30,186." style="position:relative"><div class="dash-label" style="letter-spacing:.5px;color:var(--gold)"><span style="color:var(--gold)">◈</span> DTD JACKPOT</div><div class="dash-val" id="dJackReserve" style="background:linear-gradient(90deg,var(--gold),var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">—</div><div class="dash-sub" id="dJackSub" style="color:var(--gold)">LIVE · first #25,290 · 100 SOST</div><button type="button" class="elig-btn" onclick="event.stopPropagation();window.SostElig&&SostElig.open();return false;">CHECK ELIGIBILITY</button></div>
+  <div id="jackpotCard" class="dash-card jackpot-gold-pulse" data-panel="dtd" onclick="try{if(window.SJP&&window.SJP.openDash)window.SJP.openDash();}catch(e){};return false;" title="DTD Jackpot — live since #25,290. The existing Gold-Vault + PoPC reserve is progressively returned to active miners: a supply-neutral treasury spend (no mint, no treasury, no founder spend). Base 100 SOST + rollover, cap 500, cadence 288 blocks. Until #30,000 it reuses the DTD winner and its eligibility; from #30,000 (V16.1) it becomes an INDEPENDENT entropic selection — node-gated (NODE_BIND + heartbeats) and weighted linearly by SbPoW blocks in the previous 2,016 — with its own winner, no cooldown and no anti-dominance. First V2 entropic selection #30,186." style="position:relative"><div class="dash-label" style="letter-spacing:.5px;color:var(--gold)"><span style="color:var(--gold)">◈</span> DTD JACKPOT</div><div class="dash-val" id="dJackReserve" style="background:linear-gradient(90deg,var(--gold),var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">—</div><div class="dash-sub" id="dJackSub" style="color:var(--gold)">LIVE · first #25,290 · 100 SOST</div><button type="button" class="elig-btn" onclick="event.stopPropagation();window.SostElig&&SostElig.open();return false;">CHECK ELIGIBILITY</button></div>
   <div class="dash-card" data-panel="dtd" onclick="toggleDashPanel('dtd')" title="SOST distributed via the DTD reward since V11 Phase 2 activation (block #7,100). Before V15: 50% of subsidy × triggered blocks (bootstrap 2-of-3 in [7100,12100), then 1-of-3 from #12100). From V15 (block 25,000): DTD receives 50% of EVERY block (the Gold-Vault + PoPC shares are redirected here) — 50% miner / 50% DTD. Click for the full DTD panel detail."><div class="dash-label" style="color:#ff00ff">⚡ DTD REWARD DISTRIBUTED BALANCE</div><div class="dash-val" id="dDtdBal" style="color:#ff00ff">—</div><div class="dash-sub" id="dDtdBalSub" style="color:#ff00ff">payouts · 50% of every block from V15</div></div>
   <div class="dash-card" data-panel="mempool" onclick="toggleDashPanel('mempool')"><div class="dash-label" style="color:var(--purple)">MEMPOOL</div><div class="dash-val purple" id="dMempool">0</div><div class="dash-sub" id="dMempoolSub">pending txs</div></div>
   <div class="dash-card" data-panel="hashrate" onclick="toggleDashPanel('hashrate')" title="ConvergenceX attempt rate, measured from the chain: each block's nonce is about the number of attempts its miner made since the previous block. Per miner, the median of nonce / block interval; the card adds up the miners of the last 288 blocks. A lower bound. The secondary figure is the node's profile-based model. Attempts per second alone do not describe SOST&#39;s computational cost: read it together with bitsQ, the active Equalizer profile and the number/distribution of miners. It is not comparable to Bitcoin SHA-256 hashrate. Click for details."><div class="dash-label" style="color:var(--orange)">CONVERGENCEX ATTEMPT RATE · HISTORICAL</div><div class="dash-val orange" id="dHashrate">&mdash;</div><div class="dash-sub" id="dHashrateSub">H/s</div></div>
@@ -1087,7 +1087,7 @@ html.sx-loading #jackpotHint{visibility:hidden!important}
   <div class="dash-card" data-panel="mineattempts" onclick="toggleDashPanel('mineattempts')" title="Submitblock attempts received by the local node since boot. Counts both ACCEPTED and REJECTED block submissions. Includes blocks from peers that fail validation — visibility into miners trying with the wrong binary, stale templates, etc. Lifetime counters (since node boot, not persisted)." style="position:relative"><div class="dash-label" style="color:var(--green)">&#9874; MINING ATTEMPTS</div><div class="dash-val" id="dMineAttempts">&mdash;</div><div class="dash-sub" id="dMineAttemptsSub">received &middot; accepted &middot; rejected</div></div>
   <div class="dash-card" data-panel="rpcstats" onclick="toggleDashPanel('rpcstats')" title="Per-method JSON-RPC telemetry for the local node. Lifetime counters since node boot — calls, error responses, average and worst-case latency. Surfaces which APIs are hot, which are slow, and which are erroring without grepping logs. Click to expand the per-method breakdown." style="position:relative"><div class="dash-label" style="color:var(--purple)">&#x1F4E1; RPC ACTIVITY</div><div class="dash-val" id="dRpcAct">&mdash;</div><div class="dash-sub" id="dRpcActSub">methods &middot; calls &middot; errors</div></div>
   <div class="dash-card" onclick="document.getElementById('nodesSection').scrollIntoView({behavior:'smooth'})" title="Active SOST nodes known to this gateway: the local mainnet node (counted once, and only while its RPC answers on mainnet with a fresh tip) plus distinct external machines connected over P2P with a completed handshake. Miners, historical block producers and unverified addresses are not counted. Discovered-but-unconnected nodes are not available: the P2P protocol has no address exchange."><div class="dash-label" style="color:var(--cyan)">&#9741; UNIQUE NODES ONLINE</div><div class="dash-val cyan" id="dNodes">&mdash;</div><div class="dash-sub" id="dNodesSub" style="color:var(--cyan)">local + active visible peers</div></div>
-  <div class="dash-card" onclick="var w=document.getElementById('boundNodesWrap');if(w)w.scrollIntoView({behavior:'smooth'})" title="Mining identities linked to a node key by a NODE_BIND transaction on chain (from #30,000), indexed from canonical blocks. ACTIVE = heartbeat in the current or last completed epoch. Node-ready = the bound node already meets the heartbeat condition of the next Jackpot V2 draw (PoW is checked separately). A NODE_BIND is a chain identity, not a P2P connection: it is not linked to the UNIQUE NODES count."><div class="dash-label" style="color:#39ff14">&#9939; NODE_BIND</div><div class="dash-val" id="dBound" style="color:#39ff14">&mdash;</div><div class="dash-sub" id="dBoundSub">bound identities on chain</div></div>
+  <div class="dash-card" onclick="var w=document.getElementById('boundNodesWrap');if(w)w.scrollIntoView({behavior:'smooth'})" title="Mining identities linked to a node key by a NODE_BIND transaction on chain (from #30,000), indexed from canonical blocks. ACTIVE = heartbeat in the current or last completed epoch. Node-ready = the bound node already meets the heartbeat condition of the next Jackpot V2 entropic selection (PoW is checked separately). A NODE_BIND is a chain identity, not a P2P connection: it is not linked to the UNIQUE NODES count."><div class="dash-label" style="color:#39ff14">&#9939; NODE_BIND</div><div class="dash-val" id="dBound" style="color:#39ff14">&mdash;</div><div class="dash-sub" id="dBoundSub">bound identities on chain</div></div>
   <div class="dash-card" data-panel="dtd" onclick="toggleDashPanel('dtd')" title="Distinct addresses that have produced at least one accepted block since genesis — MONOTONIC (it never decreases; floored across visits). This is NOT the same as 'eligible now': the live DTD-reward eligibility count (shown in the DTD panel) rises and falls as miners enter/leave the recent-miner cooldown and the V13 dominance gate. Non-producing nodes (peer-only, validators, observers) are NOT counted. Click for the DTD panel."><div class="dash-label" style="color:var(--cyan)">&#9874; PEAK ACTIVE MINERS</div><div class="dash-val cyan" id="dPeakMiner">&mdash;</div><div class="dash-sub" style="font-size:8.5px;color:var(--text3);line-height:1.4;margin-top:2px">only miners who found &ge;1 block<br>excludes non-producing nodes</div></div>
   <div class="dash-card" data-panel="dtd" onclick="toggleDashPanel('dtd')" style="min-width:230px">
     <div class="dash-label" style="white-space:nowrap;color:var(--orange)">Token Distribution</div>
@@ -1114,11 +1114,11 @@ html.sx-loading #jackpotHint{visibility:hidden!important}
   <div id="mosaicV15Legend" style="max-width:1400px;margin:6px auto 0;padding:0 4px;font-family:var(--code);font-size:9px;color:var(--text3);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center">
     <span style="letter-spacing:1px">// BLOCK TYPES</span>
     <span><b style="color:var(--yellow)">R</b> = DTD reward block (pays the selected miner)</span>
-    <span><b style="color:var(--gold)">◆ J</b> = Jackpot draw height (every 288 blocks from #25,290; Jackpot V2 from #30,186)</span>
+    <span><b style="color:var(--gold)">◆ J</b> = Jackpot entropic selection height (every 288 blocks from #25,290; Jackpot V2 from #30,186)</span>
     <span style="color:var(--text3)">• = block without a DTD payout</span>
   </div>
 </div>
-<script src="js/network-mosaic.js?v=v369" defer></script>
+<script src="js/network-mosaic.js?v=er1208" defer></script>
 <script src="js/control-room.js?v=v3" defer></script>
 
 <!-- ===== BLOCK PRODUCERS DISTRIBUTION (observability card) ===== -->
@@ -1167,12 +1167,12 @@ html.sx-loading #jackpotHint{visibility:hidden!important}
     <div class="dwz-col">
       <div class="dwz-h" style="color:#ffd166">DTD JACKPOT V2 &middot; every 288 blocks</div>
       <div class="dwz-ctl" data-kind="jp"></div>
-      <div class="dwz-donut"><canvas id="dwzJp" width="220" height="220"></canvas><div class="dwz-empty" id="dwzJpEmpty">Loading jackpot<br>draws&hellip;</div></div>
+      <div class="dwz-donut"><canvas id="dwzJp" width="220" height="220"></canvas><div class="dwz-empty" id="dwzJpEmpty">Loading jackpot<br>entropic selections&hellip;</div></div>
       <div class="dwz-met" id="dwzJpMet"></div>
       <div id="dwzJpListPanel" style="overflow-x:auto"><table class="tbl dwz-t"><thead><tr><th>#</th><th>WINNER</th><th>WINS</th><th>SOST</th><th>SHARE</th><th>LAST</th></tr></thead><tbody id="dwzJpBody"></tbody></table></div>
     </div>
   </div>
-  <div style="font-size:10px;color:var(--text3);margin-top:10px">Periods are block-count proxies (48h = 288 blocks, 3D = 432, 1W = 1,008, 1M = 4,320, 3M = 12,960; All = everything recorded). Normal DTD: one draw per block, uniform among eligible recent miners. Jackpot V2 (from #30,000): one draw every 288 blocks, weighted by PoW blocks, NODE_BIND + heartbeats required; a draw with no eligible miner rolls over (shown grey). Read from the canonical chain.</div>
+  <div style="font-size:10px;color:var(--text3);margin-top:10px">Periods are block-count proxies (48h = 288 blocks, 3D = 432, 1W = 1,008, 1M = 4,320, 3M = 12,960; All = everything recorded). Normal DTD: one entropic selection per block, uniform among eligible recent miners. Jackpot V2 (from #30,000): one entropic selection every 288 blocks, weighted by PoW blocks, NODE_BIND + heartbeats required; an entropic selection with no eligible miner rolls over (shown grey). Read from the canonical chain.</div>
 </div>
 <style>
 .dwz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
@@ -1293,10 +1293,10 @@ createCollapsibleProducerList('dwzJpListPanel','winner list');
   function renderJp(){
     var t=tip(); if(!t){ empty('dwzJpEmpty','Loading jackpot<br>draws&hellip;'); return; }
     var hs=v2Heights(t,nFor(st.jp));
-    if(!hs.length){ empty('dwzJpEmpty','No Jackpot V2 draw<br>in this period'); table('dwzJpBody',[],1); met('dwzJpMet',[['DRAWS','0']]); var cv=document.getElementById('dwzJp'); if(cv) cv.getContext('2d').clearRect(0,0,cv.width,cv.height); return; }
+    if(!hs.length){ empty('dwzJpEmpty','No Jackpot V2 entropic selection<br>in this period'); table('dwzJpBody',[],1); met('dwzJpMet',[['DRAWS','0']]); var cv=document.getElementById('dwzJp'); if(cv) cv.getContext('2d').clearRect(0,0,cv.width,cv.height); return; }
     var need=hs.filter(function(h){return !jpCache[h];});
     if(need.length && window.SJP && typeof window.SJP.gatherDraw==='function'){
-      empty('dwzJpEmpty','Reading '+need.length+' draw'+(need.length>1?'s':'')+'&hellip;');
+      empty('dwzJpEmpty','Reading '+need.length+' entropic selection'+(need.length>1?'s':'')+'&hellip;');
       Promise.all(need.map(function(h){ return window.SJP.gatherDraw(h).then(function(o){ jpCache[h]=o||{h:h}; }).catch(function(){ jpCache[h]={h:h,err:true}; }); })).then(renderJp);
       return;
     }
@@ -1309,7 +1309,7 @@ createCollapsibleProducerList('dwzJpListPanel','winner list');
     donut('dwzJp',segs,draws.length,'DRAWS');
     var paid=won.reduce(function(s,p){return s+p.amt;},0);
     met('dwzJpMet',[['DRAWS',String(draws.length)],['WITH WINNER',String(won.length),'#39ff14'],['ROLLED OVER',String(rolled),rolled?'#f5b301':'#e6edf3'],['PAID',sost(paid)+' SOST','#ffd166']]);
-    if(!rows.length){ var tb=document.getElementById('dwzJpBody'); if(tb) tb.innerHTML='<tr><td colspan="6" style="color:var(--text3)">No Jackpot V2 winner yet in this period ('+rolled+' draw'+(rolled!==1?'s':'')+' rolled over: nobody met NODE_BIND + heartbeats + PoW).</td></tr>'; }
+    if(!rows.length){ var tb=document.getElementById('dwzJpBody'); if(tb) tb.innerHTML='<tr><td colspan="6" style="color:var(--text3)">No Jackpot V2 winner yet in this period ('+rolled+' entropic selection'+(rolled!==1?'s':'')+' rolled over: nobody met NODE_BIND + heartbeats + PoW).</td></tr>'; }
     else table('dwzJpBody',rows,won.length);
   }
   window.renderDtdWinners=function(){ controls('dtd',renderDtd); controls('jp',renderJp); renderDtd(); renderJp(); };
@@ -1976,7 +1976,7 @@ thresholds:'PROBABILITY THRESHOLDS \u2014 E[288] = average block time of the las
 exptime:'EXPECTED TIME \u2014 Estimated time until block found. Shows two values: target (SOST design block time of 600 s = 10 min) and avg288 (empirical, from the last 288 blocks at the current nonce-per-second rate). If the avg288 countdown reaches zero, it RECALCULATES from the same empirical baseline.',
 nonce:'NONCE COUNTER \u2014 Estimated attempts tried so far = elapsed \u00D7 5.5 att/s. Compared against E[n] (theoretical) and E[288] (288-block average). If current exceeds both, the miner is experiencing above-average variance \u2014 normal in probabilistic mining.',
 antistall:'ANTI-STALL \u2014 Emergency profile decay. Activates if NO block mined for 3600 seconds (60 min).\n\nV6 immediate first drop: profile drops by 1 immediately when threshold is reached.\n\nDecay zones toward B0 (cover the full active range, scales automatically with the V12 H20 ceiling):\nH \u2265 7 : fast    (600s/level = 10 min)\nH 4..6 : medium  (900s/level = 15 min)\nH 1..3 : standard (1200s/level = 20 min)\n\nB0 is the natural destination. Easing E1-E7 only after 6 additional hours at B0 (1800s/level).\n\nRelief-valve evolution (only ONE branch is active at any height \u2014 they superseded each other):\n  V8  (5,750..6,549)        single E7 cliff at 605 s\n  V9  (6,550..6,699)        staged drop 3 levels / 60 s from 540 s\n  V10 (6,700..7,099)        granular drop 1 level / 60 s from 600 s\n  V11 (7,100..7,349)        linear cascade with 6-step triangular cap\n  V12 (7,350+)              linear cascade with 7-step triangular cap (max drop 28, reaches E7 from H20 in ~900 s)\n\nVESTIGIAL UNDER V12: at the current height the SOLE active relief mechanism is the V12 7-step triangular cascade. The V8/V9/V10 paths above are historical \u2014 they no longer execute for new blocks. The triangular cascade resolves any practical stall to E7 long before the 60-min anti-stall threshold could fire, so anti-stall is now a deep safety net that almost never activates. Kept in consensus for safety; removing it would require its own hard fork.\n\nLag-adjust ~2 s (miner v0.9+; block 5,750+).\n\nH13 ceiling pre-V12 (#5,750..#7,349). H14-H35 reserved pre-V12. V12 (#7,350..#11,999) raises ceiling to H20: H14-H20 become active, H21-H35 reserved. V13 (#12,000+) raises ceiling to H35: full 43-profile range active, 0 reserved.\nbitsQ avg288-based (block 5,175+) with dynamic cap (block 5,270+).\n\nEnsures the chain NEVER permanently stalls.',
-slingshot:'SLINGSHOT \u2014 single-shot bitsQ relief. Two consensus paths gated by height.\n\n[V11 path] active block 7,000 .. 7,349 (dual-gate, single tier):\n  prev_elapsed    > 1800 s (30 min)   \u2014 last block was slow\n  current_elapsed > 600 s  (10 min)   \u2014 current block is also taking long\n  When both gates fire: bitsQ = bitsQ_avg288 \u00d7 0.875  (\u221212.5%)\n\n[V12 path] active block 7,350 onward (single-gate, 5 tiers, same-block, emergency-only):\n  current_elapsed >  1200 s ( 20 min) \u2192 T1 \u2192 \u22126.5%\n  current_elapsed >  1800 s ( 30 min) \u2192 T2 \u2192 \u221212.5%\n  current_elapsed >  3600 s ( 60 min) \u2192 T3 \u2192 \u221225%\n  current_elapsed >  7200 s (120 min) \u2192 T4 \u2192 \u221237.5%\n  current_elapsed > 10800 s (180 min) \u2192 T5 \u2192 \u221250%   (catastrophic)\n  Strict greater-than at each threshold; the drop is applied AFTER the\n  avg288 / dynamic-cap clamp and re-clamped to MIN_BITSQ.\n\nBoth paths are self-resetting: the next block re-evaluates fresh against avg288. No compounding. Three back-to-back slow blocks each receive their own single drop, never drop \u00d7 drop \u00d7 drop.\n\nWhy V12 dropped the second gate: in V11 the second gate prevented \u201cfree relief\u201d when the chain already recovered. In V12 the same-block design + the 5-tier ladder makes that protection structural \u2014 short blocks never cross even T1, so no relief is given when the chain is already healthy.\n\nIndicator states:\n  PRE-FORK              \u2014 chain below #7,000\n  [V11] OFF             \u2014 prev block within target (gate 1 closed)\n  [V11] ARMED           \u2014 gate 1 open, waiting for current > 10 min\n  [V11] FIRING \u221212.5%   \u2014 both gates open\n  [V12] OFF             \u2014 current_elapsed below T1 (\u2264 20 min)\n  [V12] FIRING T1..T5   \u2014 current crossed the corresponding threshold; T5 is the catastrophic-relief tier (>180 min)\n\nSlingshot does NOT replace cASERT, the cascade, the lottery, or SbPoW. It is an additional safety layer that prevents long-tail variance from compounding into back-to-back stalls when the cascade is already at the E7 floor.'
+slingshot:'SLINGSHOT \u2014 single-shot bitsQ relief. Two consensus paths gated by height.\n\n[V11 path] active block 7,000 .. 7,349 (dual-gate, single tier):\n  prev_elapsed    > 1800 s (30 min)   \u2014 last block was slow\n  current_elapsed > 600 s  (10 min)   \u2014 current block is also taking long\n  When both gates fire: bitsQ = bitsQ_avg288 \u00d7 0.875  (\u221212.5%)\n\n[V12 path] active block 7,350 onward (single-gate, 5 tiers, same-block, emergency-only):\n  current_elapsed >  1200 s ( 20 min) \u2192 T1 \u2192 \u22126.5%\n  current_elapsed >  1800 s ( 30 min) \u2192 T2 \u2192 \u221212.5%\n  current_elapsed >  3600 s ( 60 min) \u2192 T3 \u2192 \u221225%\n  current_elapsed >  7200 s (120 min) \u2192 T4 \u2192 \u221237.5%\n  current_elapsed > 10800 s (180 min) \u2192 T5 \u2192 \u221250%   (catastrophic)\n  Strict greater-than at each threshold; the drop is applied AFTER the\n  avg288 / dynamic-cap clamp and re-clamped to MIN_BITSQ.\n\nBoth paths are self-resetting: the next block re-evaluates fresh against avg288. No compounding. Three back-to-back slow blocks each receive their own single drop, never drop \u00d7 drop \u00d7 drop.\n\nWhy V12 dropped the second gate: in V11 the second gate prevented \u201cfree relief\u201d when the chain already recovered. In V12 the same-block design + the 5-tier ladder makes that protection structural \u2014 short blocks never cross even T1, so no relief is given when the chain is already healthy.\n\nIndicator states:\n  PRE-FORK              \u2014 chain below #7,000\n  [V11] OFF             \u2014 prev block within target (gate 1 closed)\n  [V11] ARMED           \u2014 gate 1 open, waiting for current > 10 min\n  [V11] FIRING \u221212.5%   \u2014 both gates open\n  [V12] OFF             \u2014 current_elapsed below T1 (\u2264 20 min)\n  [V12] FIRING T1..T5   \u2014 current crossed the corresponding threshold; T5 is the catastrophic-relief tier (>180 min)\n\nSlingshot does NOT replace cASERT, the cascade, the entropic reward, or SbPoW. It is an additional safety layer that prevents long-tail variance from compounding into back-to-back stalls when the cascade is already at the E7 floor.'
     };
     var _openParam=null;
     function _closeAllCharts(){
@@ -2202,7 +2202,7 @@ diffhist:'DIFF HISTORY \u2014 Difficulty Over Time\n\nShows how mining difficult
         <th title="Consecutive epochs with a valid heartbeat, ending at the current or last completed epoch.">CURRENT STREAK</th>
         <th title="Latest epoch with a heartbeat included in a canonical block.">LAST VERIFIED EPOCH</th>
         <th>STATUS</th>
-        <th title="NODE condition of the next Jackpot V2 draw: heartbeats in the last completed epochs (3 of 4, ramped). PoW blocks are a separate condition. Cross-checked against the node's own getjackpotv2audit.">NEXT DRAW (NODE)</th>
+        <th title="NODE condition of the next Jackpot V2 draw: heartbeats in the last completed epochs (3 of 4, ramped). PoW blocks are a separate condition. Cross-checked against the node's own getjackpotv2audit.">NEXT ENTROPIC SELECTION (NODE)</th>
       </tr></thead><tbody id="bnBody"><tr><td colspan="8" style="text-align:center;color:var(--text3);padding:20px">loading&hellip;</td></tr></tbody></table></div>
       <div style="font-size:8px;color:var(--text3);margin-top:8px;line-height:1.8;font-family:var(--code)">
         From canonical blocks only: every <b>NODE_BIND</b> and <b>NODE_HEARTBEAT</b> since #30,000, replayed in height order (reorg-safe). A heartbeat names its epoch and the canonical tip it saw, and consensus only accepts it if both are right.
@@ -2806,14 +2806,14 @@ function _drawDtdCharts(ph2,rows,cooldownSet,height){
       ly+=20;
     });
   })();
-  // ---- 2) Lottery winners — top 20 by SOST won ----
+  // ---- 2) Entropic Reward winners — top 20 by SOST won ----
   (function(){
     var s=setupCanvas('dtdLotteryCanvas'); if(!s) return;
     var ctx=s.ctx,W=s.W,Hc=s.H;
     var winners=Object.keys(ph2.winners).map(function(a){return {addr:a,stocks:ph2.winners[a]};});
     winners.sort(function(a,b){return b.stocks-a.stocks;});
     winners=winners.slice(0,20);
-    if(winners.length===0){ ctx.fillStyle='var(--text3)';ctx.font='10px "Fira Code"';ctx.textAlign='center';ctx.fillText('no lottery wins yet',W/2,Hc/2);return; }
+    if(winners.length===0){ ctx.fillStyle='var(--text3)';ctx.font='10px "Fira Code"';ctx.textAlign='center';ctx.fillText('no entropic reward wins yet',W/2,Hc/2);return; }
     var maxV=winners[0].stocks;
     var padL=140,padR=12,padT=6,padB=6;
     var rowH=(Hc-padT-padB)/winners.length;
@@ -3015,7 +3015,7 @@ window.dtdLoadHistory=function(){
   _renderDTDHistory(hb,null,false).then(function(){ try{ if(_dtdCache&&window._dtdCurState) renderDTDTable(_dtdCache); }catch(e){} if(b){ b.disabled=false; b.textContent='RELOAD DTD HISTORY'; } var n=document.getElementById('dtdHistNote'); if(n)n.innerHTML=_dtdHistNote(); });
 };
 function _dtdSetTitle(title){
-  if(title) title.innerHTML='<span style="cursor:pointer;user-select:none" onclick="window.toggleDtdHowItWorks()" title="Click for the technical explanation of the lottery (available after loading the history)">// DTD &middot; DETERMINISTIC TOKEN DISTRIBUTION <span id="dtdHowChev" style="color:var(--text3);font-size:11px">▴</span></span>';
+  if(title) title.innerHTML='<span style="cursor:pointer;user-select:none" onclick="window.toggleDtdHowItWorks()" title="Click for the technical explanation of the entropic reward (available after loading the history)">// DTD &middot; DETERMINISTIC TOKEN DISTRIBUTION <span id="dtdHowChev" style="color:var(--text3);font-size:11px">▴</span></span>';
 }
 async function renderDTDPanel(body,title,silent){
   if(silent||(H||0)<30000) return _renderDTDHistory(body,title,silent);
@@ -3058,16 +3058,16 @@ function dtdEligibilityBanner(height, progressHtml){
   var elig3=e3?'<li style="color:#c084fc"><b>Eligible miners now: '+(eligNow!=null?eligNow:'&mdash;')+'</b> &middot; dynamic, moves every block</li>':(h>=30000?'<li style="color:#c084fc"><b>phase complete</b> &middot; historical rules</li>':'<li style="color:#c084fc"><b>Eligible miners: &mdash;</b> &middot; dynamic once block 25,000 (V15) is reached</li>');
   var elig4='<li style="color:#ffd166"><b>Eligible miners now: '+(e4&&_lotN!=null?_lotN:'&mdash;')+'</b> &middot; node getlotterystate, moves every block</li>';
   return '<div style="max-width:820px;margin:0 auto 4px">'
-    +'<div style="font-size:12px;font-weight:800;color:var(--cyan);letter-spacing:1px;margin-bottom:8px">// DTD LOTTERY &mdash; ELIGIBILITY CRITERIA TIMELINE</div>'
+    +'<div style="font-size:12px;font-weight:800;color:var(--cyan);letter-spacing:1px;margin-bottom:8px">// DTD ENTROPIC REWARD &mdash; ELIGIBILITY CRITERIA TIMELINE</div>'
     +era(e1,'Blocks 7,100 &rarr; 12,100 &middot; original (V11 Phase&nbsp;2)',
         elig1+'<li>SbPoW-signed miner identity (block at height &ge; 7,100)</li><li>address has mined &ge; 1 valid block</li><li>recent-miner cooldown: 5 blocks</li><li>bootstrap cadence 2-of-3</li>','#fbbf24')
     +era(e2,'Blocks 12,100 &rarr; 25,000 &middot; V13 gates',
         elig2+'<li>everything above &mdash; cooldown raised to <b>6 blocks</b></li><li><b>1-of-3</b> cadence (superseded at #25,000 by every-block)</li><li><b>anti-dominance gate</b>: excluded if &ge; 10% of the last 288 blocks</li><li><b>SbPoW-activity gate</b>: must have a recent SbPoW-signed block</li>','#22c55e')
     +era(e3,'Blocks 25,000 &rarr; 30,000 &middot; V15 Final Decentralization',
-        elig3+'<li>everything above</li><li><b>+ recency window</b>: must have mined &ge; 1 block in the last <b>5,000</b> (20,000 at a jackpot height) &mdash; active miners only</li><li><b>draw cadence 3-of-3</b>: the DTD now draws on <b>every block</b>, superseding the 1-of-3 steady state</li><li><b>50% miner / 50% DTD</b> every block (Gold-Vault + PoPC emission redirected to DTD)</li><li><span style="color:var(--gold)">◈</span> <b>DTD Jackpot</b>: the existing reserve returned to active miners</li><li style="color:var(--text3)">No PoPC-contract requirement &mdash; the old PoPC eligibility gate is retired (DTD never requires PoPC)</li>','#c084fc')
+        elig3+'<li>everything above</li><li><b>+ recency window</b>: must have mined &ge; 1 block in the last <b>5,000</b> (20,000 at a jackpot height) &mdash; active miners only</li><li><b>entropic selection cadence 3-of-3</b>: the DTD now draws on <b>every block</b>, superseding the 1-of-3 steady state</li><li><b>50% miner / 50% DTD</b> every block (Gold-Vault + PoPC emission redirected to DTD)</li><li><span style="color:var(--gold)">◈</span> <b>DTD Jackpot</b>: the existing reserve returned to active miners</li><li style="color:var(--text3)">No PoPC-contract requirement &mdash; the old PoPC eligibility gate is retired (DTD never requires PoPC)</li>','#c084fc')
     +era(e4,'From block 30,000 &middot; V30000 rules &middot; software V30000 &mdash; current miners only',
         elig4+'<li><b>recency tightened to 288 blocks</b> (~2 days), at EVERY height &mdash; the wider jackpot-height window is gone, because the jackpot now has its own winner</li>'
-        +'<li><b>cooldown yields</b>: the 6-block recent-producer exclusion is skipped when applying it would leave the draw with nobody</li>'
+        +'<li><b>cooldown yields</b>: the 6-block recent-producer exclusion is skipped when applying it would leave the entropic selection with nobody</li>'
         +'<li><b>anti-dominance armed only at &ge;11 distinct miners</b> in the 288-block window &mdash; below that it would exclude the only miners securing the chain</li>'
         +'<li>unchanged: every-block cadence, uniform selection, the seed, the 50/50 split, and NO NODE_BIND / NO heartbeats &mdash; those belong to the Accumulated Reward V2 only</li>'
         +'<li style="color:#ffd166">Consequence: while a single miner is active it can take <b>100% of the block</b> (50% miner + 50% DTD)</li>','#ffd166')
@@ -3082,11 +3082,11 @@ async function _renderDTDHistory(body,title,silent){
   // body===null (no panel rendered) purely to populate _dtdCache and the
   // dashboard cards. Writing to a null element here threw
   // "Cannot set properties of null (setting 'innerHTML')" and aborted the
-  // whole scan, so the CIRCULATING SUPPLY / DTD LOTTERY cards stayed blank.
+  // whole scan, so the CIRCULATING SUPPLY / DTD ENTROPIC REWARD cards stayed blank.
   if(title) title.innerHTML =
     '<span style="cursor:pointer;user-select:none" '
     + 'onclick="window.toggleDtdHowItWorks()" '
-    + 'title="Click for the technical explanation of the lottery">'
+    + 'title="Click for the technical explanation of the entropic reward">'
     + '// DTD &middot; DETERMINISTIC TOKEN DISTRIBUTION '
     + '<span id="dtdHowChev" style="color:var(--text3);font-size:11px">'
     + '▴</span>'
@@ -3098,7 +3098,7 @@ async function _renderDTDHistory(body,title,silent){
     // ----------------------------------------------------------------
     // v317: sessionStorage cache by tip-height.
     // The DTD scan walks the WHOLE chain (every block from genesis)
-    // because Phase 2 stats, lottery wins, miner totals, etc. all
+    // because Phase 2 stats, entropic reward wins, miner totals, etc. all
     // accumulate. At ~10,200 blocks that is 10,200 / CHUNK(40) = 255
     // batches of 2 RPC calls each, even with Promise.all = ~minutes.
     // Once we have the result we cache the WHOLE rendering payload
@@ -3212,9 +3212,9 @@ async function _renderDTDHistory(body,title,silent){
           var r=ensure(b.miner_address);r.minedBlocks++;r.minedStocks+=minerReward;r.lastMined=Math.max(r.lastMined,b.height||0);
           recentBlocks.push({h:(b.height||0),m:b.miner_address});
         }
-        // Phase 2 classification: PAYOUT (lottery > 0), NORMAL (gold/popc > 0,
-        // no lottery — happens during bootstrap when shape rotates), UPDATE_EMPTY
-        // (no lottery, no gold, no popc — post-bootstrap miner-only blocks).
+        // Phase 2 classification: PAYOUT (entropic reward > 0), NORMAL (gold/popc > 0,
+        // no entropic reward — happens during bootstrap when shape rotates), UPDATE_EMPTY
+        // (no entropic reward, no gold, no popc — post-bootstrap miner-only blocks).
         if((b.height||0)>=PHASE2_START){
           ph2.blocks++;ph2.subsidyPhase2+=subsidy;ph2.minerSharePhase2+=minerReward;
           ph2.goldPhase2+=goldReward;ph2.popcPhase2+=popcReward;ph2.lotteryPhase2+=lotteryReward;
@@ -3286,11 +3286,11 @@ async function _renderDTDHistory(body,title,silent){
     var addrs=Object.keys(rowsByAddr);
     await Promise.all(addrs.slice(0,120).map(function(addr){return rpc('getaddressinfo',[addr]).then(function(info){
       var bal=0,rec=0;
-      // Bugfix 2026-05-17 — UTXO-floor reconciliation for DTD lottery
+      // Bugfix 2026-05-17 — UTXO-floor reconciliation for DTD entropic reward
       // wins. Walking blocks can miss credits (chunk fetch returned
       // null, historical block JSON missing the winner field, etc.),
       // but the live UTXO set is authoritative: every type=4 coinbase
-      // output at this address proves a lottery win, full stop. If the
+      // output at this address proves an entropic reward win, full stop. If the
       // block scan credited fewer wins than the UTXO set proves exist,
       // raise dtdWonStocks/dtdWonCount to the UTXO-set floor.
       var lottUtxoAmt=0,lottUtxoCount=0;
@@ -3323,11 +3323,11 @@ async function _renderDTDHistory(body,title,silent){
     summary+=cell('miner rewards',dtdSost8(totalMiner)+' SOST','#fbbf24');
     summary+=cell('Gold Vault allocation',dtdSost8(totalGold)+' SOST','var(--gold)');
     summary+=cell('PoPC Pool allocation',dtdSost8(totalPopc)+' SOST','var(--cyan)');
-    summary+=cell('lottery paid',totalLottery?dtdSost8(totalLottery)+' SOST':'0.00000000 SOST','var(--purple)');
+    summary+=cell('entropic reward paid',totalLottery?dtdSost8(totalLottery)+' SOST':'0.00000000 SOST','var(--purple)');
     summary+=cell('pending jackpot',pending===null?'n/a':dtdSost8(pending)+' SOST','#fbbf24');
     summary+=cell('unique miners',rows.filter(function(r){return r.minedBlocks>0;}).length,'var(--orange)');
     summary+=cell('known non-zero balances',nonZero||'n/a','var(--green)');
-    // DTD draw cadence. Three eras, not two: the 1-of-3 steady state was
+    // DTD entropic selection cadence. Three eras, not two: the 1-of-3 steady state was
     // itself superseded at V15 (#25,000), from which every block draws.
     // is_lottery_block() returns true unconditionally at height >= V15_HEIGHT.
     var phase2Start=7100,bootstrapEnd=phase2Start+5000,V15_H=25000;
@@ -3336,9 +3336,9 @@ async function _renderDTDHistory(body,title,silent){
     var bootstrapLabel=(height<phase2Start)?'starts at #'+phase2Start:(bootstrapLeft>0?(bootstrapLeft+' blocks left'):'complete');
     var permanentLabel=(bootstrapLeft>0)?('inactive until #'+bootstrapEnd):(everyBlock?'superseded at #25,000':'active');
     var everyLabel=everyBlock?'active — every block':('starts at #'+V15_H);
-    summary+=cell('draw cadence · 2 of 3',bootstrapLabel,bootstrapLeft>0?'var(--cyan)':'var(--text3)');
-    summary+=cell('draw cadence · 1 of 3',permanentLabel,(bootstrapLeft>0||everyBlock)?'var(--text3)':'var(--green)');
-    summary+=cell('draw cadence · 3 of 3',everyLabel,everyBlock?'var(--green)':'var(--text3)');
+    summary+=cell('entropic selection cadence · 2 of 3',bootstrapLabel,bootstrapLeft>0?'var(--cyan)':'var(--text3)');
+    summary+=cell('entropic selection cadence · 1 of 3',permanentLabel,(bootstrapLeft>0||everyBlock)?'var(--text3)':'var(--green)');
+    summary+=cell('entropic selection cadence · 3 of 3',everyLabel,everyBlock?'var(--green)':'var(--text3)');
     summary+='</div>';
     // ============== PHASE 2 STATS ==============
     if(height>=PHASE2_START){
@@ -3355,10 +3355,10 @@ async function _renderDTDHistory(body,title,silent){
       summary+=cell('PAYOUT blocks',ph2.payoutCount+'  ('+payoutPct.toFixed(1)+'%)','var(--purple)');
       summary+=cell('NORMAL blocks',ph2.normalCount+'  ('+normalPct.toFixed(1)+'%)','var(--cyan)');
       summary+=cell('UPDATE_EMPTY blocks',ph2.emptyCount+'  ('+emptyPct.toFixed(1)+'%)','var(--text3)');
-      summary+=cell('lottery wins',String(ph2.lotteryWins),'#ff00ff');
+      summary+=cell('entropic reward wins',String(ph2.lotteryWins),'#ff00ff');
       summary+=cell('unique winners',String(uniqueWinners),'#ff00ff');
       summary+=cell('avg reward payout',ph2.lotteryWins>0?(dtdSost8(Math.round(avgLottery))+' SOST'):'0.00000000 SOST','var(--purple)');
-      summary+=cell('largest single lottery',ph2.largestLottery>0?(dtdSost8(ph2.largestLottery)+' SOST'):'0.00000000 SOST','var(--purple)');
+      summary+=cell('largest single entropic reward',ph2.largestLottery>0?(dtdSost8(ph2.largestLottery)+' SOST'):'0.00000000 SOST','var(--purple)');
       summary+=cell('phase 2 miner share',dtdSost8(ph2.minerSharePhase2)+' SOST','#fbbf24');
       summary+=cell('phase 2 gold share',dtdSost8(ph2.goldPhase2)+' SOST','var(--gold)');
       summary+=cell('phase 2 popc share',dtdSost8(ph2.popcPhase2)+' SOST','var(--cyan)');
@@ -3372,10 +3372,10 @@ async function _renderDTDHistory(body,title,silent){
           ? '; <b>3-of-3</b> (every block) cadence + active-miner recency <b>288 blocks</b> at every height; <b>anti-dominance gate</b> (&ge; 10% of the last 288 blocks) armed <b>only when &ge; 11 distinct miners</b> are active; <b>SbPoW-activity gate</b> requires a block at height &ge; 7,100; no NODE_BIND / heartbeats for the normal DTD.'
           : (height>=12100?'; '+(height>=25000?'<b>3-of-3</b> (every block) cadence + active-miner recency (5,000 / 20,000 jackpot); ':'<b>1-of-3</b> cadence; ')+'<b>anti-dominance gate</b> excludes any address with &ge; 10% of the last 288 blocks ('+win288+'-block window); <b>SbPoW-activity gate</b> requires a block at height &ge; 7,100.':'; anti-dominance + 1-of-3 cadence activate at #12,100.'))
         +'</div>';
-      // Charts row: schedule pie · lottery distribution bar · top miners bar
+      // Charts row: schedule pie · entropic reward distribution bar · top miners bar
       summary+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;margin-top:8px">'
         +'<div style="background:rgba(0,0,0,.3);border:1px solid var(--border);padding:10px"><div style="font-size:9px;color:var(--text3);letter-spacing:2px;margin-bottom:6px">// PHASE 2 SHAPE BREAKDOWN</div><canvas id="dtdShapeCanvas" style="width:100%;height:180px"></canvas></div>'
-        +'<div style="background:rgba(0,0,0,.3);border:1px solid var(--border);padding:10px"><div style="font-size:9px;color:var(--text3);letter-spacing:2px;margin-bottom:6px">// LOTTERY WINNERS · SOST WON (top 20)</div><canvas id="dtdLotteryCanvas" style="width:100%;height:340px"></canvas></div>'
+        +'<div style="background:rgba(0,0,0,.3);border:1px solid var(--border);padding:10px"><div style="font-size:9px;color:var(--text3);letter-spacing:2px;margin-bottom:6px">// ENTROPIC REWARD WINNERS · SOST WON (top 20)</div><canvas id="dtdLotteryCanvas" style="width:100%;height:340px"></canvas></div>'
         +'<div style="background:rgba(0,0,0,.3);border:1px solid var(--border);padding:10px"><div style="font-size:9px;color:var(--text3);letter-spacing:2px;margin-bottom:6px">// TOP MINERS · PHASE 2 BLOCKS</div><canvas id="dtdMinersCanvas" style="width:100%;height:180px"></canvas></div>'
         +'</div>';
       // Per-block timeline of phase 2: every block since 7100 colored by shape
@@ -3383,7 +3383,7 @@ async function _renderDTDHistory(body,title,silent){
         +'<div style="font-size:9px;color:var(--text3);letter-spacing:2px;margin-bottom:6px">// PHASE 2 TIMELINE — block-by-block shape</div>'
         +'<canvas id="dtdTimelineCanvas" style="width:100%;height:90px"></canvas>'
         +'<div style="display:flex;gap:14px;margin-top:6px;font-size:9px;color:var(--text3);flex-wrap:wrap">'
-        +'<span><span style="display:inline-block;width:10px;height:10px;background:#a855f7;vertical-align:middle"></span> PAYOUT (lottery)</span>'
+        +'<span><span style="display:inline-block;width:10px;height:10px;background:#a855f7;vertical-align:middle"></span> PAYOUT (entropic reward)</span>'
         +'<span><span style="display:inline-block;width:10px;height:10px;background:#22d3ee;vertical-align:middle"></span> NORMAL (gold+popc)</span>'
         +'<span><span style="display:inline-block;width:10px;height:10px;background:#71717a;vertical-align:middle"></span> UPDATE_EMPTY (miner only)</span>'
         +'</div></div>';
@@ -3393,7 +3393,7 @@ async function _renderDTDHistory(body,title,silent){
     summary+='<div style="margin-top:18px;background:linear-gradient(180deg,rgba(168,85,247,.06),rgba(0,0,0,.25));border:1px solid rgba(168,85,247,.35);border-left:4px solid #a855f7;padding:14px 16px;border-radius:3px">'
       +'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:10px;flex-wrap:wrap">'
         +'<div style="flex:1;min-width:220px">'
-          +'<div style="font-size:14px;font-weight:800;color:#a855f7;letter-spacing:1px;margin-bottom:3px">🔍 LOTTERY AUDIT</div>'
+          +'<div style="font-size:14px;font-weight:800;color:#a855f7;letter-spacing:1px;margin-bottom:3px">🔍 ENTROPIC REWARD AUDIT</div>'
           +'<div style="font-size:9px;letter-spacing:1.5px;color:var(--text3)">REPRODUCE ON-CHAIN SELECTION PER PAYOUT BLOCK</div>'
         +'</div>'
         +'<div style="display:flex;gap:8px;align-items:center">'
@@ -3401,7 +3401,7 @@ async function _renderDTDHistory(body,title,silent){
           +'<button id="lotteryAuditCloseBtn" onclick="closeLotteryAudit()" title="Close audit and clear results" style="display:none;font-size:14px;font-weight:700;background:transparent;color:#a855f7;border:1px solid rgba(168,85,247,.5);width:34px;height:34px;border-radius:3px;cursor:pointer;line-height:1;padding:0" onmouseover="this.style.background=\'rgba(168,85,247,.15)\'" onmouseout="this.style.background=\'transparent\'">✕</button>'
         +'</div>'
       +'</div>'
-      +'<div style="font-size:10px;color:var(--text3);line-height:1.6;margin-bottom:10px">Re-derives the lottery winner for every PAYOUT block by hashing the same 16-block window the consensus rule uses, then compares against the address that actually received the reward payout. Any row where <b style="color:#fb010d">Audit winner</b> differs from <b style="color:#22c55e">On-chain winner</b> would be evidence of selection tampering. <b>Cooldown</b> column lists the distinct <i>miners</i> of the cooldown window (5 blocks pre-V13, 6 from V13 / #12,000) — those addresses are excluded from THIS lottery. Winning the lottery does NOT trigger cooldown; only mining a recent block does.</div>'
+      +'<div style="font-size:10px;color:var(--text3);line-height:1.6;margin-bottom:10px">Re-derives the entropic reward winner for every PAYOUT block by hashing the same 16-block window the consensus rule uses, then compares against the address that actually received the reward payout. Any row where <b style="color:#fb010d">Audit winner</b> differs from <b style="color:#22c55e">On-chain winner</b> would be evidence of selection tampering. <b>Cooldown</b> column lists the distinct <i>miners</i> of the cooldown window (5 blocks pre-V13, 6 from V13 / #12,000) — those addresses are excluded from THIS entropic reward. Winning the entropic reward does NOT trigger cooldown; only mining a recent block does.</div>'
       +'<div id="lotteryAuditTable" style="font-size:10px;color:var(--text3)">click <b style="color:#a855f7">▶ RUN AUDIT</b> to scan all PAYOUT blocks</div>'
     +'</div>';
     // Technical explainer panel — hidden by default, toggled by
@@ -3414,7 +3414,7 @@ async function _renderDTDHistory(body,title,silent){
       + 'color:var(--text2)">'
 
       + '<div style="font-size:10px;color:#a855f7;letter-spacing:2px;'
-      + 'margin-bottom:8px">// HOW THE DTD LOTTERY WORKS &middot; '
+      + 'margin-bottom:8px">// HOW THE DTD ENTROPIC REWARD WORKS &middot; '
       + 'TECHNICAL REFERENCE</div>'
 
       + '<p style="margin:4px 0"><b style="color:var(--text)">1. Block shape '
@@ -3453,19 +3453,19 @@ async function _renderDTDHistory(body,title,silent){
       + '&mdash; within the last 5,000 blocks (20,000 at a jackpot height) '
       + '&mdash; and from <b>#30,000 (V16)</b> within the last <b>288</b> '
       + 'blocks at every height. An address that stops mining drops out of '
-      + 'the draw until it mines again.</p>'
+      + 'the entropic selection until it mines again.</p>'
 
       + '<p style="margin:4px 0"><b style="color:var(--text)">4. Cooldown '
       + '&mdash; per-block, sliding window of 5 (6 from V13 / #12,000).</b> '
       + 'The miner of any of the last N blocks (N = 5 pre-V13, 6 from V13) is '
-      + 'temporarily excluded from THIS lottery. The '
-      + 'cooldown applies only to mining activity, not to past lottery '
-      + 'wins. Winning the lottery does NOT trigger cooldown; mining a '
-      + 'block does. The eligibility set for the draw at height H is '
+      + 'temporarily excluded from THIS entropic reward. The '
+      + 'cooldown applies only to mining activity, not to past entropic reward '
+      + 'wins. Winning the entropic reward does NOT trigger cooldown; mining a '
+      + 'block does. The eligibility set for the entropic selection at height H is '
       + 'therefore <code>{eligible} &minus; {miner of H-1, '
       + 'H-2, &hellip;, H-N}</code>. <b style="color:#ffd166">From #30,000 '
       + '(V16) the cooldown yields:</b> if excluding those miners would leave '
-      + 'the draw with nobody at all, it is skipped for that block rather '
+      + 'the entropic selection with nobody at all, it is skipped for that block rather '
       + 'than switching the DTD off.</p>'
 
       + '<p style="margin:4px 0"><b style="color:#22c55e">4b. V13 anti-dominance '
@@ -3487,7 +3487,7 @@ async function _renderDTDHistory(body,title,silent){
       + 'composition.</b> A PAYOUT block pays <code>this block&apos;s DTD '
       + 'share + pending</code> &mdash; since V15 that share is the 50% half '
       + 'of the block subsidy, paid in the same block it was created. '
-      + '<i>Pending</i> only grows on an UPDATE_EMPTY block, where the draw '
+      + '<i>Pending</i> only grows on an UPDATE_EMPTY block, where the entropic selection '
       + 'found nobody eligible and that block&apos;s share is carried '
       + 'forward; the next PAYOUT block pays it out together with its own '
       + 'share and pending returns to zero. <i>Pending jackpot</i> above is '
@@ -3500,12 +3500,12 @@ async function _renderDTDHistory(body,title,silent){
       + '(Gold Vault &amp; PoPC <b>new emission = 0</b>). '
       + '<span style="color:var(--text3)">LEGACY (Phase II, pre-V15): base subsidy split 50/25/25 (blocks 0&ndash;24,999; 50/50 miner/DTD since #25,000) miner / Gold Funding Vault / PoPC Pool.</span> '
       + 'The DTD reward is an ADDITIONAL payout '
-      + 'on top of this split, sourced from the lottery pool, not from '
+      + 'on top of this split, sourced from the entropic reward pool, not from '
       + 'the miner&apos;s 50%. The miner therefore always receives their '
       + 'standard share regardless of whether the block is a PAYOUT. '
       + '<b>V16 (#30,000) does not change this split</b> &mdash; it changes '
       + 'who qualifies for the DTD half, and gives the Jackpot its own '
-      + 'independent draw.</p>'
+      + 'independent entropic selection.</p>'
 
       + '<p style="margin:4px 0"><b style="color:var(--text)">7. Audit '
       + 'guarantee.</b> Because step 2 is a pure function of public chain '
@@ -3520,7 +3520,7 @@ async function _renderDTDHistory(body,title,silent){
       + 'rows.</p>'
 
       + '<p style="margin:4px 0"><b style="color:var(--text)">8. Draw '
-      + 'cadence.</b> The "draw cadence" lines above are not three payout '
+      + 'cadence.</b> The "entropic selection cadence" lines above are not three payout '
       + 'streams &mdash; they are the three eras of <i>how often the DTD '
       + 'draws</i>, all height-anchored and automatic: '
       + '<b>2 of every 3 blocks</b> during the bootstrap window '
@@ -3530,11 +3530,11 @@ async function _renderDTDHistory(body,title,silent){
       + 'V16 does not change the cadence.</p>'
 
       + '<p style="margin:4px 0"><b style="color:#ffd166">9. From #30,000 '
-      + '&mdash; the Jackpot leaves this draw.</b> Everything above describes '
+      + '&mdash; the Jackpot leaves this entropic selection.</b> Everything above describes '
       + '<b>DTD-normal</b>, which keeps its payout, its every-block cadence, '
       + 'its uniform selection and its seed, and needs <b>no NODE_BIND and no '
       + 'heartbeats</b>. From #30,000 the <b>DTD Accumulated Reward V2</b> becomes an '
-      + 'independent draw with its own winner: node-gated (NODE_BIND + '
+      + 'independent entropic selection with its own winner: node-gated (NODE_BIND + '
       + 'heartbeats), weighted linearly by SbPoW blocks in the previous '
       + '2,016, with no cooldown and no anti-dominance. The two winners may '
       + 'be the same address or different ones; both are valid.</p>'
@@ -3543,7 +3543,7 @@ async function _renderDTDHistory(body,title,silent){
       + 'Reference implementation: <code>src/lottery.cpp</code> and '
       + '<code>include/sost/lottery.h</code> (eligibility, cadence, seed, '
       + 'pending/rollover), <code>src/jackpot_v2.cpp</code> (the independent '
-      + 'Jackpot draw from #30,000) and <code>include/sost/params.h</code> '
+      + 'Jackpot entropic selection from #30,000) and <code>include/sost/params.h</code> '
       + '(every activation height). Current release: <b data-manifest="release">V30000</b> &mdash; '
       + 'it changes no consensus rule (node fix: full sync from genesis). Click the title again to hide this '
       + 'panel.</p>'
@@ -3559,7 +3559,7 @@ async function _renderDTDHistory(body,title,silent){
     try{ window._producerRows=rows; window._recentBlocks=recentBlocks; window._phase2Start=PHASE2_START; if(window.renderProducerDist) window.renderProducerDist(); }catch(ePD){}
     try{ window._dtdTip=height; if(window.renderDtdWinners) window.renderDtdWinners(); }catch(eDW){}
     _dtdCache={height:height,rows:rows,totalSubsidy:totalSubsidy,totalMiner:totalMiner,totalGold:totalGold,totalPopc:totalPopc,totalLottery:totalLottery,pending:pending};
-    // Cache lottery wins per address so showAddress can display 'DTD LOTTERY RECEIVED'
+    // Cache entropic reward wins per address so showAddress can display 'DTD ENTROPIC REWARD RECEIVED'
     // without re-scanning the chain. Only addresses with a non-zero dtdWonStocks are stored.
     try{
       var lotteryByAddr={};
@@ -3687,13 +3687,13 @@ window.loadLotteryAudit = async function(){
   // Pre-render skeleton table; rows fill in as RPCs complete.
   var statusHtml='<div id="lotteryAuditStatus" style="margin-bottom:6px;font-size:10px;color:var(--cyan)">scanning 0 / '+total+' PAYOUT blocks...</div>';
   var TT_BLOCK='Height of the PAYOUT block being audited. Phase 2 schedules a reward payout on every 3rd reward block; only those blocks appear here.';
-  var TT_MINER='Address that mined this PAYOUT block. The miner is excluded from winning the lottery on the same block (the cooldown rule covers this and the previous 4 blocks).';
-  var TT_ON='Lottery winner address as recorded on-chain — the address that actually received the DTD Reward payout output in this block.';
-  var TT_AUDIT='Lottery winner address re-derived in real time from the same 16-block window the consensus rule uses (sha256(SOST_LOTTERY_V11 || prev16_hashes || height_le)). Same input → same winner. Any divergence from ON-CHAIN WINNER is evidence of selection tampering.';
+  var TT_MINER='Address that mined this PAYOUT block. The miner is excluded from winning the entropic reward on the same block (the cooldown rule covers this and the previous 4 blocks).';
+  var TT_ON='Entropic Reward winner address as recorded on-chain — the address that actually received the DTD Reward payout output in this block.';
+  var TT_AUDIT='Entropic Reward winner address re-derived in real time from the same 16-block window the consensus rule uses (sha256(SOST_LOTTERY_V11 || prev16_hashes || height_le)). Same input → same winner. Any divergence from ON-CHAIN WINNER is evidence of selection tampering.';
   var TT_WIDX='Index of the winner inside the eligible-set list at this block. Deterministic: idx = first 8 bytes of seed mod eligible_count.';
   var TT_ELIG='Number of eligible addresses considered for this block — coinbase-bearing addresses minus the cooldown set (recent distinct miners: 5 pre-V13, 6 from V13 / #12,000) and, from #12,100, minus the V13 anti-dominance set (any address with ≥10% of the last 288 blocks).';
   var TT_SEED='First 12 hex chars of sha256(SOST_LOTTERY_V11 || 16 prev block hashes || height_le). Hover for the full seed and the seed-input prefix used to build it.';
-  var TT_COOL='Count of distinct miners in the cooldown window (previous 5 blocks pre-V13, 6 from V13 / #12,000) — those addresses are excluded from THIS lottery. Hover the cell for the actual addresses. Winning the lottery does NOT trigger cooldown; only mining a recent block does.';
+  var TT_COOL='Count of distinct miners in the cooldown window (previous 5 blocks pre-V13, 6 from V13 / #12,000) — those addresses are excluded from THIS entropic reward. Hover the cell for the actual addresses. Winning the entropic reward does NOT trigger cooldown; only mining a recent block does.';
   var TT_MATCH='OK = audit winner equals on-chain winner (selection reproduces from public chain data). MISMATCH = the on-chain payout went to a different address than the consensus rule produces — would indicate tampering.';
   var tableHead='<table class="tbl" style="font-size:10px;width:100%"><thead>'
     +'<tr><th title="'+TT_BLOCK+'">BLOCK</th>'
@@ -3774,7 +3774,7 @@ window.loadLotteryAudit = async function(){
       // don't say "0/94 match" which sounds like 94 mismatches.
       msg='<span style="color:#fbbf24;font-weight:700">⚠ AUDIT UNAVAILABLE</span> '
         +'<span style="color:var(--text3)">— node returned no <code>getlotteryaudit</code> for any of '+total+' PAYOUT blocks. '
-        +'The node is probably running a pre-V12 binary; restart with the latest build to enable on-chain lottery auditing.</span>';
+        +'The node is probably running a pre-V12 binary; restart with the latest build to enable on-chain entropic reward auditing.</span>';
     } else {
       var col=(matches===verified && verified>0)?'#4ade80':'#fb010d';
       msg='<span style="color:'+col+';font-weight:700">'+matches+' / '+verified+' blocks match consensus</span>';
@@ -3890,7 +3890,7 @@ function updateV15Cards(height, goldBal, popcBal){
       if(!active) jsub.textContent='PLANNED · first #'+fComma(JP_FIRST)+' · 100 SOST base · rollover to 500';
       else if(prePayout) jsub.textContent='ACTIVE · next #'+fComma(nh)+' ('+fComma(away)+' blk) · 0 paid yet';
       else { jsub.textContent='next #'+fComma(nh)+' ('+fComma(away)+' blk)';
-        // the node serves the draw state (gethistoricaljackpotstatus): show it instead of 'available after RPC update'
+        // the node serves the entropic selection state (gethistoricaljackpotstatus): show it instead of 'available after RPC update'
         rpc('gethistoricaljackpotstatus').then(function(j){ if(!j||j.next_jackpot_height!==nh)return;
           jsub.textContent='next #'+fComma(nh)+' ('+fComma(j.blocks_remaining)+' blk) · expected '+Number(j.expected_payout).toFixed(0)+' SOST · '+j.eligible_count+' eligible';
         }).catch(function(){}); }
@@ -4114,7 +4114,7 @@ async function updateDashboard(info){
     // Auto-hydrate the DTD reward-by-address cache from the freshly fetched
     // diffs[] window (last 1000 blocks). Replaces the old behaviour where the
     // cache only populated after the user opened the DTD section. With this
-    // every showAddress call sees the lottery wins instantly. As Phase 2
+    // every showAddress call sees the entropic reward wins instantly. As Phase 2
     // grows past 1000 blocks the rolling window may drop the earliest wins;
     // running the full DTD scan still fills the all-time totals into
     // localStorage, which we merge below so we never regress.
@@ -4153,7 +4153,7 @@ async function updateDashboard(info){
     // UPDATED MINERS — cumulative & monotonic (never decreases). ph2set is the
     // distinct miners seen in the last 1000 blocks; merge it into a persisted
     // all-time set so the count never regresses as miners drop out of the
-    // rolling window (same "never regress" pattern as the lottery cache above),
+    // rolling window (same "never regress" pattern as the entropic reward cache above),
     // and floor it at the full-chain DTD-eligibility count (= PEAK ACTIVE
     // MINERS) so the all-time total shows even on a fresh browser.
     var _nodeCeil3=parseInt(window._nodeProducersTotal,10)||0;
@@ -4561,9 +4561,9 @@ async function updateDashboard(info){
     //   LOTTERY_HIGH_FREQ_WINDOW   = 5000  -> flip at 12100
     //   R0_STOCKS                  = 785100863 (= 7.85100863 SOST / block, epoch 0)
     //   BLOCKS_PER_EPOCH           = 131553
-    //   50% of subsidy goes to either miner OR lottery winner per block.
+    //   50% of subsidy goes to either miner OR entropic reward winner per block.
     //
-    // Lottery cadence (sost::lottery::is_lottery_block):
+    // Entropic Reward cadence (sost::lottery::is_lottery_block):
     //   bootstrap window [7100, 12100): triggered iff (h % 3) != 0  -> 2-of-3
     //   permanent       [12100, ...) : triggered iff (h % 3) == 0  -> 1-of-3
     //
@@ -4620,8 +4620,8 @@ async function updateDashboard(info){
 
       var h        = (info && typeof info.blocks === 'number') ? info.blocks : 0;
       var dtd      = nodeSupply ? nodeSupply.dtd      : dtdLotteryDistributed(h);
-      var circReal = nodeSupply ? nodeSupply.circReal : (tSOST - bg - bp);       // ← true circulating (includes lottery)
-      var circMine = nodeSupply ? nodeSupply.circMine : (tSOST - bg - bp - dtd); // ← miner-side only (excludes lottery)
+      var circReal = nodeSupply ? nodeSupply.circReal : (tSOST - bg - bp);       // ← true circulating (includes entropic reward)
+      var circMine = nodeSupply ? nodeSupply.circMine : (tSOST - bg - bp - dtd); // ← miner-side only (excludes entropic reward)
 
       var circRealEl  = document.getElementById('dCircReal');
       var circRealSub = document.getElementById('dCircRealSub');
@@ -6198,7 +6198,7 @@ function updateMiningPanel(elapsed){
   if(li){
     // Cadence gates, same heights consensus uses (lottery.h::is_lottery_block):
     //   [7100,12100) bootstrap 2-of-3 · [12100,25000) 1-of-3 · [25000,∞) 3-of-3 (every block)
-    //   >= 25000 (V15) 3-of-3 — a draw on EVERY block. This last branch was
+    //   >= 25000 (V15) 3-of-3 — an entropic selection on EVERY block. This last branch was
     //   missing, so the panel kept advertising 1-of-3 long after V15.
     var phase2=7100, permanent=12100, v15=25000;
     var triggered=false, mode='pre-Phase 2';
@@ -6665,7 +6665,7 @@ async function loadBlocks(){
       } else {
         blockProfileLabel=_effSpan;
       }
-      // LOTTERY cell — DTD lottery winner address (linked, magenta) on PAYOUT
+      // ENTROPIC REWARD cell — DTD entropic reward winner address (linked, magenta) on PAYOUT
       // blocks, dash on NORMAL / UPDATE_EMPTY / pre-Phase-2 blocks.
       var lottAmt=parseInt(b.lottery_payout||0,10);
       var lottWin=b.lottery_winner_address||'';
@@ -6793,7 +6793,7 @@ async function showBlock(hash){
           +'(~'+(savedBitsQ/65536).toFixed(3)+' bits).</span>';
       }
     }
-    c.innerHTML='<div class="dtl-head"><b>Block #'+b.height+'</b> <span class="dtl-tag">confirmed</span> <span style="font-size:10px;color:var(--text3)">'+txC+' tx'+(txC>1?'s':'')+'</span></div><div class="dtl-grid"><div class="k">hash</div><div class="v">'+b.hash+cpBtn(b.hash)+'</div><div class="k">next_hash</div><div class="v">'+nextLink+'</div><div class="k">prev_hash</div><div class="v">'+prevLink+'</div><div class="k">merkle_root</div><div class="v">'+b.merkleroot+cpBtn(b.merkleroot)+'</div><div class="k">timestamp</div><div class="v">'+fTFull(b.time)+' \u00B7 '+fT(b.time)+'</div><div class="k">mining_time</div><div class="v"><span style="color:'+mtColor+';font-weight:600">\u23F1 '+miningTimeStr+'</span> <span style="color:var(--text3)">// time since prev block</span></div><div class="k">bits_q</div><div class="v"><span style="color:var(--purple)">'+b.bits_q.toLocaleString('en-US')+'</span> <span style="color:var(--text3)">// Q16.16 compact</span></div><div class="k">bits_real</div><div class="v"><span style="color:var(--orange);font-weight:600">'+(b.bits_q/65536).toFixed(3)+'</span> <span style="color:var(--text3)">// bits_q \u00F7 65536</span></div><div class="k">cASERT_target</div><div class="v"><span style="color:'+getLevelColor(targetProf.H)+';font-weight:600">'+targetProf.name+'</span> <span style="color:var(--text3)">// natural profile from lag ('+casertDesc+'), ceiling '+(b.height>=7350?"H20 (V12)":b.height>=5750?"H13":b.height>=5635?"H12":b.height>=5480?"H11":b.height>=5075?"H10":"H35")+'</span></div><div class="k">cASERT_mined</div><div class="v"><span style="color:'+getLevelColor(displayProf.H)+';font-weight:600">'+displayProf.name+'</span> <span style="color:var(--text3)">// '+reliefNote+'</span></div><div class="k">anti_stall</div><div class="v">'+asHtml+'</div><div class="k" title="V12 4-tier slingshot: bits_q is reduced by a fixed percentage when the current block search elapsed exceeds the tier threshold. Tiers: T1>20m -6.5%, T2>30m -12.5%, T3>60m -25%, T4>120m -37.5%, T5>180m -50%. Source: V12_SLINGSHOT_T*_DROP_BPS in include/sost/params.h.">slingshot</div><div class="v">'+ssHtml+'</div><div class="k">nonce</div><div class="v">'+b.nonce.toLocaleString('en-US')+'</div><div class="k">subsidy</div><div class="v"><span style="color:var(--green);font-weight:600">'+fS(b.subsidy)+' SOST</span></div>'+(b.miner_address?'<div class="k" title="Address that mined this block (received the coinbase miner output, 50% of subsidy).">miner</div><div class="v"><span class="td-link" style="color:var(--orange);font-family:monospace;font-size:11px" onclick="showAddress(\''+b.miner_address+'\')">'+b.miner_address+'</span>'+cpBtn(b.miner_address)+'</div>':'')+(b.lottery_winner_address&&parseInt(b.lottery_payout||0,10)>0?'<div class="k" title="Normal DTD (every block): address that received this block\'s DTD payout (50% of the subsidy). This is NOT the DTD Jackpot; a jackpot draw, when this block is a jackpot height, is shown in its own row below.">DTD winner (normal)</div><div class="v"><span class="td-link" style="color:#ff00ff;font-family:monospace;font-size:11px" onclick="showAddress(\''+b.lottery_winner_address+'\')">'+b.lottery_winner_address+'</span>'+cpBtn(b.lottery_winner_address)+' <span style="color:var(--text3)">// '+fS(parseInt(b.lottery_payout||0,10))+' SOST normal DTD payout</span></div>':'')+((window.jpIsOpportunity?window.jpIsOpportunity(b.height):(b.height>=25290&&(b.height-25290)%288===0))?'<div class="k" title="DTD Jackpot draw at this height. Independent of the normal DTD: it has its own eligibility, its own winner (or none) and its own payout.">DTD jackpot draw</div><div class="v" id="dtlJpDraw" data-h="'+b.height+'"><span style="color:var(--text3)">reading the draw from the chain\u2026</span></div>':'')+'<div class="k">split</div><div class="v"><span style="color:var(--orange)">50%</span> miner \u00B7 <span style="color:var(--gold)">25%</span> gold \u00B7 <span style="color:var(--cyan)">25%</span> popc</div></div>'+renderCasertPanel(signal,b.casert_mode,b.height)+'<div class="block-txs" style="margin-top:20px"><div class="sec-title" style="margin-bottom:8px">// <b>TRANSACTIONS</b> <span style="color:var(--text3);font-weight:400">'+txC+' total</span></div><table class="tbl"><thead><tr><th>TYPE</th><th>DETAIL</th><th>SPLIT / OUTPUTS</th><th>TOTAL</th></tr></thead><tbody>'+txRows+'</tbody></table></div>';
+    c.innerHTML='<div class="dtl-head"><b>Block #'+b.height+'</b> <span class="dtl-tag">confirmed</span> <span style="font-size:10px;color:var(--text3)">'+txC+' tx'+(txC>1?'s':'')+'</span></div><div class="dtl-grid"><div class="k">hash</div><div class="v">'+b.hash+cpBtn(b.hash)+'</div><div class="k">next_hash</div><div class="v">'+nextLink+'</div><div class="k">prev_hash</div><div class="v">'+prevLink+'</div><div class="k">merkle_root</div><div class="v">'+b.merkleroot+cpBtn(b.merkleroot)+'</div><div class="k">timestamp</div><div class="v">'+fTFull(b.time)+' \u00B7 '+fT(b.time)+'</div><div class="k">mining_time</div><div class="v"><span style="color:'+mtColor+';font-weight:600">\u23F1 '+miningTimeStr+'</span> <span style="color:var(--text3)">// time since prev block</span></div><div class="k">bits_q</div><div class="v"><span style="color:var(--purple)">'+b.bits_q.toLocaleString('en-US')+'</span> <span style="color:var(--text3)">// Q16.16 compact</span></div><div class="k">bits_real</div><div class="v"><span style="color:var(--orange);font-weight:600">'+(b.bits_q/65536).toFixed(3)+'</span> <span style="color:var(--text3)">// bits_q \u00F7 65536</span></div><div class="k">cASERT_target</div><div class="v"><span style="color:'+getLevelColor(targetProf.H)+';font-weight:600">'+targetProf.name+'</span> <span style="color:var(--text3)">// natural profile from lag ('+casertDesc+'), ceiling '+(b.height>=7350?"H20 (V12)":b.height>=5750?"H13":b.height>=5635?"H12":b.height>=5480?"H11":b.height>=5075?"H10":"H35")+'</span></div><div class="k">cASERT_mined</div><div class="v"><span style="color:'+getLevelColor(displayProf.H)+';font-weight:600">'+displayProf.name+'</span> <span style="color:var(--text3)">// '+reliefNote+'</span></div><div class="k">anti_stall</div><div class="v">'+asHtml+'</div><div class="k" title="V12 4-tier slingshot: bits_q is reduced by a fixed percentage when the current block search elapsed exceeds the tier threshold. Tiers: T1>20m -6.5%, T2>30m -12.5%, T3>60m -25%, T4>120m -37.5%, T5>180m -50%. Source: V12_SLINGSHOT_T*_DROP_BPS in include/sost/params.h.">slingshot</div><div class="v">'+ssHtml+'</div><div class="k">nonce</div><div class="v">'+b.nonce.toLocaleString('en-US')+'</div><div class="k">subsidy</div><div class="v"><span style="color:var(--green);font-weight:600">'+fS(b.subsidy)+' SOST</span></div>'+(b.miner_address?'<div class="k" title="Address that mined this block (received the coinbase miner output, 50% of subsidy).">miner</div><div class="v"><span class="td-link" style="color:var(--orange);font-family:monospace;font-size:11px" onclick="showAddress(\''+b.miner_address+'\')">'+b.miner_address+'</span>'+cpBtn(b.miner_address)+'</div>':'')+(b.lottery_winner_address&&parseInt(b.lottery_payout||0,10)>0?'<div class="k" title="Normal DTD (every block): address that received this block\'s DTD payout (50% of the subsidy). This is NOT the DTD Jackpot; a jackpot entropic selection, when this block is a jackpot height, is shown in its own row below.">DTD winner (normal)</div><div class="v"><span class="td-link" style="color:#ff00ff;font-family:monospace;font-size:11px" onclick="showAddress(\''+b.lottery_winner_address+'\')">'+b.lottery_winner_address+'</span>'+cpBtn(b.lottery_winner_address)+' <span style="color:var(--text3)">// '+fS(parseInt(b.lottery_payout||0,10))+' SOST normal DTD payout</span></div>':'')+((window.jpIsOpportunity?window.jpIsOpportunity(b.height):(b.height>=25290&&(b.height-25290)%288===0))?'<div class="k" title="DTD Jackpot entropic selection at this height. Independent of the normal DTD: it has its own eligibility, its own winner (or none) and its own payout.">DTD jackpot entropic selection</div><div class="v" id="dtlJpDraw" data-h="'+b.height+'"><span style="color:var(--text3)">reading the entropic selection from the chain\u2026</span></div>':'')+'<div class="k">split</div><div class="v"><span style="color:var(--orange)">50%</span> miner \u00B7 <span style="color:var(--gold)">25%</span> gold \u00B7 <span style="color:var(--cyan)">25%</span> popc</div></div>'+renderCasertPanel(signal,b.casert_mode,b.height)+'<div class="block-txs" style="margin-top:20px"><div class="sec-title" style="margin-bottom:8px">// <b>TRANSACTIONS</b> <span style="color:var(--text3);font-weight:400">'+txC+' total</span></div><table class="tbl"><thead><tr><th>TYPE</th><th>DETAIL</th><th>SPLIT / OUTPUTS</th><th>TOTAL</th></tr></thead><tbody>'+txRows+'</tbody></table></div>';
     if(document.getElementById('dtlJpDraw')&&window.SJP&&window.SJP.drawSummary) window.SJP.drawSummary(b.height).then(function(t){ var el=document.getElementById('dtlJpDraw'); if(el&&el.getAttribute('data-h')===String(b.height)) el.innerHTML=t; });
     _navStack[_navStack.length-1].label='Block #'+b.height;renderNav();
     window.scrollTo({top:0,behavior:'smooth'});
@@ -7293,7 +7293,7 @@ function _buildUtxoRow(u,txidCounts){
   // we could not fetch (e.g. an RPC error during enrichment).
   var isChangeSelf=(u.change_self===true)||(u.change_self===undefined&&txidCounts[txid]>1&&u.vout>0);
   var changeBadge=isChangeSelf?'<span class="change-badge">CHANGE</span>':'';
-  // TYPE column. For coinbase / lottery / popc we keep the canonical
+  // TYPE column. For coinbase / entropic reward / popc we keep the canonical
   // label and colour. For a regular transfer that is actually a
   // change-self output, we display CHANGE in a muted colour so the
   // reader does not confuse it with an incoming payment.
@@ -7410,7 +7410,7 @@ async function _enrichUtxosWithChangeSelf(addr){
   if(footer)footer.innerHTML=_buildUtxoFooterHtml();
 }
 /* Footer totals \u2014 matured-spendable transfer outputs vs immature
- * (lottery + other coinbase) outputs. Reads directly from
+ * (entropic reward + other coinbase) outputs. Reads directly from
  * window._addrUtxos so it stays in sync with whatever the address
  * view computed at page-build time. */
 function _buildUtxoFooterHtml(){
@@ -7428,7 +7428,7 @@ function _buildUtxoFooterHtml(){
   }
   var pieces=[];
   pieces.push('<span style="color:var(--green)">\u2588 matured spendable: <b>'+matured.toFixed(8)+' SOST</b> ('+maturedCount+' UTXO'+(maturedCount===1?'':'s')+')</span>');
-  if(immatLotCount>0)pieces.push('<span style="color:#ff00ff">\u2588 immature lottery pending: <b>'+immatLot.toFixed(8)+' SOST</b> ('+immatLotCount+' UTXO'+(immatLotCount===1?'':'s')+')</span>');
+  if(immatLotCount>0)pieces.push('<span style="color:#ff00ff">\u2588 immature entropic reward pending: <b>'+immatLot.toFixed(8)+' SOST</b> ('+immatLotCount+' UTXO'+(immatLotCount===1?'':'s')+')</span>');
   if(immatOtherCount>0)pieces.push('<span style="color:var(--yellow)">\u2588 immature coinbase pending: <b>'+immatOther.toFixed(8)+' SOST</b> ('+immatOtherCount+' UTXO'+(immatOtherCount===1?'':'s')+')</span>');
   return '<div style="display:flex;gap:18px;flex-wrap:wrap;padding:8px 4px;font-size:10px;border-top:1px dashed var(--border);margin-top:6px">'+pieces.join('')+'</div>';
 }
@@ -7551,11 +7551,11 @@ async function showAddress(addr){
     } else if(role==='POPC POOL'){
       protectionHtml='<div class="k">protection</div><div class="v"><span style="color:var(--cyan);font-weight:600">\u{1F551} CONSTITUTIONAL RESERVE</span> <span style="color:var(--text3)">// accumulates rewards for PoPC participants \u2014 distributed after audit cycle</span></div>';
     }
-    // Compute MINED (coinbase miner — type 1) vs LOTTERY UNSPENT (type 4) vs IN
-    // (regular non-coinbase). Splitting lottery directly off u.type means the
+    // Compute MINED (coinbase miner — type 1) vs ENTROPIC REWARD UNSPENT (type 4) vs IN
+    // (regular non-coinbase). Splitting entropic reward directly off u.type means the
     // breakdown is correct from the very first render — no dependency on the
     // DTD scan having populated _dtdLotteryByAddr. Lifetime totals (which
-    // include already-spent lottery UTXOs) are still surfaced separately
+    // include already-spent entropic reward UTXOs) are still surfaced separately
     // below if the cache has them.
     var minedAmt=0,minedCount=0,inAmt=0,inCount=0;
     var lottUnspentAmt=0, lottUnspentCount=0;
@@ -7569,7 +7569,7 @@ async function showAddress(addr){
         inAmt+=amt2;inCount++;
       }
     }
-    // DTD lottery cache — used for *lifetime* lottery (includes spent lottery
+    // DTD entropic reward cache — used for *lifetime* entropic reward (includes spent entropic reward
     // UTXOs); unspent count/amount is already known precisely above. The
     // cache is best-effort: if missing, we still show the UNSPENT row, which
     // is always correct.
@@ -7594,7 +7594,7 @@ async function showAddress(addr){
       lottLifetimeCount=dtdLottery.count||0;
     }
     // Bugfix 2026-05-17 — Invariant guard: lifetime won >= current
-    // unspent. You cannot have an unspent lottery UTXO you never won.
+    // unspent. You cannot have an unspent entropic reward UTXO you never won.
     // The lifetime scan can under-report when:
     //   - the auto-scan window (last 1000 blocks via diffs[]) doesn't
     //     reach back to an old win
@@ -7627,7 +7627,7 @@ async function showAddress(addr){
       'total',
       'TOTAL BALANCE',
       '<span style="color:#00ff88;font-size:16px;font-weight:700">'+totalBalance.toFixed(8)+' SOST</span>',
-      '<p><b>Sum of every unspent UTXO at this address regardless of type.</b> Always equals <code>MINED + RECEIVED currently held + LOTTERY currently unspent</code>.</p>'+
+      '<p><b>Sum of every unspent UTXO at this address regardless of type.</b> Always equals <code>MINED + RECEIVED currently held + ENTROPIC REWARD currently unspent</code>.</p>'+
       '<p>Falls when an output is spent (it disappears from the UTXO set) and rises when a new output arrives or matures. Pure <em>snapshot</em> &mdash; there is no lifetime aggregation here.</p>'+
       '<p>The GROSS LIFETIME rows further down do <em>not</em> add to this number. They describe historical flow, not current balance.</p>'
     );
@@ -7637,7 +7637,7 @@ async function showAddress(addr){
       '<span style="color:#ffd700;font-weight:600">'+minedAmt.toFixed(8)+' SOST</span> <span style="color:var(--text3)">('+minedCount+' blocks)</span>',
       '<p><b>Currently unspent coinbase miner outputs</b> &mdash; the 50% miner-share output SOST pays to the block winner (UTXO <code>type=1</code>). Each entry corresponds to a block this address mined whose miner output has not yet been moved.</p>'+
       '<p><b>Not a lifetime total.</b> If some mined coinbase has already been consolidated or spent elsewhere, it disappears from this row. Its value still shows up in <code>GROSS sent (lifetime)</code> below, so the accounting stays whole.</p>'+
-      '<p>Lottery payouts (<code>type=4</code>) live in their own DTD LOTTERY row below so MINED + LOTTERY never double-count. Coinbase outputs are also subject to the <code>'+COINBASE_MATURITY+' confirmations</code> maturity rule; see SPENDABLE / IMMATURE further down.</p>',
+      '<p>Entropic Reward payouts (<code>type=4</code>) live in their own DTD ENTROPIC REWARD row below so MINED + ENTROPIC REWARD never double-count. Coinbase outputs are also subject to the <code>'+COINBASE_MATURITY+' confirmations</code> maturity rule; see SPENDABLE / IMMATURE further down.</p>',
       'color:#ffd700'
     );
     balHtml += _addrBalRow(
@@ -7697,19 +7697,19 @@ async function showAddress(addr){
       'A capsule self-send of N SOST shows as +N on BOTH rows even though the net amount leaving the address is the network fee only. '+
       'Use the per-TX flow view to inspect any specific outgoing TX and see exactly which outputs went external vs. came back as change.'+
       '</div></details>';
-    // Lottery rows. CURRENT UNSPENT comes directly from u.type==4 (always
+    // Entropic Reward rows. CURRENT UNSPENT comes directly from u.type==4 (always
     // accurate). LIFETIME WON uses the DTD cache when available; if not, we
     // tell the user to open DTD to populate it. TOTAL BALANCE always equals
-    // MINED + RECEIVED + LOTTERY UNSPENT — the lifetime row is informational
+    // MINED + RECEIVED + ENTROPIC REWARD UNSPENT — the lifetime row is informational
     // and does not affect the sum.
     if(lottUnspentCount>0){
       balHtml += _addrBalRow(
         'lot-cur',
-        '🎰 DTD LOTTERY (current unspent)',
+        '🔀 DTD ENTROPIC REWARD (current unspent)',
         '<span style="color:#ff00ff;font-weight:600">'+lottUnspentAmt.toFixed(8)+' SOST</span> <span style="color:var(--text3)">('+lottUnspentCount+' UTXO'+(lottUnspentCount===1?'':'s')+')</span>',
         '<p><b>Currently unspent reward payout outputs</b> (<code>OUT_COINBASE_LOTTERY</code>, <code>type=4</code>). Each entry is one DTD Reward win on a Phase 2 PAYOUT block whose payout output has not yet been moved &mdash; when an entry is spent it disappears from this row immediately.</p>'+
-        '<p>Already excluded from the MINED row above so the three sub-balances (MINED + RECEIVED currently held + LOTTERY current unspent) sum to TOTAL BALANCE without double-counting.</p>'+
-        '<p>Lottery outputs are coinbase, so they share the <code>'+COINBASE_MATURITY+' confirmations</code> maturity rule with regular MINED outputs. While immature, a lottery UTXO still appears here but cannot be spent yet &mdash; the maturity column in the UTXO list further down shows how many confirmations remain.</p>',
+        '<p>Already excluded from the MINED row above so the three sub-balances (MINED + RECEIVED currently held + ENTROPIC REWARD current unspent) sum to TOTAL BALANCE without double-counting.</p>'+
+        '<p>Entropic Reward outputs are coinbase, so they share the <code>'+COINBASE_MATURITY+' confirmations</code> maturity rule with regular MINED outputs. While immature, an entropic reward UTXO still appears here but cannot be spent yet &mdash; the maturity column in the UTXO list further down shows how many confirmations remain.</p>',
         'color:#ff00ff'
       );
     }
@@ -7718,7 +7718,7 @@ async function showAddress(addr){
       if(lottLifetimeIncomplete){
         // The chain scan covered fewer blocks than the full history, so
         // some older wins are not directly attested by the scan. The live
-        // UTXO set still proves they exist (an unspent lottery UTXO is a
+        // UTXO set still proves they exist (an unspent entropic reward UTXO is a
         // past win, by construction), so the displayed lifetime is raised
         // to the unspent floor and we annotate the breakdown.
         var scanPart=lottLifetimeCount-lottLifetimeMissedCount;
@@ -7732,7 +7732,7 @@ async function showAddress(addr){
       }
       balHtml += _addrBalRow(
         'lot-life',
-        '🎰 DTD LOTTERY WON (lifetime)'
+        '🔀 DTD ENTROPIC REWARD WON (lifetime)'
           +(lottLifetimeIncomplete?' <span style="color:#fbbf24;font-size:9px;letter-spacing:1.5px" title="Auto-scan reached part of the chain; the rest of the lifetime total is inferred from the live UTXO floor (which is mathematically exact). Open the DTD section to run the full chain walk and replace the inferred portion with directly-attested wins.">// PARTIAL AUTO-SCAN &middot; UTXO FLOOR APPLIED</span>':''),
         '<span style="color:'
           +(lottLifetimeIncomplete?'#fbbf24':'#ff00ff')
@@ -7742,29 +7742,29 @@ async function showAddress(addr){
         '<p><b>Lifetime sum of DTD Reward wins for this address</b>, including payouts that have already been spent. The displayed number is the higher of two independent inputs:</p>'+
         '<ol>'+
         '<li><b>DTD chain scan.</b> Walks Phase 2 PAYOUT blocks and counts those crediting this address. The auto-scan loaded at page open covers the last 1000 blocks; the full chain walk runs when you open the DTD section of the explorer (results cache for the rest of the session in <code>localStorage</code>).</li>'+
-        '<li><b>UTXO floor.</b> Every unspent lottery UTXO at this address is the proof of a past win. The displayed lifetime is never below this floor &mdash; you cannot hold an unspent lottery UTXO you never won.</li>'+
+        '<li><b>UTXO floor.</b> Every unspent entropic reward UTXO at this address is the proof of a past win. The displayed lifetime is never below this floor &mdash; you cannot hold an unspent entropic reward UTXO you never won.</li>'+
         '</ol>'+
         '<p><b>Partial auto-scan annotation.</b> When the chain scan has not yet covered the full history (typical at page open, since the auto-scan reaches only the last 1000 blocks), the row is annotated with the breakdown <em>"X from scan + Y from UTXO floor"</em>. The displayed total is mathematically correct in both cases &mdash; only the breakdown is partial. Open the DTD section to run the full chain walk and replace the inferred portion with directly-attested wins.</p>'+
-        '<p><b>Relation to the current-unspent row above.</b> If lifetime equals current unspent, no lottery wins have been moved yet. If lifetime is larger, the difference is the count of wins already spent or consolidated, shown inline as <em>"N already spent"</em>.</p>'+
+        '<p><b>Relation to the current-unspent row above.</b> If lifetime equals current unspent, no entropic reward wins have been moved yet. If lifetime is larger, the difference is the count of wins already spent or consolidated, shown inline as <em>"N already spent"</em>.</p>'+
         '<p><b>Persistence.</b> Unlike the current-unspent row, this one persists across sessions (<code>localStorage</code> key <code>sost_dtd_lottery_v1</code>). Re-run the DTD scan after new reward payouts land to refresh it.</p>',
         (lottLifetimeIncomplete?'color:#fbbf24':'color:#ff00ff')
       );
     }else if(lottUnspentCount===0){
       balHtml += _addrBalRow(
         'lot-life',
-        '🎰 DTD LOTTERY',
-        '<span style="color:var(--text3)">no lottery UTXOs · open DTD section to confirm lifetime</span>',
+        '🔀 DTD ENTROPIC REWARD',
+        '<span style="color:var(--text3)">no entropic reward UTXOs · open DTD section to confirm lifetime</span>',
         '<p><b>No DTD Reward payouts are currently held at this address.</b> That is the snapshot answer.</p>'+
-        '<p>For a definitive lifetime answer (whether any lottery has ever been won and already spent), open the DTD section of the explorer. It walks Phase 2 PAYOUT blocks looking for <code>OUT_COINBASE_LOTTERY</code> outputs paid to this address and caches the result for the rest of the session in <code>localStorage</code>.</p>'+
+        '<p>For a definitive lifetime answer (whether any entropic reward has ever been won and already spent), open the DTD section of the explorer. It walks Phase 2 PAYOUT blocks looking for <code>OUT_COINBASE_LOTTERY</code> outputs paid to this address and caches the result for the rest of the session in <code>localStorage</code>.</p>'+
         '<p>If the DTD scan also reports zero, this address has never won a DTD Reward payout.</p>',
         'color:#ff00ff'
       );
     }else{
       balHtml += _addrBalRow(
         'lot-life',
-        '🎰 DTD LOTTERY WON (lifetime)',
+        '🔀 DTD ENTROPIC REWARD WON (lifetime)',
         '<span style="color:var(--text3)">open DTD section to scan lifetime</span>',
-        '<p><b>The DTD chain scan has not run yet in this session</b>, so the lifetime lottery total has not been computed for this address.</p>'+
+        '<p><b>The DTD chain scan has not run yet in this session</b>, so the lifetime entropic reward total has not been computed for this address.</p>'+
         '<p>The CURRENT UNSPENT row above is exact regardless &mdash; that one comes straight from the live UTXO set. Lifetime requires walking historical PAYOUT blocks, which is what the DTD scan does.</p>'+
         '<p>Open the DTD section of the explorer to populate this row. Results cache in <code>localStorage</code> for the rest of the session, so subsequent address views show the lifetime number immediately.</p>',
         'color:#ff00ff'
@@ -7775,7 +7775,7 @@ async function showAddress(addr){
         'spendable',
         '■ SPENDABLE',
         '<span style="color:#00ff88;font-weight:600">'+matureBalance.toFixed(8)+' SOST</span> <span style="color:var(--text3)">('+matureCount+' mature UTXOs)</span>',
-        '<p><b>Sum of UTXOs that are currently mature and can be moved right now.</b> Non-coinbase outputs (regular transfers + change) are always mature the moment their TX confirms. Coinbase outputs (MINED + LOTTERY) need <code>'+COINBASE_MATURITY+' confirmations</code> from the block they were mined in before they can be spent.</p>'+
+        '<p><b>Sum of UTXOs that are currently mature and can be moved right now.</b> Non-coinbase outputs (regular transfers + change) are always mature the moment their TX confirms. Coinbase outputs (MINED + ENTROPIC REWARD) need <code>'+COINBASE_MATURITY+' confirmations</code> from the block they were mined in before they can be spent.</p>'+
         '<p><b>SPENDABLE &le; TOTAL BALANCE</b>: the difference is locked in immature coinbase outputs waiting for confirmations. If SPENDABLE equals TOTAL BALANCE the address has no immature outputs right now.</p>',
         'color:#00ff88'
       );
@@ -7783,7 +7783,7 @@ async function showAddress(addr){
         'immature',
         '□ IMMATURE',
         '<span style="color:#fbbf24;font-weight:600">'+immatureBalance.toFixed(8)+' SOST</span> <span style="color:var(--text3)">('+immatureCount+' UTXOs · need '+COINBASE_MATURITY+' confirmations)</span>',
-        '<p><b>Sum of coinbase outputs (miner + lottery) currently still in the maturity window.</b> Each one needs <code>'+COINBASE_MATURITY+' confirmations</code> from its mining block before it can be spent.</p>'+
+        '<p><b>Sum of coinbase outputs (miner + entropic reward) currently still in the maturity window.</b> Each one needs <code>'+COINBASE_MATURITY+' confirmations</code> from its mining block before it can be spent.</p>'+
         '<p>Once each immature UTXO accumulates its '+COINBASE_MATURITY+'th confirmation, it shifts from this row into SPENDABLE on the next address-view refresh. The maturity column in the UTXO list below shows the current confirmation count and an estimated time-to-mature for each entry.</p>'+
         '<p>This row only renders when there is at least one immature coinbase output. Pure non-coinbase addresses or fully-mature miners never see this row.</p>',
         'color:#fbbf24'
@@ -8158,7 +8158,7 @@ function renderAddrCharts(utxos){
       (mature?'<div style="width:'+mPct+'%;background:#3a3a3a;height:100%;border-radius:3px 0 0 3px;" title="Mature: '+mature+' UTXOs ('+mPct+'%) \u2014 Spendable"></div>':'')+
       (almost?'<div style="width:'+aPct+'%;background:#555;height:100%;" title="Almost mature: '+almost+' UTXOs ('+aPct+'%) \u2014 500-999 confirmations"></div>':'')+
       (immature?'<div style="width:'+iPct+'%;background:#666;height:100%;border-radius:0 3px 3px 0;" title="Immature: '+immature+' UTXOs ('+iPct+'%) \u2014 Less than 500 confirmations"></div>':'');
-    var lottLegend=lottUtxos?(' &nbsp; <span style="color:#ff00ff;" title="DTD Reward payouts (OUT_COINBASE_LOTTERY, type=4) currently unspent at this address. Spent lottery wins are not in this count \u2014 they are reflected in TOTAL BALANCE via change outputs.">\u{1F3B0}</span> Lottery: '+lottUtxos+' ('+lottAmt.toFixed(8)+' SOST)'):'';
+    var lottLegend=lottUtxos?(' &nbsp; <span style="color:#ff00ff;" title="DTD Reward payouts (OUT_COINBASE_LOTTERY, type=4) currently unspent at this address. Spent entropic reward wins are not in this count \u2014 they are reflected in TOTAL BALANCE via change outputs.">\u{1F3B0}</span> Lottery: '+lottUtxos+' ('+lottAmt.toFixed(8)+' SOST)'):'';
     matLeg.innerHTML='<span style="color:#3a3a3a;">\u25A0</span> Mature: '+mature+' ('+mPct+'%) &nbsp; '+
       (almost?'<span style="color:#555;">\u25A0</span> Almost: '+almost+' ('+aPct+'%) &nbsp; ':'')+
       (immature?'<span style="color:#666;">\u25A0</span> Immature: '+immature+' ('+iPct+'%)':'')+lottLegend;
@@ -10694,7 +10694,7 @@ window.addEventListener('load',function(){ setTimeout(fetchSostChart,400); });
           var hex=t.hex||t.raw||null;
           var pj=hex?window.sjpParseJackpotTx(hex):null;
           if(pj){
-            if(pj.tx_type!==2 || pj.out_type!==0) return null;        // NEVER fire on non-jackpot / lottery
+            if(pj.tx_type!==2 || pj.out_type!==0) return null;        // NEVER fire on non-jackpot / entropic reward
             return {winner:pj.winner, amount:pj.amount, block:height, txid:jid, isHistorical:true};
           }
           // Fallback: a future node RPC may decode fields server-side.
@@ -10816,7 +10816,7 @@ window.addEventListener('load',function(){ setTimeout(fetchSostChart,400); });
     }
     var _eligD=_failed?'\u2014':(state.eligible!=null?esc(elig):_LD);
     // LAST WINNER = winner of the last jackpot actually PAID (jackpot tx on chain) — never the
-    // normal DTD winner of a jackpot-height block, and never a draw with no eligible winner.
+    // normal DTD winner of a jackpot-height block, and never an entropic selection with no eligible winner.
     var _lp=window._sjpdLastPaid||null;
     var _winFull=_lp?_lp.w:((tip<30000)?(state.jpWinner||state.winner||''):'');
     if(!_lp&&tip>=30000) winner=(window._sjpdPaid==null?'computing\u2026':'NONE YET');
@@ -10830,11 +10830,11 @@ window.addEventListener('load',function(){ setTimeout(fetchSostChart,400); });
     var _w=_lp?_lp.w:((_jd&&_jd.winner)||(tip<30000?state.jpWinner:'')||'');
     var _amt=_lp?_lp.a:((_jd&&_jd.amount!=null)?_jd.amount:100);
     if(_lp&&_lp.t) state.jpTxid=_lp.t;
-    // When the last DRAW had no eligible winner, say so first, separately from the normal DTD.
+    // When the last ENTROPIC SELECTION had no eligible winner, say so first, separately from the normal DTD.
     var _ld=state.lastDraw||null;
     var lastDrawHtml=(_ld&&!_ld.winner&&_ld.rolled!=null)
       ? ('<div style="border:1px solid #f5b301;border-radius:6px;padding:8px 10px;margin-bottom:8px;background:rgba(245,179,1,.06)">'
-         +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>LAST DRAW #'+fc(_ld.h)+' &middot; JACKPOT V2</b><span style="font-size:8px;letter-spacing:.8px;color:#0a0a0c;background:#f5b301;padding:2px 6px;border-radius:4px;font-weight:800">VERIFIED &middot; ROLLOVER</span></div>'
+         +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>LAST ENTROPIC SELECTION #'+fc(_ld.h)+' &middot; JACKPOT V2</b><span style="font-size:8px;letter-spacing:.8px;color:#0a0a0c;background:#f5b301;padding:2px 6px;border-radius:4px;font-weight:800">VERIFIED &middot; ROLLOVER</span></div>'
          +'<div style="margin-top:5px;font-size:11px"><b style="color:#f5b301">NO ELIGIBLE WINNER</b> &middot; candidates '+fc(_ld.cand||0)+' &middot; eligible 0 &middot; <b>0 SOST paid</b> &middot; <b style="color:#ffd166">+'+(Math.round(_ld.rolled*1e4)/1e4)+' SOST rolled over</b> to #'+fc(_ld.h+CAD)+'</div>'
          +(_ld.dtdWinner?('<div style="font-size:10px;color:var(--text3);margin-top:3px">Normal DTD of block #'+fc(_ld.h)+' (a different draw): <span class="sjp-w" onclick="showAddress(\''+esc(_ld.dtdWinner)+'\')" style="color:#22d3ee;cursor:pointer">'+esc(_sw(_ld.dtdWinner))+'</span> +'+(Math.round((_ld.dtd||0)*1e4)/1e4)+' SOST</div>'):'')
          +'</div>')
@@ -10885,11 +10885,11 @@ window.addEventListener('load',function(){ setTimeout(fetchSostChart,400); });
     var v2Banner = (tip < V2H)
       ? ('<div style="border:1px solid #f5b301;border-radius:8px;padding:11px 13px;margin:2px 0 14px;background:rgba(245,179,1,.07)">'
          +'<div style="font:800 11px ui-monospace;letter-spacing:.8px;color:#ffd166">&#11014;&#65039; V16 UPGRADE &middot; DTD JACKPOT V2 &middot; PREVIEW</div>'
-         +'<div style="font-size:11px;color:var(--text2);margin-top:6px;line-height:1.5">Activates at block <b>#'+fc(V2H)+'</b> &middot; first V2 draw <b>#'+fc(V2FIRST)+'</b> &middot; <b>'+fc(_v2rem)+'</b> blocks remaining (~'+eta(_v2rem)+').<br>'
-         +'From #'+fc(V2H)+' the DTD Jackpot becomes an <b>independent draw</b>: eligibility = an <b>active node</b> (NODE_BIND + heartbeats) with a valid SbPoW identity and &ge;3 SbPoW blocks in the last <b>2,016</b>; win chance is <b>linear in your SbPoW blocks</b>. <b>No cooldown, no anti-dominance.</b> The <b>first draw (#30,186) requires 0/0 heartbeats</b> &mdash; no epoch has completed yet &mdash; ramping to the permanent 3-of-4 from #31,338. Rollover 100&rarr;500 SOST is unchanged. <b>DTD normal keeps its payout and needs no NODE_BIND</b>, but from #'+fc(V2H)+' its ELIGIBILITY changes too: 288-block window, cooldown yields if it would empty the draw, anti-dominance only at &ge;11 miners.</div></div>')
+         +'<div style="font-size:11px;color:var(--text2);margin-top:6px;line-height:1.5">Activates at block <b>#'+fc(V2H)+'</b> &middot; first V2 entropic selection <b>#'+fc(V2FIRST)+'</b> &middot; <b>'+fc(_v2rem)+'</b> blocks remaining (~'+eta(_v2rem)+').<br>'
+         +'From #'+fc(V2H)+' the DTD Jackpot becomes an <b>independent entropic selection</b>: eligibility = an <b>active node</b> (NODE_BIND + heartbeats) with a valid SbPoW identity and &ge;3 SbPoW blocks in the last <b>2,016</b>; win chance is <b>linear in your SbPoW blocks</b>. <b>No cooldown, no anti-dominance.</b> The <b>first entropic selection (#30,186) requires 0/0 heartbeats</b> &mdash; no epoch has completed yet &mdash; ramping to the permanent 3-of-4 from #31,338. Rollover 100&rarr;500 SOST is unchanged. <b>DTD normal keeps its payout and needs no NODE_BIND</b>, but from #'+fc(V2H)+' its ELIGIBILITY changes too: 288-block window, cooldown yields if it would empty the entropic selection, anti-dominance only at &ge;11 miners.</div></div>')
       : ('<div style="border:1px solid #2b7a3d;border-radius:8px;padding:9px 13px;margin:2px 0 14px;background:rgba(57,255,20,.06)">'
          +'<div style="font:800 11px ui-monospace;letter-spacing:.8px;color:#39ff14">&#9989; V16 ACTIVE &middot; DTD JACKPOT V2 (node-gated, PoW-weighted)</div>'
-         +'<div style="font-size:11px;color:var(--text2);margin-top:5px">First V2 draw #'+fc(V2FIRST)+'. Eligibility = active node + SbPoW identity; win chance linear in SbPoW blocks.</div></div>');
+         +'<div style="font-size:11px;color:var(--text2);margin-top:5px">First V2 entropic selection #'+fc(V2FIRST)+'. Eligibility = active node + SbPoW identity; win chance linear in SbPoW blocks.</div></div>');
     var cdArr=(Object.prototype.toString.call(state.cooldownList)==='[object Array]')?state.cooldownList:[];
     var cdCount=state.cooldownList?cdArr.length:'\u2014';
     var cdWindow=(state.cooldownWindow!=null?state.cooldownWindow:6);
@@ -10911,13 +10911,13 @@ window.addEventListener('load',function(){ setTimeout(fetchSostChart,400); });
         '<div class="sjpd-c"><div class="sjpd-l">RECENTLY ACTIVE (288)</div><div class="sjpd-v g">'+_eligD+'</div></div>'+
         // Two eligibility numbers, never one: the 20k count is the rule in force
         // TODAY and it does not carry over. Showing it alone invited the reading
-        // that these addresses are already qualified for the V2 draw.
+        // that these addresses are already qualified for the V2 entropic selection.
         ((tip>=V2H)
           // V2 is ACTIVE: the only authoritative eligible set is the node's getjackpotv2audit
-          // for the next V2 draw. A PoW candidate is NOT eligible without NODE_BIND.
+          // for the next V2 entropic selection. A PoW candidate is NOT eligible without NODE_BIND.
           ? ('<div class="sjpd-c sjpd-v2tg" id="sjpd-v2cand-tg" role="button" tabindex="0" aria-controls="sjpd-v2cand" aria-expanded="'+(_v2Open?'true':'false')+'" title="Show or hide the Jackpot V2 candidates table"><div class="sjpd-l"><span class="pl-caret" aria-hidden="true">'+(_v2Open?'\u25BE':'\u25B8')+'</span> JACKPOT V2 ELIGIBLE &middot; #'+fc(nh)+'</div><div class="sjpd-v c">'+_v2EligD+'</div>'+
                '<div style="font-size:8px;letter-spacing:.6px;color:var(--text3);margin-top:2px">source: node getjackpotv2audit</div>'+
-               (_v2Zero?'<div style="font-size:8px;letter-spacing:.4px;color:#f5b301;margin-top:2px">nobody eligible yet &rarr; this draw rolls over</div>':'')+'</div>'+
+               (_v2Zero?'<div style="font-size:8px;letter-spacing:.4px;color:#f5b301;margin-top:2px">nobody eligible yet &rarr; this entropic selection rolls over</div>':'')+'</div>'+
              '<div class="sjpd-c" style="border-color:#39ff14">'+
                '<div class="sjpd-l" style="color:#39ff14">V2 RULE (ACTIVE)</div>'+
                '<div class="sjpd-v" style="font-size:13px;line-height:1.5">&ge;3 blocks / 2,016<br>+ NODE_BIND</div>'+
@@ -10929,7 +10929,7 @@ window.addEventListener('load',function(){ setTimeout(fetchSostChart,400); });
         '<div class="sjpd-c" style="border-color:#ffd166">'+
           '<div class="sjpd-l" style="color:#ffd166">FROM #30,000 \u2014 DIFFERENT RULE</div>'+
           '<div class="sjpd-v" style="font-size:13px;line-height:1.5">&ge;3 blocks / 2,016<br>+ NODE_BIND</div>'+
-          '<div style="font-size:8px;color:var(--text3);margin-top:3px;line-height:1.35">the '+(state.jpEligible!=null||state.jpPrelim!=null?'count on the left does':'current count does')+' <b>not</b> carry over \u00B7 first draw #30,186 needs <b>0/0</b> heartbeats</div>'+
+          '<div style="font-size:8px;color:var(--text3);margin-top:3px;line-height:1.35">the '+(state.jpEligible!=null||state.jpPrelim!=null?'count on the left does':'current count does')+' <b>not</b> carry over \u00B7 first entropic selection #30,186 needs <b>0/0</b> heartbeats</div>'+
         '</div>'))+
         // The recent-miner cooldown belongs to DTD NORMAL and DTD Accumulated Reward V2 has
         // none, so a cooldown card inside the JACKPOT panel only ever taught people
@@ -10939,7 +10939,7 @@ window.addEventListener('load',function(){ setTimeout(fetchSostChart,400); });
         '<div class="sjpd-c sjpd-archive-card" style="cursor:pointer;border-color:#2b7a3d" '+
              'title="Every DTD Jackpot paid so far: block, winner, amount, eligible set and transaction." '+
              'onclick="event.stopPropagation();if(window.SJP&&window.SJP.openArchive)window.SJP.openArchive();">'+
-          '<div class="sjpd-l" style="color:#39ff14">\uD83D\uDCDC JACKPOT DRAWS</div>'+
+          '<div class="sjpd-l" style="color:#39ff14">\uD83D\uDCDC JACKPOT ENTROPIC SELECTIONS</div>'+
           '<div class="sjpd-v g">'+_drawsD+'</div>'+
           '<div style="font-size:8px;color:var(--text3);margin-top:2px;line-height:1.35">draws held \u00B7 no-winner draws: <b>'+_noWinD+'</b> \u00B7 click for the archive</div>'+
         '</div>'+
@@ -10960,14 +10960,14 @@ window.addEventListener('load',function(){ setTimeout(fetchSostChart,400); });
       '<div class="sjpd-c" style="margin-bottom:12px"><div class="sjpd-l">STATUS</div><div class="sjpd-v g" style="font-size:13px">'+_statD+'</div>'+
         '<div class="sjpd-l" style="margin-top:8px">LAST WINNER</div><div class="sjpd-v" style="font-size:13px;word-break:break-all;overflow-wrap:anywhere">'+_winD+'</div></div>'+
       '<div class="sjpd-sec">DTD JACKPOT ELIGIBILITY</div>'+
-      '<div class="sjpd-note">Until #30,000 the DTD Jackpot reuses the DTD winner and its eligibility (a wider <b>20,000-block</b> recency window instead of 5,000, plus the same gates: recent-producer cooldown, anti-dominance, SbPoW). <b style="color:#ffd166">From #30,000 (V16.1) it is an INDEPENDENT draw</b> with its own winner: node-gated (NODE_BIND + heartbeats), weighted linearly by SbPoW blocks in the previous 2,016, <b>no cooldown and no anti-dominance</b>. DTD-normal keeps its payout and needs neither NODE_BIND nor heartbeats, but its own eligibility tightens the same day (288-block recency, conditional cooldown, anti-dominance only at &ge;11 miners). </div>'+
+      '<div class="sjpd-note">Until #30,000 the DTD Jackpot reuses the DTD winner and its eligibility (a wider <b>20,000-block</b> recency window instead of 5,000, plus the same gates: recent-producer cooldown, anti-dominance, SbPoW). <b style="color:#ffd166">From #30,000 (V16.1) it is an INDEPENDENT entropic selection</b> with its own winner: node-gated (NODE_BIND + heartbeats), weighted linearly by SbPoW blocks in the previous 2,016, <b>no cooldown and no anti-dominance</b>. DTD-normal keeps its payout and needs neither NODE_BIND nor heartbeats, but its own eligibility tightens the same day (288-block recency, conditional cooldown, anti-dominance only at &ge;11 miners). </div>'+
       '<div class="sjpd-note" style="margin-top:2px"><b>100 SOST</b> base reward. Unpaid jackpots (no eligible winner) roll over to the next eligible jackpot, up to a <b>500 SOST</b> maximum. The first jackpot (#'+fc(JP_FIRST)+') pays <b>100 SOST</b> (no prior rollover). The Explorer always shows the <b>real on-chain amount</b> from the jackpot transaction.</div>'+
       legendHtml+
       // The cooldown that used to sit in a jackpot card lives here instead, stated
-      // as what it is: a NORMAL-DTD rule that has no effect on the Jackpot draw.
+      // as what it is: a NORMAL-DTD rule that has no effect on the Jackpot entropic selection.
       '<div class="sjpd-note" style="margin-top:2px;border-left:2px solid #f59e0b;padding-left:8px">'+
         '<b>Normal DTD only \u2014 not the Jackpot.</b> The miners of the last '+cdWindow+' blocks are '+
-        'temporarily excluded from the <i>normal</i> DTD draw (based on having mined recently, not on having won). '+
+        'temporarily excluded from the <i>normal</i> DTD entropic selection (based on having mined recently, not on having won). '+
         '<b>DTD Accumulated Reward V2 has no cooldown and no anti-dominance.</b> '+
         'Currently <b>'+cdCount+'</b> identit'+(cdArr.length===1?'y':'ies')+' in cooldown '+
         '<span style="cursor:pointer;color:#22d3ee" onclick="event.stopPropagation();window._sjpdCdOpen=!window._sjpdCdOpen;var e=document.getElementById(\'sjpd-cd-list\');if(e)e.style.display=window._sjpdCdOpen?\'block\':\'none\';">[list]</span>'+
@@ -11011,7 +11011,7 @@ window.addEventListener('load',function(){ setTimeout(fetchSostChart,400); });
     document.addEventListener('keydown',function esch(e){ if(e.key==='Escape'){close();document.removeEventListener('keydown',esch);} });
     }catch(_werr){ try{console.warn('[sjp] dashboard wiring:',_werr&&_werr.message);}catch(_e){} }
   }
-  // Next V2 draw height (first #30,186, then every 288 blocks).
+  // Next V2 entropic selection height (first #30,186, then every 288 blocks).
   function jpV2Next(tip){ var f=30186; return tip<f ? f : f+Math.ceil((tip+1-f)/288)*288; }
   window.jpV2Next=jpV2Next;
   function openDash(){
@@ -11024,7 +11024,7 @@ window.addEventListener('load',function(){ setTimeout(fetchSostChart,400); });
     if(typeof window.rpc==='function'){
       window.rpc('getblockcount',[]).then(function(h){ state.tip=parseInt(h,10)||0;
         if(state.tip>=30000){
-          // V2 is active: the authoritative eligible set for the next V2 draw.
+          // V2 is active: the authoritative eligible set for the next V2 entropic selection.
           window.rpc('getjackpotv2audit',[String(jpV2Next(state.tip))]).then(function(a){ if(a){ state.v2=a; render(state); } })
             .catch(function(){ state.v2Error=true; render(state); });
         }
@@ -11034,7 +11034,7 @@ window.addEventListener('load',function(){ setTimeout(fetchSostChart,400); });
           // jackpot height (compute_lottery_eligibility_set applies the 20,000 window).
           var lastJp = state.tip>=JP_FIRST ? (JP_FIRST + Math.floor((state.tip-JP_FIRST)/CAD)*CAD) : 0;
           // DRAWS held so far (every jackpot height reached). How many were actually PAID comes
-          // from the chain (jackpot transaction present), computed below — a draw is not a payment.
+          // from the chain (jackpot transaction present), computed below — an entropic selection is not a payment.
           state.draws = state.tip>=JP_FIRST ? (Math.floor((state.tip-JP_FIRST)/CAD)+1) : 0;
           state.paid = state.draws;   // archive-button count only; the paid metric is window._sjpdPaid
           render(state);
@@ -11284,7 +11284,7 @@ table.sjpa-t tr:hover td{background:rgba(57,255,20,.05)}
     if(s<86400) return Math.floor(s/3600)+'h ago'; return Math.floor(s/86400)+'d ago'; }
   function amtSost(v){ var n=(typeof v==='number')?v:parseFloat(v||0); return (Math.round(n*1e4)/1e4).toString(); }
 
-  // Gather one jackpot DRAW fully from CANONICAL chain data. A draw is not a payment:
+  // Gather one jackpot ENTROPIC SELECTION fully from CANONICAL chain data. An entropic selection is not a payment:
   // the jackpot is paid only when the block carries the jackpot transaction. From #30,000
   // (Jackpot V2) eligibility comes from getjackpotv2audit; with 0 eligible nothing is paid
   // and the pot rolls over. The NORMAL DTD of the same block (lottery_payout /
@@ -11310,7 +11310,7 @@ table.sjpa-t tr:hover td{background:rgba(57,255,20,.05)}
     }).catch(function(){ return out; });
   }
   window.SJP.gatherDraw=gather;
-  // One-line canonical summary of the jackpot draw at h (block detail).
+  // One-line canonical summary of the jackpot entropic selection at h (block detail).
   window.SJP.drawSummary=function(h){
     return gather(h).then(function(o){
       var nx=o.h+CAD;
@@ -11350,7 +11350,7 @@ table.sjpa-t tr:hover td{background:rgba(57,255,20,.05)}
     var body=document.getElementById('sjpa-body'); if(!body) return;
     var paid=list.filter(function(o){return o.winner;});
     var nowin=list.filter(function(o){return !o.winner&&o.rolled!=null;});
-    if(!list.length){ body.innerHTML='<div class="sjpa-empty">No jackpot draws yet.</div>'; return; }
+    if(!list.length){ body.innerHTML='<div class="sjpa-empty">No jackpot entropic selections yet.</div>'; return; }
     var totalJp=paid.reduce(function(s,o){return s+((typeof o.amount==='number')?o.amount:parseFloat(o.amount||0));},0);
     var totalDtd=list.reduce(function(s,o){return s+((o.dtd!=null)?o.dtd:0);},0);
     var sum='<div class="sjpa-sum"><b>'+list.length+'</b> draw'+(list.length>1?'s':'')+' · <b>'+paid.length+'</b> jackpot'+(paid.length!==1?'s':'')+' paid · <b>'+nowin.length+'</b> without an eligible winner (rolled over) · jackpot paid in total <b>+'+amtSost(totalJp)+' SOST</b> · reconstructed from the canonical chain'
@@ -11423,7 +11423,7 @@ table.sjpa-t tr:hover td{background:rgba(57,255,20,.05)}
 (function(){
   "use strict";
   var COINBASE_MATURITY = 1000;                 // mainnet (consensus_constants.h)
-  var TYPE={0:'transfer',1:'coinbase·miner',2:'coinbase·gold',3:'coinbase·popc',4:'coinbase·lottery',16:'bond-lock',17:'escrow-lock',18:'htlc-lock',19:'htlc-claim',32:'burn',48:'node-protocol'};
+  var TYPE={0:'transfer',1:'coinbase·miner',2:'coinbase·gold',3:'coinbase·popc',4:'coinbase·entropic reward',16:'bond-lock',17:'escrow-lock',18:'htlc-lock',19:'htlc-claim',32:'burn',48:'node-protocol'};
   var LOCKED={16:1,17:1,18:1};
   var _utxos=[], _addr='', _page=0, _tip=0, PER=25;
   // Bumped by every inspect and by close: an answer that arrives for an older
@@ -11619,7 +11619,7 @@ table.sjpa-t tr:hover td{background:rgba(57,255,20,.05)}
       pending:'<span class="eli-pend">⏳ PENDING</span> <span class="eli-na">epoch still open or in the future</span>'}[e.status]||'<span class="eli-unk">? UNKNOWN</span>';
     return '<div class="eli-ep"><b>Epoch '+e.epoch+'</b> <span class="eli-na">#'+n(e.range[0])+'–#'+n(e.range[1])+'</span><br>'+lab+'</div>';
   }
-  function eps(list){return (list&&list.length)?list.map(ep).join(''):'<div class="eli-na">○ no completed epoch is required for this draw</div>';}
+  function eps(list){return (list&&list.length)?list.map(ep).join(''):'<div class="eli-na">○ no completed epoch is required for this entropic selection</div>';}
   function detail(c,j,noAddr){
     var bound=c.checks.node_bind.result==='pass';
     var h='<div class="eli-k">'+(noAddr?'':
@@ -11628,17 +11628,17 @@ table.sjpa-t tr:hover td{background:rgba(57,255,20,.05)}
       '<span>NODE_BIND</span><b>'+chk(c.checks.node_bind)+' &nbsp;'+(bound&&c.bind_height?'active from block #'+n(c.bind_height)+' <span class="eli-na">(epoch '+c.bind_epoch+')</span>':esc(c.checks.node_bind.value))+'</b>'+
       '<span>Heartbeats for #'+n(j.height)+'</span><b>'+(c.checks.heartbeats.result==='fail'?'<span class="eli-no">❌ NOT SATISFIED</span>':chk(c.checks.heartbeats))+' &nbsp;'+esc(c.checks.heartbeats.value)+'</b>'+
       '<span>Status</span><b>'+(c.eligible?'<span class="eli-yes">✅ ELIGIBLE</span>':'<span class="eli-no">NOT YET ELIGIBLE</span>')+'</b>'+
-      '<span>Draw weight</span><b>'+n(c.weight)+(c.eligible&&c.share!=null?' <span class="eli-na">· '+n(c.weight)+' / '+n(j.total_weight)+' = '+(100*c.share).toFixed(2)+'% of the current eligible set</span>':'')+'</b></div>';
+      '<span>Entropic selection weight</span><b>'+n(c.weight)+(c.eligible&&c.share!=null?' <span class="eli-na">· '+n(c.weight)+' / '+n(j.total_weight)+' = '+(100*c.share).toFixed(2)+'% of the current eligible set</span>':'')+'</b></div>';
     if(c.eligible) h+='<div class="eli-na eli-sm">This share is for the eligible set as it stands now — not a guaranteed payout: if the eligible set changes before #'+n(j.height)+', the percentage changes.</div>';
     h+='<div class="eli-t">EPOCH BREAKDOWN</div>'+eps(c.epochs);
     if(c.reasons&&c.reasons.length) h+='<div class="eli-t">REASON</div>'+c.reasons.map(function(r){return '<div>'+esc(r)+'</div>';}).join('');
     if(!c.eligible) h+='<div class="eli-na eli-sm">This is not a penalty and not an anti-dominance rule: Jackpot V2 has none.</div>';
     var e=c.earliest||{};
     h+='<div class="eli-t">EARLIEST POSSIBLE ELIGIBILITY</div>';
-    if(e.status==='eligible_now') h+='<div class="eli-yes">#'+n(e.height)+' — eligible for this draw as of now</div><div class="eli-na eli-sm">Subject to the state at that block.</div>';
+    if(e.status==='eligible_now') h+='<div class="eli-yes">#'+n(e.height)+' — eligible for this entropic selection as of now</div><div class="eli-na eli-sm">Subject to the state at that block.</div>';
     else if(e.height){
       h+='<div><b class="eli-big">#'+n(e.height)+'</b></div><div class="eli-na eli-sm">The earliest possible jackpot, not a guarantee. What you still need:</div>'+eps(e.epochs);
-      h+='<div class="eli-sm">'+(c.checks.node_bind.result==='pass'?'✓ NODE_BIND active · keep it active':'✗ NODE_BIND needed')+'<br>'+(c.checks.pow.result==='pass'?'✓ PoW requirement currently satisfied · keep ≥'+j.min_pow_blocks+' SbPoW blocks in the '+n(j.pow_window)+' before that draw':'✗ '+esc(e.why_pow||'PoW requirement not met'))+'</div>';
+      h+='<div class="eli-sm">'+(c.checks.node_bind.result==='pass'?'✓ NODE_BIND active · keep it active':'✗ NODE_BIND needed')+'<br>'+(c.checks.pow.result==='pass'?'✓ PoW requirement currently satisfied · keep ≥'+j.min_pow_blocks+' SbPoW blocks in the '+n(j.pow_window)+' before that entropic selection':'✗ '+esc(e.why_pow||'PoW requirement not met'))+'</div>';
     } else { h+='<div class="eli-unk">? Cannot determine exactly yet</div><div class="eli-na eli-sm">'+esc(e.why||e.why_pow||'Future PoW, heartbeat and NODE_BIND state decide it.')+'</div>';
       if(e.node_condition_from) h+='<div class="eli-na eli-sm">The node/heartbeat condition alone could be met from #'+n(e.node_condition_from)+'.</div>'; }
     return h;
@@ -11662,7 +11662,7 @@ table.sjpa-t tr:hover td{background:rgba(57,255,20,.05)}
     out.innerHTML=head+'<span>Current status</span><b class="eli-no">❌ NOT YET ELIGIBLE</b></div>'+
       '<div class="eli-k" style="margin-top:6px"><span>Mining activity</span><b>'+CK.fail+' &nbsp;0 blocks / minimum '+j.min_pow_blocks+'</b><span>NODE_BIND</span><b>'+CK.fail+' &nbsp;none found on chain</b><span>Heartbeats</span><b>'+CK.unknown+' &nbsp;not applicable without a NODE_BIND</b></div>'+
       '<div class="eli-t">WHY?</div><div>The node’s audit for #'+n(j.height)+' lists no SbPoW block from this address in the previous '+n(j.pow_window)+' blocks, and the chain index has no NODE_BIND for it.</div>'+
-      '<div class="eli-t">EARLIEST POSSIBLE ELIGIBILITY</div><div class="eli-unk">? Cannot determine exactly yet</div><div class="eli-na eli-sm">It needs ≥'+j.min_pow_blocks+' SbPoW blocks in the window, an active NODE_BIND and the heartbeat history of the draw; future activity decides when.</div>';
+      '<div class="eli-t">EARLIEST POSSIBLE ELIGIBILITY</div><div class="eli-unk">? Cannot determine exactly yet</div><div class="eli-na eli-sm">It needs ≥'+j.min_pow_blocks+' SbPoW blocks in the window, an active NODE_BIND and the heartbeat history of the entropic selection; future activity decides when.</div>';
   }
   function guide(j){
     var R=j.heartbeat_rule||{}, rq=R.required||3, rw=R.window||4, pf=R.permanent_from;
@@ -11674,16 +11674,16 @@ table.sjpa-t tr:hover td{background:rgba(57,255,20,.05)}
     var cal=(j.calendar||[]).slice(0,5).map(function(e){return '<tr><td>Epoch '+e.epoch+'</td><td>#'+n(e.range[0])+' – #'+n(e.range[1])+'</td></tr>';}).join('');
     var ex=j.example||{}, exr=(ex.draws||[]).map(function(d){return '<tr><td>#'+n(d.height)+'</td><td>needs '+d.required+' / '+d.window.length+' (epoch'+(d.window.length>1?'s ':' ')+d.window.join(', ')+')</td><td>has '+d.have+'</td><td>'+(d.eligible_by_heartbeats?'<span class="eli-yes">YES</span>':'<span class="eli-no">NO</span>')+'</td></tr>';}).join('');
     function sec(t,b,o){return '<details class="eli-why"'+(o?' open':'')+'><summary>'+t+'</summary><div class="eli-g">'+b+'</div></details>';}
-    return '<div class="eli-brief">Heartbeat bootstrap happens only once after V2 activation. '+(pf?'From #'+n(pf)+' onward the':'The')+' permanent rule is '+rq+' of the last '+rw+' completed epochs.</div>'+sec('HOW ELIGIBILITY WORKS','To enter a DTD Jackpot V2 draw, a miner must satisfy <b>all three</b> conditions:<br>1. <b>MINING ACTIVITY</b> — at least '+j.min_pow_blocks+' valid SbPoW blocks in the previous '+n(j.pow_window)+' blocks.<br>2. <b>NODE_BIND</b> — the mining identity has an active NODE_BIND linking it to a node key.<br>3. <b>HEARTBEATS</b> — the bound node has confirmed heartbeats in the required completed epochs.<br><br><b>A heartbeat is not required every block.</b> One valid heartbeat per epoch is enough. Each epoch lasts '+n(DATA.epoch_length)+' blocks, about 48 hours at the 10-minute target.')+
+    return '<div class="eli-brief">Heartbeat bootstrap happens only once after V2 activation. '+(pf?'From #'+n(pf)+' onward the':'The')+' permanent rule is '+rq+' of the last '+rw+' completed epochs.</div>'+sec('HOW ELIGIBILITY WORKS','To enter a DTD Jackpot V2 entropic selection, a miner must satisfy <b>all three</b> conditions:<br>1. <b>MINING ACTIVITY</b> — at least '+j.min_pow_blocks+' valid SbPoW blocks in the previous '+n(j.pow_window)+' blocks.<br>2. <b>NODE_BIND</b> — the mining identity has an active NODE_BIND linking it to a node key.<br>3. <b>HEARTBEATS</b> — the bound node has confirmed heartbeats in the required completed epochs.<br><br><b>A heartbeat is not required every block.</b> One valid heartbeat per epoch is enough. Each epoch lasts '+n(DATA.epoch_length)+' blocks, about 48 hours at the 10-minute target.')+
       sec('HEARTBEAT RAMP','<b>BOOTSTRAP</b><table class="eli-tb">'+ramp+'</table><span class="eli-badge">PERMANENT RULE · '+rq+' OF LAST '+rw+'</span>'+
         '<div class="eli-imp"><b>IMPORTANT:</b> the heartbeat ramp is only a bootstrap mechanism after Jackpot V2 activation. It does <b>not</b> restart for each miner, does <b>not</b> restart after a missed heartbeat and does <b>not</b> repeat for future jackpots.'+(pf?' From #'+n(pf)+' onward the system is in its permanent regime.':'')+'</div>'+
         '<b>WHY IS THERE AN INITIAL RAMP?</b><br>At activation no completed heartbeat history existed yet, so the protocol raises the requirement gradually: first no heartbeat, then 1 completed epoch, then 2, then 3. Once enough history exists the rule stabilizes permanently at <b>'+rq+' valid heartbeat epochs out of the last '+rw+' completed epochs</b>. This avoids demanding heartbeat history that could not yet exist.<br><br>'+
-        '<b>AFTER THE BOOTSTRAP</b><br>'+(pf?'From #'+n(pf)+' onward: ':'')+'required = '+rq+' of the last '+rw+' completed epochs. It is a <b>rolling window</b>: at each draw the oldest epoch drops out automatically.'+roll+
+        '<b>AFTER THE BOOTSTRAP</b><br>'+(pf?'From #'+n(pf)+' onward: ':'')+'required = '+rq+' of the last '+rw+' completed epochs. It is a <b>rolling window</b>: at each entropic selection the oldest epoch drops out automatically.'+roll+
         '<div class="eli-imp">In steady state, perfect '+rw+'/'+rw+' participation is <b>not</b> required. A miner can miss one of the last '+rw+' completed epochs and still satisfy the heartbeat rule.<br>'+(R.one_missed?seq(R.one_missed)+'<br>':'')+(R.two_missed?seq(R.two_missed):'')+'</div>'+
         '<b>HOW DO I RECOVER AFTER MISSING HEARTBEATS?</b>'+rec+'There is no permanent exclusion and nothing to serve out: eligibility returns automatically as soon as the rolling heartbeat history again satisfies '+rq+' of '+rw+'.<br><br>'+
         'One valid heartbeat per epoch is enough. An epoch is '+n(R.epoch_length||DATA.epoch_length)+' blocks, about 48 hours at the 10-minute target; the node does <b>not</b> need to heartbeat every block. Automatic heartbeat normally handles this when the NODE_BIND is active, the correct node key is loaded and the node is running.')+
       sec('WHAT IS AN EPOCH','<table class="eli-tb">'+cal+'</table>A heartbeat must be confirmed inside its own epoch. Once an epoch has closed it cannot be filled retroactively — this prevents backdating node participation.<br><br><b>Epoch states</b><br><span class="eli-yes">✅ CONFIRMED</span> a valid heartbeat exists for this epoch.<br><span class="eli-no">❌ MISSING</span> the miner was already bound during the epoch but no valid heartbeat was confirmed.<br><span class="eli-na">○ BEFORE NODE_BIND</span> the NODE_BIND was not active yet; a heartbeat was impossible for that period. This does not mean the node failed.<br><span class="eli-pend">⏳ PENDING</span> the epoch is still open or in the future.<br><span class="eli-unk">? UNKNOWN</span> the data source cannot determine the state right now.')+
-      sec('EXAMPLE','<b>LATE NODE_BIND EXAMPLE</b><br>A miner creates its NODE_BIND during epoch '+ex.bind_epoch+' and then confirms heartbeats in epochs '+(ex.heartbeat_epochs||[]).join(', ')+'.<br><span class="eli-na">○ Epoch 0 — BEFORE NODE_BIND</span>'+(ex.heartbeat_epochs||[]).map(function(e){return '<br><span class="eli-yes">✅ Epoch '+e+' — CONFIRMED</span>';}).join('')+'<table class="eli-tb">'+exr+'</table>The miner was not penalized: it simply entered after the first completed epoch, so during the bootstrap there was not yet enough completed heartbeat history. Once the permanent '+rq+'-of-'+rw+' regime starts, that old epoch before the NODE_BIND is absorbed by the rolling window, and that draw is its earliest possible eligibility.<br><span class="eli-na">Computed by the same index code that explains the live candidates.</span>')+
+      sec('EXAMPLE','<b>LATE NODE_BIND EXAMPLE</b><br>A miner creates its NODE_BIND during epoch '+ex.bind_epoch+' and then confirms heartbeats in epochs '+(ex.heartbeat_epochs||[]).join(', ')+'.<br><span class="eli-na">○ Epoch 0 — BEFORE NODE_BIND</span>'+(ex.heartbeat_epochs||[]).map(function(e){return '<br><span class="eli-yes">✅ Epoch '+e+' — CONFIRMED</span>';}).join('')+'<table class="eli-tb">'+exr+'</table>The miner was not penalized: it simply entered after the first completed epoch, so during the bootstrap there was not yet enough completed heartbeat history. Once the permanent '+rq+'-of-'+rw+' regime starts, that old epoch before the NODE_BIND is absorbed by the rolling window, and that entropic selection is its earliest possible eligibility.<br><span class="eli-na">Computed by the same index code that explains the live candidates.</span>')+
       sec('DOES MINING TOO MUCH EXCLUDE ME?','<b>No — not in Jackpot V2.</b> There is no recent-winner cooldown and no DTD anti-dominance exclusion. Once eligible, <b>draw weight = valid PoW blocks</b> in the previous '+n(j.pow_window)+'.<br>Example: miner A 1,300 blocks, miner B 545 blocks; if both are eligible, A weighs 1,300 and B 545. The larger miner has more weight; it is never excluded for being dominant. (DTD NORMAL is a different mechanism with its own rules.)')+
       sec('DO I HAVE TO SEND HEARTBEATS MANUALLY?','Normally, no. If the node is running, uses the same node key registered by its NODE_BIND and has automatic heartbeat enabled, it sends one heartbeat during each epoch by itself. There is no need to send one every few hours: the requirement is at least one valid confirmed heartbeat per relevant epoch.')+
       sec('WHY DOES JACKPOT V2 REQUIRE HEARTBEATS?','The Jackpot rewards both real mining and verified node participation. PoW sets a miner’s weight; NODE_BIND and heartbeats decide whether that miner is eligible. This stops an old or inactive node identity from staying eligible forever.')+
@@ -11693,7 +11693,7 @@ table.sjpa-t tr:hover td{background:rgba(57,255,20,.05)}
     DATA=d; var j=d&&d.jackpot, b=document.getElementById('eliBody');
     if(!b) return;
     if(!j){ b.innerHTML='<div class="eli-unk">? Eligibility data unavailable right now.</div>'; return; }
-    document.getElementById('eliTitle').innerHTML='JACKPOT V2 ELIGIBILITY &middot; NEXT DRAW #'+n(j.height);
+    document.getElementById('eliTitle').innerHTML='JACKPOT V2 ELIGIBILITY &middot; NEXT ENTROPIC SELECTION #'+n(j.height);
     document.getElementById('eliSub').innerHTML='Eligibility is based on three independent requirements: PoW activity, an active NODE_BIND, and the required heartbeat history.<br><span class="eli-na">Verdicts: the node’s getjackpotv2audit · explanations: chain index at tip #'+n(d.tip)+' · eligible '+n(j.eligible_count)+' · total draw weight '+n(j.total_weight)+'</span>';
     b.innerHTML='<div class="eli-hd"><span>ADDRESS</span><span>POW</span><span>NODE</span><span>HB</span><span>ELIGIBLE</span></div>'+
       ((j.candidates||[]).length?j.candidates.map(function(c){return row(c,j,focus&&c.address===focus);}).join(''):'<div class="eli-na">No PoW candidates in the '+n(j.pow_window)+'-block window.</div>')+guide(j);
@@ -11746,7 +11746,7 @@ table.sjpa-t tr:hover td{background:rgba(57,255,20,.05)}
 </details>
 <footer class="xs-foot" aria-label="Site directory"><div class="row"><span>SOST Explorer · read-only public view</span><span id="xsVisits"></span></div><div class="dir" id="xsDir"></div><details class="u-legacy-links"><summary>Previous Explorer menu (42 links)</summary><ul><li><a href="index.html">SOST EXPLORER</a></li><li><a href="casert-spec.html">ConvergenceX — memory-hard PoW</a></li><li><a href="index.html#dtd">DTD DETERMINISTIC TOKEN DISTRIBUTION</a></li><li><a href="sost-dex.html">⚛ ATOMIC SWAP DEX</a></li><li><a href="#">▶ Watch</a></li><li><a href="index.html">Home</a></li><li><a href="sost-protocol-spec.html">Layer 1</a></li><li><a href="sost-genesis.html">Genesis</a></li><li><a href="sost-technology.html">Technology</a></li><li><a href="sost-transactions.html">Transactions</a></li><li><a href="sost-gold-reserve.html">Gold model (discarded)</a></li><li><a href="sost-reference.html">Gold reference (info only)</a></li><li><a href="sost-tokenomics.html">Tokenomics</a></li><li><a href="sost-roadmap.html">Roadmap</a></li><li><a href="sost-protocol-spec.html">Protocol Spec</a></li><li><a href="sost-whitepaper.html">Whitepaper</a></li><li><a href="sost-mine.html">Mine</a></li><li><a href="sost-network-status.html">Network</a></li><li><a href="sost-decentralization.html">Decentralization</a></li><li><a href="sost-mining-calculator.html">Calculator</a></li><li><a href="sost-why-no-pools.html">Why No Pools</a></li><li><a href="sost-getting-started.html">Getting Started</a></li><li><a href="sost-quickstart.html">Quick Start</a></li><li><a href="sost-community.html">Community</a></li><li><a href="sost-foundation.html">Governance</a></li><li><a href="sost-foundation-balances.html">Governance Balances</a></li><li><a href="sost-e2e.html">E2E Protocol</a></li><li><a href="sost-gold-dex.html">Atomic Swap DEX</a></li><li><a href="sost-security.html">Security</a></li><li><a href="sost-faq.html">FAQ</a></li><li><a href="protocol-registry.html">Protocol Registry</a></li><li><a href="casert-spec.html">cASERT</a></li><li><a href="sost-explorer.html">Explorer</a></li><li><a href="sost-help.html">Help</a></li><li><a href="sost-miner-troubleshooter.html">Troubleshooter</a></li><li><a href="sost-markets.html">Markets LIVE</a></li><li><a href="sost-infrastructure.html">Infrastructure</a></li><li><a href="sost-otc.html">OTC / P2P</a></li><li><a href="sost-wallet.html">Wallet</a></li><li><a href="universe/install.html">📱 App</a></li><li><a href="sost-talk.html">SOST Talk</a></li><li><a href="sost-contact.html">Contact</a></li></ul></details></footer>
 <script>window.SOSTU_NAV_FROM_ROOT=true;window.SOSTU_SECTION='explorer'</script>
-<script src="universe/core/u-nav.js?v=sk20261201b"></script>
+<script src="universe/core/u-nav.js?v=er1208"></script>
 <script src="universe/explorer-shell/x-shell.js?v=v17c-gxper"></script>
 <script src="/sw-register.js?v=pwa20261118" defer></script>
 </body>

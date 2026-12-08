@@ -263,7 +263,7 @@
 
     <h3 style="font-size:15px;letter-spacing:.3px;color:#5eead4;margin:20px 0 6px;font-weight:800">3 &middot; Technical improvements in V17</h3>
     <ul style="font-size:14.5px;line-height:1.75;color:var(--text-secondary,#94a3b8)"><li><b>ConvergenceX Transcript V3</b>: full re-execution of each Proof-of-Work attempt instead of sampled witnesses.</li>
-      <li><b>Jackpot resolved by a verifiable delay function (VDF)</b>: a uniform draw among eligible miners that the block producer cannot predict.</li>
+      <li><b>Jackpot resolved by a verifiable delay function (VDF)</b>: a uniform entropic selection among eligible miners that the block producer cannot predict.</li>
       <li><b>DTD and Jackpot seeds from the PoW commitment</b>, node participation (NODE_BIND and heartbeats) for normal DTD eligibility.</li>
       <li><b>P2P and reorganization hardening</b>, a deterministic tie-break between equal-work chains (TB-1) and native <b>multisig</b>.</li></ul>
 
@@ -662,7 +662,7 @@ SOST      CPU + RAM + electricity &rarr; 50% to the finder &middot; 50% DTD to a
           + DTD Jackpot every 288 blocks for miners who also run a bound node
 
 Example (SOST, epoch 0, no fees): subsidy 7.85100863 SOST
-  finder   3.92550432 SOST     DTD half   3.92550431 SOST &rarr; one eligible miner, uniform draw</div>
+  finder   3.92550432 SOST     DTD half   3.92550431 SOST &rarr; one eligible miner, uniform entropic selection</div>
     <p style="font-size:13.5px;color:var(--text-secondary,#94a3b8);line-height:1.75">SOST does not pay nodes simply for existing &mdash; that would invite one person running ten thousand fake nodes. In Jackpot V2 a bound node is the <b>door</b>, real PoW blocks are the <b>weight</b>: more nodes add nothing, more work does. There is no "lock SOST and earn" staking, by design.</p>
     <p style="font-size:13.5px;color:var(--text-secondary,#94a3b8);line-height:1.75"><b>The honest part.</b> Bitcoin and Ethereum keep producing blocks if you switch off their websites, foundations, largest pools or any single client. SOST still depends on project-run infrastructure and, today, on very few independent operators. The goal is that switching off everything run by SOSTCore changes nothing for the chain &mdash; we are not there yet.</p>
     <p style="font-size:12.5px;color:#9fb6c4;line-height:1.7">Read more: <a href="sost-technology.html#pow-control" style="color:#ffd166">Technology &mdash; two dials</a> &middot; <a href="sost-technology.html#btc-eth-sost" style="color:#ffd166">SOST vs Bitcoin vs Ethereum</a> &middot; <a href="whitepaper-reader.html#sec-vs" style="color:#ffd166">Whitepaper &sect;3.15</a> &middot; <a href="whitepaper-reader.html#sec-hist-casert" style="color:#ffd166">Historical cASERT designs</a>.</p>
@@ -684,7 +684,7 @@ Example (SOST, epoch 0, no fees): subsidy 7.85100863 SOST
     <h3 style="font-size:14px;letter-spacing:.4px;color:#22d3ee;margin:18px 0 6px;font-weight:800">The rules today (V30000)</h3>
     <div style="font:12px/1.65 ui-monospace,monospace;color:#cfe6f2;background:#07090e;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:12px 14px;margin:10px 0;overflow-x:auto;white-space:pre">MINER REWARD      valid mining &middot; never depends on NODE_BIND
 
-DTD NORMAL        every block, one draw
+DTD NORMAL        every block, one entropic selection
                   &middot; mined within the last 288 blocks
                   &middot; recent-producer cooldown: addresses that produced any of the
                     previous 6 blocks are skipped, with a fallback that drops the
@@ -692,7 +692,7 @@ DTD NORMAL        every block, one draw
                   &middot; anti-dominance, only when 11 or more distinct miners are active
                   &middot; NO NODE_BIND &middot; NO heartbeats
 
-DTD JACKPOT V2    every 288 blocks, a separate independent draw
+DTD JACKPOT V2    every 288 blocks, a separate independent entropic selection
                   &middot; at least 3 SbPoW blocks in the last 2,016
                   &middot; NODE_BIND required &middot; heartbeats required</div>
     <h3 style="font-size:14px;letter-spacing:.4px;color:#22d3ee;margin:18px 0 6px;font-weight:800">Why more nodes matter &mdash; and why not to require them too early</h3>
@@ -728,7 +728,7 @@ MATURE NETWORK  (only once objective maturity conditions hold)
   <article style="border:2px solid #39ff14;border-radius:14px;background:linear-gradient(180deg,rgba(57,255,20,.06),transparent 60%);padding:20px 22px">
     <div style="font:800 11px/1 ui-monospace,monospace;letter-spacing:1.6px;color:#39ff14">// MAINNET &middot; VERIFIED ON-CHAIN &middot; 11 OCT 2026</div>
     <h2 style="font-size:24px;margin:10px 0 4px;color:var(--text-primary,#e2e8f0);text-wrap:balance">NODE_BIND is open: first bind <span style="color:#39ff14">#30,194</span>, first heartbeat <span style="color:#39ff14">#30,196</span></h2>
-    <div style="font-size:14px;color:#c9f7c0;margin-bottom:10px">DTD Jackpot V2 now has an eligible candidate for the next draw, #30,474</div>
+    <div style="font-size:14px;color:#c9f7c0;margin-bottom:10px">DTD Jackpot V2 now has an eligible candidate for the next entropic selection, #30,474</div>
     <div style="font-family:ui-monospace,monospace;font-size:12.5px;line-height:1.75;border:1px solid #1f3a20;border-radius:8px;padding:12px 14px;background:rgba(0,0,0,.25);color:#cdd6e0;margin:12px 0;overflow-wrap:anywhere">
       <b style="color:#22d3ee">#30,194</b> &mdash; NODE_BIND (tx type 0x20) <code>36c2fc8c&hellip;cd90111</code> &check; two signatures: mining key + node key<br>
       <b style="color:#22d3ee">#30,196</b> &mdash; NODE_HEARTBEAT (tx type 0x21) <code>4a7380a9&hellip;01e7268</code> &check; emitted automatically by the bound node<br>
@@ -741,37 +741,37 @@ MATURE NETWORK  (only once objective maturity conditions hold)
       <li>Run your node with <code>--node-key-file</code>: from then on it signs <b>one heartbeat per 288-block epoch</b> by itself.</li>
       <li>Check the result with <code>checkhistoricaljackpoteligibility</code>: <code>node_bound</code>, <code>heartbeats_valid</code> / <code>heartbeats_required</code> and <code>pow_blocks</code>.</li>
     </ol>
-    <p style="font-size:13.5px;color:var(--text-secondary,#94a3b8);line-height:1.75">For <b>#30,474</b> the requirement is one heartbeat in epoch 0 (blocks <b>#30,000&ndash;#30,287</b>). A bind takes effect the block after it confirms, and the node stops attempting its epoch-0 heartbeat after #30,284, so a bind confirmed in good time before that still counts for #30,474. Later draws ramp up to 3 heartbeats in the last 4 epochs. Eligibility is decided at the draw by consensus; the audit above is a snapshot, not a result.</p>
+    <p style="font-size:13.5px;color:var(--text-secondary,#94a3b8);line-height:1.75">For <b>#30,474</b> the requirement is one heartbeat in epoch 0 (blocks <b>#30,000&ndash;#30,287</b>). A bind takes effect the block after it confirms, and the node stops attempting its epoch-0 heartbeat after #30,284, so a bind confirmed in good time before that still counts for #30,474. Later entropic selections ramp up to 3 heartbeats in the last 4 epochs. Eligibility is decided at the entropic selection by consensus; the audit above is a snapshot, not a result.</p>
     <figure style="margin:14px 0 6px"><img src="media/dtd-jackpot-v2-30474.png" alt="Explorer DTD Jackpot panel at #30,197: next jackpot #30,474, expected payout 200 SOST, current rollover 100 SOST, one eligible candidate with NODE_BIND bound and heartbeat 1/1" loading="lazy" style="display:block;width:100%;max-width:620px;height:auto;border:1px solid #1f3a20;border-radius:8px"><figcaption style="font-size:11.5px;color:#7c8a99;margin-top:6px">Explorer DTD Jackpot panel, snapshot at #30,197.</figcaption></figure>
     <p style="font-size:12.5px;color:#9fb6c4;line-height:1.7">Sources: <code>getblock</code> #30,194 / #30,196 and <code>getrawtransaction</code> (tx types 0x20 / 0x21) and <code>getjackpotv2audit 30474</code> on the public node; heartbeat window and bind activation in <code>src/jackpot_v2.cpp</code> and <code>src/sost-node.cpp</code>.</p>
   </article>
 </div></section>
 
-<!-- ============ FIRST JACKPOT V2 DRAW #30,186 + TWO INDEPENDENT DRAWS (2026-10-11) ============ -->
+<!-- ============ FIRST JACKPOT V2 ENTROPIC SELECTION #30,186 + TWO INDEPENDENT ENTROPIC SELECTIONS (2026-10-11) ============ -->
 <section class="section" id="jackpot-v2-first-draw"><div class="container">
   <article style="border:2px solid #ffd166;border-radius:14px;background:linear-gradient(180deg,rgba(255,209,102,.06),transparent 60%);padding:20px 22px">
     <div style="font:800 11px/1 ui-monospace,monospace;letter-spacing:1.6px;color:#ffd166">// MAINNET &middot; VERIFIED ON-CHAIN &middot; 11 OCT 2026</div>
-    <h2 style="font-size:24px;margin:10px 0 4px;color:var(--text-primary,#e2e8f0);text-wrap:balance">First Jackpot V2 draw <span style="color:#ffd166">#30,186</span>: no eligible winner, 100 SOST rolled over</h2>
-    <div style="font-size:14px;color:#ffe9b0;margin-bottom:10px">And why the normal DTD and the Jackpot are two independent draws</div>
+    <h2 style="font-size:24px;margin:10px 0 4px;color:var(--text-primary,#e2e8f0);text-wrap:balance">First Jackpot V2 entropic selection <span style="color:#ffd166">#30,186</span>: no eligible winner, 100 SOST rolled over</h2>
+    <div style="font-size:14px;color:#ffe9b0;margin-bottom:10px">And why the normal DTD and the Jackpot are two independent entropic selections</div>
     <div style="font-family:ui-monospace,monospace;font-size:12.5px;line-height:1.75;border:1px solid #3a3320;border-radius:8px;padding:12px 14px;background:rgba(0,0,0,.25);color:#cdd6e0;margin:12px 0">
       <b style="color:#22d3ee">BLOCK #30,186</b><br>
       &boxvr; <b style="color:#39ff14">NORMAL DTD</b> (every block) &mdash; winner paid <b>3.9255 SOST</b> &check;<br>
       &boxur; <b style="color:#ffd166">JACKPOT V2</b> (jackpot height) &mdash; PoW candidates <b>2</b> &middot; eligible <b>0</b> (no NODE_BIND) &rarr; <b style="color:#f5b301">no winner &middot; 0 SOST paid &middot; +100 SOST rolled over</b><br>
-      &nbsp;&nbsp;&nbsp;&rarr; next draw <b>#30,474</b> &middot; pot <b>200 SOST</b>
+      &nbsp;&nbsp;&nbsp;&rarr; next entropic selection <b>#30,474</b> &middot; pot <b>200 SOST</b>
     </div>
     <h3 style="font-size:14px;letter-spacing:.4px;color:#fbbf24;margin:18px 0 6px;font-weight:800">What happened</h3>
-    <p style="font-size:13.5px;color:var(--text-secondary,#94a3b8);line-height:1.75">Block <b>#30,186</b> was the first DTD Jackpot draw under the V2 rules active since #30,000. The node's canonical audit (<code>getjackpotv2audit 30186</code>) lists two miner identities with enough SbPoW blocks, but neither had a confirmed <b>NODE_BIND</b>, so <b>no address was eligible</b>. As the rule says, nothing was paid and the 100 SOST pot <b>rolled over</b>: the next draw at <b>#30,474</b> carries <b>200 SOST</b> (the cap is 500). Consensus behaved exactly as specified; the reserve was not touched.</p>
-    <p style="font-size:13.5px;color:var(--text-secondary,#94a3b8);line-height:1.75">The same block also paid its <b>normal DTD</b> &mdash; 3.9255 SOST to that block's DTD winner. That payment is <b>not</b> the jackpot. Earlier Explorer labels showed it as a "lottery winner" next to the jackpot panel, which made it look as if the jackpot had been won; the Explorer now separates the two draws everywhere (block detail, jackpot panel, archive) and counts <b>draws</b>, <b>jackpots paid</b> and <b>no-winner draws</b> separately.</p>
-    <h3 style="font-size:14px;letter-spacing:.4px;color:#fbbf24;margin:18px 0 6px;font-weight:800">Two draws, one block</h3>
+    <p style="font-size:13.5px;color:var(--text-secondary,#94a3b8);line-height:1.75">Block <b>#30,186</b> was the first DTD Jackpot entropic selection under the V2 rules active since #30,000. The node's canonical audit (<code>getjackpotv2audit 30186</code>) lists two miner identities with enough SbPoW blocks, but neither had a confirmed <b>NODE_BIND</b>, so <b>no address was eligible</b>. As the rule says, nothing was paid and the 100 SOST pot <b>rolled over</b>: the next entropic selection at <b>#30,474</b> carries <b>200 SOST</b> (the cap is 500). Consensus behaved exactly as specified; the reserve was not touched.</p>
+    <p style="font-size:13.5px;color:var(--text-secondary,#94a3b8);line-height:1.75">The same block also paid its <b>normal DTD</b> &mdash; 3.9255 SOST to that block's DTD winner. That payment is <b>not</b> the jackpot. Earlier Explorer labels showed it as a "entropic reward winner" next to the jackpot panel, which made it look as if the jackpot had been won; the Explorer now separates the two entropic selections everywhere (block detail, jackpot panel, archive) and counts <b>entropic selections</b>, <b>jackpots paid</b> and <b>no-winner entropic selections</b> separately.</p>
+    <h3 style="font-size:14px;letter-spacing:.4px;color:#fbbf24;margin:18px 0 6px;font-weight:800">Two entropic selections, one block</h3>
     <ul style="font-size:13.5px;color:var(--text-secondary,#94a3b8);line-height:1.75;margin:6px 0 6px 18px">
       <li><b style="color:#39ff14">Normal DTD &mdash; every block.</b> Miners active in the recent window, minus the recent-producer <b>cooldown</b> (with a fallback when the cooldown would leave nobody) and the <b>anti-dominance</b> rule (applied when enough miners are active). Uniform pick. Pays 50% of the block subsidy.</li>
-      <li><b style="color:#ffd166">Jackpot V2 &mdash; every 288 blocks.</b> <b>NODE_BIND</b> + the required <b>heartbeats</b> (0 for the first draw, then one per completed 288-block epoch, ramping to 3 of the last 4) + at least <b>3 SbPoW blocks in the last 2,016</b>. Pick <b>weighted by those blocks</b>. <b>No cooldown, no anti-dominance.</b></li>
+      <li><b style="color:#ffd166">Jackpot V2 &mdash; every 288 blocks.</b> <b>NODE_BIND</b> + the required <b>heartbeats</b> (0 for the first entropic selection, then one per completed 288-block epoch, ramping to 3 of the last 4) + at least <b>3 SbPoW blocks in the last 2,016</b>. Pick <b>weighted by those blocks</b>. <b>No cooldown, no anti-dominance.</b></li>
     </ul>
-    <p style="font-size:13.5px;color:var(--text-secondary,#94a3b8);line-height:1.75">Because the eligible sets and the rules are different, the two draws can pick <b>different winners in the same block</b> &mdash; one miner can take the normal DTD while another takes the jackpot. The same miner can also win both, if both draws select it.</p>
+    <p style="font-size:13.5px;color:var(--text-secondary,#94a3b8);line-height:1.75">Because the eligible sets and the rules are different, the two entropic selections can pick <b>different winners in the same block</b> &mdash; one miner can take the normal DTD while another takes the jackpot. The same miner can also win both, if both entropic selections select it.</p>
     <h3 style="font-size:14px;letter-spacing:.4px;color:#fbbf24;margin:18px 0 6px;font-weight:800">Same public entropy, separate seeds</h3>
-    <p style="font-size:13.5px;color:var(--text-secondary,#94a3b8);line-height:1.75">Both draws read the same public inputs: the hashes of the <b>16 previous blocks</b> and the height. Each hashes them under its <b>own domain tag</b> &mdash; <code>SOST_LOTTERY_V11</code> for the normal DTD, <code>SOST_HIST_JACKPOT</code> for the Jackpot &mdash; so each draw has its own seed and its own roll. Nothing is secret: anyone can recompute both winners (or the absence of one) from the chain.</p>
+    <p style="font-size:13.5px;color:var(--text-secondary,#94a3b8);line-height:1.75">Both entropic selections read the same public inputs: the hashes of the <b>16 previous blocks</b> and the height. Each hashes them under its <b>own domain tag</b> &mdash; <code>SOST_LOTTERY_V11</code> for the normal DTD, <code>SOST_HIST_JACKPOT</code> for the Jackpot &mdash; so each entropic selection has its own seed and its own roll. Nothing is secret: anyone can recompute both winners (or the absence of one) from the chain.</p>
     <h3 style="font-size:14px;letter-spacing:.4px;color:#fbbf24;margin:18px 0 6px;font-weight:800">For miners</h3>
-    <p style="font-size:13.5px;color:var(--text-secondary,#94a3b8);line-height:1.75">To be eligible for <b>#30,474</b> a miner needs a confirmed NODE_BIND and <b>one heartbeat in epoch 0 (blocks #30,000&ndash;#30,287)</b>, emitted automatically by a node started with <code>--node-key-file</code> once its bind has confirmed. After #30,287 an epoch-0 heartbeat can no longer be added, so a miner that misses it is not eligible for #30,474; heartbeats in later epochs count toward later draws as the requirement ramps up.</p>
+    <p style="font-size:13.5px;color:var(--text-secondary,#94a3b8);line-height:1.75">To be eligible for <b>#30,474</b> a miner needs a confirmed NODE_BIND and <b>one heartbeat in epoch 0 (blocks #30,000&ndash;#30,287)</b>, emitted automatically by a node started with <code>--node-key-file</code> once its bind has confirmed. After #30,287 an epoch-0 heartbeat can no longer be added, so a miner that misses it is not eligible for #30,474; heartbeats in later epochs count toward later entropic selections as the requirement ramps up.</p>
     <p style="font-size:12.5px;color:#9fb6c4;line-height:1.7">Sources: <code>getjackpotv2audit</code> on the public node; consensus code <code>src/jackpot_v2.cpp</code> (eligibility, heartbeat window, weighted pick, seed domain), <code>include/sost/lottery.h</code> (normal DTD seed), <code>src/node_participation.cpp</code> (NODE_BIND / heartbeat checks).</p>
   </article>
 </div></section>
@@ -1156,7 +1156,7 @@ NODE STAYS ALIVE</pre></div>
         <ul style="font-size:12px;color:#94a3b8;line-height:1.7;margin:0;padding-left:16px">
           <li><b>Asset Passport</b> (web, current): claims + provenance, reproducible <code>manifestHash</code>, tamper detection, non-destructive document versioning.</li>
           <li><b>Regulatory Record:</b> jurisdiction, asset class, checklist version, document hashes, acknowledgement, history/versioning &mdash; folded into the Passport/manifestHash.</li>
-          <li><b>Professional Attestation model:</b> client pays the expert directly (bring your own expert); expert issues a signed attestation; SOST verifies signature/credential/document-hash/expiry/lifecycle (ACTIVE/SUPERSEDED/REVOKED/EXPIRED). Types: LEGAL / OWNERSHIP / VALUATION; requirements vary by Tokenize / Auction / Project Funding / Draw. <b>SOST verifies who issued it, not whether the opinion is correct.</b></li>
+          <li><b>Professional Attestation model:</b> client pays the expert directly (bring your own expert); expert issues a signed attestation; SOST verifies signature/credential/document-hash/expiry/lifecycle (ACTIVE/SUPERSEDED/REVOKED/EXPIRED). Types: LEGAL / OWNERSHIP / VALUATION; requirements vary by Tokenize / Auction / Project Funding / Entropic selection. <b>SOST verifies who issued it, not whether the opinion is correct.</b></li>
           <li><b>Regulatory requirements by jurisdiction:</b> 21 framework cards (EU/EEA, UK, Switzerland, Russia, US, Canada, Mexico, Brazil, Argentina, Chile, Colombia, China, Hong&nbsp;Kong, Singapore, Japan, South Korea, Australia, UAE, Saudi Arabia, South Africa, Nigeria) with official regulator links &mdash; informational orientation, not legal advice.</li>
           <li>Native-asset protocol layer ships in V30000, <b>activates #30,000, admin-gated (S14), public access disabled</b>; <b>no public marketplace.</b> <b style="color:#e9c463">LEGAL CLASSIFICATION: NOT DETERMINED BY SOST.</b></li>
         </ul>
@@ -1180,7 +1180,7 @@ NODE STAYS ALIVE</pre></div>
       <div style="color:#c084fc;font:800 11px/1 ui-monospace;letter-spacing:1px;margin-bottom:6px">E &middot; FUTURE REWARD EVOLUTION <span style="color:#c084fc">RESEARCH &middot; PROPOSAL &middot; NOT CONSENSUS</span></div>
       <p style="font-size:12.5px;color:#cbb6e6;line-height:1.7;margin:0 0 6px"><b>Current consensus is unchanged: 50% miner / 50% DTD.</b> SOST is <b>simulating</b> a possible mature-network evolution that gives more issuance directly to Proof-of-Work, a smaller continuous DTD, and a separate accumulated jackpot reserve &mdash; funded entirely from existing emission (no new supply).</p>
       <p style="font-size:12.5px;color:#cbb6e6;line-height:1.7;margin:0 0 6px"><b>This is a trade-off, not a free improvement.</b> Simulation (S1 high-concentration): moving 50/50 &rarr; 75/20/5 raises the dominant miner&rsquo;s share (36%&rarr;46% for 56% hash), lowers the small-miner uplift (2.58&times;&rarr;1.79&times;) and raises income inequality (Gini 0.26&rarr;0.39). 70/25/5 preserves more redistribution; 80/10/10 pushes furthest toward PoW. <b>No model is declared &ldquo;better&rdquo;</b> &mdash; it depends on future maturity and miner concentration.</p>
-      <p style="font-size:12.5px;color:#cbb6e6;line-height:1.7;margin:0"><b>Under study (ranges, nothing fixed):</b> miner 70&ndash;80% / DTD 15&ndash;25% / jackpot 5&ndash;10%; jackpot interval ~2,500&ndash;5,000 blocks (block time verified 600&nbsp;s). A key simulation finding: a uniform-per-identity jackpot is Sybil-gameable, so a large jackpot would need <b>PoW-weighted, capped</b> eligibility (V2-style), not a bare address/identity draw. <b>No activation height. No final interval. No consensus change. Any implementation would require a hard fork.</b> 75/20/5 is a <b>candidate only</b>.</p>
+      <p style="font-size:12.5px;color:#cbb6e6;line-height:1.7;margin:0"><b>Under study (ranges, nothing fixed):</b> miner 70&ndash;80% / DTD 15&ndash;25% / jackpot 5&ndash;10%; jackpot interval ~2,500&ndash;5,000 blocks (block time verified 600&nbsp;s). A key simulation finding: a uniform-per-identity jackpot is Sybil-gameable, so a large jackpot would need <b>PoW-weighted, capped</b> eligibility (V2-style), not a bare address/identity entropic selection. <b>No activation height. No final interval. No consensus change. Any implementation would require a hard fork.</b> 75/20/5 is a <b>candidate only</b>.</p>
       <div class="reward-research-update" style="margin-top:12px;background:rgba(215,255,0,.06);border:1px solid #7a8a00;border-left:4px solid #d7ff00;border-radius:10px;padding:14px 16px;color:#e8ffb0">
         <div style="color:#d7ff00;font:900 12px/1.2 ui-monospace;letter-spacing:.8px;margin-bottom:8px">&#11042; V17 FINAL SPLIT &mdash; IN THE RELEASE CANDIDATE, NOT YET ACTIVE</div>
         <p style="font-size:12.5px;line-height:1.7;margin:0 0 7px;color:#e8ffb0"><b style="color:#d7ff00">70 / 5 / 5 / 20 is the proposed V17 split (target block #45,000; the earlier #40,000 target is obsolete).</b> It is <b>not active</b>: the current rule is 50% miner / 50% DTD, and V17 activates only with an approved, published release. Details: <a href="sost-v17.html#rewards" style="color:#d7ff00;font-weight:700">What&rsquo;s changing in V17</a>. This replaces the earlier 80/15/5 and 80/10/5/5 drafts; the research note above is kept for reference only.</p>
@@ -1190,7 +1190,7 @@ NODE STAYS ALIVE</pre></div>
           <div style="flex:1 1 120px;border:1px solid #7a8a00;border-radius:8px;padding:9px 11px;background:rgba(215,255,0,.04)"><div style="font:900 18px ui-monospace;color:#d7ff00">5%</div><div style="font-size:10.5px;color:#cfe88a">Jackpot accumulator J</div></div>
           <div style="flex:1 1 120px;border:1px solid #7a8a00;border-radius:8px;padding:9px 11px;background:rgba(215,255,0,.04)"><div style="font:900 18px ui-monospace;color:#d7ff00">20%</div><div style="font-size:10.5px;color:#cfe88a">Useful Compute vault U (withheld, OFF)</div></div>
         </div>
-        <p style="font-size:12px;line-height:1.7;margin:0 0 6px;color:#e8ffb0"><b style="color:#d7ff00">Jackpot:</b> every 288 blocks, winner drawn with a chance proportional to the valid PoW blocks of each eligible miner (active NODE_BIND, heartbeats, at least 3 blocks), so splitting hashpower across identities gives no advantage. <b style="color:#d7ff00">DTD</b> stays the same lottery. <b style="color:#d7ff00">Useful Compute</b> is OFF: U accumulates and cannot be spent until a later consensus release.</p>
+        <p style="font-size:12px;line-height:1.7;margin:0 0 6px;color:#e8ffb0"><b style="color:#d7ff00">Jackpot:</b> every 288 blocks, winner drawn with a chance proportional to the valid PoW blocks of each eligible miner (active NODE_BIND, heartbeats, at least 3 blocks), so splitting hashpower across identities gives no advantage. <b style="color:#d7ff00">DTD</b> stays the same entropic reward. <b style="color:#d7ff00">Useful Compute</b> is OFF: U accumulates and cannot be spent until a later consensus release.</p>
         <p style="font-size:11.5px;line-height:1.7;margin:6px 0 0;color:#cfe88a"><b style="color:#d7ff00">No new supply.</b> All four parts come from the existing block emission; the maximum supply does not change.</p>
       </div>
 
@@ -1333,16 +1333,16 @@ NODE STAYS ALIVE</pre></div>
         <div class="section-id">// ASSET REGISTRY &middot; offering models &middot; <span style="color:#4ade80">LIVE WEB (Tokenize)</span> + LAB-VERIFIED demos</div>
         <div class="section-dates">Published: 2026-09-29 &middot; Last updated: 2026-09-29</div>
         <h2 class="section-title">SOST introduces a <span class="accent" style="color:#DAA520">multi-model asset &amp; project offering</span> framework</h2>
-        <div class="section-sub">One Asset (or Project) Passport, four ways to bring it to people: <b>Tokenize</b>, <b>Auction</b>, <b>Draw</b>, <b>Project Funding</b>.</div>
+        <div class="section-sub">One Asset (or Project) Passport, four ways to bring it to people: <b>Tokenize</b>, <b>Auction</b>, <b>Entropic selection</b>, <b>Project Funding</b>.</div>
       </div>
       <div class="info-card">
         <ul style="margin:0;padding-left:20px;line-height:1.85;color:#c9d4e0">
           <li><b>Tokenize — CURRENT / LIVE WEB.</b> Divide a right into token units (the existing Asset Registry v2).</li>
           <li><b>Auction — FUTURE / LIVE DEMO / LAB VERIFIED.</b> Highest valid signed bid wins; refundable bid escrow; reserve + anti-sniping.</li>
-          <li><b>Draw — FUTURE / REGULATED / LIVE DEMO.</b> Tickets cover a minimum, then a third-party-verifiable commit-then-reveal draw (Spanish <i>rifa</i> rules apply).</li>
+          <li><b>Entropic Selection — FUTURE / REGULATED / LIVE DEMO.</b> Tickets cover a minimum, then a third-party-verifiable commit-then-reveal entropic selection (Spanish <i>rifa</i> rules apply).</li>
           <li><b>Project Funding — FUTURE / REGULATORY-READY / LIVE DEMO.</b> Fund something not built yet; all-or-nothing; milestone-gated releases; Project Passport → Asset Passport.</li>
         </ul>
-        <p style="margin-top:10px"><b>Real-funds execution is DISABLED</b> for Auction / Draw / Project Funding — full engines + live demos + tests only, pending legal framework and settlement rail. Engines: Auction 29/29, Draw+Funding 25/25 tests. No consensus/V16/#30,000/production-node change. <a href="sost-universal-assets.html#offer" style="color:#DAA520;font-weight:700">Open the offering models</a></p>
+        <p style="margin-top:10px"><b>Real-funds execution is DISABLED</b> for Auction / Entropic selection / Project Funding — full engines + live demos + tests only, pending legal framework and settlement rail. Engines: Auction 29/29, Entropic selection+Funding 25/25 tests. No consensus/V16/#30,000/production-node change. <a href="sost-universal-assets.html#offer" style="color:#DAA520;font-weight:700">Open the offering models</a></p>
       </div>
     </div>
   </section>
@@ -1429,7 +1429,7 @@ NODE STAYS ALIVE</pre></div>
       <div class="section-sub"><span id="v16Live" style="display:inline-block;margin-bottom:6px;padding:3px 9px;border:1px solid #ffd166;border-radius:999px;font:700 11px ui-monospace;letter-spacing:1px;color:#ffd166">NOT YET ACTIVE &middot; checking the chain…</span><br><b style="color:#ffd166">V30000</b> is the current release. <b>All three binaries changed</b> (node, miner and CLI; none byte-identical to v16.2.x) &mdash; re-download, verify and swap all three before #30,000. Activation itself is automatic, by block height: nothing to run at that block.</div>
     </div>
     <div class="info-card">
-      <p><b>What activates.</b> Two things, one activation. <b>DTD-normal eligibility</b> is re-pointed at current miners — recency drops to <b>288 blocks</b> at every height, the 6-block producer cooldown <b>yields</b> when applying it would leave the draw with nobody, and the 10%/288 anti-dominance gate is <b>armed only at 11 or more distinct miners</b>. And the <b>DTD Jackpot becomes an independent draw</b> (V2): node-gated by NODE_BIND plus heartbeats, weighted linearly by SbPoW blocks in the previous <b>2,016</b>, with no cooldown and no anti-dominance.</p>
+      <p><b>What activates.</b> Two things, one activation. <b>DTD-normal eligibility</b> is re-pointed at current miners — recency drops to <b>288 blocks</b> at every height, the 6-block producer cooldown <b>yields</b> when applying it would leave the entropic selection with nobody, and the 10%/288 anti-dominance gate is <b>armed only at 11 or more distinct miners</b>. And the <b>DTD Jackpot becomes an independent entropic selection</b> (V2): node-gated by NODE_BIND plus heartbeats, weighted linearly by SbPoW blocks in the previous <b>2,016</b>, with no cooldown and no anti-dominance.</p>
       <ul style="margin:8px 0 0;padding-left:20px;line-height:1.8;color:#c9d4e0">
         <li><b>First DTD Accumulated Reward V2 draw:</b> block <b>#30,186</b> — it requires a valid NODE_BIND and &ge;3 SbPoW blocks in the previous 2,016, but <b>zero heartbeats (0/0)</b>: no epoch has completed yet, so nobody is excluded for lacking history. The requirement ramps 1/1 &rarr; 2/2 &rarr; 3/3 and settles at the permanent 3-of-4 from <b>#31,338</b>. That ramp is one rule counting epochs, <b>not</b> a second fork.</li>
         <li><b>Payout economics unchanged:</b> base 100&nbsp;SOST, rollover to a 500&nbsp;SOST cap, spent from the existing historical reserve. <b>No new emission.</b></li>
@@ -1497,14 +1497,14 @@ NODE STAYS ALIVE</pre></div>
       <div class="section-id">// EXPLORER &middot; jackpot archive &middot; DTD panel corrections</div>
       <div class="section-dates">Published: 2026-09-23 &middot; Last updated: 2026-09-23</div>
       <h2 class="section-title">Every jackpot ever paid, in one place — <span class="accent" style="color:#ffd166">JACKPOT ARCHIVE</span></h2>
-      <div class="section-sub"><b id="jpCount">9</b> jackpot draws have taken place since #25,290 <span id="jpAsOf" style="color:#8a97a3">(as of 2026-09-23: nine paid, 900&nbsp;SOST distributed)</span> — each one reconstructed from the canonical chain with its block, winner, amount, eligible set and transaction. The exact on-chain amount of every draw is in the archive itself, not fixed in this page.</div>
+      <div class="section-sub"><b id="jpCount">9</b> jackpot entropic selections have taken place since #25,290 <span id="jpAsOf" style="color:#8a97a3">(as of 2026-09-23: nine paid, 900&nbsp;SOST distributed)</span> — each one reconstructed from the canonical chain with its block, winner, amount, eligible set and transaction. The exact on-chain amount of every entropic selection is in the archive itself, not fixed in this page.</div>
     </div>
     <div class="info-card">
       <p>The archive opens from five places — the <b>JACKPOT ARCHIVE</b> card, the <b>JACKPOTS PAID</b> card, the <b>View all jackpots</b> button, the winner overlay after a live or replayed jackpot, and the jackpot dashboard — all calling one component over one data source.</p>
       <ul style="margin:8px 0 0;padding-left:20px;line-height:1.8;color:#c9d4e0">
-        <li><b>A cooldown card was removed from the jackpot panel.</b> The recent-miner cooldown is a <b>normal-DTD</b> rule and the Accumulated Reward V2 draw has none — showing it among the jackpot metrics taught the opposite of the rule. It now lives in the eligibility section, labelled "Normal DTD only — not the Jackpot", with the same list of identities currently excluded.</li>
-        <li><b>Two eligibility numbers, never one.</b> The 20,000-block count is the rule in force <i>today</i> and does not carry over. Beside it there is now a card headed "FROM #30,000 — DIFFERENT RULE": &ge;3 blocks per 2,016 plus NODE_BIND, and the first draw's 0/0 heartbeats.</li>
-        <li><b>Cadence corrected.</b> The panel still called the DTD cadence "permanent 1-of-3". Since V15 the DTD draws on <b>every block</b> (3-of-3) — which is why blocks whose height is not a multiple of 3 pay a DTD share.</li>
+        <li><b>A cooldown card was removed from the jackpot panel.</b> The recent-miner cooldown is a <b>normal-DTD</b> rule and the Accumulated Reward V2 entropic selection has none — showing it among the jackpot metrics taught the opposite of the rule. It now lives in the eligibility section, labelled "Normal DTD only — not the Jackpot", with the same list of identities currently excluded.</li>
+        <li><b>Two eligibility numbers, never one.</b> The 20,000-block count is the rule in force <i>today</i> and does not carry over. Beside it there is now a card headed "FROM #30,000 — DIFFERENT RULE": &ge;3 blocks per 2,016 plus NODE_BIND, and the first entropic selection's 0/0 heartbeats.</li>
+        <li><b>Cadence corrected.</b> The panel still called the DTD cadence "permanent 1-of-3". Since V15 the DTD entropic selections on <b>every block</b> (3-of-3) — which is why blocks whose height is not a multiple of 3 pay a DTD share.</li>
         <li>The V16 preview inside the panel also quoted the old <b>5,000</b>-block PoW window; the rule is <b>2,016</b>.</li>
         <li>The explorer header now renders at the same size as the main site.</li>
       </ul>
@@ -1531,7 +1531,7 @@ NODE STAYS ALIVE</pre></div>
       </ul>
       <h3 style="color:var(--cyan-primary);margin:18px 0 6px">How the DTD Jackpot works</h3>
       <ul style="margin:8px 0 0;padding-left:20px;line-height:1.8;color:#c9d4e0">
-        <li>Every <b>288 blocks (~48h)</b> a DTD Jackpot draws <b>one</b> canonical DTD winner.</li>
+        <li>Every <b>288 blocks (~48h)</b> a DTD Jackpot entropic selections <b>one</b> canonical DTD winner.</li>
         <li>At a jackpot height the eligibility uses an <b>expanded 20,000-block activity window</b> (vs 5,000 on normal blocks) plus the same canonical gates: recent-producer cooldown, anti-dominance and SbPoW.</li>
         <li><b>Base reward 100&nbsp;SOST.</b> If a jackpot has no eligible winner it rolls over to the next one, up to a hard cap of <b>500&nbsp;SOST</b>.</li>
         <li>The reserve (~68,174&nbsp;SOST, frozen at the V15 emission transition) funds the jackpots and drains gradually over several years.</li>
@@ -1956,7 +1956,7 @@ sudo systemctl restart sost-miner</pre>
 <section class="section">
   <div class="container">
     <div class="section-header">
-      <div class="section-id">// V11 &amp; V12 &middot; SbPoW, LOTTERY &amp; CAPSULES</div>
+      <div class="section-id">// V11 &amp; V12 &middot; SbPoW, ENTROPIC REWARD &amp; CAPSULES</div>
       <div class="section-dates">Published: 2026-05-05 &middot; Last updated: 2026-05-20</div>
       <h2 class="section-title">SbPoW, the <span class="accent">DTD reward</span> &amp; capsules</h2>
     </div>
@@ -1987,7 +1987,7 @@ sudo systemctl restart sost-miner</pre>
         <li class="yes">Pre-7,100 chain intact, holder funds safe, chain paused (not corrupted).</li>
         <li class="yes">Resolved by a correctly rebuilt miner from <code>main</code>; first valid Phase 2 block <b>#7,100</b>, verified through #7,104.</li>
         <li class="yes">DTD reward live immediately: first payouts at #7100 / #7102 / #7103 of <code>3.92550431 SOST</code> each (<code>11.77651293 SOST</code> total), 36 eligible addresses, pending jackpot 0.</li>
-        <li><b>Cooldown clarified:</b> the recent-miner cooldown excludes addresses that <i>mined</i> recently, not addresses that <i>won</i> the lottery. Winning the lottery never triggers cooldown.</li>
+        <li><b>Cooldown clarified:</b> the recent-miner cooldown excludes addresses that <i>mined</i> recently, not addresses that <i>won</i> the entropic reward. Winning the entropic reward never triggers cooldown.</li>
       </ul>
       <p style="color:var(--text-dim)"><b>Lesson, on the record:</b> the v1&rarr;v2 header path was not exercised end-to-end against a running validator under production load. Every future hard fork now requires an end-to-end production rehearsal before a finite mainnet activation height is set.</p>
       <p style="color:var(--text-dim)"><b>Trace &rarr; V13:</b> immediately after activation a single upgraded miner produced every post-7,100 block. That observed centralisation is exactly what the V13 <b>anti-dominance gate</b> (block 12,100) is designed to counter.</p>
@@ -2219,7 +2219,7 @@ sudo systemctl restart sost-miner</pre>
 
     <div class="info-card">
       <h3>DTD reward audit &amp; V11 staged rollout</h3>
-      <p>After a display concern, the DTD reward was cross-checked three ways &mdash; consensus re-derivation from the deterministic seed, the node UTXO set, and the explorer address balance &mdash; and all three matched; only the wording was off (lottery UTXOs are now labelled <code>LOTTERY</code> not generic <code>OUTPUT</code>, and lifetime wins are separated from current unspent balance). For the record, V11 shipped in two stages: <b>Phase&nbsp;1 (block 7,000)</b> &mdash; extended cASERT cascade + <b>state-dependent dataset access</b> (the index derives from the previous round&apos;s SHA-256 state, closing predictable-prefetch optimisations); <b>Phase&nbsp;2 (block 7,100)</b> &mdash; SbPoW + DTD reward + jackpot rollover, with a triangular emergency-relief cascade.</p>
+      <p>After a display concern, the DTD reward was cross-checked three ways &mdash; consensus re-derivation from the deterministic seed, the node UTXO set, and the explorer address balance &mdash; and all three matched; only the wording was off (entropic reward UTXOs are now labelled <code>ENTROPIC REWARD</code> not generic <code>OUTPUT</code>, and lifetime wins are separated from current unspent balance). For the record, V11 shipped in two stages: <b>Phase&nbsp;1 (block 7,000)</b> &mdash; extended cASERT cascade + <b>state-dependent dataset access</b> (the index derives from the previous round&apos;s SHA-256 state, closing predictable-prefetch optimisations); <b>Phase&nbsp;2 (block 7,100)</b> &mdash; SbPoW + DTD reward + jackpot rollover, with a triangular emergency-relief cascade.</p>
     </div>
   </div>
 </section>
@@ -2446,7 +2446,7 @@ sudo systemctl restart sost-miner</pre>
     } else {
       set('v16Live','<span style="display:inline-block;padding:3px 9px;border:1px solid #ffd166;border-radius:999px;font:700 11px ui-monospace;letter-spacing:1px;color:#ffd166">NOT YET ACTIVE &middot; chain at #'+fc(h)+' &middot; '+fc(V16-h)+' blocks to go</span>');
     }
-    // ---- Jackpot: how many draw heights have passed. The AMOUNT of each one is
+    // ---- Jackpot: how many entropic selection heights have passed. The AMOUNT of each one is
     //      parsed from its transaction by the explorer's archive, which is the
     //      single source for it — this page does not re-implement that parser. ----
     if(h>=FIRST){
@@ -2460,7 +2460,7 @@ sudo systemctl restart sost-miner</pre>
 <script src="sost-search.js?v=v553"></script>
 <!-- u-skin (DIRECTIVA 4D §5-E) -->
 <script>window.SOSTU_NAV_FROM_ROOT=true;window.SOSTU_SECTION='ecosystem'</script>
-<script src="universe/core/u-nav.js?v=sk20261201b"></script>
+<script src="universe/core/u-nav.js?v=er1208"></script>
 <script src="universe/core/u-legacy-skin.js?v=rs20261112g"></script>
 <!-- site soundtrack player (owner order 4 Nov 2026): replaces the NES chiptune button, js/retro-sounds.js and js/sost-music.js -->
 <link rel="stylesheet" href="universe/core/u-audio.css?v=gm-20261104">

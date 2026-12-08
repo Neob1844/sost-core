@@ -11,7 +11,7 @@
    (the Explorer is ~900 KB of HTML, so DOMContentLoaded came seconds after the raw
    nav was already on screen and then got replaced). The nav stays invisible only for
    those few milliseconds; DOMContentLoaded is the fallback if anything goes wrong. */
-/* Convergence Universe shell (owner P0 «unificación», 5 Nov 2026): pages that carry the shared header (universe/core/u-nav.js?v=rs20261112g,
+/* Convergence Universe shell (owner P0 «unificación», 5 Nov 2026): pages that carry the shared header (universe/core/u-nav.js?v=er1208,
    marked in <head> by u-legacy-skin.css, or the Explorer's #uNav) have ONE global navigation. This old script must not add a second
    one into it (HIDE NAV button, NEWS / DTD / wSOST / tokenization tiles, canonical link list, callouts): __sostNavHost() returns
    null there, so every injector below stops at the source. Pages without the shell (old wallets, dashboards) keep the old bar. */

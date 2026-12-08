@@ -89,7 +89,7 @@
     var c = st.active.jackpot.candidateList;
     return '<details class="more" style="margin-top:10px"><summary>Jackpot V2 candidates (' + c.length + ')</summary><div class="tblw"><table class="tbl"><thead><tr><th>Candidate</th><th class="r">PoW blocks</th><th>NODE_BIND</th><th class="r">Heartbeats</th><th>Eligible</th></tr></thead><tbody>' +
       c.map(function (x) { return '<tr><td>' + addr(x.addr) + '</td><td class="r">' + num(x.powBlocks) + '</td><td>' + (x.bound ? 'bound' : 'not bound') + '</td><td class="r">' + num(x.heartbeats) + '/' + num(x.heartbeatsRequired) + '</td><td>' + (x.eligible ? 'yes' : 'no') + '</td></tr>'; }).join('') +
-      '</tbody><caption>Not eligible does not mean penalised. Source: getjackpotv2audit for the next draw.</caption></table></div></details>';
+      '</tbody><caption>Not eligible does not mean penalised. Source: getjackpotv2audit for the next entropic selection.</caption></table></div></details>';
   }
 
   // ---------- engine charts (SVG)
@@ -167,15 +167,15 @@
   function renderJackpot(s) {
     var j = s.state.active.jackpot, h = s.state.meta.height;
     $('jpTag').innerHTML = tag('live');
-    $('jpNow').innerHTML = '<div class="kv g"><div><span class="k">Next draw</span><span class="v">' + blk(j.nextHeight.value) + '</span></div><div><span class="k">Blocks left · ETA (estimate)</span><span class="v">' + num(j.blocksRemaining.value) + ' · ~' + dur(j.etaSeconds.value) + '</span></div>' +
+    $('jpNow').innerHTML = '<div class="kv g"><div><span class="k">Next entropic selection</span><span class="v">' + blk(j.nextHeight.value) + '</span></div><div><span class="k">Blocks left · ETA (estimate)</span><span class="v">' + num(j.blocksRemaining.value) + ' · ~' + dur(j.etaSeconds.value) + '</span></div>' +
       '<div><span class="k">Eligible / candidates</span><span class="v">' + num(j.eligible.value) + ' / ' + num(j.candidates.value) + '</span></div><div><span class="k">Pot / reserve</span><span class="v">' + num(j.pot.value, 2) + ' / ' + num(j.reserve.value, 2) + ' SOST</span></div>' +
-      '<div><span class="k">Rules</span><span class="v">≥ ' + num(j.minPowBlocks.value) + ' SbPoW blocks in ' + num(j.powWindow.value) + ' · heartbeats ' + num(j.heartbeatRequired.value) + ' · NODE_BIND</span></div><div><span class="k">If 0 eligible at the draw</span><span class="v">' + (j.rolloverIfNoneEligible.value ? 'rollover (currently 0 eligible)' : 'rollover') + '</span></div></div>' + candidates(s.state);
+      '<div><span class="k">Rules</span><span class="v">≥ ' + num(j.minPowBlocks.value) + ' SbPoW blocks in ' + num(j.powWindow.value) + ' · heartbeats ' + num(j.heartbeatRequired.value) + ' · NODE_BIND</span></div><div><span class="k">If 0 eligible at the entropic selection</span><span class="v">' + (j.rolloverIfNoneEligible.value ? 'rollover (currently 0 eligible)' : 'rollover') + '</span></div></div>' + candidates(s.state);
     var e = s.earnings, ja = s.doc && s.doc.bundle && s.doc.bundle.jackpotAudits;
     if (!e) { $('jpHist').innerHTML = '<p class="note">' + UI.pv('unavailable', 'JACKPOT HISTORY UNAVAILABLE') + ' address_earnings.json not loaded.</p>'; return; }
     var jp = M.jackpots(e.jackpots, Math.min(h, e.tip), ja);
     $('jpHist').innerHTML = '<div class="k muted">' + tag('archive') + ' Every scheduled draw #25,290 + 288·k up to #' + num(Math.min(h, e.tip)) + ' · confirmed payouts from the earnings index (canonical blocks)</div>' +
-      '<div class="kv g"><div><span class="k">Draws</span><span class="v">' + jp.draws + '</span></div><div><span class="k">Paid</span><span class="v">' + jp.paid + '</span></div><div><span class="k">No payout (rollover)</span><span class="v">' + jp.noPayout + '</span></div><div><span class="k">Total paid</span><span class="v">' + num(jp.total, 2) + ' SOST</span></div></div>' +
-      '<details class="more"><summary>All draws (' + jp.draws + ')</summary><div class="tblw"><table class="tbl"><thead><tr><th>Block</th><th>Rules</th><th>Winner</th><th class="r">SOST</th><th class="r">Eligible (audit)</th></tr></thead><tbody>' +
+      '<div class="kv g"><div><span class="k">Entropic selections</span><span class="v">' + jp.draws + '</span></div><div><span class="k">Paid</span><span class="v">' + jp.paid + '</span></div><div><span class="k">No payout (rollover)</span><span class="v">' + jp.noPayout + '</span></div><div><span class="k">Total paid</span><span class="v">' + num(jp.total, 2) + ' SOST</span></div></div>' +
+      '<details class="more"><summary>All entropic selections (' + jp.draws + ')</summary><div class="tblw"><table class="tbl"><thead><tr><th>Block</th><th>Rules</th><th>Winner</th><th class="r">SOST</th><th class="r">Eligible (audit)</th></tr></thead><tbody>' +
       jp.list.map(function (x) { return '<tr><td>' + blk(x.h) + '</td><td>' + (x.v2 ? 'V2' : 'V15') + '</td><td>' + (x.paid ? addr(x.addr) : '<span class="muted">no payout</span>') + '</td><td class="r">' + (x.paid ? num(x.sost, 2) : '0') + '</td><td class="r">' + (x.audit ? num(x.audit.eligible_count) : '<span class="muted">' + (x.v2 ? 'not collected' : '—') + '</span>') + '</td></tr>'; }).join('') +
       '</tbody><caption>Audit column from the collector\'s past getjackpotv2audit group when deployed; otherwise “not collected”, never invented.</caption></table></div></details>';
   }
@@ -190,7 +190,7 @@
     var b = M.boundNodes(npDoc);
     $('bound').innerHTML = '<div class="k muted">' + tag('live') + ' NODE_BIND participation snapshot · epoch ' + b.epoch + ' · block ' + b.into + '/' + b.epochLen + ' · indexed to #' + num(b.tip) + '</div><div class="kv g">' +
       [['Bound identities', b.totals.bound_identities], ['Active', b.totals.active], ['Bind txs', b.totals.bind_txs], ['Heartbeat txs', b.totals.heartbeat_txs], ['Node-ready for #' + num(b.next.height), b.nodeReady]].map(function (x) { return '<div><span class="k">' + x[0] + '</span><span class="v">' + num(x[1]) + '</span></div>'; }).join('') + '</div>' +
-      '<div class="tblw"><table class="tbl"><thead><tr><th>Miner identity</th><th>Bind</th><th class="r">Coverage</th><th class="r">Streak</th><th>Last heartbeat</th><th>Status</th><th>Next draw (node)</th></tr></thead><tbody>' +
+      '<div class="tblw"><table class="tbl"><thead><tr><th>Miner identity</th><th>Bind</th><th class="r">Coverage</th><th class="r">Streak</th><th>Last heartbeat</th><th>Status</th><th>Next entropic selection (node)</th></tr></thead><tbody>' +
       b.nodes.map(function (x) { return '<tr><td>' + addr(x.miner) + '</td><td>' + blk(x.bind_height) + ' v' + x.bind_version + '</td><td class="r">' + x.epochs_covered + '/' + x.epochs_expected + ' · ' + Math.round(100 * x.coverage) + ' %</td><td class="r">' + x.streak + '</td><td>' + blk(x.last_heartbeat_height) + (x.current_epoch_sent ? ' · this epoch ✓' : '') + '</td><td>' + esc(x.status) + '</td><td>' + (x.next_jackpot && x.next_jackpot.node_condition_met ? '✓ ' : '✗ ') + (x.next_jackpot ? x.next_jackpot.in_window + '/' + x.next_jackpot.required : '') + '</td></tr>'; }).join('') +
       '</tbody><caption>' + esc(b.note) + '</caption></table></div>';
   }

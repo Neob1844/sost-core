@@ -239,7 +239,7 @@ nav .nav-links { width: 100%; }
     This page gets you mining in ten minutes. The guide answers everything that comes after:
     where your RPC password comes from (<b>there is no universal one</b> &mdash; you create it),
     why <code>sostcore.com/rpc/public</code> is <b>not</b> a mining server, what the three different
-    things called &ldquo;encryption&rdquo; actually protect, how normal DTD differs from the Jackpot V2 draw,
+    things called &ldquo;encryption&rdquo; actually protect, how normal DTD differs from the Jackpot V2 entropic selection,
     and what to back up before you need it.
   </div>
   <div style="display:flex;flex-wrap:wrap;gap:7px;font-size:12px;font-family:var(--font-mono,monospace)">
@@ -344,8 +344,8 @@ ssh -N -L 18232:127.0.0.1:18232 USER@VPS_IP
 ( umask 077; read -rsp 'RPC password of the VPS node: ' P; printf '%s\n' "$P" &gt; ~/.sost/rpc.pass ); echo
 bash ~/start-mining.sh check --wallet ~/.sost/mining.v2.json --label MY_LABEL --address sost1... --rpc-user RPCUSER
 bash ~/start-mining.sh       --wallet ~/.sost/mining.v2.json --label MY_LABEL --address sost1... --rpc-user RPCUSER</div>
-      <p style="margin:8px 0 0">The miner asks for the wallet passphrase once. <code>status</code> shows height and Jackpot V2 eligibility; NODE_BIND and heartbeats are in <a href="#node-bind">their own section</a>. Rewards today: <b>50&nbsp;% to the miner, 50&nbsp;% to the DTD</b> lottery; <b>V17 is not active</b>. The manual steps below do the same thing one command at a time.</p>
-      <details lang="es"><summary>Español</summary><p>Compila una vez con el instalador (binarios en <code>~/sost-core/build</code>). Todos los comandos se pueden pegar tal cual desde cualquier carpeta. <b>0)</b> descarga <code>~/start-mining.sh</code> y léelo. <b>1)</b> crea una cartera minera nueva y cifrada; la comprobación <code>[ -e ]</code> impide sobrescribir una cartera existente; prueba la restauración, guarda <code>mining.v2.json</code> en otro dispositivo y destruye la copia en claro con <code>shred -u</code>. <b>Recorrido A, operador de nodo completo:</b> <code>--local</code> arranca el nodo, espera a la sincronización y mina. <b>Recorrido B, minero conectado a tu nodo (VPS):</b> abre el túnel SSH, guarda la contraseña RPC de ese nodo en <code>~/.sost/rpc.pass</code> y ejecuta <code>check</code> y después la misma orden sin <code>check</code>. Recompensa actual: 50&nbsp;% minero, 50&nbsp;% lotería DTD; V17 no está activa.</p></details>
+      <p style="margin:8px 0 0">The miner asks for the wallet passphrase once. <code>status</code> shows height and Jackpot V2 eligibility; NODE_BIND and heartbeats are in <a href="#node-bind">their own section</a>. Rewards today: <b>50&nbsp;% to the miner, 50&nbsp;% to the DTD</b> entropic reward; <b>V17 is not active</b>. The manual steps below do the same thing one command at a time.</p>
+      <details lang="es"><summary>Español</summary><p>Compila una vez con el instalador (binarios en <code>~/sost-core/build</code>). Todos los comandos se pueden pegar tal cual desde cualquier carpeta. <b>0)</b> descarga <code>~/start-mining.sh</code> y léelo. <b>1)</b> crea una cartera minera nueva y cifrada; la comprobación <code>[ -e ]</code> impide sobrescribir una cartera existente; prueba la restauración, guarda <code>mining.v2.json</code> en otro dispositivo y destruye la copia en claro con <code>shred -u</code>. <b>Recorrido A, operador de nodo completo:</b> <code>--local</code> arranca el nodo, espera a la sincronización y mina. <b>Recorrido B, minero conectado a tu nodo (VPS):</b> abre el túnel SSH, guarda la contraseña RPC de ese nodo en <code>~/.sost/rpc.pass</code> y ejecuta <code>check</code> y después la misma orden sin <code>check</code>. Recompensa actual: 50&nbsp;% minero, 50&nbsp;% recompensa entrópica DTD; V17 no está activa.</p></details>
     </div>
 
     <div class="step">
@@ -420,7 +420,7 @@ export SOST_RPC_USER="sostminer"   <span class="c"># same name as terminal A (a 
         <div class="code">SbPoW signing key: label='phase2-miner'
 Miner address: sost1...   (derived from wallet key)</div>
         <div class="note"><b>Threads:</b> a tuning knob, not a required value. ConvergenceX is memory-bandwidth bound, so more threads is <b>not</b> automatically faster &mdash; on many machines 64 threads mine slower than 8. Start at <code>8</code>, try <code>16</code>, and keep whichever gives the higher <code>stable/s</code> figure in your own miner log. The example above uses 8, like the <a href="sost-upgrade.html#s5" style="color:#9fe8ff">guide</a> and the BitcoinTalk notice; on a laptop start at 2&ndash;4 and watch the temperature &mdash; no number is a rule.</div>
-        <div class="note"><b>Lottery eligibility:</b> a brand-new address is not eligible for the DTD lottery until it mines its first valid block. Eligibility is per-address and unlocks automatically once the address mines once.</div>
+        <div class="note"><b>Entropic Reward eligibility:</b> a brand-new address is not eligible for the DTD entropic reward until it mines its first valid block. Eligibility is per-address and unlocks automatically once the address mines once.</div>
       </div>
     </div>
 
@@ -447,7 +447,7 @@ Miner address: sost1...   (derived from wallet key)</div>
       <div class="step-num">6</div>
       <div class="step-body">
         <h3>Optional: NODE_BIND and heartbeats (Jackpot V2)</h3>
-        <p>Not needed to mine or for the normal DTD. Only for the Jackpot V2 draw. Clear step-by-step instructions for both setups (own node, or remote node / VPS) are in <a href="#node-bind" style="color:var(--green-primary)">NODE_BIND &amp; heartbeats</a> below.</p>
+        <p>Not needed to mine or for the normal DTD. Only for the Jackpot V2 entropic selection. Clear step-by-step instructions for both setups (own node, or remote node / VPS) are in <a href="#node-bind" style="color:var(--green-primary)">NODE_BIND &amp; heartbeats</a> below.</p>
       </div>
     </div>
   </div>
@@ -549,7 +549,7 @@ shred -u "$D/w.json"; rmdir "$D"                        <span class="c"># the re
   <div class="container">
     <div class="section-id">JACKPOT V2 &middot; OPTIONAL</div>
     <h2 class="section-title">NODE_BIND <span class="accent">&amp; heartbeats</span></h2>
-    <p>Not needed to mine or for the normal DTD. The <b>Jackpot V2</b> draw counts an address only if <b>all three</b> hold:</p>
+    <p>Not needed to mine or for the normal DTD. The <b>Jackpot V2</b> entropic selection counts an address only if <b>all three</b> hold:</p>
     <table class="spec">
       <tr><td>Blocks</td><td>at least <b>3 blocks</b> mined by the address in the last 2,016 blocks</td></tr>
       <tr><td>NODE_BIND</td><td>an active link between the mining key and a <b>node key</b> (a second secret that can only sign heartbeats; it cannot move coins)</td></tr>
@@ -626,7 +626,7 @@ bash ~/start-mining.sh heartbeat --loop --broadcast --address sost1... --label M
       <li><b>No guaranteed earnings.</b> SOST is in pre-market testing &mdash; there is no exchange listing, no market price, no liquidity. SOST may not reach market value at all.</li>
       <li><b>Block reward today: ~7.85 SOST</b>, split <b>50% miner / 50% DTD</b> since V15 at block #25,000.
           The 50/25/25 split with a Gold Vault and a PoPC Pool share was the rule <b>below</b> #25,000; those two
-          emission streams are zero today. The DTD draws on every block and needs no PoPC bond.</li>
+          emission streams are zero today. The DTD entropic selections on every block and needs no PoPC bond.</li>
       <li><b>The reference miner is CPU-oriented.</b> SOST does not enforce CPU-only at consensus level &mdash; ConvergenceX is memory-hard and CPU-friendly by design, but no public claim is made that GPU/ASIC ports are impossible.</li>
     </ul>
     <p>For more context on the lack of pools, read <a href="sost-why-no-pools.html">Why no pools</a> &mdash; or see the live <a href="#founding-miners">Founding Miners</a> hall of fame below, read straight from the chain.</p>
@@ -1024,7 +1024,7 @@ cp ../genesis_block.json .
 </script>
 <!-- u-skin (DIRECTIVA 4D §5-E) -->
 <script>window.SOSTU_NAV_FROM_ROOT=true;window.SOSTU_SECTION='mining'</script>
-<script src="universe/core/u-nav.js?v=sk20261201b"></script>
+<script src="universe/core/u-nav.js?v=er1208"></script>
 <script src="universe/core/u-legacy-skin.js?v=rs20261112g"></script>
 <!-- site soundtrack player (owner order 4 Nov 2026): replaces the NES chiptune button, js/retro-sounds.js and js/sost-music.js -->
 <link rel="stylesheet" href="universe/core/u-audio.css?v=gm-20261104">

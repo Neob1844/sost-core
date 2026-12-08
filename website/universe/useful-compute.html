@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Autonomous Useful Compute — Sovereign Stock Token - SOST</title>
-<meta name="description" content="SOST Autonomous Useful Compute: customers pay in SOST for verified computation, providers earn for it, consensus draws, audits and settles. CPU ONLY, GPU ONLY and FULL modes. Real status, economics and security.">
+<meta name="description" content="SOST Autonomous Useful Compute: customers pay in SOST for verified computation, providers earn for it, consensus entropic selections, audits and settles. CPU ONLY, GPU ONLY and FULL modes. Real status, economics and security.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon.ico?v=fv20261117" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=fv20261117">
@@ -29,7 +29,7 @@
     <p class="eyebrow">SOST V17 · Autonomous Useful Compute</p>
     <h1 id="h1"><span lang="en">Computing that <em>pays the people who compute.</em></span><span lang="es">Computación que <em>paga a quien computa.</em></span></h1>
     <div class="chips"><span data-st="pending|#45,000|#45.000"></span><span data-st="testnet|3-node devnet|devnet de 3 nodos"></span></div>
-    <p class="lede"><span lang="en">A customer pays in SOST for a job. The chain draws bonded providers, they compute on CPU, GPU or both, Autonomous Verification Nodes (bonded nodes the protocol draws at random) re-execute random pieces, and the chain pays only for work that checks out. No company in the middle, no operator, no human arbiter; commercial jobs get no subsidy.</span><span lang="es">Un cliente paga en SOST por un trabajo. La cadena sortea proveedores con fianza, estos computan en CPU, GPU o ambas, los Nodos de Verificación Autónomos (nodos con fianza que el protocolo sortea) re-ejecutan piezas al azar y la cadena paga solo el trabajo que se comprueba. Sin empresa intermedia, sin operador, sin árbitro humano; los trabajos comerciales no reciben subvención.</span></p>
+    <p class="lede"><span lang="en">A customer pays in SOST for a job. The chain entropic selections bonded providers, they compute on CPU, GPU or both, Autonomous Verification Nodes (bonded nodes the protocol entropic selections at random) re-execute random pieces, and the chain pays only for work that checks out. No company in the middle, no operator, no human arbiter; commercial jobs get no subsidy.</span><span lang="es">Un cliente paga en SOST por un trabajo. La cadena sortea proveedores con fianza, estos computan en CPU, GPU o ambas, los Nodos de Verificación Autónomos (nodos con fianza que el protocolo sortea) re-ejecutan piezas al azar y la cadena paga solo el trabajo que se comprueba. Sin empresa intermedia, sin operador, sin árbitro humano; los trabajos comerciales no reciben subvención.</span></p>
     <p class="lede" style="font-weight:600"><span lang="en">Human-requested. Machine-executed. Autonomously verified. Protocol-settled.</span><span lang="es">Lo solicita una persona. Lo ejecutan máquinas. Se verifica de forma autónoma. Lo liquida el protocolo.</span></p>
     <p class="note"><span lang="en">Overview and economics: <a href="../sost-autonomous-compute.html">Autonomous Useful Compute</a>. This page: how the protocol works.</span><span lang="es">Visión general y economía: <a href="../sost-autonomous-compute.html">Autonomous Useful Compute</a>. Esta página: cómo funciona el protocolo.</span></p>
     <div class="acts">
@@ -51,7 +51,7 @@
   <div class="flow reveal">
     <ol class="steps" id="stp" data-stage="stage">
       <li><button type="button" data-k="open"><span lang="en">The customer opens a job</span><span lang="es">El cliente abre un trabajo</span></button></li>
-      <li><button type="button" data-k="draw"><span lang="en">The chain draws providers</span><span lang="es">La cadena sortea proveedores</span></button></li>
+      <li><button type="button" data-k="draw"><span lang="en">The chain entropic selections providers</span><span lang="es">La cadena sortea proveedores</span></button></li>
       <li><button type="button" data-k="run"><span lang="en">Providers compute</span><span lang="es">Los proveedores computan</span></button></li>
       <li><button type="button" data-k="commit"><span lang="en">Commit, then reveal</span><span lang="es">Compromiso y revelado</span></button></li>
       <li><button type="button" data-k="audit"><span lang="en">Random audit</span><span lang="es">Auditoría al azar</span></button></li>
@@ -63,9 +63,9 @@
         <p lang="es">El cliente describe el programa, la entrada (por su raíz Merkle), cuántos proveedores y cuánta verificación, y bloquea el depósito en SOST. El nodo cotiza un precio de cobertura (RPC <code>ucm2quote</code>): el depósito debe cubrir a los proveedores, a los Nodos de Verificación Autónomos que recomprueban el trabajo y la propina del keeper que elige el cliente.</p>
         <div class="eg"><b lang="en">Example:</b><b lang="es">Ejemplo:</b> <span lang="en">a 4,096-leaf int8 matrix job, 3 providers, 8 % sampled audit. If the quote exceeds the deposit the transaction is invalid; nothing is half-paid.</span><span lang="es">un trabajo de matrices int8 de 4.096 hojas, 3 proveedores, auditoría del 8 %. Si la cotización supera el depósito la transacción es inválida; nada se paga a medias.</span></div></div>
       <div class="tx" data-step="draw" hidden><h3 lang="en">The draw: nobody picks the winners</h3><h3 lang="es">El sorteo: nadie elige a los ganadores</h3>
-        <p lang="en">Consensus draws registered providers of the right class, weighted by their bond, from a seed fixed after the job is opened. A provider cannot choose its jobs and a customer cannot choose a friend.</p>
+        <p lang="en">Consensus entropic selections registered providers of the right class, weighted by their bond, from a seed fixed after the job is opened. A provider cannot choose its jobs and a customer cannot choose a friend.</p>
         <p lang="es">El consenso sortea proveedores registrados de la clase adecuada, ponderados por su fianza, con una semilla fijada después de abrir el trabajo. Un proveedor no elige sus trabajos ni un cliente puede elegir a un amigo.</p>
-        <div class="eg"><b lang="en">Honest limit:</b><b lang="es">Límite honesto:</b> <span lang="en">while one block producer holds most of the hashrate, it can bias the seed by withholding blocks. More independent miners make the draw stronger.</span><span lang="es">mientras un productor de bloques concentre la mayor parte del hashrate, puede sesgar la semilla reteniendo bloques. Más mineros independientes hacen el sorteo más fuerte.</span></div></div>
+        <div class="eg"><b lang="en">Honest limit:</b><b lang="es">Límite honesto:</b> <span lang="en">while one block producer holds most of the hashrate, it can bias the seed by withholding blocks. More independent miners make the entropic selection stronger.</span><span lang="es">mientras un productor de bloques concentre la mayor parte del hashrate, puede sesgar la semilla reteniendo bloques. Más mineros independientes hacen el reparto entrópico más fuerte.</span></div></div>
       <div class="tx" data-step="run" hidden><h3 lang="en">Compute on the device the provider chose</h3><h3 lang="es">Computar en el dispositivo que eligió el proveedor</h3>
         <p lang="en">The provider program (not consensus) runs the drawn work in CPU ONLY, GPU ONLY or FULL mode. Results are bit-identical on every device, so the chain does not need to know which one was used.</p>
         <p lang="es">El programa del proveedor (no el consenso) ejecuta el trabajo en modo CPU ONLY, GPU ONLY o FULL. Los resultados son idénticos bit a bit en cualquier dispositivo, así que la cadena no necesita saber cuál se usó.</p>
@@ -74,7 +74,7 @@
         <p lang="en">Each provider first commits a hash of its result's Merkle root, then reveals it. Nobody can copy another provider's answer, because the answers are hidden until every commitment is in.</p>
         <p lang="es">Cada proveedor primero compromete un hash de la raíz Merkle de su resultado y después lo revela. Nadie puede copiar la respuesta de otro, porque las respuestas están ocultas hasta que todos han comprometido.</p></div>
       <div class="tx" data-step="audit" hidden><h3 lang="en">Random audit by Autonomous Verification Nodes</h3><h3 lang="es">Auditoría al azar por Nodos de Verificación Autónomos</h3>
-        <p lang="en">After the reveal, a new seed picks which leaves are checked. Verification nodes drawn by the protocol (bonded, weighted by bond, not chosen by anyone) re-execute exactly those leaves; for int8 matrix work a Freivalds check makes each verification cheap. A single wrong leaf rejects the provider. If results disagree, an appeal draws a larger committee (3, 7, 15, 31, 63 nodes) and the consensus rules decide: there is no arbitrator, moderator or operator at any step.</p>
+        <p lang="en">After the reveal, a new seed picks which leaves are checked. Verification nodes drawn by the protocol (bonded, weighted by bond, not chosen by anyone) re-execute exactly those leaves; for int8 matrix work a Freivalds check makes each verification cheap. A single wrong leaf rejects the provider. If results disagree, an appeal entropic selections a larger committee (3, 7, 15, 31, 63 nodes) and the consensus rules decide: there is no arbitrator, moderator or operator at any step.</p>
         <p lang="es">Tras el revelado, una nueva semilla elige qué hojas se comprueban. Los nodos verificadores que sortea el protocolo (con fianza, ponderados por ella, no elegidos por nadie) re-ejecutan exactamente esas hojas; en trabajo int8 de matrices, la comprobación de Freivalds abarata cada verificación. Una sola hoja incorrecta rechaza al proveedor. Si los resultados discrepan, una apelación sortea un comité mayor (3, 7, 15, 31, 63 nodos) y deciden las reglas de consenso: no hay árbitro, moderador ni operador en ningún paso.</p>
         <div class="eg"><a href="#audit" style="color:inherit"><span lang="en">Try the audit maths below ↓</span><span lang="es">Prueba las matemáticas de la auditoría abajo ↓</span></a></div></div>
       <div class="tx" data-step="settle" hidden><h3 lang="en">SETTLE and CLAIM</h3><h3 lang="es">SETTLE y CLAIM</h3>
@@ -172,7 +172,7 @@ la GPU cambió de dueño sin anuncio duplicado ✓</div></div></div>
 </main>
 <footer class="site" aria-label="Site directory"><div class="dir" id="dir"></div><p class="fine">Sovereign Stock Token - SOST · Autonomous Useful Compute.</p></footer>
 <script src="core/u-ui.js?v=ns20261113"></script>
-<script src="core/u-nav.js?v=sk20261201b"></script>
+<script src="core/u-nav.js?v=er1208"></script>
 <script src="core/u-v17p.js?v=en20261130"></script>
 <script>
 (function () {
@@ -207,7 +207,7 @@ la GPU cambió de dueño sin anuncio duplicado ✓</div></div></div>
   });
 })();
 </script>
-<script src="core/u-cine.js?v=cine20261130c" defer></script>
+<script src="core/u-cine.js?v=er1208" defer></script>
 <script src="core/u-audio.js?v=gm-20261130" data-autoplay defer></script>
 <script src="../js/v16-jackpot-notice.js?v=v17p1208" defer></script>
 </body>

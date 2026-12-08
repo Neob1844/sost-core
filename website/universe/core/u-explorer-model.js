@@ -97,7 +97,7 @@
       .sort(function (a, b) { return b.wins - a.wins || b.sost - a.sost; });
     return { payouts: w.length, unique: list.length, top1: list[0] ? list[0].share : null, paid: total / STOCKS, list: list };
   }
-  /** Confirmed jackpots (address_earnings.jackpots) + every scheduled draw height up to the tip: paid or no payout. */
+  /** Confirmed jackpots (address_earnings.jackpots) + every scheduled entropic selection height up to the tip: paid or no payout. */
   function jackpots(confirmed, tip, audits) {
     var byH = {}; (confirmed || []).forEach(function (j) { byH[j.h] = j; });
     var au = {}; if (audits && audits.rows) audits.rows.forEach(function (r) { var o = {}; audits.fields.forEach(function (f, i) { o[f] = r[i]; }); au[o.height] = o; });
@@ -129,7 +129,7 @@
     var b = bal > 1e6 && Number.isInteger(bal) && sumU < bal / 1e4 ? bal / STOCKS : bal;
     return { balance: b, sumUtxo: sumU, match: Math.abs(n8(sumU) - n8(b)) < 1e-6, utxos: u.length, immature: imm, locked: locked, spendable: b - imm - locked };
   }
-  var UTXO_TYPE = { 0: 'transfer', 1: 'coinbase · miner', 2: 'coinbase · gold', 3: 'coinbase · popc', 4: 'coinbase · lottery', 16: 'bond-lock', 17: 'escrow-lock',
+  var UTXO_TYPE = { 0: 'transfer', 1: 'coinbase · miner', 2: 'coinbase · gold', 3: 'coinbase · popc', 4: 'coinbase · entropic reward', 16: 'bond-lock', 17: 'escrow-lock',
     18: 'htlc-lock (retired, H-01)', 19: 'htlc-claim (retired, H-01)', 32: 'burn', 48: 'node-protocol' };
 
   /** Every Control Room row (CR ui.js renderActive / renderEvents / renderHistorical) as {id, label, value} from CRState. */
@@ -150,7 +150,7 @@
       ['dtd.cooldown', 'In cooldown', (d.cooldownMiners.value || []).join(',')], ['dtd.payout', 'DTD payout (SOST)', d.payout.value], ['dtd.projected', 'Projected next DTD winner', d.projectedWinner.value],
       ['net.peers', 'Connected peers', n.connectedPeers.value], ['net.synced', 'Synced peers (≥ tip−1)', n.syncedPeers.value], ['net.unique', 'Unique active nodes seen', n.uniqueActiveNodes.value],
       ['net.local', 'Public node', n.localStatus.value],
-      ['jp.next', 'Jackpot next draw', j.nextHeight.value], ['jp.left', 'Jackpot blocks left', j.blocksRemaining.value], ['jp.eta', 'Jackpot ETA (s)', j.etaSeconds.value],
+      ['jp.next', 'Jackpot next entropic selection', j.nextHeight.value], ['jp.left', 'Jackpot blocks left', j.blocksRemaining.value], ['jp.eta', 'Jackpot ETA (s)', j.etaSeconds.value],
       ['jp.eligible', 'Jackpot eligible', j.eligible.value], ['jp.candidates', 'Jackpot candidates', j.candidates.value], ['jp.bound', 'NODE_BIND bound', nb.bound.value],
       ['jp.pot', 'Jackpot pot (SOST)', j.pot.value], ['jp.reserve', 'Jackpot reserve (SOST)', j.reserve.value], ['jp.minPow', 'Min PoW blocks', j.minPowBlocks.value],
       ['jp.powWindow', 'PoW window', j.powWindow.value], ['jp.hb', 'Heartbeats required', j.heartbeatRequired.value], ['jp.rollover', 'Rollover if 0 eligible', j.rolloverIfNoneEligible.value],

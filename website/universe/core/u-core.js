@@ -7,7 +7,7 @@
  *    immediately). Uniform reflection and the first (warm-up) draw happen after completion.
  *  - Boot is deferred until after the first paint and an idle period: the static poster stays the LCP element
  *    and the canvas only fades in once a real frame exists.
- *  - preserveDrawingBuffer is off (cheaper); the static freeze reads the canvas right after a draw.
+ *  - preserveDrawingBuffer is off (cheaper); the static freeze reads the canvas right after an entropic selection.
  *
  * API: SOSTU.core.mount({ canvas, offx:fn, height:fn, onState:fn, scene }) -> { setBlocks, pulse, setTier, tier, perf, stop, start, setScene, setAudio }
  * DIRECTIVAS 4C (3 nov 2026): this is the ORIGINAL singularity restored (code of 2b34e0ac: multicolour distribution, red only in the

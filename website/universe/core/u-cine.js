@@ -91,7 +91,7 @@
       x.fillStyle = rgba('vi', .35); x.fillRect(X2 + 1, H - pad - h, (W - 2 * pad) / E - 3, h); }
     var e2 = E * p; light(x, pad + (W - 2 * pad) * e2 / E, Y(e2), 14, 'cy', .9);
   }
-  function splitArt(it, now, dt) {         // each block's subsidy splits: half to the miner, half to the DTD draw
+  function splitArt(it, now, dt) {         // each block's subsidy splits: half to the miner, half to the DTD entropic selection
     var x = it.ctx, W = it.W, H = it.H, s = it.st; if (!s.p) s.p = [];
     x.clearRect(0, 0, W, H);
     var src = { x: 16, y: H / 2 }, A = { x: W - 24, y: H * .25 }, B = { x: W - 24, y: H * .75 };
@@ -266,10 +266,10 @@
       x.strokeStyle = i <= k ? rgba(i === k ? 'wh' : 'cy', i === k ? 1 : .55) : rgba('bl', .14); x.lineWidth = i % 24 === 0 ? 1.6 : 1;
       x.beginPath(); x.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); x.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); x.stroke(); }
     var ak = k / N * Math.PI * 2 - Math.PI / 2; light(x, cx + Math.cos(ak) * R, cy + Math.sin(ak) * R, 16, 'cy', .9);
-    light(x, cx, cy, R * .55, 'go', .1 + .5 * Math.pow(t, 6));                      // the reserve builds up towards the draw
+    light(x, cx, cy, R * .55, 'go', .1 + .5 * Math.pow(t, 6));                      // the reserve builds up towards the entropic selection
     if (t > .97 || t < .04) { var f = t > .97 ? (t - .97) / .03 : 1 - t / .04; light(x, cx, cy, R * 1.4, 'go', f * .7); }
     x.font = '600 10px ui-monospace,Menlo,monospace'; x.textAlign = 'center'; x.fillStyle = rgba('wh', .55);
-    x.fillText('288 blocks', cx, cy - 2); x.fillText('one Jackpot draw', cx, cy + 12); x.fillStyle = rgba('wh', .3); x.fillText('(illustrative)', cx, cy + 26);
+    x.fillText('288 blocks', cx, cy - 2); x.fillText('one Jackpot entropic selection', cx, cy + 12); x.fillStyle = rgba('wh', .3); x.fillText('(illustrative)', cx, cy + 26);
     x.textAlign = 'start';
   }
 

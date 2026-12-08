@@ -132,7 +132,7 @@
   <section class="blk" id="hub">
     <div class="eyebrow">Tokenization &amp; Offers &middot; one Passport, four ways to offer it</div>
     <h2>What do you want to <span class="g">do</span>?</h2>
-    <div class="sub">Every path starts from the same verifiable <b>Asset (or Project) Passport</b>. Tokenize is a live registry product today (mainnet anchor pending verification). Auction, Draw and Project Funding are <b>engine-complete and lab-verified</b>; mainnet execution is <b>not available</b> (native-asset layer deferred, fail-closed), and real-funds use stays disabled pending the applicable legal framework — nothing here changes SOST supply or consensus.</div>
+    <div class="sub">Every path starts from the same verifiable <b>Asset (or Project) Passport</b>. Tokenize is a live registry product today (mainnet anchor pending verification). Auction, Entropic selection and Project Funding are <b>engine-complete and lab-verified</b>; mainnet execution is <b>not available</b> (native-asset layer deferred, fail-closed), and real-funds use stays disabled pending the applicable legal framework — nothing here changes SOST supply or consensus.</div>
     <div class="hub-grid">
       <div class="hub-card">
         <div class="hub-t">Tokenize</div>
@@ -155,8 +155,8 @@
         </div>
       </div>
       <div class="hub-card">
-        <div class="hub-t">Draw</div>
-        <div class="hub-d">Allocate an asset through a verifiable draw.</div>
+        <div class="hub-t">Entropic selection</div>
+        <div class="hub-d">Allocate an asset through a verifiable entropic selection.</div>
         <span class="hub-b gate">Engine complete &middot; lab verified</span>
         <span class="hub-n">Not active — native assets deferred on mainnet</span>
         <div class="hub-act">
@@ -266,7 +266,7 @@
       <details class="reg-asset"><summary>IP / royalties</summary><p>Rights ownership &amp; chain of title; licensing terms; royalty accounting; enforceability.</p></details>
       <details class="reg-asset"><summary>Project Funding</summary><p>Crowdfunding rules; all-or-nothing &amp; milestone disclosures; use-of-funds transparency; investor protection.</p></details>
       <details class="reg-asset"><summary>Auction</summary><p>Fair-process &amp; consumer rules; AML on participants; settlement finality; asset-transfer formalities.</p></details>
-      <details class="reg-asset"><summary>Draw</summary><p>Gaming / lottery / <i>rifa</i> licensing (often requires specific authorization); prize &amp; odds disclosure; strong consumer protection. Higher regulatory risk — treat as regulated.</p></details>
+      <details class="reg-asset"><summary>Entropic selection</summary><p>Gaming / entropic reward / <i>rifa</i> licensing (often requires specific authorization); prize &amp; odds disclosure; strong consumer protection. Higher regulatory risk — treat as regulated.</p></details>
 
       <div class="reg-note" style="margin-top:14px">Official sources link to each competent regulator. SOST is not a legal adviser and not a regulatory authority; this section is orientation to help an applicant engage qualified counsel and the relevant regulator. <b>LEGAL CLASSIFICATION: NOT DETERMINED BY SOST.</b></div>
     </details>
@@ -384,14 +384,14 @@ ASSET PASSPORT  &#9472;&#9472;&#9472;&#9656;  TOKENIZATION (deferred on mainnet)
         <tr><td style="padding:9px 10px;border-bottom:1px solid var(--border);color:var(--txt);font-weight:700">Project Funding</td>
             <td style="padding:9px 10px;border-bottom:1px solid var(--border);color:#f5c889">Usually yes</td>
             <td style="padding:9px 10px;border-bottom:1px solid var(--border)">Who receives the money, what rights the funder obtains, conditions, risks, refunds, possible consideration as investment/security. Typically <b>Legal + corporate/issuer verification</b> &mdash; an appraiser is usually not needed.</td></tr>
-        <tr><td style="padding:9px 10px;border-bottom:1px solid var(--border);color:var(--txt);font-weight:700">Draw</td>
+        <tr><td style="padding:9px 10px;border-bottom:1px solid var(--border);color:var(--txt);font-weight:700">Entropic selection</td>
             <td style="padding:9px 10px;border-bottom:1px solid var(--border);color:#8fe3f0">Depends on jurisdiction</td>
-            <td style="padding:9px 10px;border-bottom:1px solid var(--border)">Legality of the raffle/draw in the jurisdiction, permits/licences if applicable, rules, prize, eligibility, selection mechanism, result transparency. Typically <b>Legal/regulatory + prize ownership + draw rules</b>; kept restricted until each jurisdiction is clear.</td></tr>
+            <td style="padding:9px 10px;border-bottom:1px solid var(--border)">Legality of the raffle/draw in the jurisdiction, permits/licences if applicable, rules, prize, eligibility, selection mechanism, result transparency. Typically <b>Legal/regulatory + prize ownership + entropic selection rules</b>; kept restricted until each jurisdiction is clear.</td></tr>
       </tbody>
     </table>
     </div>
 
-    <div class="note" style="margin:8px 0 0"><b>Orientation, not a universal rule.</b> The table above is typical guidance. For every case the engine resolves each requirement as <b>REQUIRED</b> / <b>OPTIONAL</b> / <b>NOT REQUIRED</b> from the specific <b>jurisdiction + structure</b> &mdash; e.g. a Draw is not hard-coded as &ldquo;expert always required&rdquo;; it is resolved per jurisdiction. A single person or organization may issue more than one attestation type (e.g. LEGAL and OWNERSHIP) <b>only if they hold the appropriate credential for each</b> &mdash; never forced to hire three different people artificially.</div>
+    <div class="note" style="margin:8px 0 0"><b>Orientation, not a universal rule.</b> The table above is typical guidance. For every case the engine resolves each requirement as <b>REQUIRED</b> / <b>OPTIONAL</b> / <b>NOT REQUIRED</b> from the specific <b>jurisdiction + structure</b> &mdash; e.g. an Entropic Selection is not hard-coded as &ldquo;expert always required&rdquo;; it is resolved per jurisdiction. A single person or organization may issue more than one attestation type (e.g. LEGAL and OWNERSHIP) <b>only if they hold the appropriate credential for each</b> &mdash; never forced to hire three different people artificially.</div>
 
     <!-- worked examples of the dynamic requirement sets -->
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:12px 0">
@@ -407,12 +407,12 @@ Legal ........... <span style="color:var(--cyan)">REUSED IF VALID</span>
 Re-validation ... <span style="color:var(--green)">REQUIRED</span>
 Valuation ....... <span style="color:var(--amber)">OPTIONAL</span>
 Auction terms ... <span style="color:var(--green)">REQUIRED</span></pre></div>
-      <div style="background:#050505;border:1px solid var(--border);border-radius:10px;padding:12px 14px"><pre style="margin:0;font-family:ui-monospace,monospace;font-size:11px;line-height:1.7;color:var(--txt2);white-space:pre">DRAW
+      <div style="background:#050505;border:1px solid var(--border);border-radius:10px;padding:12px 14px"><pre style="margin:0;font-family:ui-monospace,monospace;font-size:11px;line-height:1.7;color:var(--txt2);white-space:pre">ENTROPIC SELECTION
 
 Legal / regulatory  <span style="color:var(--green)">REQUIRED</span>
 Prize ownership ... <span style="color:var(--green)">REQUIRED</span>
 Valuation ......... <span style="color:var(--amber)">USUALLY NOT</span>
-Draw rules ........ <span style="color:var(--green)">REQUIRED</span></pre></div>
+Entropic selection rules ........ <span style="color:var(--green)">REQUIRED</span></pre></div>
     </div>
 
     <!-- reusable -->
@@ -568,19 +568,19 @@ RECORD                :  <span style="color:var(--green)">PROFESSIONAL ATTESTATI
     </div>
   </section>
 
-  <!-- ============ WAYS TO OFFER AN ASSET — Tokenize / Auction / Draw / Fund ============ -->
+  <!-- ============ WAYS TO OFFER AN ASSET — Tokenize / Auction / Entropic selection / Fund ============ -->
   <section class="blk" id="offer">
     <div class="eyebrow">Offering models</div>
     <h2>How do you want to <span class="g">offer this asset</span>?</h2>
     <div class="sub">One Asset (or Project) Passport, four ways to bring it to people. Only <b>Tokenize</b> is a current product; the others are future/regulated modules — built and demoable here, never operated on real funds until a legal framework exists.</div>
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
       <div class="comp gold"><h3>1 · Tokenize <span style="font-size:10px;color:var(--green)">· CURRENT</span></h3><p>Divide a right into token units. <a href="#create">Create a Passport &rarr;</a></p><span class="tag">divide a right into units</span></div>
-      <div class="comp cyan"><h3>2 · Auction <span style="font-size:10px;color:var(--amber)">· NOT ACTIVE (DEFERRED ON MAINNET) · LIVE DEMO</span></h3><p>Recoverable escrow + bids; the highest valid bid wins. No chance involved — legally simpler than a draw, but asset-transfer / AML / tax rules still apply.</p><span class="tag">highest valid bid wins</span></div>
-      <div class="comp red"><h3>3 · Draw <span style="font-size:10px;color:var(--red2)">· NOT ACTIVE (DEFERRED ON MAINNET) · REGULATED</span></h3><p>Tickets cover a minimum price; when sold out, a <b>verifiable</b> draw adjudicates the asset. In Spain this is a <b>rifa</b> (DGOJ / Ley 13/2011), not an auction — requires authorisation; disabled for real use.</p><span class="tag">one ticket wins the asset</span></div>
+      <div class="comp cyan"><h3>2 · Auction <span style="font-size:10px;color:var(--amber)">· NOT ACTIVE (DEFERRED ON MAINNET) · LIVE DEMO</span></h3><p>Recoverable escrow + bids; the highest valid bid wins. No chance involved — legally simpler than an entropic selection, but asset-transfer / AML / tax rules still apply.</p><span class="tag">highest valid bid wins</span></div>
+      <div class="comp red"><h3>3 · Entropic selection <span style="font-size:10px;color:var(--red2)">· NOT ACTIVE (DEFERRED ON MAINNET) · REGULATED</span></h3><p>Tickets cover a minimum price; when sold out, a <b>verifiable</b> entropic selection adjudicates the asset. In Spain this is a <b>rifa</b> (DGOJ / Ley 13/2011), not an auction — requires authorisation; disabled for real use.</p><span class="tag">one ticket wins the asset</span></div>
       <div class="comp"><h3>4 · Project Funding <span style="font-size:10px;color:var(--amber)">· NOT ACTIVE (DEFERRED ON MAINNET) · REGULATORY-READY</span></h3><p>Fund something not built yet: fund &rarr; build &rarr; verify &rarr; deliver, released by milestones. Debt/revenue/equity offers may be regulated crowdfunding (ECSPR / CNMV PSFP, ≤ €5M).</p><span class="tag">fund → build → deliver</span></div>
     </div>
 
-    <div class="chips" style="margin:14px 0 4px"><span class="chip red">Draw &amp; Project Funding: LAUNCH DISABLED — demo only, no real funds</span></div>
+    <div class="chips" style="margin:14px 0 4px"><span class="chip red">Entropic selection &amp; Project Funding: LAUNCH DISABLED — demo only, no real funds</span></div>
 
     <!-- AUCTION demo -->
     <h3 style="font-family:var(--sans);font-size:15px;margin:22px 0 6px;color:var(--txt)">Auction &mdash; demo <span style="font-size:11px;color:var(--amber)">· FUTURE / LIVE DEMO / LAB VERIFIED</span></h3>
@@ -597,15 +597,15 @@ RECORD                :  <span style="color:var(--green)">PROFESSIONAL ATTESTATI
       <div class="note">Auction result and payment <b>settlement</b> are separate; SOST does not custody external funds. Legal: asset-sale / contract / AML / tax rules apply. <b>REAL FUNDS EXECUTION DISABLED</b> — engine + demo only.</div>
     </div>
 
-    <!-- DRAW demo -->
-    <h3 style="font-family:var(--sans);font-size:15px;margin:22px 0 6px;color:var(--txt)">Verifiable Draw &mdash; demo <span style="font-size:11px;color:var(--red2)">· FUTURE / REGULATED</span></h3>
+    <!-- ENTROPIC SELECTION demo -->
+    <h3 style="font-family:var(--sans);font-size:15px;margin:22px 0 6px;color:var(--txt)">Verifiable Entropic selection &mdash; demo <span style="font-size:11px;color:var(--red2)">· FUTURE / REGULATED</span></h3>
     <div class="sub">Reuses the DTD <i>philosophy</i> (commit-then-reveal; nobody can pick the winner after the seed is known) as an application-layer engine — it does <b>not</b> touch the DTD jackpot or consensus.</div>
     <div class="demo">
       <div class="row">
         <div><label>Asset</label><input id="drwAsset" value="Gold bar 20,000 EUR" style="width:180px"></div>
         <div><label>Tickets (target)</label><input id="drwN" value="5" style="width:90px"></div>
         <div><label>Ticket ref</label><input id="drwRef" value="20 USDC" style="width:100px"></div>
-        <button class="run gold" onclick="drawDemo()">Sell out &rarr; freeze &rarr; draw</button>
+        <button class="run gold" onclick="drawDemo()">Sell out &rarr; freeze &rarr; entropic selection</button>
       </div>
       <div class="tk-card" id="drwOut" style="border-top-color:var(--red);margin-top:14px"></div>
       <div class="note"><b>20 USDC is a reference value, not custodied USDC</b> — it is converted to an equivalent SOST quote at entry (oracle reference), so the number of tickets needed to cover the seller's minimum is fixed in reference terms regardless of SOST's price. Escrow of that SOST is <b>refundable</b> while the campaign is open and if it never sells out. <b>Open design point (to fix before any real use):</b> who bears the SOST price variation between a participant's entry and campaign close — participant, a stable-reference rail, or a hedging rule. Not decided; not operated on real funds.</div>
@@ -629,7 +629,7 @@ RECORD                :  <span style="color:var(--green)">PROFESSIONAL ATTESTATI
 
   <section class="blk">
     <h2>What is <span class="r">live today</span></h2>
-    <div class="sub">Tokenize · Auction · Draw · Project Funding — one Asset (or Project) Passport, four ways to offer it. Below is exactly what works now, what is engine-complete/lab-verified behind a gated mainnet path, and what stays deferred on mainnet (native-asset layer fail-closed). Nothing here changes SOST supply or consensus.</div>
+    <div class="sub">Tokenize · Auction · Entropic selection · Project Funding — one Asset (or Project) Passport, four ways to offer it. Below is exactly what works now, what is engine-complete/lab-verified behind a gated mainnet path, and what stays deferred on mainnet (native-asset layer fail-closed). Nothing here changes SOST supply or consensus.</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:8px">
 
       <div style="border:1px solid var(--border2);border-radius:14px;background:linear-gradient(180deg,rgba(37,194,110,.06),transparent 60%);padding:18px 18px 16px">
@@ -939,13 +939,13 @@ serial-report.pdf: SN-12345 condition A</textarea></div>
     </div>
   </section>
 
-  <!-- ============ DRAW DASHBOARD (slice B) ============ -->
+  <!-- ============ ENTROPIC SELECTION DASHBOARD (slice B) ============ -->
   <section class="blk" id="draw">
-    <div class="eyebrow">Draw &middot; engine complete &middot; lab verified &middot; execution gated</div>
-    <h2>Draw <span class="g">dashboard</span></h2>
+    <div class="eyebrow">Entropic selection &middot; engine complete &middot; lab verified &middot; execution gated</div>
+    <h2>Entropic selection <span class="g">dashboard</span></h2>
     <div class="sub">Allocate an Asset Passport through a <b>verifiable</b> draw: sell tickets to a target, freeze the campaign into a <code>campaignHash</code>, seed the winner from a <b>future SOST block hash</b>, and let anyone recompute the result. Toggle <b>Advanced</b> for the seed, ticket-list hash and raw state. <b>Real funds are disabled</b>; DTD consensus is untouched.</div>
     <div class="demo" style="text-align:center">
-      <p style="font-size:13px;color:var(--txt2);line-height:1.7;margin-bottom:14px">Running a verifiable draw is an operational action — it runs in the authenticated dashboard, behind the consensus admin gate (S14; public access disabled). Real funds stay disabled; DTD consensus is untouched.</p>
+      <p style="font-size:13px;color:var(--txt2);line-height:1.7;margin-bottom:14px">Running a verifiable entropic selection is an operational action — it runs in the authenticated dashboard, behind the consensus admin gate (S14; public access disabled). Real funds stay disabled; DTD consensus is untouched.</p>
       <a href="sost-tokenization-dashboard.html#draw-dash" class="run gold" style="display:inline-block;text-decoration:none;padding:12px 26px;font-size:14px">OPEN DASHBOARD &rarr;</a>
     </div>
   </section>
@@ -1398,7 +1398,7 @@ async function drawDemo(){
     var entropy='3f7a'.repeat(16); // demo: stand-in for a FUTURE block hash at height 1010
     var r=await D.draw(c,entropy,1010);
     var v=await D.verify(h,c.tickets,entropy);
-    out.innerHTML='<h4>'+asset+' &mdash; verifiable draw (DEMO)</h4>'
+    out.innerHTML='<h4>'+asset+' &mdash; verifiable entropic selection (DEMO)</h4>'
       +'<div class="kv"><span class="k">Tickets sold / target</span><span class="v">'+c.tickets.length+' / '+n+' &middot; SOLD OUT</span></div>'
       +'<div class="kv"><span class="k">campaignHash (frozen)</span><span class="v" style="word-break:break-all">'+h+'</span></div>'
       +'<div class="kv"><span class="k">Entropy source</span><span class="v">block @'+c.entropy_height+' (announced BEFORE it existed)</span></div>'
@@ -1437,7 +1437,7 @@ function fundDemo(){
 <script src="sost-search.js?v=v553"></script>
 <!-- u-skin (DIRECTIVA 4D §5-E) -->
 <script>window.SOSTU_NAV_FROM_ROOT=true;window.SOSTU_SECTION='ecosystem'</script>
-<script src="universe/core/u-nav.js?v=sk20261201b"></script>
+<script src="universe/core/u-nav.js?v=er1208"></script>
 <script src="universe/core/u-legacy-skin.js?v=rs20261112g"></script>
 </body>
 </html>

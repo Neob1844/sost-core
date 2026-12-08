@@ -773,7 +773,7 @@
 <li>SOST is an independent Layer-1 proof-of-work blockchain. Mainnet has run since 15 March 2026 18:00 UTC, with no premine and no ICO.</li>
 <li>Blocks target 600 seconds. Their proof of work is <strong>ConvergenceX</strong>, a memory-hard, sequential function about 8 GB in size.</li>
 <li>Emission decays smoothly by a factor of e^−1/4 per epoch of 131,553 blocks, towards a maximum of <strong>4,669,201.54789641 SOST</strong>.</li>
-<li>Since block #25,000 every block pays 50 % to its miner and 50 % to the <strong>DTD</strong> (Deterministic Token Distribution), a draw among recent miners.</li>
+<li>Since block #25,000 every block pays 50 % to its miner and 50 % to the <strong>DTD</strong> (Deterministic Token Distribution), an entropic selection among recent miners.</li>
 <li>A proposed upgrade, <strong>V17</strong>, would change this to 70 % miner / 5 % DTD / 5 % Jackpot accumulator / 20 % Useful Compute Vault from block #45,000. It is <strong>not active and not released</strong>. <em>Update 30 November 2026:</em> the V17 objective is to activate Useful Compute (UCM-2) and the Vault at #45,000, subject to final validation; the candidate code contains the switch, off in the default build until the release is approved.</li>
 <li>Integrated in the V17 candidate: the SOST&ndash;wSOST Atomic Bridge (lock&rarr;mint, burn&rarr;release, no pre-mint) with exposure fixed at zero; real funds NO-GO (section 10).</li>
 </ul>
@@ -930,7 +930,7 @@
 <tbody>
 <tr>
 <td>0–24,999</td>
-<td>normal blocks 50 % miner / 25 % Gold Funding Vault / 25 % PoPC Pool; from #7,100, draw blocks 50 % miner / 50 % DTD</td>
+<td>normal blocks 50 % miner / 25 % Gold Funding Vault / 25 % PoPC Pool; from #7,100, entropic selection blocks 50 % miner / 50 % DTD</td>
 <td><span class="st st-ret">RETIRED</span></td>
 </tr>
 <tr>
@@ -947,7 +947,7 @@
 </table></div>
 <p><strong>Normal DTD (<span class="st st-ok">ACTIVE</span>)</strong></p>
 <ul>
-<li>Each block draws one winner, uniformly, among addresses that produced a signed block in the last 288 blocks.</li>
+<li>Each block entropic selections one winner, uniformly, among addresses that produced a signed block in the last 288 blocks.</li>
 <li>Cooldown rules apply. An unpaid share rolls over.</li>
 <li>An anti-dominance rule excludes any address with ≥ 10 % of the last 288 blocks. Since #30,000 it is armed only when at least 11 distinct miners are in that window. Today the window holds 2, so the rule is not armed.</li>
 </ul>
@@ -1004,7 +1004,7 @@
 </tr>
 <tr>
 <td>7,000 / 7,100</td>
-<td>cASERT V11; SbPoW signed blocks and the DTD draw (phase 2)</td>
+<td>cASERT V11; SbPoW signed blocks and the DTD entropic selection (phase 2)</td>
 </tr>
 <tr>
 <td>7,350</td>
@@ -1126,8 +1126,8 @@
 <td>integer consensus balance with no address, key or custodian. Jackpots pay from the frozen reserve first, then from J</td>
 </tr>
 <tr>
-<td>Jackpot draw</td>
-<td>uniform among eligible miners (1/E; NODE_BIND, heartbeats, at least 3 valid blocks in the window). The prize goes to a keyless escrow; a class-group VDF (2<sup>32</sup> sequential steps) over the draw seed decides the winner, and a permissionless claim pays the winner exactly the escrowed amount after 1,000 blocks. No expiry, no re-draw; the chain never waits for the proof</td>
+<td>Jackpot entropic selection</td>
+<td>uniform among eligible miners (1/E; NODE_BIND, heartbeats, at least 3 valid blocks in the window). The prize goes to a keyless escrow; a class-group VDF (2<sup>32</sup> sequential steps) over the entropic selection seed decides the winner, and a permissionless claim pays the winner exactly the escrowed amount after 1,000 blocks. No expiry, no re-draw; the chain never waits for the proof</td>
 </tr>
 <tr>
 <td>Winner seed (DTD-F1)</td>
@@ -1469,7 +1469,7 @@ document.querySelectorAll('.dl-btn[data-download]').forEach(function(btn) {
 </script>
 <!-- u-skin (DIRECTIVA 4D §5-E) -->
 <script>window.SOSTU_NAV_FROM_ROOT=true;window.SOSTU_SECTION='technology'</script>
-<script src="universe/core/u-nav.js?v=sk20261201b"></script>
+<script src="universe/core/u-nav.js?v=er1208"></script>
 <script src="universe/core/u-legacy-skin.js?v=rs20261112g"></script>
 <!-- site soundtrack player (owner order 4 Nov 2026): replaces the NES chiptune button, js/retro-sounds.js and js/sost-music.js -->
 <link rel="stylesheet" href="universe/core/u-audio.css?v=gm-20261104">

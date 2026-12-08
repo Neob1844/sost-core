@@ -556,7 +556,7 @@ html.u-imm.peek-nav .imm-fab{top:calc(var(--hud-h,66px) + 22px)}
   <div class="eyebrow">Where to start</div>
   <h2 id="jH">Four ways in</h2>
   <div class="journeys">
-    <a class="jr" style="--c:#fb010d" href="/#understand"><span class="no">01 · UNDERSTAND</span><h3>What SOST is</h3><p>A CPU-mined Layer 1 with a fixed, asymptotic supply. Half of every block goes to the miner and half to a deterministic draw among active miners.</p><span class="go">Read the overview ↓</span></a>
+    <a class="jr" style="--c:#fb010d" href="/#understand"><span class="no">01 · UNDERSTAND</span><h3>What SOST is</h3><p>A CPU-mined Layer 1 with a fixed, asymptotic supply. Half of every block goes to the miner and half to a deterministic entropic selection among active miners.</p><span class="go">Read the overview ↓</span></a>
     <a class="jr" style="--c:#22d3ee" href="../sost-explorer.html"><span class="no">02 · EXPLORE</span><h3>Explore the network</h3><p>Blocks, transactions, addresses, difficulty, producers and the DTD Jackpot, with the source and age of every number.</p><span class="go">Open the Explorer →</span></a>
     <a class="jr" style="--c:#a3e635" href="proto-d-launchpad.html"><span class="no">03 · MINE</span><h3>Start mining</h3><p>Windows (WSL2) or Linux, 8 GB of RAM in total. Validated commands with copy buttons, expected output and a guided diagnostic.</p><span class="go">Mining Launchpad →</span></a>
     <a class="jr" style="--c:#facc15" href="../sost-wallet.html"><span class="no">04 · WALLET</span><h3>Your wallet</h3><p>The self-custody web wallet: keys stay in your browser. Back up the seed offline; nobody can recover it for you.</p><span class="go">Open the wallet →</span></a>
@@ -620,13 +620,13 @@ html.u-imm.peek-nav .imm-fab{top:calc(var(--hud-h,66px) + 22px)}
 <section class="sec" id="dtd" aria-labelledby="dH">
   <div class="eyebrow">DTD and DTD Jackpot <span class="ms active">ACTIVE</span></div>
   <h2 id="dH">Value returns to the people who run the network</h2>
-  <p class="lead">Two deterministic, keyless, supply-neutral draws. Same blocks + same rules + same state = same result: anyone can recompute every winner. Nothing here is random and nothing is a promise of gain.</p>
+  <p class="lead">Two deterministic, keyless, supply-neutral entropic selections. Same blocks + same rules + same state = same result: anyone can recompute every winner. Nothing here is random and nothing is a promise of gain.</p>
   <div class="grid g2">
     <div class="box"><h3>① Normal DTD · every block</h3>
       <p>Half of each block's subsidy goes to one eligible miner. Eligibility: an SbPoW-signed block in the last 288 blocks (since #30,000), a 6-block cooldown that yields if it would empty the set, and anti-dominance (≥ 10 % of 288 blocks) armed only with ≥ 11 distinct miners.</p>
       <p class="note">Seed: SHA256("SOST_LOTTERY_V11" ‖ hashes h−16…h−1 ‖ h) mod the size of the sorted eligible list. History: 2-of-3 blocks at #7,100, 1-of-3 from #12,100, every block since V15 (#25,000).</p></div>
     <div class="box"><h3>② DTD Jackpot V2 · every 288 blocks</h3>
-      <p>Drains the reserve accumulated before #25,000: base 100 SOST, cap 500, at heights #25,290 + 288k. Since #30,000 (first V2 draw #30,186): NODE_BIND + heartbeats in 3 of the last 4 epochs + ≥ 3 SbPoW blocks in the last 2,016, weighted by those blocks; no cooldown or anti-dominance; rollover when nobody is eligible.</p>
+      <p>Drains the reserve accumulated before #25,000: base 100 SOST, cap 500, at heights #25,290 + 288k. Since #30,000 (first V2 entropic selection #30,186): NODE_BIND + heartbeats in 3 of the last 4 epochs + ≥ 3 SbPoW blocks in the last 2,016, weighted by those blocks; no cooldown or anti-dominance; rollover when nobody is eligible.</p>
       <p class="note">Seed: SHA256("SOST_HIST_JACKPOT" ‖ 16 hashes ‖ h) mod total weight. #25,290–#29,898 paid the DTD winner (historical rule).</p></div>
   </div>
   <div class="minor"><a class="btn small" href="proto-c-orbit.html">288 Orbit (confirmed jackpots)</a><a class="btn small" href="../sost-explorer.html">DTD in the Explorer</a><a class="btn small" href="../sost-tokenomics.html">Tokenomics</a></div>
@@ -653,7 +653,7 @@ html.u-imm.peek-nav .imm-fab{top:calc(var(--hud-h,66px) + 22px)}
 <section class="sec" id="research" aria-labelledby="rH">
   <div class="eyebrow">V17 <span class="ms research">IN DEVELOPMENT</span></div>
   <h2 id="rH">V17 &mdash; target block #45,000 (not active)</h2>
-  <p class="lead">V17 is in development and nothing in it is active: no official release, tag or checksums exist yet. The earlier #40,000 target and its upgrade window are obsolete. Proposed V17 allocation of the block subsidy: <b>70&nbsp;% PoW miners / 5&nbsp;% DTD / 5&nbsp;% Jackpot / 20&nbsp;% Useful Compute Vault</b> &mdash; the vault is a consensus balance with no key, locked until a later tested activation, and the maximum supply of 4,669,201.54789641 SOST does not change. V17 also brings a uniform Jackpot draw among eligible miners resolved by a verifiable delay function (VDF), per-UTXO miner coinbase maturity of 1,000 blocks for active node participants and 5,000 for others, P2P, reorg and consensus hardening and native multisig. Universal Assets and the SOST&harr;wSOST bridge are developed but closed to public use and real funds. Mainnet today runs V16: 50&nbsp;% miner / 50&nbsp;% DTD. <a href="../news.html#v17-45000">Read the announcement</a> &middot; <a href="../sost-v17.html">Explore V17</a></p>
+  <p class="lead">V17 is in development and nothing in it is active: no official release, tag or checksums exist yet. The earlier #40,000 target and its upgrade window are obsolete. Proposed V17 allocation of the block subsidy: <b>70&nbsp;% PoW miners / 5&nbsp;% DTD / 5&nbsp;% Jackpot / 20&nbsp;% Useful Compute Vault</b> &mdash; the vault is a consensus balance with no key, locked until a later tested activation, and the maximum supply of 4,669,201.54789641 SOST does not change. V17 also brings a uniform Jackpot entropic selection among eligible miners resolved by a verifiable delay function (VDF), per-UTXO miner coinbase maturity of 1,000 blocks for active node participants and 5,000 for others, P2P, reorg and consensus hardening and native multisig. Universal Assets and the SOST&harr;wSOST bridge are developed but closed to public use and real funds. Mainnet today runs V16: 50&nbsp;% miner / 50&nbsp;% DTD. <a href="../news.html#v17-45000">Read the announcement</a> &middot; <a href="../sost-v17.html">Explore V17</a></p>
 </section>
 
 <section class="sec" id="app" aria-labelledby="aH">
@@ -702,7 +702,7 @@ html.u-imm.peek-nav .imm-fab{top:calc(var(--hud-h,66px) + 22px)}
  addEventListener('wheel',skip,{passive:true,once:true});addEventListener('touchmove',skip,{passive:true,once:true});
 })();
 </script>
-<script src="../control-room/state.js"></script>
+<script src="../control-room/state.js?v=er1208"></script>
 <script src="../control-room/adapter.js"></script>
 <script src="core/u-data.js"></script>
 <script src="core/u-ui.js?v=p020261113"></script>
@@ -728,12 +728,12 @@ html.u-imm.peek-nav .imm-fab{top:calc(var(--hud-h,66px) + 22px)}
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&H.classList.contains('u-imm')&&(H.classList.contains('peek-nav')||H.classList.contains('peek-cards'))){peek('nav',false);peek('cards',false)}});
 })();
 </script>
-<script src="core/u-nav.js?v=sk20261201b"></script>
+<script src="core/u-nav.js?v=er1208"></script>
 <script src="core/u-home-art.js?v=hc-20261115" defer></script>
-<script src="core/u-cubes.js?v=p3-20261104" defer></script>   <!-- P3 interactive cubes over the chain canvas -->
-<script src="core/u-eco.js?v=eco20261127"></script>
+<script src="core/u-cubes.js?v=er1208" defer></script>   <!-- P3 interactive cubes over the chain canvas -->
+<script src="core/u-eco.js?v=er1208"></script>
 <script src="core/u-auc.js?v=auc20261130" defer></script>
-<script src="core/u-cine.js?v=cine20261130c" defer></script>
+<script src="core/u-cine.js?v=er1208" defer></script>
 <script src="../js/v16-jackpot-notice.js?v=v17p1208" defer></script>
 <script src="core/u-core.js"></script>
 <script src="core/u-scenes.js"></script>

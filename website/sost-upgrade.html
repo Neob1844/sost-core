@@ -315,7 +315,7 @@ details.mg>summary:hover{background:rgba(34,211,238,.05)}
   <div class="container">
     <h1 style="font-family:var(--font-display);letter-spacing:2px">SOST V30000 &mdash; <span style="color:var(--red-primary)">MINER &amp; NODE GUIDE</span></h1>
     <div style="margin:10px 0 16px;padding:10px 14px;border:1px solid #d4af37;border-radius:8px;background:rgba(212,175,55,.07);font-size:14px;line-height:1.6"><b style="color:#d4af37">Next upgrade: V17, target block #45,000 (in development, not active; the #40,000 target is obsolete).</b> This page is the guide for the software valid today (V30000). To prepare for V17 read the <a href="sost-v17-upgrade.html" style="color:#f6d77a;font-weight:700">V17 Operator Upgrade Guide</a>. No V17 release has been published yet.</div>
-    <p style="font-size:17px;max-width:860px">Everything you need to install, configure and run SOST V30000 &mdash; and to decide whether you want to enter the DTD Jackpot V2 draw. Written for someone who has never run a node before, with the exact commands for someone who has.</p>
+    <p style="font-size:17px;max-width:860px">Everything you need to install, configure and run SOST V30000 &mdash; and to decide whether you want to enter the DTD Jackpot V2 entropic selection. Written for someone who has never run a node before, with the exact commands for someone who has.</p>
   </div>
 </section>
 
@@ -571,7 +571,7 @@ chmod 600 ~/.sost/rpc.pass</pre></div>
   <details class="mg" id="s7"><summary>6 &middot; Normal DTD and Jackpot V2 are not the same thing</summary><div class="mg-in">
     <table>
       <tr><th></th><th>Normal DTD</th><th>DTD Jackpot V2</th></tr>
-      <tr><td>Since</td><td>block #25,000</td><td>first draw at <b>#30,186</b>, then every 288 blocks</td></tr>
+      <tr><td>Since</td><td>block #25,000</td><td>first entropic selection at <b>#30,186</b>, then every 288 blocks</td></tr>
       <tr><td>How often</td><td><b>every block</b></td><td>every 288 blocks (~48 h)</td></tr>
       <tr><td>NODE_BIND</td><td><b>not needed</b></td><td><b>required</b></td></tr>
       <tr><td>What you must do</td><td>nothing &mdash; just mine</td><td>bind a node key and keep it online</td></tr>
@@ -583,7 +583,7 @@ chmod 600 ~/.sost/rpc.pass</pre></div>
       <li>Your <b>SbPoW mining identity</b> &mdash; the key behind <code>--mining-key-label</code>.</li>
       <li>At least <b>3 blocks</b> mined in the last <b>2,016</b> (~14 days).</li>
       <li>An active <b>NODE_BIND</b> tying a node key to that mining key.</li>
-      <li><b>Heartbeats</b>, on a ramp: <b>0 are required for the first draw at #30,186</b>, because no epoch has completed
+      <li><b>Heartbeats</b>, on a ramp: <b>0 are required for the first entropic selection at #30,186</b>, because no epoch has completed
         yet. It rises 1-of-1, then 2-of-2, then 3-of-3, and settles at the permanent rule &mdash; <b>3 of the last 4 epochs</b>
         of 288 blocks &mdash; from <b>#31,338</b>.</li>
     </ul>
@@ -599,7 +599,7 @@ chmod 600 ~/.sost/rpc.pass</pre></div>
   <details class="mg" id="s8"><summary>7 &middot; NODE_BIND &mdash; optional &middot; open now</summary><div class="mg-in">
     <div class="mg-note mg-info">
       <b>You do not need this to mine.</b> Mining and normal DTD work without it. NODE_BIND exists for one reason: to enter
-      the Jackpot V2 draw.
+      the Jackpot V2 entropic selection.
     </div>
     <h4>Preparing is not registering</h4>
     <p>You can <b>create and protect the key today</b>. You <b>cannot register it</b> until V30000 is live at #30,000 &mdash; the
@@ -657,10 +657,10 @@ chmod 600 ~/.sost/node.key</pre></div>
       <p>You want <code>[NODE-HEARTBEAT] auto-heartbeat enabled for node pubkey …</code> at startup, and later
         <code>emitted heartbeat for epoch N</code> once per epoch. Or read it back from consensus:
         <code>checkhistoricaljackpoteligibility</code> shows <code>heartbeats_valid</code> climbing toward
-        <code>heartbeats_required</code>. Before #30,186 both are <b>0</b>, which is why the first draw needs no
+        <code>heartbeats_required</code>. Before #30,186 both are <b>0</b>, which is why the first entropic selection needs no
         heartbeat history at all.</p>
     <div class="mg-note mg-warn">
-      <b>Being eligible is not winning.</b> The draw weights miners by their proof-of-work over the last 2,016 blocks.
+      <b>Being eligible is not winning.</b> The entropic selection weights miners by their proof-of-work over the last 2,016 blocks.
       Registering NODE_BIND buys you a ticket, nothing more.
     </div>
   </div></details>
@@ -793,7 +793,7 @@ function mgFallback(txt,done){
      if(h>=V16){
        b.textContent='V30000 ACTIVE · chain at #'+fc(h);
        b.style.borderColor='#39ff14'; b.style.color='#39ff14';
-       l.innerHTML='V30000 activated at block <b>#30,000</b>. The first DTD Jackpot V2 draw is <b>#'+fc(FIRST)+'</b>'+
+       l.innerHTML='V30000 activated at block <b>#30,000</b>. The first DTD Jackpot V2 entropic selection is <b>#'+fc(FIRST)+'</b>'+
          (h>=FIRST?' and has already taken place.':' — '+fc(FIRST-h)+' blocks away.');
      } else if(h>=WIN){
        b.textContent='UPDATE YOUR NODE · chain at #'+fc(h);
@@ -975,7 +975,7 @@ function showOS(os) {
 </script>
 <!-- u-skin (DIRECTIVA 4D §5-E) -->
 <script>window.SOSTU_NAV_FROM_ROOT=true;window.SOSTU_SECTION='mining'</script>
-<script src="universe/core/u-nav.js?v=sk20261201b"></script>
+<script src="universe/core/u-nav.js?v=er1208"></script>
 <script src="universe/core/u-legacy-skin.js?v=rs20261112g"></script>
 <!-- site soundtrack player (owner order 4 Nov 2026): replaces the NES chiptune button, js/retro-sounds.js and js/sost-music.js -->
 <link rel="stylesheet" href="universe/core/u-audio.css?v=gm-20261104">

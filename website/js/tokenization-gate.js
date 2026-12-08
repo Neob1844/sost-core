@@ -31,7 +31,7 @@
  *   window.__SOST_GATE_CFG__ = {
  *     surface: 'DEX' | 'TOKENIZATION',
  *     label:   'Atomic Swap DEX',            // shown in the notice
- *     modalities: ['Tokenize','Auction','Draw','Project Funding'],  // optional
+ *     modalities: ['Tokenize','Auction','Entropic selection','Project Funding'],  // optional
  *     actionSelectors: ['#swapCta', ...],    // controls to intercept/disable
  *     veil: '#opPanel'                        // optional element to veil
  *   };

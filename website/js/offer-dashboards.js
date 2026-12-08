@@ -112,7 +112,7 @@
     });
   }
 
-  // ---------------- DRAW (verifiable) ----------------
+  // ---------------- ENTROPIC SELECTION (verifiable) ----------------
   var DR=window.SOSTAssetDraw;
   function drawEx(){ return {asset:'Vintage racing motorcycle', passportHash:'a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2',
     price_ref_usdc:'20', target_tickets:25, close_height:30000, entropy_height:30010,
@@ -141,12 +141,12 @@
   }
 
   function renderDraw(root, c){
-    var STEPS=['Passport','Campaign','Tickets','Freeze','Future entropy','Draw','Verify','Settlement/Refund'];
+    var STEPS=['Passport','Campaign','Tickets','Freeze','Future entropy','Entropic selection','Verify','Settlement/Refund'];
     var active=({DRAFT:1,SELLING:2,SOLD_OUT:2,AWAITING_ENTROPY:4,DRAWN:6,FAILED_REFUNDED:2})[c.state]||0;
     if(c.state==='DRAWN') active=6;
     var sold=c.tickets.length, remaining=Math.max(0,c.target_tickets-sold);
     var h='';
-    h+='<div class="od-head"><div class="od-title">Draw dashboard '+badge(c.state)+'</div>'
+    h+='<div class="od-head"><div class="od-title">Entropic selection dashboard '+badge(c.state)+'</div>'
       +'<div class="od-sub">Commit → freeze (campaignHash) → future-block entropy → deterministic winner anyone can recompute · <b>real funds disabled</b></div></div>';
     h+=stepper(STEPS,active);
     h+='<div class="od-metrics">'
@@ -166,7 +166,7 @@
       +'<tr><th>entropy block hash</th><td class="od-hash">'+esc(c._entropyHex)+'</td></tr>'
       +'<tr><th>seed</th><td class="od-hash">'+esc(c._draw.seed)+'</td></tr>'
       +'<tr><th>recomputed winner</th><td>'+esc(c._verify.winner_ticket)+' (index '+c._verify.winner_index+') → <b>'+(c._match?'MATCH':'FAIL')+'</b></td></tr>'
-      +'</tbody></table></div><div class="od-mini">Any change to the ticket list or entropy yields a different (or invalid) result — the draw cannot be steered after freeze.</div></div>';
+      +'</tbody></table></div><div class="od-mini">Any change to the ticket list or entropy yields a different (or invalid) result — the entropic selection cannot be steered after freeze.</div></div>';
     h+='<div class="od-block"><h4>Event log</h4><div class="od-events">'+c._ev.map(function(e){return '<span class="od-ev">'+esc(e.e)+'</span>';}).join('')+'</div></div>';
     h+='<div class="od-two"><div class="od-legal"><h4>Legal readiness</h4><ul>'
       +'<li>Legal classification: <b>NOT DETERMINED BY SOST</b></li>'
@@ -174,7 +174,7 @@
       +'<li>Refund path: if target not covered by close height → FAILED_REFUNDED (all escrows refundable)</li></ul></div>';
     h+='<div class="od-gate"><h4>Mainnet execution</h4>'
       +'<div class="od-gaterow"><span class="od-glabel">DRAW_EXECUTION</span><span class="od-gval off">DISABLED · REGULATORY GATE</span></div>'
-      +'<div class="od-mini">Draw math, freeze, recompute and refund logic run in full. Ticket purchase / fund movement is blocked. Entropy uses a real future SOST block hash; DTD consensus untouched. Server-side gate: pending (slice F).</div></div></div>';
+      +'<div class="od-mini">Entropic selection math, freeze, recompute and refund logic run in full. Ticket purchase / fund movement is blocked. Entropy uses a real future SOST block hash; DTD consensus untouched. Server-side gate: pending (slice F).</div></div></div>';
     h+='<div class="od-block od-adv-only"><h4>Raw state</h4><pre class="od-raw">'+esc(JSON.stringify(c,function(k,v){return (k==='_ev')?undefined:v;},1))+'</pre></div>';
     root.querySelector('.od-body').innerHTML=h;
   }

@@ -68,7 +68,7 @@ body{background:#02040a}
 <ol class="auc-flow">
  <li><b>Quote.</b> The customer describes the job (software, inputs, size) and the verification method, and receives a price estimate.</li>
  <li><b>Deposit.</b> The customer funds <b>Compute Credits</b>: a prepaid deposit of SOST reserved for the job.</li>
- <li><b>Match.</b> Providers publish offers (hardware class, price, capacity, bond). Among the offers that fit the job and the customer&rsquo;s price limit, the <b>protocol draws</b> the providers at random, weighted by bond, from a seed fixed after the job is opened. Nobody picks the winners.</li>
+ <li><b>Match.</b> Providers publish offers (hardware class, price, capacity, bond). Among the offers that fit the job and the customer&rsquo;s price limit, the <b>protocol entropic selections</b> the providers at random, weighted by bond, from a seed fixed after the job is opened. Nobody picks the winners.</li>
  <li><b>Assign.</b> The job is split into work units, each sent to one or more providers.</li>
  <li><b>Execute.</b> Providers run the work units on their CPUs or GPUs with the reference software.</li>
  <li><b>Verify.</b> Results are checked automatically by <b>Autonomous Verification Nodes</b>: bonded nodes drawn by the protocol that re-execute randomly selected pieces, after a commit&ndash;reveal that stops copying. Disagreements go to larger drawn committees and are decided by the consensus rules. No human auditor, moderator or arbitrator approves anything.</li>
@@ -119,7 +119,7 @@ body{background:#02040a}
 <script src="universe/core/u-auc.js?v=auc20261130" defer></script>
 <script src="js/v16-jackpot-notice.js?v=v17p1208" defer></script>
 <script>window.SOSTU_NAV_FROM_ROOT=true;window.SOSTU_SECTION='mining'</script>
-<script src="universe/core/u-nav.js?v=sk20261201b"></script>
+<script src="universe/core/u-nav.js?v=er1208"></script>
 <script src="universe/core/u-legacy-skin.js?v=rs20261112g"></script>
 </body>
 </html>
