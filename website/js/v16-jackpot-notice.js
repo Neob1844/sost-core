@@ -48,7 +48,7 @@
         ['NIST test vectors: ML-DSA and SLH-DSA', 1], ['ML-DSA cross-test between two independent implementations', 1],
         ['SLH-DSA cross-test between two independent implementations', 1], ['Size, CPU, RAM and sync measurements', 0],
         ['Architecture decision (incl. two mandatory signature families)', 0], ['Post-quantum addresses and transactions, no downgrade path (lab tests passed)', 1],
-        ['Post-quantum wallets', 0], ['SbPoW: separate block-signing, mining-identity, reward and custody keys (lab tests passed)', 1],
+        ['Post-quantum wallets', 0], ['Change to a fresh address by default, classical and post-quantum, recoverable from the backup (lab tests passed)', 1], ['SbPoW: separate block-signing, mining-identity, reward and custody keys (lab tests passed)', 1],
         ['Voluntary migration of existing coins', 0], ['Adversarial validation', 0]] },
       { key: 'aegis', label: 'AEGIS', long: 'SOST AEGIS — Dynamic Adaptive Security', state: 'PARTLY LIVE', m: [
         ['WATCH network monitor (every 5 min, read-only)', 1], ['Quantum-exposure monitor', 1], ['Secret scanning on every GitHub push', 1],
@@ -60,8 +60,8 @@
         ['Regression battery 223/223 (RC18)', 1], ['Reproducible build (RC18)', 1], ['Replay from genesis, 35,814 blocks, 0 mismatches (RC18)', 1],
         ['Post-quantum signed official binaries: ML-DSA-87 + SLH-DSA (lab tests passed)', 1],
         ['Full sync from genesis to the mainnet tip (RC18, 35,814 blocks, 0 rejections)', 1], ['Post-quantum security gate', 0], ['Consensus freeze', 0], ['Official release', 0], ['Activation', 0]] },
-      { key: 'vdf', label: 'Jackpot VDF', long: 'Jackpot resolved by a VDF', state: 'IN CANDIDATE', m: [
-        ['VDF implementation', 1], ['VDF tests', 1], ['Included in the V17 candidate', 1], ['Independent review', 0], ['Activation', 0]] },
+      { key: 'vdf', label: 'Jackpot VDF', long: 'Entropic Reward (Jackpot and DTD) resolved by a VDF', state: 'IN CANDIDATE', m: [
+        ['VDF implementation', 1], ['VDF tests', 1], ['Included in the V17 candidate', 1], ['DTD also VDF-resolved and uniform among eligible miners (lab branch, independent audit passed)', 1], ['Independent review', 0], ['Activation', 0]] },
       { key: 'uc', label: 'Compute', long: 'SOST Autonomous Useful Compute', state: 'LAB', m: [
         ['Useful Compute market (lab)', 1], ['Wallet-signed jobs on a 3-node devnet', 1], ['CPU ONLY / GPU ONLY / FULL executor on real hardware', 1],
         ['Included in the V17 candidate', 1], ['Public testnet', 0], ['Real commercial payments', 0]] },
