@@ -1291,9 +1291,9 @@ createCollapsibleProducerList('dwzJpListPanel','winner list');
 
   function v2Heights(t,n){ var hs=[]; for(var h=V2FIRST; h<=t; h+=CAD){ if(!n||h>t-n) hs.push(h); } return hs; }
   function renderJp(){
-    var t=tip(); if(!t){ empty('dwzJpEmpty','Loading jackpot<br>draws&hellip;'); return; }
+    var t=tip(); if(!t){ empty('dwzJpEmpty','Loading Jackpot<br>Entropic Reward events&hellip;'); return; }
     var hs=v2Heights(t,nFor(st.jp));
-    if(!hs.length){ empty('dwzJpEmpty','No Jackpot V2 entropic selection<br>in this period'); table('dwzJpBody',[],1); met('dwzJpMet',[['DRAWS','0']]); var cv=document.getElementById('dwzJp'); if(cv) cv.getContext('2d').clearRect(0,0,cv.width,cv.height); return; }
+    if(!hs.length){ empty('dwzJpEmpty','No Jackpot V2 entropic selection<br>in this period'); table('dwzJpBody',[],1); met('dwzJpMet',[['EVENTS','0']]); var cv=document.getElementById('dwzJp'); if(cv) cv.getContext('2d').clearRect(0,0,cv.width,cv.height); return; }
     var need=hs.filter(function(h){return !jpCache[h];});
     if(need.length && window.SJP && typeof window.SJP.gatherDraw==='function'){
       empty('dwzJpEmpty','Reading '+need.length+' entropic selection'+(need.length>1?'s':'')+'&hellip;');
@@ -2202,7 +2202,7 @@ diffhist:'DIFF HISTORY \u2014 Difficulty Over Time\n\nShows how mining difficult
         <th title="Consecutive epochs with a valid heartbeat, ending at the current or last completed epoch.">CURRENT STREAK</th>
         <th title="Latest epoch with a heartbeat included in a canonical block.">LAST VERIFIED EPOCH</th>
         <th>STATUS</th>
-        <th title="NODE condition of the next Jackpot V2 draw: heartbeats in the last completed epochs (3 of 4, ramped). PoW blocks are a separate condition. Cross-checked against the node's own getjackpotv2audit.">NEXT ENTROPIC SELECTION (NODE)</th>
+        <th title="NODE condition of the next Jackpot V2 Entropic Reward: heartbeats in the last completed epochs (3 of 4, ramped). PoW blocks are a separate condition. Cross-checked against the node's own getjackpotv2audit.">NEXT ENTROPIC SELECTION (NODE)</th>
       </tr></thead><tbody id="bnBody"><tr><td colspan="8" style="text-align:center;color:var(--text3);padding:20px">loading&hellip;</td></tr></tbody></table></div>
       <div style="font-size:8px;color:var(--text3);margin-top:8px;line-height:1.8;font-family:var(--code)">
         From canonical blocks only: every <b>NODE_BIND</b> and <b>NODE_HEARTBEAT</b> since #30,000, replayed in height order (reorg-safe). A heartbeat names its epoch and the canonical tip it saw, and consensus only accepts it if both are right.
@@ -3064,7 +3064,7 @@ function dtdEligibilityBanner(height, progressHtml){
     +era(e2,'Blocks 12,100 &rarr; 25,000 &middot; V13 gates',
         elig2+'<li>everything above &mdash; cooldown raised to <b>6 blocks</b></li><li><b>1-of-3</b> cadence (superseded at #25,000 by every-block)</li><li><b>anti-dominance gate</b>: excluded if &ge; 10% of the last 288 blocks</li><li><b>SbPoW-activity gate</b>: must have a recent SbPoW-signed block</li>','#22c55e')
     +era(e3,'Blocks 25,000 &rarr; 30,000 &middot; V15 Final Decentralization',
-        elig3+'<li>everything above</li><li><b>+ recency window</b>: must have mined &ge; 1 block in the last <b>5,000</b> (20,000 at a jackpot height) &mdash; active miners only</li><li><b>entropic selection cadence 3-of-3</b>: the DTD now draws on <b>every block</b>, superseding the 1-of-3 steady state</li><li><b>50% miner / 50% DTD</b> every block (Gold-Vault + PoPC emission redirected to DTD)</li><li><span style="color:var(--gold)">◈</span> <b>DTD Jackpot</b>: the existing reserve returned to active miners</li><li style="color:var(--text3)">No PoPC-contract requirement &mdash; the old PoPC eligibility gate is retired (DTD never requires PoPC)</li>','#c084fc')
+        elig3+'<li>everything above</li><li><b>+ recency window</b>: must have mined &ge; 1 block in the last <b>5,000</b> (20,000 at a jackpot height) &mdash; active miners only</li><li><b>entropic selection cadence 3-of-3</b>: the DTD now selects on <b>every block</b>, superseding the 1-of-3 steady state</li><li><b>50% miner / 50% DTD</b> every block (Gold-Vault + PoPC emission redirected to DTD)</li><li><span style="color:var(--gold)">◈</span> <b>DTD Jackpot</b>: the existing reserve returned to active miners</li><li style="color:var(--text3)">No PoPC-contract requirement &mdash; the old PoPC eligibility gate is retired (DTD never requires PoPC)</li>','#c084fc')
     +era(e4,'From block 30,000 &middot; V30000 rules &middot; software V30000 &mdash; current miners only',
         elig4+'<li><b>recency tightened to 288 blocks</b> (~2 days), at EVERY height &mdash; the wider jackpot-height window is gone, because the jackpot now has its own winner</li>'
         +'<li><b>cooldown yields</b>: the 6-block recent-producer exclusion is skipped when applying it would leave the entropic selection with nobody</li>'
@@ -3328,7 +3328,7 @@ async function _renderDTDHistory(body,title,silent){
     summary+=cell('unique miners',rows.filter(function(r){return r.minedBlocks>0;}).length,'var(--orange)');
     summary+=cell('known non-zero balances',nonZero||'n/a','var(--green)');
     // DTD entropic selection cadence. Three eras, not two: the 1-of-3 steady state was
-    // itself superseded at V15 (#25,000), from which every block draws.
+    // itself superseded at V15 (#25,000), from which every block has its own selection.
     // is_lottery_block() returns true unconditionally at height >= V15_HEIGHT.
     var phase2Start=7100,bootstrapEnd=phase2Start+5000,V15_H=25000;
     var bootstrapLeft=Math.max(0,bootstrapEnd-height);
@@ -10836,7 +10836,7 @@ window.addEventListener('load',function(){ setTimeout(fetchSostChart,400); });
       ? ('<div style="border:1px solid #f5b301;border-radius:6px;padding:8px 10px;margin-bottom:8px;background:rgba(245,179,1,.06)">'
          +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>LAST ENTROPIC SELECTION #'+fc(_ld.h)+' &middot; JACKPOT V2</b><span style="font-size:8px;letter-spacing:.8px;color:#0a0a0c;background:#f5b301;padding:2px 6px;border-radius:4px;font-weight:800">VERIFIED &middot; ROLLOVER</span></div>'
          +'<div style="margin-top:5px;font-size:11px"><b style="color:#f5b301">NO ELIGIBLE WINNER</b> &middot; candidates '+fc(_ld.cand||0)+' &middot; eligible 0 &middot; <b>0 SOST paid</b> &middot; <b style="color:#ffd166">+'+(Math.round(_ld.rolled*1e4)/1e4)+' SOST rolled over</b> to #'+fc(_ld.h+CAD)+'</div>'
-         +(_ld.dtdWinner?('<div style="font-size:10px;color:var(--text3);margin-top:3px">Normal DTD of block #'+fc(_ld.h)+' (a different draw): <span class="sjp-w" onclick="showAddress(\''+esc(_ld.dtdWinner)+'\')" style="color:#22d3ee;cursor:pointer">'+esc(_sw(_ld.dtdWinner))+'</span> +'+(Math.round((_ld.dtd||0)*1e4)/1e4)+' SOST</div>'):'')
+         +(_ld.dtdWinner?('<div style="font-size:10px;color:var(--text3);margin-top:3px">Normal DTD of block #'+fc(_ld.h)+' (a different Entropic Reward event): <span class="sjp-w" onclick="showAddress(\''+esc(_ld.dtdWinner)+'\')" style="color:#22d3ee;cursor:pointer">'+esc(_sw(_ld.dtdWinner))+'</span> +'+(Math.round((_ld.dtd||0)*1e4)/1e4)+' SOST</div>'):'')
          +'</div>')
       : '';
     var _wshort=_w?(_w.length>16?_w.substr(0,10)+'…'+_w.substr(-4):_w):'—';
@@ -10855,7 +10855,7 @@ window.addEventListener('load',function(){ setTimeout(fetchSostChart,400); });
     // the chain — so the two buttons are gated separately. Before this, a visitor
     // whose last-winner lookup had not landed yet saw no way into the archive at all.
     var _replayOne=(paid>0&&_w)?'<button class="sjpd-x" id="sjpd-replay" style="margin:0">&#127920; Replay last jackpot</button>':'';
-    var _archiveOne='<button class="sjpd-x" id="sjpd-archive-btn" style="margin:0;border-color:#2b7a3d;color:#39ff14">&#128220; View all draws'+(_drawsN>0?' ('+_drawsN+')':'')+'</button>';
+    var _archiveOne='<button class="sjpd-x" id="sjpd-archive-btn" style="margin:0;border-color:#2b7a3d;color:#39ff14">&#128220; View all Entropic Reward events'+(_drawsN>0?' ('+_drawsN+')':'')+'</button>';
     var replayBtn='<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">'+_replayOne+_archiveOne+'</div>';
     // JACKPOT ELIGIBLE (20k): FINAL (getlotteryaudit at a mined jackpot height) >
     // PRELIMINARY (future eligible_addresses[] preview at tip) > pending label.
@@ -10941,12 +10941,12 @@ window.addEventListener('load',function(){ setTimeout(fetchSostChart,400); });
              'onclick="event.stopPropagation();if(window.SJP&&window.SJP.openArchive)window.SJP.openArchive();">'+
           '<div class="sjpd-l" style="color:#39ff14">\uD83D\uDCDC JACKPOT ENTROPIC SELECTIONS</div>'+
           '<div class="sjpd-v g">'+_drawsD+'</div>'+
-          '<div style="font-size:8px;color:var(--text3);margin-top:2px;line-height:1.35">draws held \u00B7 no-winner draws: <b>'+_noWinD+'</b> \u00B7 click for the archive</div>'+
+          '<div style="font-size:8px;color:var(--text3);margin-top:2px;line-height:1.35">events held \u00B7 events with no winner: <b>'+_noWinD+'</b> \u00B7 click for the archive</div>'+
         '</div>'+
         '<div class="sjpd-c" style="cursor:pointer" title="Click to open the full jackpot archive" '+
              'onclick="event.stopPropagation();if(window.SJP&&window.SJP.openArchive)window.SJP.openArchive();">'+
           '<div class="sjpd-l">JACKPOTS PAID</div><div class="sjpd-v">'+_paidD+'</div>'+
-          '<div style="font-size:8px;color:var(--text3);margin-top:2px">draws with a winner (jackpot tx on chain)</div>'+
+          '<div style="font-size:8px;color:var(--text3);margin-top:2px">events with a winner (jackpot tx on chain)</div>'+
         '</div>'+
         '<div class="sjpd-c" style="cursor:pointer" title="Total SOST paid out via DTD Jackpot so far — on-chain sum of every paid jackpot amount. Click to view all winners." '+
              'onclick="event.stopPropagation();if(window.SJP&&window.SJP.openArchive)window.SJP.openArchive();">'+
@@ -11288,7 +11288,7 @@ table.sjpa-t tr:hover td{background:rgba(57,255,20,.05)}
   // the jackpot is paid only when the block carries the jackpot transaction. From #30,000
   // (Jackpot V2) eligibility comes from getjackpotv2audit; with 0 eligible nothing is paid
   // and the pot rolls over. The NORMAL DTD of the same block (lottery_payout /
-  // lottery_winner_address) is a different draw and is reported separately.
+  // lottery_winner_address) is a different Entropic Reward event and is reported separately.
   var V2H=30000;
   function gather(h){
     var out={h:h, hash:null, winner:null, amount:null, txid:null, dtd:null, dtdWinner:null, elig:null, cand:null, ts:null, v2:h>=V2H, rolled:null, ok:false};
@@ -11316,7 +11316,7 @@ table.sjpa-t tr:hover td{background:rgba(57,255,20,.05)}
       var nx=o.h+CAD;
       if(o.winner) return '<span style="color:#39ff14">&#127942; jackpot paid</span> to <span class="td-link" style="color:#39ff14;font-family:monospace;font-size:11px" onclick="showAddress(\''+esc(o.winner)+'\')">'+esc(short(o.winner))+'</span> <b style="color:#ffd166">+'+amtSost(o.amount)+' SOST</b> <span style="color:var(--text3)">// '+(o.v2?'Jackpot V2':'DTD Jackpot (pre-V2)')+(o.elig!=null?' \u00B7 eligible '+fc(o.elig):'')+'</span>';
       if(o.rolled!=null) return '<b style="color:#f5b301">NO ELIGIBLE WINNER</b> <span style="color:var(--text3)">// Jackpot V2 \u00B7 candidates '+fc(o.cand||0)+' \u00B7 eligible 0 \u00B7 <b style="color:var(--text)">0 SOST paid</b> \u00B7 <b style="color:#ffd166">+'+amtSost(o.rolled)+' SOST rolled over</b> to #'+fc(nx)+'</span>';
-      if(!o.ok) return '<span style="color:var(--text3)">draw data unavailable (node RPC)</span>';
+      if(!o.ok) return '<span style="color:var(--text3)">event data unavailable (node RPC)</span>';
       return '<span style="color:var(--text3)">no jackpot transaction in this block \u00B7 eligible '+fc(o.elig)+'</span>';
     });
   };
@@ -11353,8 +11353,8 @@ table.sjpa-t tr:hover td{background:rgba(57,255,20,.05)}
     if(!list.length){ body.innerHTML='<div class="sjpa-empty">No jackpot entropic selections yet.</div>'; return; }
     var totalJp=paid.reduce(function(s,o){return s+((typeof o.amount==='number')?o.amount:parseFloat(o.amount||0));},0);
     var totalDtd=list.reduce(function(s,o){return s+((o.dtd!=null)?o.dtd:0);},0);
-    var sum='<div class="sjpa-sum"><b>'+list.length+'</b> draw'+(list.length>1?'s':'')+' · <b>'+paid.length+'</b> jackpot'+(paid.length!==1?'s':'')+' paid · <b>'+nowin.length+'</b> without an eligible winner (rolled over) · jackpot paid in total <b>+'+amtSost(totalJp)+' SOST</b> · reconstructed from the canonical chain'
-      +'<br><span style="font-weight:400">The NORMAL DTD column is the ordinary per-block DTD of the same block: a different draw with its own winner. Normal DTD paid in these blocks: '+amtSost(totalDtd)+' SOST.</span></div>';
+    var sum='<div class="sjpa-sum"><b>'+list.length+'</b> event'+(list.length>1?'s':'')+' · <b>'+paid.length+'</b> jackpot'+(paid.length!==1?'s':'')+' paid · <b>'+nowin.length+'</b> without an eligible winner (rolled over) · jackpot paid in total <b>+'+amtSost(totalJp)+' SOST</b> · reconstructed from the canonical chain'
+      +'<br><span style="font-weight:400">The NORMAL DTD column is the ordinary per-block DTD of the same block: a different Entropic Reward event with its own winner. Normal DTD paid in these blocks: '+amtSost(totalDtd)+' SOST.</span></div>';
     var rows=list.map(rowHtml).join('');
     body.innerHTML=sum+'<div class="sjpa-wrap"><table class="sjpa-t"><thead><tr>'+
       '<th>BLOCK</th><th>AGE</th><th>JACKPOT WINNER</th><th>DTD JACKPOT</th><th>NORMAL DTD (same block)</th><th>JACKPOT ELIGIBLE</th><th>TX</th><th>STATUS</th>'+
@@ -11603,7 +11603,7 @@ table.sjpa-t tr:hover td{background:rgba(57,255,20,.05)}
 </script>
 <script>
 /* Jackpot V2 ELIGIBILITY INSPECTOR — presentation only. Every verdict is the node's getjackpotv2audit;
-   reasons, per-epoch status, the ramp, the worked example and the earliest still-reachable draw are computed
+   reasons, per-epoch status, the ramp, the worked example and the earliest still-reachable event are computed
    server-side by ops/node-participation-indexer.py and published in /api/node_participation.json. */
 (function(){
   function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]);});}
@@ -11684,7 +11684,7 @@ table.sjpa-t tr:hover td{background:rgba(57,255,20,.05)}
         'One valid heartbeat per epoch is enough. An epoch is '+n(R.epoch_length||DATA.epoch_length)+' blocks, about 48 hours at the 10-minute target; the node does <b>not</b> need to heartbeat every block. Automatic heartbeat normally handles this when the NODE_BIND is active, the correct node key is loaded and the node is running.')+
       sec('WHAT IS AN EPOCH','<table class="eli-tb">'+cal+'</table>A heartbeat must be confirmed inside its own epoch. Once an epoch has closed it cannot be filled retroactively — this prevents backdating node participation.<br><br><b>Epoch states</b><br><span class="eli-yes">✅ CONFIRMED</span> a valid heartbeat exists for this epoch.<br><span class="eli-no">❌ MISSING</span> the miner was already bound during the epoch but no valid heartbeat was confirmed.<br><span class="eli-na">○ BEFORE NODE_BIND</span> the NODE_BIND was not active yet; a heartbeat was impossible for that period. This does not mean the node failed.<br><span class="eli-pend">⏳ PENDING</span> the epoch is still open or in the future.<br><span class="eli-unk">? UNKNOWN</span> the data source cannot determine the state right now.')+
       sec('EXAMPLE','<b>LATE NODE_BIND EXAMPLE</b><br>A miner creates its NODE_BIND during epoch '+ex.bind_epoch+' and then confirms heartbeats in epochs '+(ex.heartbeat_epochs||[]).join(', ')+'.<br><span class="eli-na">○ Epoch 0 — BEFORE NODE_BIND</span>'+(ex.heartbeat_epochs||[]).map(function(e){return '<br><span class="eli-yes">✅ Epoch '+e+' — CONFIRMED</span>';}).join('')+'<table class="eli-tb">'+exr+'</table>The miner was not penalized: it simply entered after the first completed epoch, so during the bootstrap there was not yet enough completed heartbeat history. Once the permanent '+rq+'-of-'+rw+' regime starts, that old epoch before the NODE_BIND is absorbed by the rolling window, and that entropic selection is its earliest possible eligibility.<br><span class="eli-na">Computed by the same index code that explains the live candidates.</span>')+
-      sec('DOES MINING TOO MUCH EXCLUDE ME?','<b>No — not in Jackpot V2.</b> There is no recent-winner cooldown and no DTD anti-dominance exclusion. Once eligible, <b>draw weight = valid PoW blocks</b> in the previous '+n(j.pow_window)+'.<br>Example: miner A 1,300 blocks, miner B 545 blocks; if both are eligible, A weighs 1,300 and B 545. The larger miner has more weight; it is never excluded for being dominant. (DTD NORMAL is a different mechanism with its own rules.)')+
+      sec('DOES MINING TOO MUCH EXCLUDE ME?','<b>No — not in Jackpot V2.</b> There is no recent-winner cooldown and no DTD anti-dominance exclusion. Once eligible, under the <b>current V16 rule</b> the selection weight = <b>valid PoW blocks</b> in the previous '+n(j.pow_window)+'.<br>Example: miner A 1,300 blocks, miner B 545 blocks; if both are eligible, A weighs 1,300 and B 545. The larger miner has more weight; it is never excluded for being dominant. <b>From V17 (target #45,000, not active yet) the Jackpot becomes uniform: every eligible miner has exactly the same chance (1/N), whatever its hashrate.</b> (DTD NORMAL is a different mechanism with its own rules.)')+
       sec('DO I HAVE TO SEND HEARTBEATS MANUALLY?','Normally, no. If the node is running, uses the same node key registered by its NODE_BIND and has automatic heartbeat enabled, it sends one heartbeat during each epoch by itself. There is no need to send one every few hours: the requirement is at least one valid confirmed heartbeat per relevant epoch.')+
       sec('WHY DOES JACKPOT V2 REQUIRE HEARTBEATS?','The Jackpot rewards both real mining and verified node participation. PoW sets a miner’s weight; NODE_BIND and heartbeats decide whether that miner is eligible. This stops an old or inactive node identity from staying eligible forever.')+
       '<div class="eli-simple"><b>IN SIMPLE TERMS</b><br>Mining proves work. NODE_BIND proves the mining identity is linked to a node key. Heartbeats prove continued node participation over time.<br>You do not need a heartbeat every block — one valid heartbeat per epoch is enough. After the bootstrap period the rule stabilizes at 3 valid heartbeat epochs out of the last 4.</div>';
@@ -11694,7 +11694,7 @@ table.sjpa-t tr:hover td{background:rgba(57,255,20,.05)}
     if(!b) return;
     if(!j){ b.innerHTML='<div class="eli-unk">? Eligibility data unavailable right now.</div>'; return; }
     document.getElementById('eliTitle').innerHTML='JACKPOT V2 ELIGIBILITY &middot; NEXT ENTROPIC SELECTION #'+n(j.height);
-    document.getElementById('eliSub').innerHTML='Eligibility is based on three independent requirements: PoW activity, an active NODE_BIND, and the required heartbeat history.<br><span class="eli-na">Verdicts: the node’s getjackpotv2audit · explanations: chain index at tip #'+n(d.tip)+' · eligible '+n(j.eligible_count)+' · total draw weight '+n(j.total_weight)+'</span>';
+    document.getElementById('eliSub').innerHTML='Eligibility is based on three independent requirements: PoW activity, an active NODE_BIND, and the required heartbeat history.<br><span class="eli-na">Verdicts: the node’s getjackpotv2audit · explanations: chain index at tip #'+n(d.tip)+' · eligible '+n(j.eligible_count)+' · total selection weight '+n(j.total_weight)+'</span>';
     b.innerHTML='<div class="eli-hd"><span>ADDRESS</span><span>POW</span><span>NODE</span><span>HB</span><span>ELIGIBLE</span></div>'+
       ((j.candidates||[]).length?j.candidates.map(function(c){return row(c,j,focus&&c.address===focus);}).join(''):'<div class="eli-na">No PoW candidates in the '+n(j.pow_window)+'-block window.</div>')+guide(j);
     if(focus){ var inp=document.getElementById('eliIn'); if(inp) inp.value=focus; lookup(focus); var r=b.querySelector('.eli-row.open'); if(r) r.scrollIntoView({block:'center'}); }

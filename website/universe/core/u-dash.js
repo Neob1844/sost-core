@@ -103,10 +103,10 @@
   function jobStep(id, toEnd) {
     var j = D.jobs.filter(function (x) { return x.id === id; })[0]; if (!j || j.step >= 5 || j.out) return;
     do {
-      if (j.scen === 'cancel' && j.step === 0) {   // cancelled before the draw: full refund of the locked deposit
-        j.out = 'CANCELLED'; D.aucLocked = r2(D.aucLocked - (j.q.total - FEE)); log('auc', 'warn', T('UCM-2 CANCEL before the draw: deposit refunded in full.', 'UCM-2 CANCEL antes del sorteo: depósito devuelto íntegro.'), r2(j.q.total - FEE)); break; }
+      if (j.scen === 'cancel' && j.step === 0) {   // cancelled before the selection: full refund of the locked deposit
+        j.out = 'CANCELLED'; D.aucLocked = r2(D.aucLocked - (j.q.total - FEE)); log('auc', 'warn', T('UCM-2 CANCEL before the selection: deposit refunded in full.', 'UCM-2 CANCEL antes del sorteo: depósito devuelto íntegro.'), r2(j.q.total - FEE)); break; }
       j.step++; newBlock();
-      if (j.step === 1) log('auc', 'info', T('Draw: ' + j.prov + ' bonded providers selected by consensus seed.', 'Sorteo: ' + j.prov + ' proveedores con fianza elegidos por la semilla del consenso.'), 0);
+      if (j.step === 1) log('auc', 'info', T('Selection: ' + j.prov + ' bonded providers selected by consensus seed.', 'Sorteo: ' + j.prov + ' proveedores con fianza elegidos por la semilla del consenso.'), 0);
       if (j.step === 2) log('auc', 'info', T('Providers committed result hashes (' + j.mode + ').', 'Los proveedores comprometieron los hashes del resultado (' + j.mode + ').'), 0);
       if (j.step === 3) log('auc', j.scen === 'silent' ? 'warn' : 'info', j.scen === 'silent' ? T('One provider did not reveal: counted as a rejection.', 'Un proveedor no reveló: cuenta como rechazo.') : T('All results revealed.', 'Todos los resultados revelados.'), 0);
       if (j.step === 4) log('auc', j.scen === 'fraud' ? 'bad' : 'ok', j.scen === 'fraud' ? T('Audit: a sampled leaf does not match → provider REJECTED, its bond is penalised.', 'Auditoría: una hoja muestreada no coincide → proveedor RECHAZADO, su fianza es penalizada.') : T('Audit: every sampled leaf matches.', 'Auditoría: todas las hojas muestreadas coinciden.'), 0);
