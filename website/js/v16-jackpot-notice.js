@@ -68,14 +68,14 @@
       { key: 'bridge', label: 'Bridge', long: 'SOST–wSOST Atomic Bridge', state: 'LAB · NO REAL FUNDS', m: [
         ['1:1 mint/burn contracts (lab)', 1], ['Keyless relay end-to-end (lab)', 1], ['Contract size and limit checks (lab)', 1],
         ['Integration into the V17 candidate: keyless, closed on mainnet (candidate tests passed)', 1], ['Contract test suite 207/207 (lab)', 1],
-        ['Full end-to-end devnet test of the keyless bridge', 0], ['Critical reviews closed', 0], ['Real funds', 0]] },
+        ['Full end-to-end devnet test of the keyless bridge (61/61)', 1], ['Critical reviews closed', 0], ['Real funds', 0]] },
       { key: 'ua', label: 'Assets', long: 'Universal Assets', state: 'ISSUANCE OFF', m: [
         ['Issuance, freeze and recovery rules', 1], ['Included in the V17 candidate', 1], ['Studio simulator on the web', 1],
         ['Regulatory GO', 0], ['Public issuance', 0]] },
       { key: 'sk', label: 'SpectralKey', long: 'SpectralKey — Powered by ConvergenceX', state: 'LAB', m: [
         ['Research prototype', 1], ['Web Studio demo', 1], ['Post-quantum key wrap with ML-KEM-1024 (lab tests passed, 18/18)', 1],
         ['Decentralised attempt limiting on a devnet (lab tests passed)', 1], ['Zero-knowledge proofs (lab tests passed)', 1],
-        ['Zero-knowledge integrated into authentication', 0], ['End-to-end authentication validated', 0], ['Security criteria met', 0],
+        ['Zero-knowledge integrated into authentication (lab 18/18, browser 18/18)', 1], ['End-to-end authentication validated', 0], ['Security criteria met', 0],
         ['Wallet integration', 0]] }
     ],
     bridgeLevels: [2000, 20000, 200000],
