@@ -48,7 +48,7 @@
         ['NIST test vectors: ML-DSA and SLH-DSA', 1], ['ML-DSA cross-test between two independent implementations', 1],
         ['SLH-DSA cross-test between two independent implementations', 1], ['Size, CPU, RAM and sync measurements', 0],
         ['Architecture decision (incl. two mandatory signature families)', 0], ['Post-quantum addresses and transactions, no downgrade path (lab tests passed)', 1],
-        ['Post-quantum wallets', 0], ['SbPoW: separate block-signing, mining-identity, reward and custody keys', 0],
+        ['Post-quantum wallets', 0], ['SbPoW: separate block-signing, mining-identity, reward and custody keys (lab tests passed)', 1],
         ['Voluntary migration of existing coins', 0], ['Adversarial validation', 0]] },
       { key: 'aegis', label: 'AEGIS', long: 'SOST AEGIS — Dynamic Adaptive Security', state: 'PARTLY LIVE', m: [
         ['WATCH network monitor (every 5 min, read-only)', 1], ['Quantum-exposure monitor', 1], ['Secret scanning on every GitHub push', 1],
@@ -56,8 +56,8 @@
         ['Second independent observer', 0], ['Continuous fuzzing', 0], ['SENTRY review of every change', 0], ['Security Control Room (lab tests passed)', 1],
         ['Entropy and signature nonce-reuse watch (lab tests passed)', 1], ['Release mirror watch against the signed manifest (lab tests passed)', 1],
         ['Coordinated disclosure process', 0]] },
-      { key: 'v17', label: 'V17 core', long: 'V17 candidate (' + 'RC17' + ')', state: 'VALIDATION', m: [
-        ['Regression battery 220/220 (RC17)', 1], ['Reproducible build (RC17)', 1], ['Replay from genesis, 35,815 blocks (passed on RC16; RC17 re-run pending)', 1],
+      { key: 'v17', label: 'V17 core', long: 'V17 candidate (' + 'RC18' + ')', state: 'VALIDATION', m: [
+        ['Regression battery 223/223 (RC18)', 1], ['Reproducible build (RC18)', 1], ['Replay from genesis, 35,814 blocks, 0 mismatches (RC18)', 1],
         ['Post-quantum signed official binaries: ML-DSA-87 + SLH-DSA (lab tests passed)', 1],
         ['Full sync from genesis', 0], ['Post-quantum security gate', 0], ['Consensus freeze', 0], ['Official release', 0], ['Activation', 0]] },
       { key: 'vdf', label: 'Jackpot VDF', long: 'Jackpot resolved by a VDF', state: 'IN CANDIDATE', m: [
@@ -67,12 +67,15 @@
         ['Included in the V17 candidate', 1], ['Public testnet', 0], ['Real commercial payments', 0]] },
       { key: 'bridge', label: 'Bridge', long: 'SOST–wSOST Atomic Bridge', state: 'LAB · NO REAL FUNDS', m: [
         ['1:1 mint/burn contracts (lab)', 1], ['Keyless relay end-to-end (lab)', 1], ['Contract size and limit checks (lab)', 1],
-        ['Integration into the V17 candidate', 0], ['Critical reviews closed', 0], ['Real funds', 0]] },
+        ['Integration into the V17 candidate: keyless, closed on mainnet (candidate tests passed)', 1], ['Contract test suite 207/207 (lab)', 1],
+        ['Full end-to-end devnet test of the keyless bridge', 0], ['Critical reviews closed', 0], ['Real funds', 0]] },
       { key: 'ua', label: 'Assets', long: 'Universal Assets', state: 'ISSUANCE OFF', m: [
         ['Issuance, freeze and recovery rules', 1], ['Included in the V17 candidate', 1], ['Studio simulator on the web', 1],
         ['Regulatory GO', 0], ['Public issuance', 0]] },
-      { key: 'sk', label: 'SpectralKey', long: 'SpectralKey — Powered by ConvergenceX', state: 'RESEARCH', m: [
-        ['Research prototype', 1], ['Web Studio demo', 1], ['Post-quantum key wrap with ML-KEM-1024 (lab tests passed)', 1], ['Zero-knowledge authentication research', 0], ['Security criteria met', 0],
+      { key: 'sk', label: 'SpectralKey', long: 'SpectralKey — Powered by ConvergenceX', state: 'LAB', m: [
+        ['Research prototype', 1], ['Web Studio demo', 1], ['Post-quantum key wrap with ML-KEM-1024 (lab tests passed, 18/18)', 1],
+        ['Decentralised attempt limiting on a devnet (lab tests passed)', 1], ['Zero-knowledge proofs (lab tests passed)', 1],
+        ['Zero-knowledge integrated into authentication', 0], ['End-to-end authentication validated', 0], ['Security criteria met', 0],
         ['Wallet integration', 0]] }
     ],
     bridgeLevels: [2000, 20000, 200000],
