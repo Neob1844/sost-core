@@ -14,6 +14,7 @@ K=~/.ssh/sost_webdeploy
 PUB=$(cat "$K.pub")
 scp -q "$HERE/sost-web-deploy" "root@$HOST:/tmp/sost-web-deploy.new"
 ssh "root@$HOST" "set -e
+mkdir -p /opt/sost/web-backups && [ ! -f /usr/local/sbin/sost-web-deploy ] || cp -p /usr/local/sbin/sost-web-deploy /opt/sost/web-backups/sost-web-deploy.bak-\$(date -u +%Y%m%d_%H%M%S)
 install -o root -g root -m 0755 /tmp/sost-web-deploy.new /usr/local/sbin/sost-web-deploy && rm -f /tmp/sost-web-deploy.new
 id sostdeploy >/dev/null 2>&1 || useradd --system --create-home --shell /bin/sh sostdeploy
 usermod -s /bin/sh sostdeploy   # sshd starts the forced command through the login shell; nologin would block it

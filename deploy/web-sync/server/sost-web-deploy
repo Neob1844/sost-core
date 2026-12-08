@@ -22,7 +22,9 @@ LOG=/opt/sost/web-deploys.log
 MAX_FILES=400
 MAX_BYTES=$((60 * 1024 * 1024))
 # extensions a static website may contain
-EXT_RE='\.(html|css|js|mjs|json|webmanifest|txt|xml|svg|png|jpg|jpeg|webp|avif|gif|ico|woff|woff2|ttf|otf|vtt|pdf|mp4|webm|mp3|ogg|wav|md)$'
+EXT_RE='\.(html|css|js|mjs|json|webmanifest|txt|xml|svg|png|jpg|jpeg|webp|avif|gif|ico|woff|woff2|ttf|otf|vtt|pdf|mp4|webm|mp3|ogg|wav|md|wasm|zkey)$'
+# WebAssembly / Groth16 proving keys (SpectralKey ZK, 08-12-2026): only under universe/zk/, checked by magic bytes below
+BIN_RE='\.(wasm|zkey)$'; BIN_DIR_RE='^universe/zk/[A-Za-z0-9._-]+\.(wasm|zkey)$'
 # paths that must never be written by a deploy (server-generated data, large audio, internal pages; see EXCLUDE.txt)
 DENY_RE='^(bootstrap-chain\.json|chain-stall\.json|api/(address_earnings|block_series|block_series_genesis|control_room|dtd_history_acc|node_participation|explorer_version|positions_live)\.json|media/music/.*|sost-tokenization-dashboard\.html|dex-crypto-test\.html)$'
 
@@ -68,6 +70,7 @@ case "${A[0]}" in
       [[ "$n" != /* && "$n" != *..* && "$n" != ./* ]] || die "bad path: $n"
       [[ "$n" =~ $EXT_RE ]] || die "extension not allowed: $n"
       [[ ! "$n" =~ $DENY_RE ]] || die "excluded path: $n"
+      if [[ "$n" =~ $BIN_RE ]]; then [[ "$n" =~ $BIN_DIR_RE ]] || die "binary artifact outside universe/zk/: $n"; fi
       FILES+=("$n")
     done
     [ "${#FILES[@]}" -ge 1 ] || die "no files"
@@ -75,6 +78,13 @@ case "${A[0]}" in
     tar -xf "$T/in.tar" -C "$T/x" --no-same-owner --no-same-permissions --no-overwrite-dir
     # only regular files and directories may come out of the archive
     BAD=$(find "$T/x" ! -type f ! -type d | head -1); [ -z "$BAD" ] || die "non-regular member"
+    # binary artifacts must really be what their extension says (WebAssembly "\0asm" v1, snarkjs "zkey")
+    for f in "${FILES[@]}"; do
+      case "$f" in
+        *.wasm) [ "$(head -c 8 "$T/x/$f" | od -An -tx1 | tr -d ' \n')" = 0061736d01000000 ] || die "not a WebAssembly v1 module: $f" ;;
+        *.zkey) [ "$(head -c 4 "$T/x/$f")" = zkey ] || die "not a zkey file: $f" ;;
+      esac
+    done
     TS=$(date -u +%Y%m%d_%H%M%S)-$L; D="$BK/$TS"; mkdir -p "$D"
     EXIST=(); NEW=()
     for f in "${FILES[@]}"; do
