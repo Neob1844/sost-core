@@ -46,6 +46,21 @@
       WK.onmessage = function (e) { var m = e.data, cb = WCB[m.id]; if (!cb) return; if (m.error) { delete WCB[m.id]; cb.rej(new Error(m.error)); } else if (m.done) { delete WCB[m.id]; cb.res(m); } else if (cb.prog) cb.prog(m); };
       WK.onerror = function (e) { Object.keys(WCB).forEach(function (k) { WCB[k].rej(new Error('worker: ' + (e.message || 'failed'))); delete WCB[k]; }); }; }
     return WK; }
+  // ZK (08-12-2026): every guardian request carries a REAL Semaphore v4 zero-knowledge proof (Groth16), generated here and
+  // verified by each (simulated) guardian with the real verifier: the credential secret is proven without revealing it or
+  // any wallet address; one nullifier per request scope (the 600 s epochs of the lab protocol are not applied in the DEMO).
+  var ZKP = null;
+  function zkLoad() { if (!ZKP) ZKP = new Promise(function (res, rej) { if (root.SKZK) return res(root.SKZK); var s = document.createElement('script'); s.src = 'zk/sk-zk.bundle.js?v=skzk1';
+    s.onload = function () { root.SKZK ? res(root.SKZK) : rej(new Error('zk')); }; s.onerror = function () { ZKP = null; rej(new Error('zk')); }; document.head.appendChild(s); }); return ZKP; }
+  async function zkAuthorize(cred, gs, st) {
+    var Z = await zkLoad(); if (!cred.zk) cred.zk = Z.newIdentity(); cred.zkN = (cred.zkN || 0) + 1;
+    var msg = hx(rnd(16)), scope = 'auth|' + hx(cred.salt, 16) + '|demo-' + cred.zkN;
+    st(L('zero-knowledge proof (Groth16)…', 'prueba de conocimiento cero (Groth16)…'));
+    var t0 = performance.now(), pr = await Z.prove(cred.zk.id, cred.zk.commitment, msg, scope, 'zk/'), ms = performance.now() - t0;
+    for (var i = 0; i < gs.length; i++) { var v = await Z.verify(pr, cred.zk.commitment, msg, scope);
+      if (!v.ok) throw new Error('zk refused: ' + v.why); gs[i].nulls = gs[i].nulls || {}; if (gs[i].nulls[v.nullifier]) throw new Error('zk replay'); gs[i].nulls[v.nullifier] = 1; }
+    return ms;
+  }
   function job(msg, prog, tr) { return new Promise(function (res, rej) { var id = ++WID; msg.id = id; WCB[id] = { res: res, rej: rej, prog: prog }; worker().postMessage(msg, tr || []); }); }
 
   // ------------------------------------------------------------------ audio
@@ -460,9 +475,11 @@
     CXV.phase = 'done'; CXV.prog = 1; CXV.touch = r.touch; t.cx = performance.now() - t1; stage('cx', 'done', fmtN(r.memBytes / 1048576) + ' MiB · ' + fmtN(r.rounds) + L(' rounds · ', ' rondas · ') + fmtN(t.cx, 0) + ' ms');
     stage('gd', 'on', L('asking 2 of 3 guardians…', 'pidiendo a 2 de 3 guardianes…')); t1 = performance.now();
     var av = cred.guardians.filter(function (x) { return x.used < x.max; }); if (av.length < 2) { stage('gd', 'fail', L('guardians locked: too many attempts', 'guardianes bloqueados: demasiados intentos')); throw { lock: true }; }
-    var gA = av[0], gB = av[1]; gA.used++; gB.used++; await new Promise(function (rs) { setTimeout(rs, RM ? 0 : 420); });
+    var gA = av[0], gB = av[1]; gA.used++; gB.used++; var zms;
+    try { zms = await zkAuthorize(cred, [gA, gB], function (x) { stage('gd', 'on', x); }); }
+    catch (ez) { stage('gd', 'fail', L('guardians refused: no valid zero-knowledge proof', 'los guardianes rechazan: no hay prueba de conocimiento cero válida')); throw ez; }
     var Gk = combine(cred.shares[gA.i], cred.shares[gB.i]); t.gd = performance.now() - t1;
-    stage('gd', 'done', gA.name + ' + ' + gB.name + ' · ' + L('attempts ', 'intentos ') + gA.used + '/' + gA.max + (D.adv() ? ' · G = ' + hx(Gk, 6) + '…' : ''));
+    stage('gd', 'done', gA.name + ' + ' + gB.name + ' · ' + L('ZK proof verified ', 'prueba ZK verificada ') + fmtN(zms, 0) + ' ms · ' + L('attempts ', 'intentos ') + gA.used + '/' + gA.max + (D.adv() ? ' · G = ' + hx(Gk, 6) + '…' : ''));
     if (cred.hk) { stage('hw', 'on', L('touch the virtual key…', 'toca la llave virtual…')); await new Promise(function (rs) { setTimeout(rs, RM ? 0 : 500); }); stage('hw', 'done', L('virtual key touched (simulated)', 'llave virtual tocada (simulado)')); }
     else stage('hw', '', L('not enrolled', 'no registrada'));
     stage('kd', 'on', 'HKDF-SHA-256…'); t1 = performance.now();
@@ -838,7 +855,10 @@
     var r = await job({ job: 'stretch', seed: seed, memWords: MEMW, rounds: ROUNDS }, function (m) { ksStage('cx', 'on', (m.phase === 'fill' ? L('filling memory ', 'llenando memoria ') : L('sequential rounds ', 'rondas secuenciales ')) + Math.round(m.progress * 100) + ' %', m.phase === 'fill' ? m.progress * 0.4 : 0.4 + m.progress * 0.6); });
     ksStage('cx', 'done', fmtN(r.memBytes / 1048576) + ' MiB · ' + fmtN(r.rounds) + L(' rounds · ', ' rondas · ') + fmtN(performance.now() - t1, 0) + ' ms');
     var av = cred.guardians.filter(function (x) { return x.used < x.max; }); if (av.length < 2) { ksStage('gd', 'fail', L('guardians locked: too many attempts — use the recovery words', 'guardianes bloqueados: demasiados intentos; usa las palabras de recuperación')); wipe(p); wipe(m1); throw { lock: true }; }
-    var gA = av[0], gB = av[1]; gA.used++; gB.used++; var Gk = combine(cred.shares[gA.i], cred.shares[gB.i]); ksStage('gd', 'done', gA.name + ' + ' + gB.name);
+    var gA = av[0], gB = av[1]; gA.used++; gB.used++; var zms;
+    try { zms = await zkAuthorize(cred, [gA, gB], function (x) { ksStage('gd', 'on', x); }); }
+    catch (ez) { ksStage('gd', 'fail', L('guardians refused: no valid zero-knowledge proof', 'los guardianes rechazan: no hay prueba de conocimiento cero válida')); wipe(p); wipe(m1); throw ez; }
+    var Gk = combine(cred.shares[gA.i], cred.shares[gB.i]); ksStage('gd', 'done', gA.name + ' + ' + gB.name + ' · ' + L('ZK proof verified ', 'prueba ZK verificada ') + fmtN(zms, 0) + ' ms');
     var ikm = cat(p, r.digest, Gk), K = await hkdf(ikm, cred.salt, 'SK-DEMO-WRAP-v1'), fb = await hkdfBits(ikm, cred.salt, 'SK-STUDIO-FPR-v1', 64);
     ksStage('kd', 'done', L('key ready (non-extractable) · total ', 'clave lista (no extraíble) · total ') + fmtN(performance.now() - T0, 0) + ' ms');
     var fpr = 'SK-' + hx(fb).toUpperCase().match(/.{4}/g).join('-'); wipe(p); wipe(m1); wipe(Gk); wipe(ikm); wipe(seed); wipe(fb); return { K: K, fpr: fpr };
