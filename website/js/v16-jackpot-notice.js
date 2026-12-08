@@ -59,7 +59,7 @@
       { key: 'v17', label: 'V17 core', long: 'V17 candidate (' + 'RC18' + ')', state: 'VALIDATION', m: [
         ['Regression battery 223/223 (RC18)', 1], ['Reproducible build (RC18)', 1], ['Replay from genesis, 35,814 blocks, 0 mismatches (RC18)', 1],
         ['Post-quantum signed official binaries: ML-DSA-87 + SLH-DSA (lab tests passed)', 1],
-        ['Full sync from genesis', 0], ['Post-quantum security gate', 0], ['Consensus freeze', 0], ['Official release', 0], ['Activation', 0]] },
+        ['Full sync from genesis to the mainnet tip (RC18, 35,814 blocks, 0 rejections)', 1], ['Post-quantum security gate', 0], ['Consensus freeze', 0], ['Official release', 0], ['Activation', 0]] },
       { key: 'vdf', label: 'Jackpot VDF', long: 'Jackpot resolved by a VDF', state: 'IN CANDIDATE', m: [
         ['VDF implementation', 1], ['VDF tests', 1], ['Included in the V17 candidate', 1], ['Independent review', 0], ['Activation', 0]] },
       { key: 'uc', label: 'Compute', long: 'SOST Autonomous Useful Compute', state: 'LAB', m: [
