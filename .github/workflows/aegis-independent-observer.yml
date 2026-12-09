@@ -1,0 +1,23 @@
+name: AEGIS independent observer
+# Second independent observer (AEGIS, 09-12-2026): runs on GitHub's machines, not on the lab machine, read-only, no secrets.
+# A failed run is the alarm. Checks: network identity, chain progress, fixed history anchors, public security endpoints.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/aegis
+      - uses: actions/cache@v4
+        with:
+          path: observer_state.json
+          key: aegis-observer-${{ github.run_id }}
+          restore-keys: aegis-observer-
+      - run: python3 tools/aegis/independent_observer.py
