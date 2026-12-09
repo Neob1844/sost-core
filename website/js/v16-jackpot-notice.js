@@ -55,7 +55,7 @@
         ['Full test suite mandatory in CI', 1], ['Health-monitor SSH hardening', 1], ['Daily vulnerability watch (OSV, CISA KEV, NVD)', 1],
         ['Second independent observer', 0], ['Continuous fuzzing', 0], ['SENTRY review of every change', 0], ['Security Control Room (lab tests passed)', 1],
         ['Entropy and signature nonce-reuse watch (lab tests passed)', 1], ['Release mirror watch against the signed manifest (lab tests passed)', 1],
-        ['Coordinated disclosure process', 0]] },
+        ['Coordinated disclosure process (published, with RFC 9116 security.txt)', 1]] },
       { key: 'v17', label: 'V17 core', long: 'V17 candidate (' + 'RC20' + ')', state: 'VALIDATION', m: [
         ['Regression battery 227/227 (RC20)', 1], ['Reproducible build (RC20)', 1], ['Replay from genesis, 35,814 blocks, identical to the running network (RC20)', 1],
         ['Post-quantum signed official binaries: ML-DSA-87 + SLH-DSA (lab tests passed)', 1],
