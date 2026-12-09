@@ -56,21 +56,21 @@
         ['Second independent observer', 0], ['Continuous fuzzing', 0], ['SENTRY review of every change', 0], ['Security Control Room (lab tests passed)', 1],
         ['Entropy and signature nonce-reuse watch (lab tests passed)', 1], ['Release mirror watch against the signed manifest (lab tests passed)', 1],
         ['Coordinated disclosure process', 0]] },
-      { key: 'v17', label: 'V17 core', long: 'V17 candidate (' + 'RC18' + ')', state: 'VALIDATION', m: [
-        ['Regression battery 223/223 (RC18)', 1], ['Reproducible build (RC18)', 1], ['Replay from genesis, 35,814 blocks, 0 mismatches (RC18)', 1],
+      { key: 'v17', label: 'V17 core', long: 'V17 candidate (' + 'RC19' + ')', state: 'VALIDATION', m: [
+        ['Regression battery 227/227 (RC19)', 1], ['Reproducible build (RC19)', 1], ['Replay from genesis, 35,814 blocks, identical to the running network (RC19)', 1],
         ['Post-quantum signed official binaries: ML-DSA-87 + SLH-DSA (lab tests passed)', 1],
-        ['Full sync from genesis to the mainnet tip (RC18, 35,814 blocks, 0 rejections)', 1], ['Post-quantum security gate', 0], ['Consensus freeze', 0], ['Official release', 0], ['Activation', 0]] },
+        ['Full sync from genesis to the mainnet tip (RC18, 35,814 blocks, 0 rejections)', 1], ['Network partition, flood and 10,000-block deep-reorg recovery tests (lab tests passed)', 1], ['Post-quantum security gate', 0], ['Consensus freeze', 0], ['Official release', 0], ['Activation', 0]] },
       { key: 'vdf', label: 'Jackpot VDF', long: 'Entropic Reward (Jackpot and DTD) resolved by a VDF', state: 'IN CANDIDATE', m: [
         ['VDF implementation', 1], ['VDF tests', 1], ['Included in the V17 candidate', 1], ['DTD also VDF-resolved and uniform among eligible miners (lab branch, independent audit passed)', 1], ['Independent review', 0], ['Activation', 0]] },
       { key: 'uc', label: 'Compute', long: 'SOST Autonomous Useful Compute', state: 'LAB', m: [
         ['Useful Compute market (lab)', 1], ['Wallet-signed jobs on a 3-node devnet', 1], ['CPU ONLY / GPU ONLY / FULL executor on real hardware', 1],
-        ['Included in the V17 candidate', 1], ['Public testnet', 0], ['Real commercial payments', 0]] },
+        ['Included in the V17 candidate', 1], ['Customers protected when a provider withholds its result: automatic dispute (lab tests passed, 95/95)', 1], ['Public testnet', 0], ['Real commercial payments', 0]] },
       { key: 'bridge', label: 'Bridge', long: 'SOST–wSOST Atomic Bridge', state: 'LAB · NO REAL FUNDS', m: [
         ['1:1 mint/burn contracts (lab)', 1], ['Keyless relay end-to-end (lab)', 1], ['Contract size and limit checks (lab)', 1],
         ['Integration into the V17 candidate: keyless, closed on mainnet (candidate tests passed)', 1], ['Contract test suite 207/207 (lab)', 1],
         ['Full end-to-end devnet test of the keyless bridge (61/61)', 1], ['Critical reviews closed', 0], ['Real funds', 0]] },
       { key: 'ua', label: 'Assets', long: 'Universal Assets', state: 'ISSUANCE OFF', m: [
-        ['Issuance, freeze and recovery rules', 1], ['Included in the V17 candidate', 1], ['Studio simulator on the web', 1],
+        ['Issuance, freeze and recovery rules', 1], ['Included in the V17 candidate', 1], ['Studio simulator on the web', 1], ['Keyless opening gate: only miner signalling can open it, no administrative keys (devnet tests passed, 28/28)', 1],
         ['Regulatory GO', 0], ['Public issuance', 0]] },
       { key: 'sk', label: 'SpectralKey', long: 'SpectralKey — Powered by ConvergenceX', state: 'LAB', m: [
         ['Research prototype', 1], ['Web Studio demo', 1], ['Post-quantum key wrap with ML-KEM-1024 (lab tests passed, 18/18)', 1],
