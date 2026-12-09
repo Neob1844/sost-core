@@ -1,0 +1,6 @@
+Contact: mailto:sost@sostcore.com
+Contact: https://sostcore.com/sost-contact.html
+Expires: 2027-12-09T00:00:00.000Z
+Policy: https://sostcore.com/sost-security.html#disclosure
+Preferred-Languages: en, es
+Canonical: https://sostcore.com/.well-known/security.txt

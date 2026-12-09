@@ -688,7 +688,24 @@ an initial assessment within 7 days.
   <span style="color:var(--text-secondary);">LOW</span>      &mdash; UI bugs, non-exploitable edge cases
 
 Reports classified as CRITICAL or HIGH may be eligible for recognition
-in the project&rsquo;s Security Hall of Fame.</pre>
+in the project&rsquo;s Security Hall of Fame.
+
+<span id="disclosure" style="color:var(--text-primary);font-weight:500;">Coordinated disclosure:</span>
+  Fix target   CRITICAL: as fast as possible, target 14 days &middot; HIGH: 30 days
+               MEDIUM / LOW: next regular release
+  Advisory     published once the fix is released and nodes have had time to
+               upgrade, at most 90 days after the report unless both sides agree
+  Consensus    the fix ships first as an ordinary release; technical details are
+  bugs         published only after a clear majority of hashrate and reachable
+               nodes have upgraded (the advisory must not become an attack recipe)
+  Exploited    already public or actively exploited: immediate action and
+               mitigation guidance before the full advisory
+  Credit       reporters are credited unless they ask to stay anonymous
+  Good faith   no legal action against good-faith research under this policy:
+               no access to others&rsquo; funds or data, no denial of service on the
+               public network, no disclosure before the agreed date, test on a
+               devnet or your own node whenever possible
+  Machine-readable contact: <a href="/.well-known/security.txt" style="color:var(--cyan-primary);text-decoration:none;">/.well-known/security.txt</a> (RFC 9116)</pre>
         </div>
       </div>
     </div>
