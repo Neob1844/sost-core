@@ -75,7 +75,7 @@
       { key: 'sk', label: 'SpectralKey', long: 'SpectralKey — Powered by ConvergenceX', state: 'LAB', m: [
         ['Research prototype', 1], ['Web Studio demo', 1], ['Post-quantum key wrap with ML-KEM-1024 (lab tests passed, 18/18)', 1],
         ['Decentralised attempt limiting on a devnet (lab tests passed)', 1], ['Zero-knowledge proofs (lab tests passed)', 1],
-        ['Zero-knowledge integrated into authentication (lab 18/18, browser 18/18)', 1], ['End-to-end authentication validated', 0], ['Security criteria met', 0],
+        ['Zero-knowledge integrated into authentication (lab 18/18, browser 18/18)', 1], ['End-to-end authentication validated on a real V17 devnet node (14/14)', 1], ['Security criteria met', 0],
         ['Wallet integration', 0]] }
     ],
     bridgeLevels: [2000, 20000, 200000],
