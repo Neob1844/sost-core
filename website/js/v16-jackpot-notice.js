@@ -49,7 +49,7 @@
         ['SLH-DSA cross-test between two independent implementations', 1], ['Size, CPU, RAM and sync measurements (lab: 34 KB blocks, ~25 blocks/s sync)', 1],
         ['Architecture decision (incl. two mandatory signature families)', 0], ['Post-quantum addresses and transactions, no downgrade path (lab tests passed)', 1],
         ['Post-quantum wallets', 0], ['Change to a fresh address by default, classical and post-quantum, recoverable from the backup (lab tests passed)', 1], ['SbPoW: separate block-signing, mining-identity, reward and custody keys (lab tests passed)', 1],
-        ['Voluntary migration of existing coins', 0], ['Adversarial validation', 0]] },
+        ['Voluntary migration of existing coins to post-quantum addresses (lab tests passed)', 1], ['Adversarial validation', 0]] },
       { key: 'aegis', label: 'AEGIS', long: 'SOST AEGIS — Dynamic Adaptive Security', state: 'PARTLY LIVE', m: [
         ['WATCH network monitor (every 5 min, read-only)', 1], ['Quantum-exposure monitor', 1], ['Secret scanning on every GitHub push', 1],
         ['Full test suite mandatory in CI', 1], ['Health-monitor SSH hardening', 1], ['Daily vulnerability watch (OSV, CISA KEV, NVD)', 1],
