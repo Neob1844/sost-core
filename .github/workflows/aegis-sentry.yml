@@ -1,0 +1,33 @@
+name: AEGIS SENTRY
+# SENTRY (AEGIS F7.8, automatic since 09-12-2026): deterministic review of EVERY push and pull request, no AI involved.
+# Flags consensus-critical files (owner GO + full battery + replay required), private-key/secret material, piping downloads into a shell,
+# disabled host-key checking, unpinned actions, public IPs, disabled stack protector, removed/disabled tests.
+# HIGH findings fail the run (GitHub notifies the owner); MEDIUM findings are listed in the run summary.
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  sentry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          fetch-depth: 0
+      - name: SENTRY self-test
+        run: python3 -m unittest discover -s tools/aegis/sentry/tests -q
+      - name: SENTRY review of this push / PR
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then BASE="$PR_BASE"; else BASE="$BEFORE"; fi
+          if [ -z "$BASE" ] || [ "$BASE" = 0000000000000000000000000000000000000000 ] || ! git cat-file -e "$BASE" 2>/dev/null; then BASE="$AFTER~1"; fi
+          python3 tools/aegis/sentry/aegis_sentry.py "$BASE" "$AFTER" | tee sentry.txt
+          rc=${PIPESTATUS[0]}
+          { echo '## AEGIS SENTRY'; echo '```'; cat sentry.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
