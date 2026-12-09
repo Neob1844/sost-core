@@ -46,7 +46,7 @@
       { key: 'pq', label: 'Post-Quantum', long: 'Post-Quantum & Post-AI signatures', state: 'LAB', m: [
         ['Cryptographic inventory of the candidate', 1], ['Public-key exposure measured on the public chain (re-measured every 6 h)', 1],
         ['NIST test vectors: ML-DSA and SLH-DSA', 1], ['ML-DSA cross-test between two independent implementations', 1],
-        ['SLH-DSA cross-test between two independent implementations', 1], ['Size, CPU, RAM and sync measurements', 0],
+        ['SLH-DSA cross-test between two independent implementations', 1], ['Size, CPU, RAM and sync measurements (lab: 34 KB blocks, ~25 blocks/s sync)', 1],
         ['Architecture decision (incl. two mandatory signature families)', 0], ['Post-quantum addresses and transactions, no downgrade path (lab tests passed)', 1],
         ['Post-quantum wallets', 0], ['Change to a fresh address by default, classical and post-quantum, recoverable from the backup (lab tests passed)', 1], ['SbPoW: separate block-signing, mining-identity, reward and custody keys (lab tests passed)', 1],
         ['Voluntary migration of existing coins', 0], ['Adversarial validation', 0]] },
