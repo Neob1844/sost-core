@@ -1153,6 +1153,37 @@ html.sx-loading #jackpotHint{visibility:hidden!important}
   <div id="pdNote" style="font-size:10px;color:var(--text3);margin-top:10px">Share of blocks by producer address. The donut appears once the explorer's block scan finishes.</div>
 </div>
 
+<!-- ===== UA-5: Universal Assets gate (keyless, V17) ===== -->
+<div class="section" id="uaGateSection">
+  <div class="sec-head"><div class="sec-title">// <b>UNIVERSAL ASSETS GATE</b></div><div class="sec-meta">Keyless: no administrative keys; opened only by miner signalling</div></div>
+  <div id="uaGateBody" style="font-size:12px;line-height:1.7;color:var(--text2)">Loading…</div>
+  <div style="font-size:10px;color:var(--text3);margin-top:8px">Read from the node (getassetgate). A lock-in needs 90&nbsp;% of the blocks of one signalling window; it is final, and the layer opens after a notice period. Miners do not signal by default.</div>
+</div>
+<script>
+(function(){
+  function esc(x){return String(x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  async function loadUaGate(){
+    var el=document.getElementById('uaGateBody'); if(!el||typeof rpc!=='function') return;
+    var g=null; try{ g=await rpc('getassetgate'); }catch(e){ g=null; }
+    if(!g||typeof g!=='object'){
+      el.innerHTML='<b style="color:var(--gold)">Not active on this network yet.</b> The gate arms with V17 (#45,000). Until miners lock in an opening, asset transactions are rejected by consensus.';
+      return;
+    }
+    var st=esc(g.state), open=g.public_next_block===true, rows=[];
+    rows.push('State: <b style="color:'+(open?'var(--green,#22c55e)':'var(--gold)')+'">'+st+'</b> — '+(open?'asset issuance and transfers are open':'asset transactions are rejected by consensus'));
+    if(g.keyless===true && g.state==='DISABLED'){
+      rows.push('Signalling: window '+esc(g.signal_window)+' — '+esc(g.signal_count)+' of '+esc(g.signal_window_blocks)+' blocks (lock-in needs '+esc(g.signal_threshold)+')');
+      rows.push('Arms at height '+esc(g.arm_height));
+    } else if(g.state!=='DISABLED'){
+      rows.push('Effective height: '+esc(g.effective_height)+' (notice of '+esc(g.delay_critical_blocks)+' blocks after the lock-in)');
+    }
+    if(g.keyless!==true) rows.push('Mode: '+esc(g.keyset)+' ('+esc(g.quorum)+')');
+    el.innerHTML=rows.join('<br>');
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){setTimeout(loadUaGate,1500);}); else setTimeout(loadUaGate,1500);
+})();
+</script>
+
 <!-- ===== DTD WINNERS DISTRIBUTION: normal DTD + DTD Jackpot V2 (observability card) ===== -->
 <div class="section" id="dtdWinnersSection">
   <div class="sec-head"><div class="sec-title">// <b>DTD WINNERS DISTRIBUTION</b></div><div class="sec-meta">Who received normal DTD and DTD Jackpot V2 payouts</div></div>
