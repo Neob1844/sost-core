@@ -53,7 +53,7 @@
       { key: 'aegis', label: 'AEGIS', long: 'SOST AEGIS — Dynamic Adaptive Security', state: 'PARTLY LIVE', m: [
         ['WATCH network monitor (every 5 min, read-only)', 1], ['Quantum-exposure monitor', 1], ['Secret scanning on every GitHub push', 1],
         ['Full test suite mandatory in CI', 1], ['Health-monitor SSH hardening', 1], ['Daily vulnerability watch (OSV, CISA KEV, NVD)', 1],
-        ['Second independent observer (hourly, outside the lab machine, read-only)', 1], ['Continuous fuzzing (daily campaign; first run 112 million inputs, 0 crashes)', 1], ['SENTRY review of every change', 0], ['Security Control Room (lab tests passed)', 1],
+        ['Second independent observer (hourly, outside the lab machine, read-only)', 1], ['Continuous fuzzing (daily campaign; first run 112 million inputs, 0 crashes)', 1], ['SENTRY review of every change (automatic on every push, deterministic)', 1], ['Security Control Room (lab tests passed)', 1],
         ['Entropy and signature nonce-reuse watch (lab tests passed)', 1], ['Release mirror watch against the signed manifest (lab tests passed)', 1],
         ['Coordinated disclosure process (published, with RFC 9116 security.txt)', 1]] },
       { key: 'v17', label: 'V17 core', long: 'V17 candidate (' + 'RC20' + ')', state: 'VALIDATION', m: [
