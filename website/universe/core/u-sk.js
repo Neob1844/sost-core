@@ -3,8 +3,8 @@
  *
  * ISOLATION: nothing here touches a real wallet, a real key, the network or the SOST node. Every DEMO secret is generated with
  * crypto.getRandomValues, lives only in this tab's memory (never in storage) and is wiped on reset or when leaving.
- * REAL vs SIMULATED (shown on the page): the spectrogram, peaks and frequencies are real FFTs of the audio; PBKDF2, HKDF,
- * AES-256-GCM (WebCrypto) and Shamir 2-of-3 run for real; the memory-hard stretch runs for real but is a DEMO illustration of the
+ * REAL vs SIMULATED (shown on the page): the spectrogram, peaks and frequencies are real FFTs of the audio; HKDF,
+ * AES-256-GCM (WebCrypto), Argon2id (libsodium, RFC 9106 — the single KDF since 10-12-2026) and Shamir 2-of-3 run for real; the legacy stretch is no longer in the key path; earlier text:
  * ConvergenceX principle, not ConvergenceX. The guardians and the hardware key are simulated inside this page.
  * The research codec (how a composition carries a backup) stays private: the DEMO composer is an illustration. */
 (function (root) {
@@ -42,7 +42,7 @@
 
   // ------------------------------------------------------------------ worker
   var WK = null, WID = 0, WCB = {};
-  function worker() { if (!WK) { WK = new Worker('core/u-sk-worker.js?v=sk20261202a');
+  function worker() { if (!WK) { WK = new Worker('core/u-sk-worker.js?v=sk20261210a2');
       WK.onmessage = function (e) { var m = e.data, cb = WCB[m.id]; if (!cb) return; if (m.error) { delete WCB[m.id]; cb.rej(new Error(m.error)); } else if (m.done) { delete WCB[m.id]; cb.res(m); } else if (cb.prog) cb.prog(m); };
       WK.onerror = function (e) { Object.keys(WCB).forEach(function (k) { WCB[k].rej(new Error('worker: ' + (e.message || 'failed'))); delete WCB[k]; }); }; }
     return WK; }
@@ -196,6 +196,7 @@
 
   // ------------------------------------------------------------------ crypto (WebCrypto standard primitives only)
   function sha(b) { return crypto.subtle.digest('SHA-256', b).then(function (d) { return new Uint8Array(d); }); }
+  async function a2kdf(pw, salt) { var r = await job({ job: 'argon2id', pw: pw, salt: salt, ops: A2_OPS, memBytes: A2_MEM }, function () {}); return r.digest; }   // Argon2id, the single KDF
   async function pbkdf2(pw, salt, it) { var k = await crypto.subtle.importKey('raw', pw, 'PBKDF2', false, ['deriveBits']); return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: salt, iterations: it }, k, 256)); }
   async function hkdf(ikm, salt, info) { var k = await crypto.subtle.importKey('raw', ikm, 'HKDF', false, ['deriveKey']); return crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: salt, info: enc.encode(info) }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); }
   async function aesKey(raw) { return crypto.subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']); }
@@ -208,7 +209,8 @@
   function combine(p, q) { var o = new Uint8Array(p.y.length), lp = gdiv(q.x, p.x ^ q.x), lq = gdiv(p.x, p.x ^ q.x); for (var i = 0; i < o.length; i++) o[i] = gmul(p.y[i], lp) ^ gmul(q.y[i], lq); return o; }
 
   // ------------------------------------------------------------------ DEMO state (memory only)
-  var ITER = 600000, MEMW = MOB ? (4 << 20) : (8 << 20), ROUNDS = 1 << 22;
+  var ITER = 600000, MEMW = MOB ? (4 << 20) : (8 << 20), ROUNDS = 1 << 22;   // legacy (no longer in the key path)
+  var A2_OPS = 3, A2_MEM = 64 << 20;   // Argon2id (RFC 9106 second recommended option: t=3, 64 MiB, p=1) — the single SpectralKey KDF
   var D;
   function demoNew() { return { step: 1, done: {}, sel: [], selU: [], cheat: null, cred: null, wallet: null, K: null, runs: [], lost: false, words: null, saved: false, hwWant: true, msg: null, attack: {}, last: null, view: '2d' }; }
   function demoWipe() { if (!D) return; if (D.cred) { wipe(D.cred.salt); wipe(D.cred.G); wipe(D.cred.hk); (D.cred.shares || []).forEach(function (s) { wipe(s.y); }); } if (D.wallet) { wipe(D.wallet.seed); } D.K = null; }
@@ -467,12 +469,12 @@
     stage('enc', 'on', L('encoding ', 'codificando ') + sel.length + L(' points', ' puntos'));
     var sb = selBytes(sel); t1 = performance.now(); stage('enc', 'done', (D.adv() ? hx(sb, 12) + '…' : sel.length + L(' ordered points', ' puntos ordenados')) + ' · ' + (t1 - T0).toFixed(1) + ' ms');
     stage('fp', 'on', '…'); var m1 = await sha(cat(A.fp, sb)); t.fp = performance.now() - t1; stage('fp', 'done', (D.adv() ? 'SHA-256 = ' + hx(m1, 8) + '…' : L('bound to this composition', 'ligada a esta composición')) + ' · ' + t.fp.toFixed(1) + ' ms');
-    stage('pb', 'on', 'PBKDF2-SHA-256 × ' + fmtN(ITER) + '…'); t1 = performance.now(); var p = await pbkdf2(m1, cred.salt, ITER); t.pb = performance.now() - t1; stage('pb', 'done', fmtN(ITER) + L(' iterations · ', ' iteraciones · ') + fmtN(t.pb, 0) + ' ms');
+    stage('pb', 'on', 'SHA-256…'); t1 = performance.now(); var p = await sha(cat(enc.encode('SK-KDF-IN-v2|'), m1)); t.pb = performance.now() - t1; stage('pb', 'done', L('domain-separated input · ', 'entrada con separación de dominio · ') + fmtN(t.pb, 1) + ' ms');
     stage('cx', 'on', L('starting…', 'empezando…'), 0); t1 = performance.now(); CXV.touch = null; CXV.trail = []; CXV.phase = 'fill'; CXV.prog = 0;
-    var seed = await sha(cat(enc.encode('SK-DEMO-CX|'), p, cred.salt));
-    var r = await job({ job: 'stretch', seed: seed, memWords: MEMW, rounds: ROUNDS }, function (m) { CXV.phase = m.phase; CXV.prog = m.progress; if (m.touch) CXV.touch = m.touch; if (m.trail && m.trail.length) { CXV.trail = CXV.trail.concat(m.trail).slice(-60); }
-      stage('cx', 'on', (m.phase === 'fill' ? L('memory fill ', 'llenado de memoria ') : L('sequential rounds ', 'rondas secuenciales ')) + Math.round(m.progress * 100) + ' %', (m.phase === 'fill' ? 0.4 : 0.4 + 0.6 * 0) + (m.phase === 'fill' ? m.progress * 0.4 : m.progress * 0.6)); });
-    CXV.phase = 'done'; CXV.prog = 1; CXV.touch = r.touch; t.cx = performance.now() - t1; stage('cx', 'done', fmtN(r.memBytes / 1048576) + ' MiB · ' + fmtN(r.rounds) + L(' rounds · ', ' rondas · ') + fmtN(t.cx, 0) + ' ms');
+    var seed = p;
+    stage('cx', 'on', 'Argon2id · ' + (A2_MEM >> 20) + ' MiB · t=' + A2_OPS + '…', 0.3);
+    var r = await job({ job: 'argon2id', pw: p, salt: cred.salt, ops: A2_OPS, memBytes: A2_MEM }, function () {});
+    CXV.phase = 'done'; CXV.prog = 1; t.cx = performance.now() - t1; stage('cx', 'done', 'Argon2id (RFC 9106) · ' + fmtN(r.memBytes / 1048576) + ' MiB · t=' + r.rounds + ' · ' + fmtN(t.cx, 0) + ' ms');
     stage('gd', 'on', L('asking 2 of 3 guardians…', 'pidiendo a 2 de 3 guardianes…')); t1 = performance.now();
     var av = cred.guardians.filter(function (x) { return x.used < x.max; }); if (av.length < 2) { stage('gd', 'fail', L('guardians locked: too many attempts', 'guardianes bloqueados: demasiados intentos')); throw { lock: true }; }
     var gA = av[0], gB = av[1]; gA.used++; gB.used++; var zms;
@@ -501,7 +503,7 @@
   function walletCard() { var W = D.wallet; if (!W) return '<div class="vw"><div class="lk">' + LOCK + '</div><div><b>' + L('Virtual wallet', 'Cartera virtual') + '</b><div class="dim">' + L('Not created yet (step 6).', 'Aún no creada (paso 6).') + '</div></div></div>';
     var unl = !W.locked; return '<div class="vw' + (unl ? ' unl' : '') + '"><div class="lk">' + (unl ? UNLOCK : LOCK) + '</div><div><b>' + L('Virtual wallet', 'Cartera virtual') + ' · ' + (unl ? L('UNLOCKED', 'DESBLOQUEADA') : L('LOCKED', 'BLOQUEADA')) + '</b> <span class="lb demo">DEMO</span>' +
       '<div class="addr">' + esc(W.addr) + ' · ' + L('not a valid SOST address', 'no es una dirección SOST válida') + '</div><div class="dim">' + fmtN(W.bal) + ' ' + L('virtual SOST (no value)', 'SOST virtuales (sin valor)') + (D.adv() ? ' · ' + L('seed fingerprint ', 'huella de la semilla ') + (unl ? W.fp : '••••••') : '') + '</div></div></div>'; }
-  function pipeHTML() { var S = [['enc', 'Encode selection', 'Codificar selección'], ['fp', 'Bind to the composition', 'Ligar a la composición'], ['pb', 'PBKDF2 stretching', 'Estiramiento PBKDF2'], ['cx', 'Illustrative memory stretch', 'Estiramiento de memoria ilustrativo'], ['gd', 'Guardians 2 of 3', 'Guardianes 2 de 3'], ['hw', 'Hardware key', 'Llave física'], ['kd', 'HKDF → AES-256-GCM key', 'HKDF → clave AES-256-GCM']];
+  function pipeHTML() { var S = [['enc', 'Encode selection', 'Codificar selección'], ['fp', 'Bind to the composition', 'Ligar a la composición'], ['pb', 'Domain separation', 'Separación de dominio'], ['cx', 'Argon2id (RFC 9106)', 'Argon2id (RFC 9106)'], ['gd', 'Guardians 2 of 3', 'Guardianes 2 de 3'], ['hw', 'Hardware key', 'Llave física'], ['kd', 'HKDF → AES-256-GCM key', 'HKDF → clave AES-256-GCM']];
     return '<div class="pipe">' + S.map(function (s) { var r = RUN.stages[s[0]] || {}; return '<div class="' + ('pst' + (r.st ? ' ' + r.st : '')) + '" data-stg="' + s[0] + '"><b>' + L(s[1], s[2]) + '</b><small>' + (r.txt || '—') + '</small><i class="bar" style="width:' + (r.st === 'done' ? 100 : (r.prog || 0) * 100) + '%"></i></div>'; }).join('') + '</div>' +
       '<div class="cxv"><canvas id="skCx" aria-label="' + esc(T('Live memory map of the stretch computation', 'Mapa de memoria en vivo del estiramiento')) + '"></canvas></div>'; }
   function chipsHTML(s) { if (!A || !s.length) return '<div class="chips2"><span class="dim">' + L('No points selected yet.', 'Aún no hay puntos seleccionados.') + '</span></div>';
@@ -526,11 +528,11 @@
     if (n === 4) { h += '<p class="lead">' + L('Tap exactly 10 cells in an order only you will remember: your Frequency Password. Order matters: the same cells in another order are a different credential. Each tap plays that instant.', 'Toca exactamente 10 celdas en un orden que solo tú recuerdes: tu Frequency Password. El orden importa: las mismas celdas en otro orden son otra credencial. Cada toque reproduce ese instante.') + '</p>' + gridHTML(false) + chipsHTML(D.sel) +
         '<div class="drow"><button type="button" class="btn3" data-a="undo"' + (D.sel.length && !D.cred ? '' : ' disabled') + '>' + L('Undo', 'Deshacer') + '</button><button type="button" class="btn3" data-a="clear"' + (D.sel.length && !D.cred ? '' : ' disabled') + '>' + L('Clear', 'Borrar') + '</button><button type="button" class="btn3 pri" data-a="step" data-v="5"' + (D.sel.length === NPTS ? '' : ' disabled') + '>' + L('Continue →', 'Continuar →') + '</button></div>' +
         '<p class="dim">' + L('Upper bound for ', 'Cota superior para ') + D.sel.length + L(' ordered points out of 160 cells: ', ' puntos ordenados de 160 celdas: ') + '<b>' + bitsSel(D.sel.length).toFixed(1) + ' bits</b>. ' + L('People choose far less randomly than this (and an AI ranks likely choices first): that is why the selection is never the only layer.', 'Las personas eligen mucho menos al azar que esto (y una IA prueba antes las elecciones probables): por eso la selección nunca es la única capa.') + '</p>'; }
-    if (n === 5) { h += '<p class="lead">' + L('Your selection goes through every layer for real, in your browser: SHA-256 binds it to this exact composition, PBKDF2 and a memory-hard sequential stretch make each guess expensive, two of three guardians release their shares, and HKDF produces a non-extractable AES-256 key.', 'Tu selección pasa de verdad por cada capa, en tu navegador: SHA-256 la liga a esta composición exacta, PBKDF2 y un estiramiento secuencial con memoria encarecen cada intento, dos de tres guardianes liberan sus partes y HKDF produce una clave AES-256 no extraíble.') + '</p>' +
-        '<div class="tagrow"><span class="lb real">' + L('real: SHA-256 · PBKDF2 · HKDF · AES-GCM · Shamir', 'real: SHA-256 · PBKDF2 · HKDF · AES-GCM · Shamir') + '</span><span class="lb demo">' + L('real computation, demo design: memory stretch', 'cálculo real, diseño de demo: estiramiento de memoria') + '</span><span class="lb sim">' + L('simulated: guardians and hardware key live in this page', 'simulado: guardianes y llave física viven en esta página') + '</span></div>' +
+    if (n === 5) { h += '<p class="lead">' + L('Your selection goes through every layer for real, in your browser: SHA-256 binds it to this exact composition, Argon2id (RFC 9106, 64 MiB) makes each guess expensive, two of three guardians release their shares, and HKDF produces a non-extractable AES-256 key.', 'Tu selección pasa de verdad por cada capa, en tu navegador: SHA-256 la liga a esta composición exacta, Argon2id (RFC 9106, 64 MiB) encarece cada intento, dos de tres guardianes liberan sus partes y HKDF produce una clave AES-256 no extraíble.') + '</p>' +
+        '<div class="tagrow"><span class="lb real">' + L('real: SHA-256 · Argon2id · HKDF · AES-GCM · Shamir', 'real: SHA-256 · Argon2id · HKDF · AES-GCM · Shamir') + '</span><span class="lb demo">' + L('real computation, demo design: memory stretch', 'cálculo real, diseño de demo: estiramiento de memoria') + '</span><span class="lb sim">' + L('simulated: guardians and hardware key live in this page', 'simulado: guardianes y llave física viven en esta página') + '</span></div>' +
         (D.cred ? '' : '<label class="chk"><input type="checkbox" data-a="hw"' + (D.hwWant ? ' checked' : '') + '> ' + L('Also require a virtual hardware key (simulated passkey)', 'Exigir también una llave física virtual (passkey simulada)') + '</label>') +
         '<div class="drow"><button type="button" class="btn3 pri" data-a="run"' + (D.sel.length === NPTS && A && !RUN.on && !D.cred ? '' : ' disabled') + '>' + (D.cred ? L('Credential already derived ✓', 'Credencial ya derivada ✓') : RUN.on ? L('Running…', 'En curso…') : L('Run the cryptographic pipeline', 'Ejecutar el proceso criptográfico')) + '</button></div>' + pipeHTML() +
-        '<p class="dim advonly">' + L('Parameters: PBKDF2-HMAC-SHA-256 ', 'Parámetros: PBKDF2-HMAC-SHA-256 ') + fmtN(ITER) + L(' iterations, random 16-byte salt; stretch ', ' iteraciones, sal aleatoria de 16 bytes; estiramiento ') + fmtN(MEMW * 4 / 1048576) + ' MiB · ' + fmtN(ROUNDS) + L(' data-dependent rounds (the real ConvergenceX uses 8 GB and 100,000 sequential rounds; the browser cannot); Shamir 2-of-3 over GF(2⁸); HKDF-SHA-256 info "SK-DEMO-WRAP-v1".', ' rondas dependientes de los datos (el ConvergenceX real usa 8 GB y 100.000 rondas secuenciales; el navegador no puede); Shamir 2 de 3 sobre GF(2⁸); HKDF-SHA-256 info "SK-DEMO-WRAP-v1".') + '</p>'; }
+        '<p class="dim advonly">' + L('Parameters: Argon2id (RFC 9106) t=3, 64 MiB, p=1, random 16-byte salt (libsodium 0.7.15); Shamir 2-of-3 over GF(2⁸); HKDF-SHA-256 info "SK-DEMO-WRAP-v1".', 'Parámetros: Argon2id (RFC 9106) t=3, 64 MiB, p=1, sal aleatoria de 16 bytes (libsodium 0.7.15); Shamir 2 de 3 sobre GF(2⁸); HKDF-SHA-256 info "SK-DEMO-WRAP-v1".') + '</p>'; }
     if (n === 6) { h += '<p class="lead">' + L('The credential is created: a brand-new virtual wallet secret (random, never chosen) plus an independent set of 12 recovery words. Write the words down — step 10 needs them.', 'Se crea la credencial: un secreto de cartera virtual completamente nuevo (aleatorio, nunca elegido) y un conjunto independiente de 12 palabras de recuperación. Apunta las palabras: el paso 10 las necesita.') + '</p>';
       if (!D.K && !W) h += '<div class="dmsg info">' + L('Run the processing (step 5) first.', 'Ejecuta primero el procesamiento (paso 5).') + '</div>';
       else { h += '<div class="drow"><button type="button" class="btn3 pri" data-a="mkcred"' + (W ? ' disabled' : '') + '>' + (W ? L('Credential created ✓', 'Credencial creada ✓') : L('Create the credential and the virtual wallet', 'Crear la credencial y la cartera virtual')) + '</button></div>';
@@ -570,12 +572,12 @@
       cls = miss.length >= 2 ? 'ok' : 'info'; en = es = ''; return '<div class="dmsg ' + cls + '" role="status">' + L('The wallet stays closed. Still missing for the attacker: ', 'La cartera sigue cerrada. Al atacante aún le falta: ') + miss.join(' + ') + '.' + (a.sel && !a.file ? L(' Knowing the points is useless without this exact composition.', ' Conocer los puntos no sirve sin esta composición exacta.') : '') + '</div>'; }
     return '<div class="dmsg ' + cls + '" role="status">' + L(en, es) + '</div>'; }
   function factsHTML() { var l = D.last, c = D.cred; return '<dl class="facts" style="margin-top:12px"><dt>' + L('composition', 'composición') + '</dt><dd>' + (D.lost ? L('lost', 'perdida') : A ? esc(P.title) : '—') + '</dd><dt>' + L('selection', 'selección') + '</dt><dd>' + (c ? c.k + L(' ordered points (not stored)', ' puntos ordenados (no se guardan)') : '—') + '</dd>' +
-      '<dt>PBKDF2</dt><dd>' + fmtN(ITER) + L(' iterations', ' iteraciones') + (l ? ' · ' + fmtN(l.t.pb, 0) + ' ms' : '') + '</dd><dt>' + L('memory stretch', 'estiramiento') + '</dt><dd>' + (l ? fmtN(l.mem / 1048576) + ' MiB · ' + fmtN(l.rounds) + L(' rounds · ', ' rondas · ') + fmtN(l.t.cx, 0) + ' ms' : '—') + '</dd>' +
+      '<dt>KDF</dt><dd>Argon2id (RFC 9106)</dd><dt>Argon2id</dt><dd>' + (l ? fmtN(l.mem / 1048576) + ' MiB · t=' + fmtN(l.rounds) + ' · ' + fmtN(l.t.cx, 0) + ' ms' : '—') + '</dd>' +
       '<dt>' + L('guardians', 'guardianes') + '</dt><dd>' + (c ? '2/3 · ' + c.guardians.map(function (g) { return g.name + ' ' + g.used + '/' + g.max; }).join(' · ') : '—') + '</dd><dt>' + L('hardware key', 'llave física') + '</dt><dd>' + (c ? (c.hk ? L('enrolled (simulated)', 'registrada (simulada)') : L('not enrolled', 'no registrada')) : '—') + '</dd>' +
       '<dt>' + L('recovery', 'recuperación') + '</dt><dd>' + (D.words ? L('12 words, independent envelope', '12 palabras, sobre independiente') : '—') + '</dd><dt>' + L('one full attempt', 'un intento completo') + '</dt><dd>' + (l ? fmtN(l.t.total, 0) + ' ms ' + L('in this browser', 'en este navegador') : '—') + '</dd></dl>'; }
   function shieldDraw(c, w, h, t) { c.fillStyle = '#020104'; c.fillRect(0, 0, w, h);
     var a = D.attack, hk = D.cred ? !!D.cred.hk : D.hwWant, cx = w > 520 ? w * 0.62 : w / 2, cy = w > 520 ? h / 2 : h * 0.58, R = Math.min(w > 520 ? w * 0.5 : w, h) * (w > 520 ? 0.44 : 0.36);
-    var rings = [['file', T('audio / video file', 'archivo de audio / vídeo'), a.file], ['sel', T('spectral selection', 'selección espectral'), a.sel], ['cx', T('stretch (PBKDF2 + memory)', 'estiramiento (PBKDF2 + memoria)'), a.off && a.g2], ['g2', T('guardians 2/3', 'guardianes 2/3'), a.g2]];
+    var rings = [['file', T('audio / video file', 'archivo de audio / vídeo'), a.file], ['sel', T('spectral selection', 'selección espectral'), a.sel], ['cx', T('Argon2id (memory-hard)', 'Argon2id (memoria)'), a.off && a.g2], ['g2', T('guardians 2/3', 'guardianes 2/3'), a.g2]];
     if (hk) rings.push(['hw', T('hardware key', 'llave física'), a.hw]);
     rings.forEach(function (r, i) { var rr = R * (0.32 + 0.68 * (i + 1) / rings.length), br = !!r[2]; c.lineWidth = 7; c.strokeStyle = br ? 'rgba(251,113,133,.85)' : 'rgba(52,211,153,.85)'; c.shadowColor = c.strokeStyle; c.shadowBlur = br ? 4 : 14 + 6 * Math.sin(t * 2 + i);
       if (br) c.setLineDash([10, 12]); c.beginPath(); c.arc(cx, cy, rr, 0, 7); c.stroke(); c.setLineDash([]); c.shadowBlur = 0;
@@ -629,10 +631,10 @@
       RUN.on = false; return render(); }
     if (a === 'mkcred') { if (D.wallet || !D.K) return; D.wallet = await newWallet(); var w = []; var rb = rnd(12); for (var i = 0; i < 12; i++) w.push(WORDS[rb[i]]); wipe(rb); D.words = w; D.done[6] = true;
       D.msg = ['ok', L('Credential and virtual wallet created. Write the 12 words down, then lock the wallet.', 'Credencial y cartera virtual creadas. Apunta las 12 palabras y después bloquea la cartera.')]; return render(); }
-    if (a === 'lock') { var W = D.wallet; if (!W || !D.K || RUN.on) return; RUN.on = true; D.msg = ['info', L('Encrypting the wallet secret and the recovery envelope (PBKDF2 × ', 'Cifrando el secreto de la cartera y el sobre de recuperación (PBKDF2 × ') + fmtN(ITER) + ')…']; render();
+    if (a === 'lock') { var W = D.wallet; if (!W || !D.K || RUN.on) return; RUN.on = true; D.msg = ['info', L('Encrypting the wallet secret and the recovery envelope (Argon2id, 64 MiB', 'Cifrando el secreto de la cartera y el sobre de recuperación (Argon2id, 64 MiB') + ')…']; render();
       try {
       var iv = rnd(12), ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv, additionalData: aad() }, D.K, W.seed);
-      var s2 = rnd(16), k2 = await aesKey(await pbkdf2(enc.encode(D.words.join(' ')), s2, ITER)), iv2 = rnd(12), ct2 = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv2, additionalData: aad() }, k2, W.seed);
+      var s2 = rnd(16), k2 = await aesKey(await a2kdf(enc.encode(D.words.join(' ')), s2)), iv2 = rnd(12), ct2 = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv2, additionalData: aad() }, k2, W.seed);
       W.env1 = { iv: iv, ct: ct }; W.env2 = { iv: iv2, ct: ct2, salt: s2 }; W.locked = true; D.K = null; D.sel = []; D.selU = []; D.done[7] = true;
       D.msg = ['ok', L('Locked. The key and your selection were erased; only the encrypted envelopes remain. Go to step 8 and unlock it with your frequencies.', 'Bloqueada. La clave y tu selección se borraron; solo quedan los sobres cifrados. Ve al paso 8 y desbloquéala con tus frecuencias.')];
       } catch (e) { D.msg = ['bad', L('Locking failed: ', 'Falló el bloqueo: ') + esc(e && e.message || 'error')]; }
@@ -652,8 +654,8 @@
     if (a === 'lose') { P.unload(); A = null; GEN = null; LOADSEQ++; D.lost = true; D.selU = []; D.done[10] = D.done[10] || false; D.msg = ['bad', L('The audio / video file is gone. The acoustic path can no longer open this wallet: use the recovery words below.', 'El archivo de audio / vídeo ya no existe. La vía acústica ya no puede abrir esta cartera: usa las palabras de recuperación de abajo.')]; return render(); }
     if (a === 'recover') { var W4 = D.wallet, ta2 = $('skWords'); if (!W4 || !W4.env2 || RUN.on) return; var words = (ta2 && ta2.value || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
       if (words.length !== 12) { D.msg = ['bad', L('Enter exactly 12 words.', 'Introduce exactamente 12 palabras.')]; return render(); }
-      RUN.on = true; D.msg = ['info', L('Deriving the recovery key (PBKDF2 × ', 'Derivando la clave de recuperación (PBKDF2 × ') + fmtN(ITER) + ')…']; render();
-      try { var k3 = await aesKey(await pbkdf2(enc.encode(words.join(' ')), W4.env2.salt, ITER)); var pt2 = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: W4.env2.iv, additionalData: aad() }, k3, W4.env2.ct)); var ok2 = hx(pt2) === hx(W4.seed); wipe(pt2);
+      RUN.on = true; D.msg = ['info', L('Deriving the recovery key (Argon2id, 64 MiB', 'Derivando la clave de recuperación (Argon2id, 64 MiB') + ')…']; render();
+      try { var k3 = await aesKey(await a2kdf(enc.encode(words.join(' ')), W4.env2.salt)); var pt2 = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: W4.env2.iv, additionalData: aad() }, k3, W4.env2.ct)); var ok2 = hx(pt2) === hx(W4.seed); wipe(pt2);
         W4.locked = !ok2; D.done[10] = true; D.msg = ['ok', L('Recovered with the paper words alone: the same wallet (same fingerprint), without the music, the guardians or the hardware key. In a real wallet you would now set up a new composition.', 'Recuperada solo con las palabras en papel: la misma cartera (misma huella), sin la música, los guardianes ni la llave física. En una cartera real ahora configurarías una composición nueva.')]; }
       catch (e3) { D.msg = ['bad', L('Wrong recovery words: AES-GCM authentication failed, nothing was decrypted.', 'Palabras de recuperación incorrectas: falló la autenticación AES-GCM, no se descifró nada.')]; }
       RUN.on = false; return render(); }
@@ -785,7 +787,7 @@
     if (n === 4) { ksSetMode('unlock'); var cv2 = $('skView'); if (cv2 && KS.cred) ksReveal(cv2); } }
   var RAIL = [['Choose your audio or video', 'Elige tu audio o vídeo', 'Generate a private song, load a file or pick a SOST Original.', 'Genera una canción privada, carga un archivo o elige un SOST Original.'],
     ['Select your secret frequencies', 'Selecciona tus frecuencias secretas', 'Tap exactly 10 bright points of the image, in an order only you know: your Frequency Password.', 'Pulsa exactamente 10 puntos brillantes de la imagen, en un orden que solo tú conozcas: tu Frequency Password.'],
-    ['Generate your SpectralKey', 'Genera tu SpectralKey', 'One button: the points go through an experimental memory-hard stretch (DEMO, not a security claim) and lock a virtual wallet.', 'Un botón: los puntos pasan por un endurecimiento experimental de memoria (DEMO, no es una garantía de seguridad) y bloquean una cartera virtual.'],
+    ['Generate your SpectralKey', 'Genera tu SpectralKey', 'One button: the points go through Argon2id (RFC 9106, 64 MiB) and lock a virtual wallet.', 'Un botón: los puntos pasan por un endurecimiento experimental de memoria (DEMO, no es una garantía de seguridad) y bloquean una cartera virtual.'],
     ['Test your SpectralKey', 'Prueba tu SpectralKey', 'Unlock with the same points, see a wrong point fail, reload the song, recover.', 'Desbloquea con los mismos puntos, comprueba que un punto erróneo falla, recarga la canción, recupera.']];
   function ksCoach() { var n = ksStep(), d = KS.done;
     if (n === 1) return L('Start here: press <b>Generate private song</b> below the image (or load a file / pick a SOST Original).', 'Empieza aquí: pulsa <b>Generar canción privada</b> debajo de la imagen (o carga un archivo / elige un SOST Original).');
@@ -801,7 +803,7 @@
   function ksPts(s, edit) { if (!s.length) return '<p class="dim kse">' + L('No points yet.', 'Aún no hay puntos.') + '</p>';
     return '<ol class="kspts">' + s.map(function (p, i) { return '<li><i>' + String(i + 1).padStart(2, '0') + '</i><span><b>' + Math.round(p.hz) + ' Hz</b> ' + esc(note(p.hz).name) + '<small>' + fmtTs(p.t) + '</small></span>' +
       '<button type="button" data-ks="play" data-v="' + i + '" aria-label="' + esc(T('Play point ', 'Reproducir punto ') + (i + 1)) + '">▶</button>' + (edit ? '<button type="button" data-ks="del" data-v="' + i + '" aria-label="' + esc(T('Remove point ', 'Quitar punto ') + (i + 1)) + '">×</button>' : '') + '</li>'; }).join('') + '</ol>'; }
-  function ksStagesHTML() { var S = [['enc', 'Your points', 'Tus puntos'], ['fp', 'Bind to this exact audio / video file', 'Ligar a este archivo de audio / vídeo exacto'], ['pb', 'PBKDF2 × 600,000', 'PBKDF2 × 600.000'], ['cx', 'Experimental memory stretch (DEMO)', 'Endurecimiento de memoria experimental (DEMO)'], ['gd', 'Guardians 2 of 3 (virtual)', 'Guardianes 2 de 3 (virtuales)'], ['kd', 'HKDF → AES-256-GCM key', 'HKDF → clave AES-256-GCM']];
+  function ksStagesHTML() { var S = [['enc', 'Your points', 'Tus puntos'], ['fp', 'Bind to this exact audio / video file', 'Ligar a este archivo de audio / vídeo exacto'], ['pb', 'Domain separation', 'Separación de dominio'], ['cx', 'Argon2id (RFC 9106, 64 MiB)', 'Argon2id (RFC 9106, 64 MiB)'], ['gd', 'Guardians 2 of 3 (virtual)', 'Guardianes 2 de 3 (virtuales)'], ['kd', 'HKDF → AES-256-GCM key', 'HKDF → clave AES-256-GCM']];
     return '<div class="ksstg">' + S.map(function (s) { var st = KS.stages[s[0]] || {}; return '<div class="pst' + (st.st ? ' ' + st.st : '') + '" data-ksstg="' + s[0] + '"><b>' + L(s[1], s[2]) + '</b><small>' + (st.txt || '') + '</small><div class="bar" style="width:' + (st.st === 'done' ? 100 : (st.prog || 0) * 100) + '%"></div></div>'; }).join('') + '</div>'; }
   function ksStage(k, st, txt, prog) { KS.stages[k] = { st: st, txt: txt, prog: prog }; var e = document.querySelector('[data-ksstg="' + k + '"]'); if (!e) return; e.className = 'pst' + (st ? ' ' + st : ''); var s = e.querySelector('small'); if (s && txt != null) s.innerHTML = txt; var b = e.querySelector('.bar'); if (b) b.style.width = (st === 'done' ? 100 : (prog || 0) * 100) + '%'; }
   function mask(s) { return s.replace(/[^\s·→|]/g, '•'); }
@@ -849,11 +851,11 @@
     var T0 = performance.now(), t1; KS.stages = {}; ksPaint();
     ksStage('enc', 'done', sel.length + L(' ordered points · time slot + semitone each', ' puntos ordenados · franja de tiempo + semitono cada uno'));
     var m1 = await sha(cat(fileFp, ksBytes(sel))); ksStage('fp', 'done', L('SHA-256 of the file + points', 'SHA-256 del archivo + puntos') + '<span class="advonly"> = ' + hx(m1, 6) + '…</span>');
-    ksStage('pb', 'on', '…', 0.2); t1 = performance.now(); var p = await pbkdf2(m1, cred.salt, ITER); ksStage('pb', 'done', fmtN(performance.now() - t1, 0) + ' ms');
+    ksStage('pb', 'on', '…', 0.2); t1 = performance.now(); var p = await sha(cat(enc.encode('SK-KDF-IN-v2|'), m1)); ksStage('pb', 'done', L('domain-separated input · ', 'entrada con separación de dominio · ') + fmtN(performance.now() - t1, 1) + ' ms');
     ksStage('cx', 'on', L('starting…', 'empezando…'), 0); t1 = performance.now();
-    var seed = await sha(cat(enc.encode('SK-DEMO-CX|'), p, cred.salt));
-    var r = await job({ job: 'stretch', seed: seed, memWords: MEMW, rounds: ROUNDS }, function (m) { ksStage('cx', 'on', (m.phase === 'fill' ? L('filling memory ', 'llenando memoria ') : L('sequential rounds ', 'rondas secuenciales ')) + Math.round(m.progress * 100) + ' %', m.phase === 'fill' ? m.progress * 0.4 : 0.4 + m.progress * 0.6); });
-    ksStage('cx', 'done', fmtN(r.memBytes / 1048576) + ' MiB · ' + fmtN(r.rounds) + L(' rounds · ', ' rondas · ') + fmtN(performance.now() - t1, 0) + ' ms');
+    var seed = p; ksStage('cx', 'on', 'Argon2id · ' + (A2_MEM >> 20) + ' MiB · t=' + A2_OPS + '…', 0.3);
+    var r = await job({ job: 'argon2id', pw: p, salt: cred.salt, ops: A2_OPS, memBytes: A2_MEM }, function () {});
+    ksStage('cx', 'done', 'Argon2id (RFC 9106) · ' + fmtN(r.memBytes / 1048576) + ' MiB · t=' + r.rounds + ' · ' + fmtN(performance.now() - t1, 0) + ' ms');
     var av = cred.guardians.filter(function (x) { return x.used < x.max; }); if (av.length < 2) { ksStage('gd', 'fail', L('guardians locked: too many attempts — use the recovery words', 'guardianes bloqueados: demasiados intentos; usa las palabras de recuperación')); wipe(p); wipe(m1); throw { lock: true }; }
     var gA = av[0], gB = av[1]; gA.used++; gB.used++; var zms;
     try { zms = await zkAuthorize(cred, [gA, gB], function (x) { ksStage('gd', 'on', x); }); }
@@ -887,7 +889,7 @@
         var r = await ksDerive(KS.sel, cred, A.ffp); cred.guardians.forEach(function (g) { g.used = 0; });
         var W = await newWallet(), iv = rnd(12), ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv, additionalData: ksAad(W) }, r.K, W.seed);
         var rb = rnd(12), words = []; for (var i = 0; i < 12; i++) words.push(WORDS[rb[i]]); wipe(rb);
-        var s2 = rnd(16), k2 = await aesKey(await pbkdf2(enc.encode(words.join(' ')), s2, ITER)), iv2 = rnd(12), ct2 = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv2, additionalData: ksAad(W) }, k2, W.seed);
+        var s2 = rnd(16), k2 = await aesKey(await a2kdf(enc.encode(words.join(' ')), s2)), iv2 = rnd(12), ct2 = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv2, additionalData: ksAad(W) }, k2, W.seed);
         W.env1 = { iv: iv, ct: ct }; W.env2 = { salt: s2, iv: iv2, ct: ct2 }; W.locked = true;
         KS.cred = cred; KS.wallet = W; KS.words = words; KS.pw = ksPwText(KS.sel); KS.fpr = r.fpr; KS.tryS = [];
         document.body.classList.remove('ksfs'); flash('ok'); KS.msg = ['ok', L('Your SpectralKey is ready and the virtual wallet is locked with it. The key was erased from memory. Step 4: test it.', 'Tu SpectralKey está lista y la cartera virtual quedó bloqueada con ella. La clave se borró de la memoria. Paso 4: pruébala.')];
@@ -904,8 +906,8 @@
       } catch (e2) { flash('bad'); KS.msg = ['bad', e2 && e2.lock ? L('Too many failed attempts: the virtual guardians stopped answering. Use the recovery words.', 'Demasiados intentos fallidos: los guardianes virtuales dejaron de responder. Usa las palabras de recuperación.') : L('Error: ', 'Error: ') + esc(e2 && e2.message || 'error')]; }
       KS.busy = false; KS.tryS = []; document.body.classList.remove('ksfs'); ksPaint(); var pn2 = $('ksUnBtn'); if (pn2) ksReveal(pn2); return; }
     if (a === 'recover') { var W3 = KS.wallet, ta2 = $('ksWordsIn'), wd = (ta2 && ta2.value || '').trim().toLowerCase().split(/\s+/).filter(Boolean); if (!W3 || KS.busy) return; if (wd.length !== 12) return ksMsg('bad', L('Type exactly 12 words.', 'Escribe exactamente 12 palabras.'));
-      KS.busy = true; ksMsg('info', L('Checking the words (PBKDF2 × 600,000)…', 'Comprobando las palabras (PBKDF2 × 600.000)…'));
-      try { var k3 = await aesKey(await pbkdf2(enc.encode(wd.join(' ')), W3.env2.salt, ITER)), pt3 = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: W3.env2.iv, additionalData: ksAad(W3) }, k3, W3.env2.ct)), ok3 = hx(pt3) === hx(W3.seed); wipe(pt3);
+      KS.busy = true; ksMsg('info', L('Checking the words (Argon2id, 64 MiB)…', 'Comprobando las palabras (Argon2id, 64 MiB)…'));
+      try { var k3 = await aesKey(await a2kdf(enc.encode(wd.join(' ')), W3.env2.salt)), pt3 = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: W3.env2.iv, additionalData: ksAad(W3) }, k3, W3.env2.ct)), ok3 = hx(pt3) === hx(W3.seed); wipe(pt3);
         if (ok3) { W3.locked = false; KS.done.recover = true; flash('ok'); KS.msg = ['ok', L('Recovered with the 12 words, without the music. In a real system you would now create a new SpectralKey.', 'Recuperada con las 12 palabras, sin la música. En un sistema real ahora crearías una SpectralKey nueva.')]; } else throw 0;
       } catch (e3) { flash('bad'); KS.msg = ['bad', L('Wrong recovery words: AES-GCM authentication failed, nothing was decrypted.', 'Palabras de recuperación incorrectas: falló la autenticación AES-GCM, no se descifró nada.')]; }
       KS.busy = false; return ksPaint(); }

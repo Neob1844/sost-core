@@ -82,7 +82,21 @@ function spec(m) {
     grid: { cols: GC, rows: GR, sec: gsec, start: g0, fmin: gfmin, fmax: gfmax, db: gdb, peakHz: gPk } }, [db.buffer, peaks.buffer, pk.buffer, gdb.buffer, gPk.buffer]);
 }
 
-// ------------------------------------------------------------------ memory-hard sequential stretch (demo)
+// ------------------------------------------------------------------ Argon2id (RFC 9106) — the single SpectralKey KDF (decided 08-12-2026)
+// libsodium 0.7.15 sumo (vendored, npm integrity pinned in js/vendor/SODIUM_PROVENANCE.txt); cross-checked against the system libsodium.
+var SODIUM = null;
+function argon2id(m) {
+  if (!SODIUM) { importScripts('../../js/vendor/libsodium-sumo-0.7.15.js?v=1', '../../js/vendor/libsodium-wrappers-sumo-0.7.15.js?v=1'); SODIUM = self.sodium.ready.then(function () { return self.sodium; }); }
+  SODIUM.then(function (s) {
+    try {
+      postMessage({ id: m.id, phase: 'fill', progress: 0.05, ms: 0 }); var t0 = Date.now();
+      var dg = s.crypto_pwhash(32, m.pw, m.salt, m.ops, m.memBytes, s.crypto_pwhash_ALG_ARGON2ID13);
+      postMessage({ id: m.id, done: true, digest: dg, ms: Date.now() - t0, memBytes: m.memBytes, rounds: m.ops, kdf: 'argon2id' });
+    } catch (e) { postMessage({ id: m.id, error: String(e && e.message || e) }); }
+  }, function (e) { postMessage({ id: m.id, error: 'libsodium: ' + e }); });
+}
+
+// ------------------------------------------------------------------ memory-hard sequential stretch (legacy demo, no longer in the key path)
 function rotl(x, r) { return (x << r) | (x >>> (32 - r)); }
 function stretch(m) {
   var seed = new Uint32Array(m.seed.buffer.slice(m.seed.byteOffset, m.seed.byteOffset + 32));
@@ -119,5 +133,6 @@ onmessage = function (ev) {
   try {
     if (m.job === 'spec') spec(m);
     else if (m.job === 'stretch') stretch(m);
+    else if (m.job === 'argon2id') argon2id(m);
   } catch (e) { postMessage({ id: m.id, error: String(e && e.message || e) }); }
 };
