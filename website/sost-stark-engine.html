@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOST STARK Engine — SOST</title>
+<meta name="description" content="SOST STARK Engine: a hash-based proof system built for SOST (Goldilocks field, SOST-P2 hash, DEEP-ALI, FRI, recursion and aggregation). Lab status, measured numbers and what is not proven.">
+<link rel="canonical" href="https://sostcore.com/sost-stark-engine.html">
+<meta property="og:title" content="SOST STARK Engine — SOST">
+<meta property="og:description" content="Hash-based, post-quantum proofs for SOST. In the lab, not active on mainnet.">
+<meta property="og:url" content="https://sostcore.com/sost-stark-engine.html">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico?v=fv20261117" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=fv20261117">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=fv20261117">
+<link rel="manifest" href="/site.webmanifest?v=sl20261114a">
+<link rel="stylesheet" href="universe/core/u-legacy-skin.css">
+<script>(function(c){c.add('u-skin-pre');addEventListener('load',function(){if(!c.contains('u-skin'))c.remove('u-skin-pre')})})(document.documentElement.classList)</script>
+<link rel="stylesheet" href="universe/core/u-type.css?v=id30000">
+<link rel="stylesheet" href="css/v17.css?v=v17a">
+<style>
+body{background:#02040a}
+.se-page{max-width:1000px;margin:0 auto;padding:28px 16px 60px;color:#cbd5e1}
+.se-hero{text-align:center;padding:28px 0 10px}
+.se-hero .eb{font:700 12px/1.4 system-ui;letter-spacing:2px;text-transform:uppercase;color:#94a3b8}
+.se-hero h1{margin:10px 0 6px;font:800 clamp(30px,5vw,56px)/1.05 system-ui;letter-spacing:-.5px;background:linear-gradient(92deg,#e0f2fe 0%,#5eead4 40%,#60a5fa 70%,#a78bfa 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.se-hero p{max-width:760px;margin:8px auto;line-height:1.65}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:18px 0}
+.pillars div{padding:14px;border-radius:12px;background:rgba(15,23,42,.6);border:1px solid rgba(148,163,184,.16);line-height:1.55}
+.pillars b{display:block;color:#fff;margin-bottom:4px}
+.se-page .tag{display:inline-block;padding:2px 8px;border-radius:999px;font:800 10.5px/1.4 system-ui;letter-spacing:.8px;border:1px solid;white-space:nowrap}
+.tg-on{color:#4ade80;border-color:#4ade80}.tg-val{color:#5eead4;border-color:#2dd4bf}.tg-lab{color:#fcd34d;border-color:#f59e0b}.tg-fut{color:#c4b5fd;border-color:#a78bfa}.tg-off{color:#f87171;border-color:#f87171}
+.se-flow{list-style:none;margin:14px 0;padding:0;counter-reset:f;display:grid;gap:10px}
+.se-flow li{counter-increment:f;position:relative;padding:12px 14px 12px 50px;border-radius:12px;background:rgba(15,23,42,.6);border:1px solid rgba(148,163,184,.14);line-height:1.6}
+.se-flow li::before{content:counter(f);position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 12px/1 system-ui;color:#02040a;background:#5eead4}
+.se-flow b{color:#fff}
+</style>
+</head>
+<body>
+<main>
+<div class="se-page v17">
+<section class="se-hero" aria-labelledby="seH">
+ <div class="eb">Sovereign Stock Token - SOST</div>
+ <h1 id="seH">SOST STARK Engine</h1>
+ <p><b>Don&rsquo;t trust. Prove.</b> A proof system written for SOST from the ground up. It proves that a long computation was done correctly, and anyone can check that proof in milliseconds.</p>
+ <p>It relies only on hash functions, so no trusted setup and no elliptic-curve assumptions. That is why it is a candidate for the post-quantum era.</p>
+ <p><span class="tag tg-lab">LAB &middot; NOT ACTIVE ON MAINNET</span></p>
+</section>
+
+<h2 id="pillars"><small>Where it fits</small>The four technical pillars of SOST</h2>
+<div class="pillars">
+ <div><b>ConvergenceX</b>The Proof-of-Work that secures the chain today. <span class="tag tg-on">OPERATIONAL</span></div>
+ <div><b>SOST STARK Engine</b>Hash-based proofs: the subject of this page. <span class="tag tg-lab">EXPERIMENTAL &middot; LAB</span></div>
+ <div><b>ML-Root</b>A long sequential memory-hard computation per epoch. It produces the public random beacon for the two DTD draws, proven with the STARK Engine. <span class="tag tg-lab">EXPERIMENTAL &middot; LAB</span></div>
+ <div><b>SpectralKey</b>Visual key and identity system. A zero-knowledge mode on the STARK Engine is planned. <span class="tag tg-fut">FUTURE (ZK MODE)</span></div>
+</div>
+
+<h2 id="how"><small>Step by step</small>How a proof is built</h2>
+<ol class="se-flow">
+ <li><b>Execute.</b> The computation (for example an ML-Root epoch) runs and its trace is recorded as table columns over the Goldilocks field (p = 2<sup>64</sup> &minus; 2<sup>32</sup> + 1).</li>
+ <li><b>Commit.</b> The columns are extended (Reed&ndash;Solomon) and committed with Merkle trees built on <b>SOST-P2</b>, an algebraic hash in the Poseidon2 style (width 12, &alpha; = 7).</li>
+ <li><b>Constrain.</b> The rules of the computation become polynomial constraints. The prover shows that they hold at a random point outside the domain (DEEP-ALI over a cubic extension field).</li>
+ <li><b>Fold.</b> FRI shows that the committed data is close to a low-degree polynomial. The verifier opens a few dozen random positions.</li>
+ <li><b>Recurse and aggregate.</b> Proofs of many segments are verified inside new proofs, arranged as a tree, and finally wrapped into a single proof per epoch.</li>
+ <li><b>Verify.</b> A node checks the final proof against fixed verification keys. It does not need to repeat the computation.</li>
+</ol>
+
+<h2 id="numbers"><small>Measured in the lab</small>Current numbers</h2>
+<div class="tbl"><table>
+<tr><th>Measure</th><th>Value</th><th>Note</th></tr>
+<tr><td>Final epoch proof size</td><td>&asymp; 265&ndash;327 KB</td><td>Target was 200&ndash;300 KB</td></tr>
+<tr><td>Verification time</td><td>&asymp; 12 ms (8 threads), 27 ms (1 thread)</td><td>Target was 10&ndash;20 ms; idle lab machine</td></tr>
+<tr><td>Recursion step at 128-bit (conjectured), blowup 8 / 16 / 32</td><td>442 / 354 / 311 KB</td><td>Verify 54 / 49 / 44 ms</td></tr>
+<tr><td>Engine test suites</td><td>72 tests, 0 failures</td><td>Internal tests, including adversarial ones</td></tr>
+</table></div>
+<p class="muted">These are lab measurements on one machine. They are not benchmarks of a released product.</p>
+
+<h2 id="security"><small>Honest limits</small>What is proven and what is not</h2>
+<ul>
+<li><b>Security level.</b> Parameters target <b>128 bits under the standard FRI conjecture</b>. The level that is <b>proven</b> today (Johnson bound) is about <b>73 bits</b>. These are two different statements, and we do not present the first as a guarantee.</li>
+<li><b>SOST-P2 hash.</b> A new instance of a known design (Poseidon2 style). It has had no public cryptanalysis yet.</li>
+<li><b>Review.</b> The code has been tested internally. It has <b>not</b> been audited independently.</li>
+<li><b>Post-quantum.</b> Hash-based proofs need no assumption that a quantum computer breaks. Even so, &ldquo;post-quantum&rdquo; describes the design, not a certified level.</li>
+</ul>
+
+<h2 id="status"><small>Status</small>What exists today</h2>
+<div class="tbl"><table>
+<tr><th>Item</th><th>Status</th></tr>
+<tr><td>ConvergenceX Proof-of-Work</td><td><span class="tag tg-on">OPERATIONAL &middot; MAINNET</span></td></tr>
+<tr><td>STARK core: field, SOST-P2 hash, DEEP-ALI, FRI, proof encoding</td><td><span class="tag tg-val">VALIDATED IN LAB TESTS</span></td></tr>
+<tr><td>Recursion, aggregation tree and final wrap</td><td><span class="tag tg-val">VALIDATED IN LAB TESTS</span></td></tr>
+<tr><td>ML-Root epoch beacon for the DTD draws (one verified beacon per epoch in a block)</td><td><span class="tag tg-lab">EXPERIMENTAL &middot; V17 CANDIDATE, SWITCH OFF</span></td></tr>
+<tr><td>Main-network parameters (ML-Root delay and table size)</td><td><span class="tag tg-fut">PENDING DECISION</span></td></tr>
+<tr><td>Zero-knowledge mode; SpectralKey ZK-STARK</td><td><span class="tag tg-fut">FUTURE</span></td></tr>
+<tr><td>Independent audit</td><td><span class="tag tg-off">NOT DONE</span></td></tr>
+</table></div>
+
+<h2 id="faq"><small>Questions</small>Short answers</h2>
+<ul>
+<li><b>Does the STARK Engine change mining?</b> No. ConvergenceX keeps securing the chain.</li>
+<li><b>Is it active?</b> No. In the V17 candidate the beacon rule is compiled in but switched off. It only runs on development networks.</li>
+<li><b>Why build it in-house?</b> To make its post-quantum design fit SOST&rsquo;s own computations (ML-Root, SpectralKey) and to keep every rule inside SOST&rsquo;s consensus code. Being in-house is also why it still needs outside review.</li>
+</ul>
+<p style="margin-top:22px"><a class="btn primary" href="sost-v17.html">Explore V17</a> <a class="btn" href="/">Home</a></p>
+</div>
+</main>
+<script src="js/v16-jackpot-notice.js?v=v17p1210a" defer></script>
+<script>window.SOSTU_NAV_FROM_ROOT=true;window.SOSTU_SECTION='mining'</script>
+<script src="universe/core/u-nav.js?v=er1208"></script>
+<script src="universe/core/u-legacy-skin.js?v=rs20261112g"></script>
+</body>
+</html>
