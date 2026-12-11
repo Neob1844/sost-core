@@ -1194,6 +1194,25 @@
 <li>The height is never changed unilaterally.</li>
 </ul>
 <p><strong>Timing.</strong> At 600 s per block, #45,000 is 7,821 blocks after #37,179, around 22 January 2027. Block production is bursty, so the date can move. This is an estimate, not a commitment.</p>
+<h3 id="sec-v17-stark">C. Research track: SOST STARK Engine and the ML-Root DTD beacon (addendum, 11 December 2026)</h3>
+<p><strong>Status: EXPERIMENTAL. Not part of the proposed V17 rules above.</strong> This work can enter V17 only after it is validated and the founder approves it. Until then, the rule ships switched off in the V17 candidate and runs only on development networks.</p>
+<p><strong>SOST STARK Engine.</strong> An in-house hash-based proof system. Its parts:</p>
+<ul>
+<li>the Goldilocks field (p = 2<sup>64</sup> &minus; 2<sup>32</sup> + 1) and a cubic extension;</li>
+<li>SOST-P2, an algebraic hash in the Poseidon2 style (width 12, &alpha; = 7);</li>
+<li>DEEP-ALI constraint checking and FRI low-degree testing;</li>
+<li>recursion, an aggregation tree and a final wrap.</li>
+</ul>
+<p>It needs no trusted setup and no elliptic-curve assumption.</p>
+<p><strong>ML-Root beacon.</strong> Per epoch, a long sequential memory-hard computation runs over the epoch's block hashes. One STARK proof of that computation becomes a public beacon. That beacon would choose the winners of both DTD draws, replacing the class-group VDF delay. The beacon and its proof travel in a special 0-input transaction with no fee and no spendable outputs. Nodes only verify the proof; they do not repeat the computation. If no valid beacon appears within its window, the existing seed rule applies, so prizes cannot be blocked.</p>
+<div class="tw"><table>
+<thead><tr><th>Measure (lab, one machine)</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Final epoch proof</td><td>&asymp; 265&ndash;327 KB</td></tr>
+<tr><td>Verification</td><td>&asymp; 12 ms (8 threads), 27 ms (1 thread)</td></tr>
+<tr><td>Security parameters</td><td>128 bits under the standard FRI conjecture; about 73 bits proven (Johnson bound)</td></tr>
+</tbody></table></div>
+<p><strong>Limits.</strong> SOST-P2 has had no public cryptanalysis. The engine has internal tests only and no independent audit. The main-network delay and table size are not decided. Conjectured security is not a proven guarantee. See <a href="sost-stark-engine.html">SOST STARK Engine</a>.</p>
 <h2 id="research-bridge-status">10. SOST–wSOST ATOMIC BRIDGE (INTEGRATED IN V17, EXPOSURE ZERO)</h2>
 <blockquote>
 <p><strong>Status: <span class="st st-prop">PROPOSED</span> in V17. Exposure fixed at zero. Real funds: <span class="st st-blk">NO-GO</span>.</strong></p>
@@ -1288,6 +1307,11 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v4.8 addendum</td>
+<td>11 Dec 2026</td>
+<td>Section 9.C added (HTML only; the PDF is unchanged): SOST STARK Engine and ML-Root DTD beacon, experimental research track, not part of the proposed V17 rules.</td>
+</tr>
 <tr>
 <td>v4.8</td>
 <td>28 Nov 2026</td>
