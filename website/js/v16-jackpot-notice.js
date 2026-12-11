@@ -43,7 +43,7 @@
     // Progress equalizer (owner 05-Dec-2026). Each bar = milestones COMPLETED with verifiable evidence / milestones on the
     // published roadmap. Not a percentage of finished work and not a time estimate. Updated BY HAND with the evidence.
     progress: [
-      { key: 'pq', label: 'Post-Quantum', long: 'Post-Quantum & Post-AI signatures', state: 'LAB', m: [
+      { key: 'pq', label: 'Post-Quantum\nPost-AI', long: 'Post-Quantum & Post-AI signatures', state: 'LAB', m: [
         ['Cryptographic inventory of the candidate', 1], ['Public-key exposure measured on the public chain (re-measured every 6 h)', 1],
         ['NIST test vectors: ML-DSA and SLH-DSA', 1], ['ML-DSA cross-test between two independent implementations', 1],
         ['SLH-DSA cross-test between two independent implementations', 1], ['Size, CPU, RAM and sync measurements (lab: 34 KB blocks, ~25 blocks/s sync)', 1],
@@ -158,7 +158,7 @@
 '.sost-v17-bar .seg.top{animation:sostEq 1.6s ease-in-out infinite alternate}' +
 '.sost-v17-bar .seg.next{animation:sostEqN 1.9s ease-in-out infinite alternate}' +
 '.sost-v17-bar .n{font-size:10.5px;font-weight:800;color:#e2e8f0;font-variant-numeric:tabular-nums}' +
-'.sost-v17-bar .l{font-size:9.5px;color:#94a3b8;text-align:center;line-height:1.15;white-space:nowrap}.sost-v17-bar .l .ls{display:none}' +
+'.sost-v17-bar .l{font-size:9.5px;color:#94a3b8;text-align:center;line-height:1.15;white-space:nowrap}.sost-v17-bar .l .ls{display:none}.sost-v17-bar .l .lf{display:block;min-height:2.3em}' +
 '.sost-v17-bar:focus-visible{outline:2px solid #5eead4;outline-offset:3px;border-radius:6px}' +
 '@keyframes sostEq{from{opacity:1}to{opacity:.55}}@keyframes sostEqN{from{background:rgba(148,163,184,.13)}to{background:rgba(148,163,184,.30)}}' +
 '@media (prefers-reduced-motion:reduce){.sost-v17-bar .seg.top,.sost-v17-bar .seg.next{animation:none}}' +
@@ -188,7 +188,7 @@
     for (var i = 0; i < tot; i++) seg += '<i class="seg' + (i < lit ? ' on' : '') + (i === lit - 1 ? ' top' : '') + (i === lit ? ' next' : '') + '"></i>';
     var tip = p.long + ' — ' + done + ' of ' + tot + ' milestones completed (' + p.state + ')';
     return '<button type="button" class="sost-v17-bar" style="--c:' + COL[p.key] + '" data-eq="' + p.key + '" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' +
-      '<span class="col" aria-hidden="true">' + seg + '</span><span class="n">' + done + '/' + tot + '</span><span class="l"><span class="lf">' + esc(p.label) + '</span><span class="ls">' + esc(({pq:'PQ',aegis:'AEGIS',v17:'Core',stark:'STARK',vdf:'VDF',uc:'Compute',bridge:'Bridge',ua:'Assets',sk:'SK'})[p.key] || p.label) + '</span></span></button>';
+      '<span class="col" aria-hidden="true">' + seg + '</span><span class="n">' + done + '/' + tot + '</span><span class="l"><span class="lf">' + esc(p.label).split('\n').join('<br>') + '</span><span class="ls">' + esc(({pq:'PQ·AI',aegis:'AEGIS',v17:'Core',stark:'STARK',vdf:'VDF',uc:'Compute',bridge:'Bridge',ua:'Assets',sk:'SK'})[p.key] || p.label) + '</span></span></button>';
   }).join('');
   var prog = V17.progress.map(function (p) {
     var done = p.m.filter(function (x) { return x[1]; }).length;
