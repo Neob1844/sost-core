@@ -70,7 +70,7 @@ body{background:#02040a}
 <tr><th>Measure</th><th>Value</th><th>Note</th></tr>
 <tr><td>Final epoch proof size</td><td>&asymp; 265&ndash;327 KB</td><td>Target was 200&ndash;300 KB</td></tr>
 <tr><td>Verification time</td><td>&asymp; 12 ms (8 threads), 27 ms (1 thread)</td><td>Target was 10&ndash;20 ms; idle lab machine</td></tr>
-<tr><td>Recursion step at 128-bit (conjectured), blowup 8 / 16 / 32</td><td>442 / 354 / 311 KB</td><td>Verify 54 / 49 / 44 ms</td></tr>
+<tr><td>One recursion step, today&rsquo;s parameters (blowup 8, 38 queries)</td><td>431 KB, verify 24 ms</td><td>Measured 11 Dec 2026 (8 threads, shared machine)</td></tr><tr><td>One recursion step, 128 bits accumulated over the whole tree and chain lifetime (conjectured): blowup 8 &middot; 46 queries / blowup 32 &middot; 28 queries</td><td>552 KB / 358 KB, verify 21 / 22 ms</td><td>Measured; all 13 profiles tested verify correctly</td></tr><tr><td>One recursion step, quantum-adversary profile (&asymp; 256 classical-equivalent bits, conjectured): blowup 8 / 16 / 32</td><td>1&thinsp;200 / 898 / 757 KB, verify 56 / 38 / 34 ms</td><td>Measured</td></tr><tr><td>SpectralKey anonymous signal (native tool, group of 1&thinsp;024)</td><td>287 KB per signal</td><td>Measured; 14 end-to-end checks, double vote detected</td></tr>
 <tr><td>Engine test suites</td><td>123 tests, 0 failures</td><td>Internal tests, including adversarial ones</td></tr>
 </table></div>
 <p class="muted">These are lab measurements on one machine. They are not benchmarks of a released product.</p>
@@ -78,6 +78,8 @@ body{background:#02040a}
 <h2 id="security"><small>Honest limits</small>What is proven and what is not</h2>
 <ul>
 <li><b>Security level.</b> Parameters target <b>128 bits under the standard FRI conjecture</b>. The level that is <b>proven</b> today (Johnson bound) is about <b>73 bits</b>. These are two different statements, and we do not present the first as a guarantee.</li>
+<li><b>Accumulated security.</b> &ldquo;128 bits&rdquo; is per proof. An epoch is a tree of about 1&thinsp;000 proofs and a chain lives through many epochs, which costs about 24 bits: today&rsquo;s parameters give about <b>106 bits conjectured over the whole system</b>. 46 queries (or blowup 32 with 28) restore 128 accumulated; this is a parameter choice, measured above. <i>(Calculated, not measured.)</i></li>
+<li><b>192 and 256 bits</b> cannot be reached by parameters alone: the hash digest (4 field elements) caps the engine at 128 classical bits. Higher levels need a wider permutation and a larger extension field &mdash; new design work, not done.</li>
 <li><b>SOST-P2 hash.</b> A new instance of a known design (Poseidon2 style). It has had no public cryptanalysis yet.</li>
 <li><b>Review.</b> The code has been tested internally. It has <b>not</b> been audited independently.</li>
 <li><b>Post-quantum.</b> Hash-based proofs need no assumption that a quantum computer breaks. Even so, &ldquo;post-quantum&rdquo; describes the design, not a certified level.</li>
