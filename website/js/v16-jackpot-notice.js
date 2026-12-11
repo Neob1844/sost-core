@@ -48,7 +48,7 @@
         ['NIST test vectors: ML-DSA and SLH-DSA', 1], ['ML-DSA cross-test between two independent implementations', 1],
         ['SLH-DSA cross-test between two independent implementations', 1], ['Size, CPU, RAM and sync measurements (lab: 34 KB blocks, ~25 blocks/s sync)', 1],
         ['Architecture decision: every signature of a profile is mandatory, two independent families for long-term custody (decided, in the candidate)', 1], ['Post-quantum addresses and transactions, no downgrade path (lab tests passed)', 1],
-        ['Post-quantum wallets', 0], ['Change to a fresh address by default, classical and post-quantum, recoverable from the backup (lab tests passed)', 1], ['SbPoW: separate block-signing, mining-identity, reward and custody keys (lab tests passed)', 1],
+        ['Post-quantum wallets: command-line wallet and web wallet signing in a real browser, accepted by a V17 devnet node (lab tests passed, 7/7)', 1], ['Change to a fresh address by default, classical and post-quantum, recoverable from the backup (lab tests passed)', 1], ['SbPoW: separate block-signing, mining-identity, reward and custody keys (lab tests passed)', 1],
         ['Voluntary migration of existing coins to post-quantum addresses (lab tests passed)', 1], ['Adversarial validation', 0]] },
       { key: 'aegis', label: 'AEGIS', long: 'SOST AEGIS — Dynamic Adaptive Security', state: 'PARTLY LIVE', m: [
         ['WATCH network monitor (every 5 min, read-only)', 1], ['Quantum-exposure monitor', 1], ['Secret scanning on every GitHub push', 1],
@@ -56,12 +56,18 @@
         ['Second independent observer (hourly, outside the lab machine, read-only)', 1], ['Continuous fuzzing (daily campaign; first run 112 million inputs, 0 crashes)', 1], ['SENTRY review of every change (automatic on every push, deterministic)', 1], ['Security Control Room (lab tests passed)', 1],
         ['Entropy and signature nonce-reuse watch (lab tests passed)', 1], ['Release mirror watch against the signed manifest (lab tests passed)', 1],
         ['Coordinated disclosure process (published, with RFC 9116 security.txt)', 1]] },
-      { key: 'v17', label: 'V17 core', long: 'V17 candidate (' + 'RC20' + ')', state: 'VALIDATION', m: [
-        ['Regression battery 227/227 (RC20)', 1], ['Reproducible build (RC20)', 1], ['Replay from genesis, 35,814 blocks, identical to the running network (RC20)', 1],
+      { key: 'v17', label: 'V17 core', long: 'V17 candidate (' + 'RC21' + ')', state: 'VALIDATION', m: [
+        ['Regression battery 231/231 (RC21)', 1], ['Reproducible build (RC21)', 1], ['Replay from genesis, 35,814 blocks, identical to the running network (RC20)', 1],
         ['Post-quantum signed official binaries: ML-DSA-87 + SLH-DSA (lab tests passed)', 1],
-        ['Full sync from genesis to the mainnet tip (RC18, 35,814 blocks, 0 rejections)', 1], ['Network partition, flood and 10,000-block deep-reorg recovery tests (lab tests passed)', 1], ['Post-quantum security gate', 0], ['Consensus freeze', 0], ['Official release', 0], ['Activation', 0]] },
+        ['Full sync from genesis to the mainnet tip (RC18, 35,814 blocks, 0 rejections)', 1], ['Network partition, flood and 10,000-block deep-reorg recovery tests (lab tests passed)', 1], ['Survival: 90% of nodes killed, network keeps running and resyncs from local seeds only (devnet 7/7)', 1], ['Post-quantum security gate', 0], ['Consensus freeze', 0], ['Official release', 0], ['Activation', 0]] },
+      { key: 'stark', label: 'STARK', long: 'SOST STARK Engine and ML-Root (research track)', state: 'LAB', m: [
+        ['SOST-P2 algebraic hash with own constants and invariant-subspace check (lab 21/21)', 1], ['Proof engine with both hashes (lab 49/49)', 1],
+        ['Recursive verifier: the verifier runs inside the proof machine (lab 16/16)', 1], ['Soundness fix found in-house: every column now proven low-degree (lab 26/26)', 1],
+        ['Aggregation tree: one final proof of 265 KB, verified in 12 ms with 8 threads (lab 13/13)', 1], ['Distributed proving across independent computers, no trusted coordinator (lab 10/10)', 1],
+        ['Zero-knowledge mode (lab 20/20)', 1], ['ML-Root beacon in the V17 candidate consensus (devnet 20/20, switch OFF)', 1],
+        ['Final ML-Root parameters (reads per step, memory, delay)', 0], ['Security level and end-to-end recursion analysis', 0], ['Independent review', 0], ['External audit', 0]] },
       { key: 'vdf', label: 'Jackpot VDF', long: 'Entropic Reward (Jackpot and DTD) resolved by a VDF', state: 'IN CANDIDATE', m: [
-        ['VDF implementation', 1], ['VDF tests', 1], ['Included in the V17 candidate', 1], ['DTD also VDF-resolved and uniform among eligible miners (lab branch, independent audit passed)', 1], ['Independent review', 0], ['Activation', 0]] },
+        ['VDF implementation', 1], ['VDF tests', 1], ['Included in the V17 candidate', 1], ['DTD also VDF-resolved and uniform among eligible miners (lab branch, independent audit passed)', 1], ['Hybrid rule: winner bound to both the VDF and the ML-Root/STARK beacon (V17 candidate, devnet 20/20, switch OFF on mainnet)', 1], ['Independent review', 0], ['Activation', 0]] },
       { key: 'uc', label: 'Compute', long: 'SOST Autonomous Useful Compute', state: 'LAB', m: [
         ['Useful Compute market (lab)', 1], ['Wallet-signed jobs on a 3-node devnet', 1], ['CPU ONLY / GPU ONLY / FULL executor on real hardware', 1],
         ['Included in the V17 candidate', 1], ['Customers protected when a provider withholds its result: automatic dispute (lab tests passed, 95/95)', 1], ['Public testnet', 0], ['Real commercial payments', 0]] },
@@ -75,7 +81,7 @@
       { key: 'sk', label: 'SpectralKey', long: 'SpectralKey — Powered by ConvergenceX', state: 'LAB', m: [
         ['Research prototype', 1], ['Web Studio demo', 1], ['Post-quantum key wrap with ML-KEM-1024 (lab tests passed, 18/18)', 1],
         ['Decentralised attempt limiting on a devnet (lab tests passed)', 1], ['Zero-knowledge proofs (lab tests passed)', 1],
-        ['Zero-knowledge integrated into authentication (lab 18/18, browser 18/18)', 1], ['End-to-end authentication validated on a real V17 devnet node (14/14)', 1], ['Security criteria met', 0],
+        ['Zero-knowledge integrated into authentication (lab 18/18, browser 18/18)', 1], ['End-to-end authentication validated on a real V17 devnet node (14/14)', 1], ['Zero-knowledge STARK membership proof, no trusted setup, no elliptic curves (lab 29/29)', 1], ['Security criteria met', 0],
         ['Wallet integration', 0]] }
     ],
     bridgeLevels: [2000, 20000, 200000],
@@ -143,7 +149,7 @@
 '.sost-v17-bar .seg.top{animation:sostEq 1.6s ease-in-out infinite alternate}' +
 '.sost-v17-bar .seg.next{animation:sostEqN 1.9s ease-in-out infinite alternate}' +
 '.sost-v17-bar .n{font-size:10.5px;font-weight:800;color:#e2e8f0;font-variant-numeric:tabular-nums}' +
-'.sost-v17-bar .l{font-size:9.5px;color:#94a3b8;text-align:center;line-height:1.15;white-space:nowrap}' +
+'.sost-v17-bar .l{font-size:9.5px;color:#94a3b8;text-align:center;line-height:1.15;white-space:nowrap}.sost-v17-bar .l .ls{display:none}' +
 '.sost-v17-bar:focus-visible{outline:2px solid #5eead4;outline-offset:3px;border-radius:6px}' +
 '@keyframes sostEq{from{opacity:1}to{opacity:.55}}@keyframes sostEqN{from{background:rgba(148,163,184,.13)}to{background:rgba(148,163,184,.30)}}' +
 '@media (prefers-reduced-motion:reduce){.sost-v17-bar .seg.top,.sost-v17-bar .seg.next{animation:none}}' +
@@ -154,7 +160,7 @@
 '.sost-v17-prog ul{list-style:none;margin:0;padding:0}.sost-v17-prog li{margin:2px 0;padding-left:18px;position:relative;font-size:12px;color:#94a3b8}' +
 '.sost-v17-prog li:before{content:"\\25CB";position:absolute;left:2px;color:#64748b}' +
 '.sost-v17-prog li.d{color:#e2e8f0}.sost-v17-prog li.d:before{content:"\\2713";color:#4ade80;font-weight:800}' +
-'@media (max-width:640px){.sost-v17-eq{padding:2px 11px 9px}.sost-v17-eq .t{max-width:none;flex-basis:100%}.sost-v17-bars{gap:5px}.sost-v17-bar{width:34px}.sost-v17-bar .l{font-size:8.5px;white-space:normal}.sost-v17-lines{padding:0 11px 8px}.sost-v17-line{white-space:normal}' +
+'@media (max-width:640px){.sost-v17-eq{padding:2px 11px 9px}.sost-v17-eq .t{max-width:none;flex-basis:100%}.sost-v17-bars{gap:2px;flex-wrap:nowrap;width:100%}.sost-v17-bar{width:auto;flex:1 1 0;min-width:0}.sost-v17-bar .n{font-size:9.5px;letter-spacing:-.2px}.sost-v17-bar .l{font-size:8.5px;white-space:nowrap}.sost-v17-bar .l .lf{display:none}.sost-v17-bar .l .ls{display:inline}.sost-v17-lines{padding:0 11px 8px}.sost-v17-line{white-space:normal}' +
 '  .sost-v17{margin:8px}.sost-v17-row{padding:10px 11px;gap:8px}.sost-v17-title{font-size:12.5px;white-space:normal}' +
 '  .sost-v17-sp{display:none}.sost-v17-msg{padding:0 11px 10px;font-size:12px}.sost-v17-body{padding:4px 11px 13px;font-size:12.5px}}';
 
@@ -166,14 +172,14 @@
     return '<span class="sost-v17-line ' + l.key + '">' + l.label + ' <s>' + l.status + '</s></span>';
   }).join('');
 
-  var COL = { pq: '#f472b6', aegis: '#a78bfa', v17: '#38bdf8', vdf: '#fbbf24', uc: '#5eead4', bridge: '#60a5fa', ua: '#34d399', sk: '#e879f9' };
+  var COL = { pq: '#f472b6', aegis: '#a78bfa', v17: '#38bdf8', vdf: '#fbbf24', uc: '#5eead4', bridge: '#60a5fa', ua: '#34d399', sk: '#e879f9', stark: '#fb923c' };
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
     var bars = V17.progress.map(function (p) {
     var done = p.m.filter(function (x) { return x[1]; }).length, tot = p.m.length, lit = done, seg = '';      // one segment per milestone: the lit count IS the number shown
     for (var i = 0; i < tot; i++) seg += '<i class="seg' + (i < lit ? ' on' : '') + (i === lit - 1 ? ' top' : '') + (i === lit ? ' next' : '') + '"></i>';
     var tip = p.long + ' — ' + done + ' of ' + tot + ' milestones completed (' + p.state + ')';
     return '<button type="button" class="sost-v17-bar" style="--c:' + COL[p.key] + '" data-eq="' + p.key + '" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' +
-      '<span class="col" aria-hidden="true">' + seg + '</span><span class="n">' + done + '/' + tot + '</span><span class="l">' + esc(p.label) + '</span></button>';
+      '<span class="col" aria-hidden="true">' + seg + '</span><span class="n">' + done + '/' + tot + '</span><span class="l"><span class="lf">' + esc(p.label) + '</span><span class="ls">' + esc(({pq:'PQ',aegis:'AEGIS',v17:'Core',stark:'STARK',vdf:'VDF',uc:'Compute',bridge:'Bridge',ua:'Assets',sk:'SK'})[p.key] || p.label) + '</span></span></button>';
   }).join('');
   var prog = V17.progress.map(function (p) {
     var done = p.m.filter(function (x) { return x[1]; }).length;
