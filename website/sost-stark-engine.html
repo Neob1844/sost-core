@@ -52,7 +52,7 @@ body{background:#02040a}
  <div><b>ConvergenceX</b>The Proof-of-Work that secures the chain today. <span class="tag tg-on">OPERATIONAL</span></div>
  <div><b>SOST STARK Engine</b>Hash-based proofs: the subject of this page. <span class="tag tg-lab">EXPERIMENTAL &middot; LAB</span></div>
  <div><b>ML-Root</b>A long sequential memory-hard computation per epoch. It produces the public random beacon for the two DTD draws, proven with the STARK Engine. <span class="tag tg-lab">EXPERIMENTAL &middot; LAB</span></div>
- <div><b>SpectralKey</b>Visual key and identity system. A zero-knowledge mode on the STARK Engine is planned. <span class="tag tg-fut">FUTURE (ZK MODE)</span></div>
+ <div><b>SpectralKey</b>Visual key and identity system. A hash-based zero-knowledge membership proof now exists in the lab; the live site still uses the current system. <span class="tag tg-lab">ZK MODE &middot; LAB</span></div>
 </div>
 
 <h2 id="how"><small>Step by step</small>How a proof is built</h2>
@@ -71,7 +71,7 @@ body{background:#02040a}
 <tr><td>Final epoch proof size</td><td>&asymp; 265&ndash;327 KB</td><td>Target was 200&ndash;300 KB</td></tr>
 <tr><td>Verification time</td><td>&asymp; 12 ms (8 threads), 27 ms (1 thread)</td><td>Target was 10&ndash;20 ms; idle lab machine</td></tr>
 <tr><td>Recursion step at 128-bit (conjectured), blowup 8 / 16 / 32</td><td>442 / 354 / 311 KB</td><td>Verify 54 / 49 / 44 ms</td></tr>
-<tr><td>Engine test suites</td><td>72 tests, 0 failures</td><td>Internal tests, including adversarial ones</td></tr>
+<tr><td>Engine test suites</td><td>123 tests, 0 failures</td><td>Internal tests, including adversarial ones</td></tr>
 </table></div>
 <p class="muted">These are lab measurements on one machine. They are not benchmarks of a released product.</p>
 
@@ -91,7 +91,8 @@ body{background:#02040a}
 <tr><td>Recursion, aggregation tree and final wrap</td><td><span class="tag tg-val">VALIDATED IN LAB TESTS</span></td></tr>
 <tr><td>ML-Root epoch beacon for the DTD draws (one verified beacon per epoch in a block)</td><td><span class="tag tg-lab">EXPERIMENTAL &middot; V17 CANDIDATE, SWITCH OFF</span></td></tr>
 <tr><td>Main-network parameters (ML-Root delay and table size)</td><td><span class="tag tg-fut">PENDING DECISION</span></td></tr>
-<tr><td>Zero-knowledge mode; SpectralKey ZK-STARK</td><td><span class="tag tg-fut">FUTURE</span></td></tr>
+<tr><td>Zero-knowledge mode; SpectralKey ZK-STARK membership proof (native code; not yet in the browser)</td><td><span class="tag tg-lab">EXPERIMENTAL &middot; LAB</span></td></tr>
+<tr><td>SpectralKey post-quantum threshold OPRF</td><td><span class="tag tg-fut">RESEARCH</span></td></tr>
 <tr><td>Independent audit</td><td><span class="tag tg-off">NOT DONE</span></td></tr>
 </table></div>
 
