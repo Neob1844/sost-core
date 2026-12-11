@@ -1325,7 +1325,7 @@
 <ul>
 <li><strong>Recursive verifier.</strong> A circuit that reproduces the full v3 verifier (constraint identity at the out-of-domain point, DEEP combination at every query, FRI). Forged inner proofs make the circuit unsatisfiable (tests R2&ndash;R8).</li>
 <li><strong>Aggregation tree.</strong> Long computations are cut into segments. Each segment is proven independently, pairs of proofs are merged by recursion, and a final wrap produces one proof.</li>
-<li><strong>Distributed proving.</strong> The proof system lets different computers prove different segments with no coordinator to trust: a wrong segment cannot be merged (lab test of the distributed bus, in one process). Measured: about 11.6 &micro;s of proving per ML-Root read. A tool that runs every stage as a separate process exchanging only files, so that independent computers can share an epoch, has been built and is <strong>under validation</strong>.</li>
+<li><strong>Distributed proving.</strong> The proof system lets different computers prove different segments with no coordinator to trust: a wrong segment cannot be merged (lab test of the distributed bus, in one process). Measured: about 11.6 &micro;s of proving per ML-Root read. A tool that runs every stage as a separate process exchanging only files lets independent computers share an epoch: its final proof is byte-identical to the single-process prover and seven attacks by a dishonest participant are rejected (lab 16/16). A production prover watches its node, proves each closed epoch and submits the beacon with no human step (V17 devnet 11/11).</li>
 <li><strong>Zero-knowledge mode.</strong> Optional. The trace is masked with random multiples of the vanishing polynomial, the quotient chunks are re-randomised and FRI gets a random mask (20 tests; proofs without this mode are byte-identical to before). The zero-knowledge argument is the standard one; no formal proof is written. Recursion does not accept zero-knowledge proofs.</li>
 </ul>
 <h3 id="sec-stark-mlroot">16.4 ML-Root</h3>
@@ -1374,6 +1374,11 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v4.8 addendum 4</td>
+<td>11 Dec 2026</td>
+<td>Section 16.3 (HTML only): distributed proving across separate processes validated (16/16, byte-identical) and production beacon prover validated on a V17 devnet (11/11).</td>
+</tr>
 <tr>
 <td>v4.8 addendum 3</td>
 <td>11 Dec 2026</td>
@@ -1442,7 +1447,7 @@ document.querySelectorAll('.dl-btn[data-download]').forEach(function(btn) {
 <script src="js/sost-pwa-install.js?v=v392"></script>
 <script src="js/crt-effects.js?v=v392"></script>
 <script src="js/developer-note.js?v=v393" defer></script>
-<script src="js/v16-jackpot-notice.js?v=v17p1211c" defer></script>
+<script src="js/v16-jackpot-notice.js?v=v17p1211d" defer></script>
 <!-- ════════════════════════════════════════════════════════════ -->
 <!-- SOST Watch films (2026-11 cinematic rebuild, 1920x1080, H.264 / AAC, EN/ES subtitles; music Scott Buckley, CC BY 4.0) -->
 <!-- ════════════════════════════════════════════════════════════ -->

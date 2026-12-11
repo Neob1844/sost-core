@@ -29,6 +29,8 @@ body{background:#02040a}
 .pillars div{padding:14px;border-radius:12px;background:rgba(15,23,42,.6);border:1px solid rgba(148,163,184,.16);line-height:1.55}
 .pillars b{display:block;color:#fff;margin-bottom:4px}
 .se-page .tag{display:inline-block;padding:2px 8px;border-radius:999px;font:800 10.5px/1.4 system-ui;letter-spacing:.8px;border:1px solid;white-space:nowrap}
+.se-page .tbl td,.se-page .tbl th{word-break:normal;overflow-wrap:break-word}
+@media (max-width:640px){.se-page .tag{white-space:normal;letter-spacing:.4px}.se-page .tbl td:first-child{min-width:52%}}
 .tg-on{color:#4ade80;border-color:#4ade80}.tg-val{color:#5eead4;border-color:#2dd4bf}.tg-lab{color:#fcd34d;border-color:#f59e0b}.tg-fut{color:#c4b5fd;border-color:#a78bfa}.tg-off{color:#f87171;border-color:#f87171}
 .se-flow{list-style:none;margin:14px 0;padding:0;counter-reset:f;display:grid;gap:10px}
 .se-flow li{counter-increment:f;position:relative;padding:12px 14px 12px 50px;border-radius:12px;background:rgba(15,23,42,.6);border:1px solid rgba(148,163,184,.14);line-height:1.6}
@@ -91,6 +93,7 @@ body{background:#02040a}
 <tr><td>ConvergenceX Proof-of-Work</td><td><span class="tag tg-on">OPERATIONAL &middot; MAINNET</span></td></tr>
 <tr><td>STARK core: field, SOST-P2 hash, DEEP-ALI, FRI, proof encoding</td><td><span class="tag tg-val">VALIDATED IN LAB TESTS</span></td></tr>
 <tr><td>Recursion, aggregation tree and final wrap</td><td><span class="tag tg-val">VALIDATED IN LAB TESTS</span></td></tr>
+<tr><td>Distributed proving across independent computers (separate processes, no trusted coordinator) and production beacon prover</td><td><span class="tag tg-val">VALIDATED IN LAB TESTS</span></td></tr>
 <tr><td>ML-Root epoch beacon for the DTD draws (one verified beacon per epoch in a block)</td><td><span class="tag tg-lab">EXPERIMENTAL &middot; V17 CANDIDATE, SWITCH OFF</span></td></tr>
 <tr><td>Main-network parameters (ML-Root delay and table size)</td><td><span class="tag tg-fut">PENDING DECISION</span></td></tr>
 <tr><td>Zero-knowledge mode; SpectralKey ZK-STARK membership proof (native code; not yet in the browser)</td><td><span class="tag tg-lab">EXPERIMENTAL &middot; LAB</span></td></tr>
@@ -107,7 +110,7 @@ body{background:#02040a}
 <p style="margin-top:22px"><a class="btn primary" href="sost-v17.html">Explore V17</a> <a class="btn" href="/">Home</a></p>
 </div>
 </main>
-<script src="js/v16-jackpot-notice.js?v=v17p1211c" defer></script>
+<script src="js/v16-jackpot-notice.js?v=v17p1211d" defer></script>
 <script>window.SOSTU_NAV_FROM_ROOT=true;window.SOSTU_SECTION='mining'</script>
 <script src="universe/core/u-nav.js?v=er1208"></script>
 <script src="universe/core/u-legacy-skin.js?v=rs20261112g"></script>

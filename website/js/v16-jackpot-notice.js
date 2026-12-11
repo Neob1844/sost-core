@@ -57,15 +57,15 @@
         ['Entropy and signature nonce-reuse watch (lab tests passed)', 1], ['Release mirror watch against the signed manifest (lab tests passed)', 1],
         ['Coordinated disclosure process (published, with RFC 9116 security.txt)', 1]] },
       { key: 'v17', label: 'V17 core', long: 'V17 candidate (' + 'RC21' + ')', state: 'VALIDATION', m: [
-        ['Regression battery 231/231 (RC21)', 1], ['Reproducible build (RC21)', 1], ['Replay from genesis, 35,814 blocks, identical to the running network (RC20)', 1],
+        ['Regression battery 231/231, also with release switches (RC21)', 1], ['Reproducible build (RC21)', 1], ['Replay from genesis, 35,815 blocks, identical to the running network (RC21)', 1], ['Shadow fork on a real copy of mainnet (RC21, 31/31)', 1], ['Devnet end-to-end suite: DTD, Jackpot, post-quantum migration (RC21, 54/54)', 1],
         ['Post-quantum signed official binaries: ML-DSA-87 + SLH-DSA (lab tests passed)', 1],
         ['Full sync from genesis to the mainnet tip (RC18, 35,814 blocks, 0 rejections)', 1], ['Network partition, flood and 10,000-block deep-reorg recovery tests (lab tests passed)', 1], ['Survival: 90% of nodes killed, network keeps running and resyncs from local seeds only (devnet 7/7)', 1], ['Post-quantum security gate', 0], ['Consensus freeze', 0], ['Official release', 0], ['Activation', 0]] },
       { key: 'stark', label: 'STARK', long: 'SOST STARK Engine and ML-Root (research track)', state: 'LAB', m: [
         ['SOST-P2 algebraic hash with own constants and invariant-subspace check (lab 21/21)', 1], ['Proof engine with both hashes (lab 49/49)', 1],
         ['Recursive verifier: the verifier runs inside the proof machine (lab 16/16)', 1], ['Soundness fix found in-house: every column now proven low-degree (lab 26/26)', 1],
-        ['Aggregation tree: one final proof of 265 KB, verified in 12 ms with 8 threads (lab 13/13)', 1], ['Distributed proving across independent computers, no trusted coordinator (lab 10/10)', 1],
+        ['Aggregation tree: one final proof of 265 KB, verified in 12 ms with 8 threads (lab 13/13)', 1], ['Distributed proving across independent computers, no trusted coordinator: separate processes, final proof byte-identical, 7 attacks rejected (lab 16/16)', 1], ['Production beacon prover: beacons produced and accepted automatically on a V17 devnet (11/11)', 1],
         ['Zero-knowledge mode (lab 20/20)', 1], ['ML-Root beacon in the V17 candidate consensus (devnet 20/20, switch OFF)', 1],
-        ['Final ML-Root parameters (reads per step, memory, delay)', 0], ['Security level and end-to-end recursion analysis', 0], ['Independent review', 0], ['External audit', 0]] },
+        ['Final ML-Root parameters (reads per step, memory, delay)', 0], ['Security levels 128/192/256 and accumulated recursion analysis, 13 profiles measured', 1], ['Independent review', 0], ['External audit', 0]] },
       { key: 'vdf', label: 'Jackpot VDF', long: 'Entropic Reward (Jackpot and DTD) resolved by a VDF', state: 'IN CANDIDATE', m: [
         ['VDF implementation', 1], ['VDF tests', 1], ['Included in the V17 candidate', 1], ['DTD also VDF-resolved and uniform among eligible miners (lab branch, independent audit passed)', 1], ['Hybrid rule: winner bound to both the VDF and the ML-Root/STARK beacon (V17 candidate, devnet 20/20, switch OFF on mainnet)', 1], ['Independent review', 0], ['Activation', 0]] },
       { key: 'uc', label: 'Compute', long: 'SOST Autonomous Useful Compute', state: 'LAB', m: [
@@ -81,7 +81,7 @@
       { key: 'sk', label: 'SpectralKey', long: 'SpectralKey — Powered by ConvergenceX', state: 'LAB', m: [
         ['Research prototype', 1], ['Web Studio demo', 1], ['Post-quantum key wrap with ML-KEM-1024 (lab tests passed, 18/18)', 1],
         ['Decentralised attempt limiting on a devnet (lab tests passed)', 1], ['Zero-knowledge proofs (lab tests passed)', 1],
-        ['Zero-knowledge integrated into authentication (lab 18/18, browser 18/18)', 1], ['End-to-end authentication validated on a real V17 devnet node (14/14)', 1], ['Zero-knowledge STARK membership proof, no trusted setup, no elliptic curves (lab 29/29)', 1], ['Security criteria met', 0],
+        ['Zero-knowledge integrated into authentication (lab 18/18, browser 18/18)', 1], ['End-to-end authentication validated on a real V17 devnet node (14/14)', 1], ['Zero-knowledge STARK membership proof, no trusted setup, no elliptic curves (lab 29/29)', 1], ['Native SpectralKey STARK tool: anonymous signal, double-vote detection (14/14)', 1], ['Security criteria met', 0],
         ['Wallet integration', 0]] }
     ],
     bridgeLevels: [2000, 20000, 200000],
