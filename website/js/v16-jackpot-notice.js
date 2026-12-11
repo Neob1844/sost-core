@@ -92,6 +92,15 @@
   function fmt(n) { return Number(n).toLocaleString('en-US'); }
 
   var CSS = '' +
+'@font-face{font-family:"SOST V17 Motto";src:url("/fonts/goldman-700-latin.woff2") format("woff2");font-weight:700;font-display:swap}' +
+'.sost-v17-motto{text-align:center;padding:14px 14px 12px;margin:4px 0 6px;border-top:1px solid rgba(148,163,184,.14);border-bottom:1px solid rgba(148,163,184,.14);background:radial-gradient(ellipse at center,rgba(251,191,36,.08),transparent 70%)}' +
+'.sost-v17-motto .k{display:block;font:700 11px/1 "SOST V17 Motto","Space Grotesk",sans-serif;letter-spacing:.42em;color:#94a3b8;margin-bottom:8px}' +
+'.sost-v17-motto .m{display:block;font:700 clamp(24px,4.4vw,50px)/1.08 "SOST V17 Motto","Space Grotesk",sans-serif;letter-spacing:.04em;text-transform:uppercase;' +
+'background:linear-gradient(90deg,#fbbf24 0%,#fde68a 18%,#f472b6 38%,#a78bfa 55%,#38bdf8 72%,#34d399 88%,#fbbf24 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;' +
+'filter:drop-shadow(0 0 14px rgba(251,191,36,.22));animation:sostV17Motto 9s linear infinite}' +
+'.sost-v17-motto .s{display:block;margin-top:8px;font-size:clamp(11px,1.2vw,13.5px);color:#cbd5e1;letter-spacing:.02em}' +
+'@keyframes sostV17Motto{0%{background-position:0% 50%}100%{background-position:220% 50%}}' +
+'@media (prefers-reduced-motion:reduce){.sost-v17-motto .m{animation:none}}' +
 '.sost-v17{max-width:1400px;margin:10px auto;border:1px solid rgba(56,189,248,.38);border-radius:14px;' +
 '  background:linear-gradient(135deg,rgba(8,14,30,.97),rgba(10,8,24,.97));color:#e6ecf5;' +
 '  font:13px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 0 0 1px rgba(139,92,246,.12) inset,0 6px 28px rgba(2,8,23,.45)}' +
@@ -198,6 +207,8 @@
 '  <span class="sost-v17-links"><a href="' + V17.links.explore + '">Explore V17</a><a href="' + V17.links.guide + '">Operator Upgrade Guide</a>' +
 '   <button type="button" class="sost-v17-more" aria-expanded="false" aria-controls="sostV17Body">Details<i>&#9662;</i></button></span>' +
 ' </div>' +
+' <div class="sost-v17-motto" role="heading" aria-level="2"><span class="k">SOST V17</span><span class="m">Ahead of the Quantum &amp; AI Era</span>' +
+'  <span class="s">Post-quantum signatures &middot; our own STARK proof engine &middot; keyless rules no AI can rewrite &mdash; designed in, not bolted on</span></div>' +
 ' <div class="sost-v17-lines" aria-label="V17 strategic direction">' + lines + '</div>' +
 ' <div class="sost-v17-eq" aria-label="Progress of each V17 security update and tool: completed milestones of the published roadmap">' +
 '  <span class="t"><b>Security &amp; V17 progress</b>completed milestones</span><span class="sost-v17-bars">' + bars + '</span></div>' +
