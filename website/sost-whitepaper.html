@@ -1212,6 +1212,13 @@
 <tr><td>Verification</td><td>&asymp; 12 ms (8 threads), 27 ms (1 thread)</td></tr>
 <tr><td>Security parameters</td><td>128 bits under the standard FRI conjecture; about 73 bits proven (Johnson bound)</td></tr>
 </tbody></table></div>
+<p><strong>Lab results (11 December 2026, development network only).</strong></p>
+<ul>
+<li><strong>Beacon rule in the V17 candidate code (switch off on the main network).</strong> An end-to-end test on a development network used a real proof generated live from the chain (305 s, 270 KB). It passed 19 of 19 checks: the beacon is relayed between nodes and verified before relay; draws wait for it; wrong or altered beacons are rejected; a chain reorganisation removes it; if the window closes, the existing seed rule pays the prizes; a fresh node replays the whole chain with the same result.</li>
+<li><strong>Zero-knowledge mode.</strong> The engine can hide the private data inside a proof (20 internal tests). The zero-knowledge argument is the standard one; no formal proof is written yet.</li>
+<li><strong>SpectralKey membership proof (lab, native code).</strong> A post-quantum STARK proof of group membership with a one-time nullifier, intended to replace the current Groth16 proof. For one million members: about 1.3 s to prove, 25 ms to verify, 281 KB. The website still uses the current system.</li>
+<li><strong>Engine modules (lab).</strong> A verifiable 8-bit matrix product for Useful Compute (32&times;64: 27 ms to verify, 330 KB) and a zero-knowledge &ldquo;balance at least X&rdquo; proof (20 ms to verify, 280 KB).</li>
+</ul>
 <p><strong>Limits.</strong> SOST-P2 has had no public cryptanalysis. The engine has internal tests only and no independent audit. The main-network delay and table size are not decided. Conjectured security is not a proven guarantee. See <a href="sost-stark-engine.html">SOST STARK Engine</a>.</p>
 <h2 id="research-bridge-status">10. SOST–wSOST ATOMIC BRIDGE (INTEGRATED IN V17, EXPOSURE ZERO)</h2>
 <blockquote>
