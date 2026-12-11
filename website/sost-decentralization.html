@@ -130,6 +130,21 @@
     </table>
   </section>
 
+  <section id="survival-tests">
+    <h2>Survival tests on the V17 candidate &mdash; lab results</h2>
+    <p>Run on a private devnet built from the V17 release candidate (not on mainnet; V17 is not active). Each line is a scripted test that kills, corrupts or removes something and checks that the network recovers without any operator or key.</p>
+    <table>
+      <thead><tr><th>Scenario</th><th style="white-space:nowrap">Result</th></tr></thead>
+      <tbody>
+        <tr><td><b>90&nbsp;% of nodes lost.</b> 10 nodes bootstrap only from a local <code>seeds.txt</code> (no DNS seed); 9 are killed at once. The survivor keeps producing blocks, a brand-new node syncs with 9 of its 10 seeds dead, restarted nodes converge, and no devnet node ever contacts the mainnet DNS seed.</td><td><b style="white-space:nowrap">7/7</b><br><span class="st s-iv">LAB</span></td></tr>
+        <tr><td><b>Website, GitHub or founder disappear.</b> A self-verifying offline mirror (sources, website, documentation): with only Python, anyone can prove the sources are exactly a given git commit and that no file was added, removed or altered. Tampered copies, forged file lists and secret files are rejected. Tested with the real published website.</td><td><b style="white-space:nowrap">15/15</b><br><span class="st s-iv">LAB</span></td></tr>
+        <tr><td><b>Reproducible build of the candidate.</b> Two independent build paths produce byte-identical binaries.</td><td><b>PASS</b><br><span class="st s-iv">LAB</span></td></tr>
+        <tr><td><b>Corrupted local chain file.</b> A single altered digit is detected and the node stops (fails closed) instead of running on bad data.</td><td><b>PASS</b><br><span class="st s-iv">LAB</span></td></tr>
+      </tbody>
+    </table>
+    <div class="callout">These are internal engineering tests on a release candidate, not an independent audit and not mainnet behaviour. Distributing mirror copies to independent holders and third-party seed operators is still <b>planned</b>.</div>
+  </section>
+
   <section style="border-bottom:none">
     <h2>What this is — and is not</h2>
     <ul>
