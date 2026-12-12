@@ -81,10 +81,11 @@ body{background:#02040a}
 <ul>
 <li><b>Security level.</b> Parameters target <b>128 bits under the standard FRI conjecture</b>. The level that is <b>proven</b> today (Johnson bound) is about <b>73 bits</b>. These are two different statements, and we do not present the first as a guarantee.</li>
 <li><b>Accumulated security.</b> &ldquo;128 bits&rdquo; is per proof. An epoch is a tree of about 1&thinsp;000 proofs and a chain lives through many epochs, which costs about 24 bits: today&rsquo;s parameters give about <b>106 bits conjectured over the whole system</b>. 46 queries (or blowup 32 with 28) restore 128 accumulated; this is a parameter choice, measured above. <i>(Calculated, not measured.)</i></li>
-<li><b>192 and 256 bits</b> cannot be reached by parameters alone: the hash digest (4 field elements) caps the engine at 128 classical bits. Higher levels need a wider permutation and a larger extension field &mdash; new design work, not done.</li>
+<li><b>192 and 256 bits</b> cannot be reached by parameters alone: the hash digest (4 field elements) caps the engine at 128 classical bits. Higher levels need a wider permutation and a larger extension field. These are now <b>built in the lab and not yet tested</b>: a SHA-512 outer digest, a width-24 permutation (SOST-P2W, 512-bit digest) and a sextic challenge field (E6), selectable at build time. The current build is unchanged, and no mainnet parameters have been chosen.</li>
 <li><b>SOST-P2 hash.</b> A new instance of a known design (Poseidon2 style). It has had no public cryptanalysis yet.</li>
 <li><b>Review.</b> The code has been tested internally. It has <b>not</b> been audited independently.</li>
 <li><b>Post-quantum.</b> Hash-based proofs need no assumption that a quantum computer breaks. Even so, &ldquo;post-quantum&rdquo; describes the design, not a certified level.</li>
+<li><b>Quantum estimate.</b> An internal meter that takes the weakest of all links shows that today the challenge field, not the hash, limits quantum security (about 52 bits estimated). Only the full lab build with blowup 32 and 58 queries reaches about 129 estimated quantum bits. These are estimates in idealised models, not proofs.</li>
 </ul>
 
 <h2 id="status"><small>Status</small>What exists today</h2>
