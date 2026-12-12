@@ -49,7 +49,7 @@
       { key: "pq", label: "Post-Quantum\nSecurity", short: "PQ", color: "#f472b6", long: "Post-Quantum Security", state: "LAB",
         simple: "Signatures that a future quantum computer cannot forge, for addresses, wallets and blocks.",
         tech: "ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) policies in the V17 candidate; every signature of a profile is mandatory, no downgrade path; migration of existing coins is voluntary.",
-        audit: "Internal review only", activation: "Not active (V17 candidate)", m: [
+        audit: "Internal review; independent audit in progress (17 findings addressed in code, re-tests pending)", activation: "Not active (V17 candidate)", m: [
         ["Cryptographic inventory of the candidate", 1, "R"],
         ["Public-key exposure measured on the public chain (re-measured every 6 h)", 1, "P"],
         ["NIST test vectors: ML-DSA and SLH-DSA", 1, "L"],
@@ -62,6 +62,7 @@
         ["SbPoW: separate block-signing, mining-identity, reward and custody keys (lab tests passed)", 1, "L"],
         ["Voluntary migration of existing coins to post-quantum addresses (lab tests passed)", 1, "L"],
         ["Policy trees: several alternative post-quantum policies behind one address, only the used one revealed (unit tests passed; devnet test queued)", 1, "L"],
+        ["Post-quantum k-of-n multisig: up to 15 post-quantum keys, offline co-signing, exactly k signatures per spend (code written; tests pending)", 0, "C"],
         ["Adversarial validation", 0, ""]]
       },
       { key: "pai", label: "Post-AI\nSecurity", short: "AI", color: "#c084fc", long: "Post-AI Security", state: "LAB · PARTLY LIVE",
@@ -90,6 +91,7 @@
         ["Security Control Room (lab tests passed)", 1, "L"],
         ["Coordinated disclosure process (published, with RFC 9116 security.txt)", 1, "P"],
         ["Network partition, flood and 10,000-block deep-reorg recovery tests (lab tests passed)", 1, "L"],
+        ["AEGIS module test suite: monitors, canary, control room, vulnerability and release watches, code-review rules (lab 239/239)", 1, "L"],
         ["SACS V3 in the candidate", 0, ""],
         ["Independent review", 0, ""]]
       },
@@ -122,6 +124,8 @@
         ["Distributed proving across independent computers, no trusted coordinator: final proof byte-identical, 7 attacks rejected (lab 16/16)", 1, "L"],
         ["Zero-knowledge mode (lab 20/20)", 1, "L"],
         ["Security levels 128/192/256 and accumulated recursion analysis, 13 profiles measured", 1, "R"],
+        ["SpectralSign: post-quantum signature made of a STARK proof of key knowledge; honest signatures verify, forgeries and altered messages rejected (lab 24/24)", 1, "L"],
+        ["HYBRID ULTRA: release files signed with SpectralSign on top of ML-DSA-87 + SLH-DSA-256s, any single failure rejects (lab 10/10)", 1, "L"],
         ["SHA-256 for the whole recursive structure: cost measured", 0, ""],
         ["Independent review", 0, ""],
         ["External audit", 0, ""]]
@@ -137,6 +141,7 @@
         ["Hybrid rule: winner bound to both the VDF and the ML-Root/STARK beacon (devnet 20/20, switch OFF on mainnet)", 1, "D"],
         ["ML-Root beacon in the V17 candidate consensus (devnet 20/20, switch OFF)", 1, "D"],
         ["Production beacon prover: beacons produced and accepted automatically on a V17 devnet (11/11)", 1, "D"],
+        ["Broken-verifier safeguard: two conflicting beacons are recorded on chain as proof, the epoch falls back to the VDF and prizes are never blocked (devnet 14/14, lab branch)", 1, "D"],
         ["Final ML-Root parameters (reads per step, memory, delay)", 0, ""],
         ["Main-size ML-Root epoch measured", 0, ""],
         ["Activation", 0, ""]]
@@ -174,8 +179,8 @@
         ["Included in the V17 candidate", 1, "L"],
         ["Studio simulator on the web", 1, "P"],
         ["Keyless opening gate: only miner signalling can open it, no administrative keys (devnet 28/28)", 1, "D"],
-        ["Owner-configured freeze protection with an independent recovery set (code written; tests queued)", 0, "C"],
-        ["Post-quantum signatures for asset actions", 0, ""],
+        ["Owner-configured freeze protection (none, 24 h to 365 days, custom or indefinite) with an independent recovery set (lab 150/150)", 1, "L"],
+        ["Post-quantum control and recovery slots for asset actions, including k-of-n post-quantum multisig (code written; tests pending)", 0, "C"],
         ["Regulatory GO", 0, ""],
         ["Public issuance", 0, ""]]
       },
@@ -205,7 +210,9 @@
         ["Native SpectralKey STARK tool: anonymous signal, double-vote detection (14/14)", 1, "L"],
         ["Post-quantum threshold OPRF: browser client in real Chromium matches the reference implementation (2/2)", 1, "L"],
         ["MAX 8192: 8,192-bit secret in 32 independent compartments, same result in Python and in a real browser (13/13, 10/10)", 1, "L"],
-        ["8,192-bit capacity inside a normal 3–5 minute song (measurement running)", 0, ""],
+        ["Capacity measured: 1,024 bits survive a 3-minute song in WAV, MP3, Opus and AAC (45/45: 9 songs × 5 formats); 2,048 bits are not reliable (25/45)", 1, "L"],
+        ["SK-ROOT: an 8,192-bit root secret split into k-of-n sealed shares, any k recover it, fewer reveal nothing (lab 12/12)", 1, "L"],
+        ["8,192 bits inside a normal 3–5 minute song (does not fit yet: shares kept on paper or card)", 0, ""],
         ["Security criteria met", 0, ""],
         ["Wallet integration", 0, ""]]
       },
@@ -228,9 +235,10 @@
         ["Level-5 profile available in the candidate (optional, both signatures mandatory)", 1, "L"],
         ["Block capacity measured for every signature profile", 1, "R"],
         ["Exact hash cost per level-5 verification measured (311 Keccak / 4,033 SHA-256 + 527 SHA-512)", 1, "R"],
-        ["Level-5 spend on a devnet", 0, ""],
+        ["Levels 1, 3 and 5 measured: key and signature sizes, signing and verification times (lab 26/26)", 1, "R"],
+        ["Level-5 spend on a devnet: single address, policy tree and the web wallet, tampered signature rejected (14/14)", 1, "D"],
         ["Aggregation cost measured with the STARK engine", 0, ""],
-        ["Aggregation prototype", 0, ""],
+        ["Aggregation prototype: recursive proof over many SpectralSign signatures (code written; tests pending)", 0, "C"],
         ["Owner decision on the default profile", 0, ""]]
       },
       { key: "surv", label: "Survival\nRelease", short: "Surv", color: "#94a3b8", long: "Network Survival & Release Security", state: "LAB",
