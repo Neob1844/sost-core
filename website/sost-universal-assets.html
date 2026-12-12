@@ -1003,6 +1003,44 @@ serial-report.pdf: SN-12345 condition A</textarea></div>
   </section>
 
   <!-- ============ LEGAL & REGULATORY READINESS ============ -->
+  <section class="blk" id="freeze-protection">
+    <div class="uafc-i18n" data-l="en"><div class="eyebrow">Owner protection · D12 · lab</div>
+    <h2>Freeze protection <span class="g">configured by the owner</span></h2>
+    <div class="sub" style="max-width:860px;line-height:1.7">When an asset is created, its owner may choose whether it can be frozen, for how long a freeze lasts, whether it can be renewed,
+      and which <b>independent recovery keys</b> may lift it early or move the asset to a new key. These rules are fixed at creation and checked by every node.
+      There is <b>no master key</b>: SOST, its developers, miners or any AI system cannot freeze anybody's asset. A stolen control key can at most start a
+      freeze that ends by itself; it cannot lift it, renew it or move the asset when recovery keys exist.</div>
+    <div class="uafc-note">Status: built and tested in the V17 lab (policy v2), <b>not active on mainnet</b>. Post-quantum signatures for asset actions are not implemented yet;
+      SpectralKey is not used here until it is validated and shown to be better.</div></div>
+    <div class="uafc-i18n" data-l="es" lang="es" hidden><div class="eyebrow">Protección del propietario · D12 · laboratorio</div>
+    <h2>Protección por congelación <span class="g">configurada por el propietario</span></h2>
+    <div class="sub" style="max-width:860px;line-height:1.7">Al crear un activo, su propietario puede elegir si se puede congelar, cuánto dura una congelación, si se puede renovar
+      y qué <b>claves de recuperación independientes</b> pueden levantarla antes de tiempo o mover el activo a una clave nueva. Estas reglas quedan fijadas al crear el activo y las comprueba cada nodo.
+      <b>No hay clave maestra</b>: ni SOST, ni sus desarrolladores, ni los mineros, ni ningún sistema de IA pueden congelar activos ajenos. Una clave de control robada como mucho puede iniciar
+      una congelación que termina sola; no puede levantarla, renovarla ni mover el activo cuando existen claves de recuperación.</div>
+    <div class="uafc-note">Estado: construido y probado en el laboratorio V17 (política v2), <b>no activo en mainnet</b>. Las firmas post-cuánticas para acciones sobre activos aún no están implementadas;
+      SpectralKey no se usa aquí hasta que esté validado y se demuestre que es mejor.</div></div>
+    <div id="uaFreezeCfg" class="uafc" role="group" aria-label="Freeze protection configurator"></div>
+    <style>
+      .uafc-note{margin:12px 0;font-size:12px;color:var(--txt3);border-left:3px solid #fbbf24;padding:6px 10px}
+      .uafc{border:1px solid rgba(148,163,184,.2);border-radius:12px;padding:16px;background:rgba(15,23,42,.45);max-width:900px}
+      .uafc-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+      .uafc-lab{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:#fbbf24}
+      .uafc-lang button{background:none;border:1px solid rgba(148,163,184,.35);color:var(--txt2,#cbd5e1);padding:2px 9px;border-radius:6px;margin-left:4px;cursor:pointer;font:inherit;font-size:12px}
+      .uafc-lang button[aria-pressed=true]{border-color:#5eead4;color:#5eead4}
+      .uafc-f{border:0;padding:0;margin:0 0 12px}.uafc-f legend{font-weight:700;font-size:13px;margin-bottom:6px;color:var(--txt,#e2e8f0)}
+      .uafc-opts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}.uafc-opt{cursor:pointer;white-space:nowrap}
+      .uafc-chk{display:block;margin-top:8px;font-size:13px}.uafc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 14px}
+      .uafc-in[hidden]{display:none}.uafc-in{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--txt3,#94a3b8)}
+      .uafc-in input{background:#0b1220;border:1px solid rgba(148,163,184,.3);color:#e2e8f0;border-radius:6px;padding:5px 8px;font:inherit;font-size:13px;max-width:140px}
+      .uafc-ok{margin-top:14px;color:#4ade80;font-weight:700;font-size:13px}.uafc-bad{margin-top:14px;color:#f87171;font-size:13px}.uafc-bad ul{margin:4px 0 0 18px;padding:0}
+      .uafc-p{font-size:13px;margin:6px 0}.uafc-h{margin:14px 0 6px;font-size:13px}
+      .uafc-t{width:100%;border-collapse:collapse;font-size:12.5px}.uafc-t th,.uafc-t td{text-align:left;padding:5px 8px;border-bottom:1px solid rgba(148,163,184,.15)}
+      .uafc-t th{color:var(--txt3,#94a3b8);font-weight:600}
+      .uafc-s{margin:0;font-size:12.5px}.uafc-s dt{font-weight:700;margin-top:8px;color:var(--txt,#e2e8f0)}.uafc-s dd{margin:2px 0 0;color:var(--txt2,#cbd5e1);line-height:1.55}
+    </style>
+  </section>
+
   <section class="blk" id="legal">
     <div class="eyebrow">Legal &amp; regulatory readiness</div>
     <h2>What SOST <span class="g">does</span> — and does not — do</h2>
@@ -1167,6 +1205,7 @@ serial-report.pdf: SN-12345 condition A</textarea></div>
 <script src="js/asset-auction.js"></script>
 <script src="js/asset-draw.js"></script>
 <script src="js/project-funding.js"></script>
+<script src="js/ua-freeze-config.js?v=d12a"></script>
 <script>
 "use strict";
 var AP=window.SOSTAssetPassport, AI=window.SOSTAssetIntelligence, AF=window.SOSTAssetFinance;
