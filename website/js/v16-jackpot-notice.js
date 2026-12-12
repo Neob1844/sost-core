@@ -49,7 +49,7 @@
       { key: "pq", label: "Post-Quantum\nSecurity", short: "PQ", color: "#f472b6", long: "Post-Quantum Security", state: "LAB",
         simple: "Signatures that a future quantum computer cannot forge, for addresses, wallets and blocks.",
         tech: "ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) policies in the V17 candidate; every signature of a profile is mandatory, no downgrade path; migration of existing coins is voluntary.",
-        audit: "Internal review; independent audit in progress (17 findings addressed in code, re-tests pending)", activation: "Not active (V17 candidate)", m: [
+        audit: "Internal review; independent audit in progress (findings addressed in code, re-tests pending)", activation: "Not active (V17 candidate)", m: [
         ["Cryptographic inventory of the candidate", 1, "R"],
         ["Public-key exposure measured on the public chain (re-measured every 6 h)", 1, "P"],
         ["NIST test vectors: ML-DSA and SLH-DSA", 1, "L"],
@@ -133,7 +133,7 @@
       { key: "vdf", label: "ML-Root\nVDF", short: "VDF", color: "#fbbf24", long: "ML-Root & VDF — Entropic Reward (Jackpot and DTD)", state: "IN CANDIDATE",
         simple: "Fair, unpredictable selection of the Jackpot and DTD winners: two independent delays must both be broken to predict a winner.",
         tech: "Class-group VDF plus an ML-Root sequential, memory-hard delay proven by the STARK engine; the beacon output is SHA-256; winners uniform among eligible miners.",
-        audit: "Independent audit of the uniform DTD passed; rest internal", activation: "Not active (switch OFF on mainnet)", m: [
+        audit: "Independent audit of the uniform DTD passed; beacon audit in progress (selective-publication finding fixed in code, re-tests pending)", activation: "Not active (switch OFF on mainnet)", m: [
         ["VDF implementation", 1, "L"],
         ["VDF tests", 1, "L"],
         ["Included in the V17 candidate", 1, "L"],
@@ -142,6 +142,7 @@
         ["ML-Root beacon in the V17 candidate consensus (devnet 20/20, switch OFF)", 1, "D"],
         ["Production beacon prover: beacons produced and accepted automatically on a V17 devnet (11/11)", 1, "D"],
         ["Broken-verifier safeguard: two conflicting beacons are recorded on chain as proof, the epoch falls back to the VDF and prizes are never blocked (devnet 14/14, lab branch)", 1, "D"],
+        ["No selectable fallback: an epoch without a beacon waits for a late beacon, so withholding can delay a prize but never change its winner (independent audit fix; code written, tests pending)", 0, "C"],
         ["Final ML-Root parameters (reads per step, memory, delay)", 0, ""],
         ["Main-size ML-Root epoch measured", 0, ""],
         ["Activation", 0, ""]]
