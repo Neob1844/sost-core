@@ -1010,19 +1010,49 @@ serial-report.pdf: SN-12345 condition A</textarea></div>
       and which <b>independent recovery keys</b> may lift it early or move the asset to a new key. These rules are fixed at creation and checked by every node.
       There is <b>no master key</b>: SOST, its developers, miners or any AI system cannot freeze anybody's asset. A stolen control key can at most start a
       freeze that ends by itself; it cannot lift it, renew it or move the asset when recovery keys exist.</div>
-    <div class="uafc-note">Status: built and tested in the V17 lab (policy v2), <b>not active on mainnet</b>. Post-quantum signatures for asset actions are not implemented yet;
-      SpectralKey is not used here until it is validated and shown to be better.</div></div>
+    <div class="uafc-note">Status: <b>code written in the V17 lab (policy v2); its automated tests and the development-network test are queued and have not run yet.</b> Not in the V17 candidate and <b>not active on mainnet</b>.
+      Post-quantum control and recovery keys are also written in the lab (tests queued). SpectralKey is not used here until it is validated and shown to be better.</div>
+    <div class="uafc-opts-doc">
+      <table class="uafc-t">
+        <thead><tr><th>Option the owner chooses at creation</th><th>What it means</th></tr></thead>
+        <tbody>
+          <tr><td>No freeze power</td><td>Nobody can ever freeze the asset, not even its owner. Simplest, but no emergency brake if a key is stolen.</td></tr>
+          <tr><td>Freeze period: 24 h, 7, 30 (default), 90 or 365 days, custom (up to 5 years)</td><td>A freeze ends by itself when the period runs out. Nobody has to act to release it, so a lost key cannot lock the asset for good.</td></tr>
+          <tr><td>Indefinite</td><td>A freeze lasts until the recovery keys lift it. Only for owners who accept that losing those keys locks a frozen asset permanently.</td></tr>
+          <tr><td>Renewable</td><td>A running freeze can be extended before it lapses. With recovery keys, only they can renew, so a thief cannot keep it frozen forever.</td></tr>
+          <tr><td>Control keys (m of n, up to 5)</td><td>Everyday keys. They can start a freeze; with recovery keys present they cannot lift or renew it.</td></tr>
+          <tr><td>Independent recovery keys (m of r, up to 3)</td><td>Kept apart from the control keys (they must be different keys). They lift a freeze early or move the asset to a new key.</td></tr>
+          <tr><td>Delays (in blocks)</td><td>Every action is announced on-chain before it takes effect. The early-unfreeze delay gives the owner time to react if recovery keys are misused.</td></tr>
+          <tr><td>Post-quantum keys (lab)</td><td>A control or recovery key can be a post-quantum lock (ML-DSA / SLH-DSA). It authorises an action by spending that lock in the same transaction.</td></tr>
+        </tbody>
+      </table>
+    </div></div>
     <div class="uafc-i18n" data-l="es" lang="es" hidden><div class="eyebrow">Protección del propietario · D12 · laboratorio</div>
     <h2>Protección por congelación <span class="g">configurada por el propietario</span></h2>
     <div class="sub" style="max-width:860px;line-height:1.7">Al crear un activo, su propietario puede elegir si se puede congelar, cuánto dura una congelación, si se puede renovar
       y qué <b>claves de recuperación independientes</b> pueden levantarla antes de tiempo o mover el activo a una clave nueva. Estas reglas quedan fijadas al crear el activo y las comprueba cada nodo.
       <b>No hay clave maestra</b>: ni SOST, ni sus desarrolladores, ni los mineros, ni ningún sistema de IA pueden congelar activos ajenos. Una clave de control robada como mucho puede iniciar
       una congelación que termina sola; no puede levantarla, renovarla ni mover el activo cuando existen claves de recuperación.</div>
-    <div class="uafc-note">Estado: construido y probado en el laboratorio V17 (política v2), <b>no activo en mainnet</b>. Las firmas post-cuánticas para acciones sobre activos aún no están implementadas;
-      SpectralKey no se usa aquí hasta que esté validado y se demuestre que es mejor.</div></div>
+    <div class="uafc-note">Estado: <b>código escrito en el laboratorio V17 (política v2); sus pruebas automáticas y la prueba en red de desarrollo están en cola y aún no se han ejecutado.</b> No está en el candidato V17 y <b>no está activo en mainnet</b>.
+      Las claves de control y recuperación post-cuánticas también están escritas en el laboratorio (pruebas en cola). SpectralKey no se usa aquí hasta que esté validado y se demuestre que es mejor.</div>
+    <div class="uafc-opts-doc">
+      <table class="uafc-t">
+        <thead><tr><th>Opción que elige el propietario al crear el activo</th><th>Qué significa</th></tr></thead>
+        <tbody>
+          <tr><td>Sin poder de congelar</td><td>Nadie puede congelar nunca el activo, ni siquiera su propietario. Es lo más simple, pero no hay freno de emergencia si roban una clave.</td></tr>
+          <tr><td>Periodo: 24 h, 7, 30 (por defecto), 90 o 365 días, personalizado (hasta 5 años)</td><td>La congelación termina sola al acabar el periodo. Nadie tiene que actuar para liberarla, así que perder una clave no bloquea el activo para siempre.</td></tr>
+          <tr><td>Indefinido</td><td>La congelación dura hasta que la levanten las claves de recuperación. Solo para propietarios que aceptan que perder esas claves bloquea para siempre un activo congelado.</td></tr>
+          <tr><td>Renovable</td><td>Una congelación en curso puede ampliarse antes de caducar. Si hay claves de recuperación, solo ellas pueden renovarla, así que un ladrón no puede mantenerla congelada indefinidamente.</td></tr>
+          <tr><td>Claves de control (m de n, hasta 5)</td><td>Las claves del día a día. Pueden iniciar una congelación; si existen claves de recuperación, no pueden levantarla ni renovarla.</td></tr>
+          <tr><td>Claves de recuperación independientes (m de r, hasta 3)</td><td>Se guardan aparte de las de control (deben ser claves distintas). Levantan una congelación antes de tiempo o mueven el activo a una clave nueva.</td></tr>
+          <tr><td>Retrasos (en bloques)</td><td>Cada acción se anuncia en la cadena antes de surtir efecto. El retraso de la descongelación anticipada da tiempo al propietario para reaccionar si alguien usa mal las claves de recuperación.</td></tr>
+          <tr><td>Claves post-cuánticas (laboratorio)</td><td>Una clave de control o de recuperación puede ser un bloqueo post-cuántico (ML-DSA / SLH-DSA). Autoriza una acción gastando ese bloqueo en la misma transacción.</td></tr>
+        </tbody>
+      </table>
+    </div></div>
     <div id="uaFreezeCfg" class="uafc" role="group" aria-label="Freeze protection configurator"></div>
     <style>
-      .uafc-note{margin:12px 0;font-size:12px;color:var(--txt3);border-left:3px solid #fbbf24;padding:6px 10px}
+      .uafc-opts-doc{max-width:900px;margin:0 0 14px}.uafc-note{margin:12px 0;font-size:12px;color:var(--txt3);border-left:3px solid #fbbf24;padding:6px 10px}
       .uafc{border:1px solid rgba(148,163,184,.2);border-radius:12px;padding:16px;background:rgba(15,23,42,.45);max-width:900px}
       .uafc-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
       .uafc-lab{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:#fbbf24}
