@@ -141,8 +141,8 @@
         ["Hybrid rule: winner bound to both the VDF and the ML-Root/STARK beacon (devnet 20/20, switch OFF on mainnet)", 1, "D"],
         ["ML-Root beacon in the V17 candidate consensus (devnet 20/20, switch OFF)", 1, "D"],
         ["Production beacon prover: beacons produced and accepted automatically on a V17 devnet (11/11)", 1, "D"],
-        ["Broken-verifier safeguard: two conflicting beacons are recorded on chain as proof, the epoch falls back to the VDF and prizes are never blocked (devnet 14/14, lab branch)", 1, "D"],
-        ["No selectable fallback: an epoch without a beacon waits for a late beacon, so withholding can delay a prize but never change its winner (independent audit fix; code written, tests pending)", 0, "C"],
+        ["Broken-verifier safeguard: two conflicting beacons are recorded on chain as proof; epochs then resolve by every node recomputing ML-Root, never by a selectable VDF-only winner (rule changed after the second audit; code written, re-tests pending)", 0, "C"],
+        ["No selectable fallback and no blocked prizes: an epoch without a beacon waits, then every node recomputes ML-Root itself (same winner an honest beacon gives; code written, tests pending)", 0, "C"],
         ["Final ML-Root parameters (reads per step, memory, delay)", 0, ""],
         ["Main-size ML-Root epoch measured", 0, ""],
         ["Activation", 0, ""]]
