@@ -40,49 +40,211 @@
       { key: 'bridge', label: 'SOST–wSOST Atomic Bridge', status: 'REAL FUNDS: NO-GO' },
       { key: 'pq', label: 'Post-Quantum & Post-AI Security', status: 'TOP PRIORITY · LAB' }
     ],
-    // Progress equalizer (owner 05-Dec-2026). Each bar = milestones COMPLETED with verifiable evidence / milestones on the
-    // published roadmap. Not a percentage of finished work and not a time estimate. Updated BY HAND with the evidence.
+    // V17 SECURITY INDEX (owner 12-12-2026; replaces the 05-Dec equalizer). One bar per area; each milestone = [text, done,
+    // level]. done = 1 ONLY with verifiable evidence. Levels: R research, C code, L lab tests, D devnet, I independent review,
+    // P production. Research results are research milestones, never finished features. Single source for the web and the
+    // Explorer (both load this file). Updated BY HAND with the evidence (audits/v17-final/REGISTRO_HOJA_DE_RUTA.md).
+    indexUpdated: '2026-12-12',
     progress: [
-      { key: 'pq', label: 'Post-Quantum\nPost-AI', long: 'Post-Quantum & Post-AI signatures', state: 'LAB', m: [
-        ['Cryptographic inventory of the candidate', 1], ['Public-key exposure measured on the public chain (re-measured every 6 h)', 1],
-        ['NIST test vectors: ML-DSA and SLH-DSA', 1], ['ML-DSA cross-test between two independent implementations', 1],
-        ['SLH-DSA cross-test between two independent implementations', 1], ['Size, CPU, RAM and sync measurements (lab: 34 KB blocks, ~25 blocks/s sync)', 1],
-        ['Architecture decision: every signature of a profile is mandatory, two independent families for long-term custody (decided, in the candidate)', 1], ['Post-quantum addresses and transactions, no downgrade path (lab tests passed)', 1],
-        ['Post-quantum wallets: command-line wallet and web wallet signing in a real browser, accepted by a V17 devnet node (lab tests passed, 7/7)', 1], ['Change to a fresh address by default, classical and post-quantum, recoverable from the backup (lab tests passed)', 1], ['SbPoW: separate block-signing, mining-identity, reward and custody keys (lab tests passed)', 1],
-        ['Voluntary migration of existing coins to post-quantum addresses (lab tests passed)', 1], ['Adversarial validation', 0]] },
-      { key: 'aegis', label: 'AEGIS', long: 'SOST AEGIS — Dynamic Adaptive Security', state: 'PARTLY LIVE', m: [
-        ['WATCH network monitor (every 5 min, read-only)', 1], ['Quantum-exposure monitor', 1], ['Secret scanning on every GitHub push', 1],
-        ['Full test suite mandatory in CI', 1], ['Health-monitor SSH hardening', 1], ['Daily vulnerability watch (OSV, CISA KEV, NVD)', 1],
-        ['Second independent observer (hourly, outside the lab machine, read-only)', 1], ['Continuous fuzzing (daily campaign; first run 112 million inputs, 0 crashes)', 1], ['SENTRY review of every change (automatic on every push, deterministic)', 1], ['Security Control Room (lab tests passed)', 1],
-        ['Entropy and signature nonce-reuse watch (lab tests passed)', 1], ['Release mirror watch against the signed manifest (lab tests passed)', 1],
-        ['Coordinated disclosure process (published, with RFC 9116 security.txt)', 1]] },
-      { key: 'v17', label: 'V17 core', long: 'V17 candidate (' + 'RC21' + ')', state: 'VALIDATION', m: [
-        ['Regression battery 231/231, also with release switches (RC21)', 1], ['Reproducible build (RC21)', 1], ['Replay from genesis, 35,815 blocks, identical to the running network (RC21)', 1], ['Shadow fork on a real copy of mainnet (RC21, 31/31)', 1], ['Devnet end-to-end suite: DTD, Jackpot, post-quantum migration (RC21, 54/54)', 1],
-        ['Post-quantum signed official binaries: ML-DSA-87 + SLH-DSA (lab tests passed)', 1],
-        ['Full sync from genesis to the mainnet tip (RC18, 35,814 blocks, 0 rejections)', 1], ['Network partition, flood and 10,000-block deep-reorg recovery tests (lab tests passed)', 1], ['Survival: 90% of nodes killed, network keeps running and resyncs from local seeds only (devnet 7/7)', 1], ['Post-quantum security gate', 0], ['Consensus freeze', 0], ['Official release', 0], ['Activation', 0]] },
-      { key: 'stark', label: 'STARK', long: 'SOST STARK Engine and ML-Root (research track)', state: 'LAB', m: [
-        ['SOST-P2 algebraic hash with own constants and invariant-subspace check (lab 21/21)', 1], ['Proof engine with both hashes (lab 49/49)', 1],
-        ['Recursive verifier: the verifier runs inside the proof machine (lab 16/16)', 1], ['Soundness fix found in-house: every column now proven low-degree (lab 26/26)', 1],
-        ['Aggregation tree: one final proof of 265 KB, verified in 12 ms with 8 threads (lab 13/13)', 1], ['Distributed proving across independent computers, no trusted coordinator: separate processes, final proof byte-identical, 7 attacks rejected (lab 16/16)', 1], ['Production beacon prover: beacons produced and accepted automatically on a V17 devnet (11/11)', 1],
-        ['Zero-knowledge mode (lab 20/20)', 1], ['ML-Root beacon in the V17 candidate consensus (devnet 20/20, switch OFF)', 1],
-        ['Final ML-Root parameters (reads per step, memory, delay)', 0], ['Security levels 128/192/256 and accumulated recursion analysis, 13 profiles measured', 1], ['Independent review', 0], ['External audit', 0]] },
-      { key: 'vdf', label: 'Jackpot VDF', long: 'Entropic Reward (Jackpot and DTD) resolved by a VDF', state: 'IN CANDIDATE', m: [
-        ['VDF implementation', 1], ['VDF tests', 1], ['Included in the V17 candidate', 1], ['DTD also VDF-resolved and uniform among eligible miners (lab branch, independent audit passed)', 1], ['Hybrid rule: winner bound to both the VDF and the ML-Root/STARK beacon (V17 candidate, devnet 20/20, switch OFF on mainnet)', 1], ['Independent review', 0], ['Activation', 0]] },
-      { key: 'uc', label: 'Compute', long: 'SOST Autonomous Useful Compute', state: 'LAB', m: [
-        ['Useful Compute market (lab)', 1], ['Wallet-signed jobs on a 3-node devnet', 1], ['CPU ONLY / GPU ONLY / FULL executor on real hardware', 1],
-        ['Included in the V17 candidate', 1], ['Customers protected when a provider withholds its result: automatic dispute (lab tests passed, 95/95)', 1], ['Public testnet', 0], ['Real commercial payments', 0]] },
-      { key: 'bridge', label: 'Bridge', long: 'SOST–wSOST Atomic Bridge', state: 'LAB · NO REAL FUNDS', m: [
-        ['1:1 mint/burn contracts (lab)', 1], ['Keyless relay end-to-end (lab)', 1], ['Contract size and limit checks (lab)', 1],
-        ['Integration into the V17 candidate: keyless, closed on mainnet (candidate tests passed)', 1], ['Contract test suite 207/207 (lab)', 1],
-        ['Full end-to-end devnet test of the keyless bridge on the V17 candidate (61/61)', 1], ['Critical reviews closed', 0], ['Real funds', 0]] },
-      { key: 'ua', label: 'Assets', long: 'Universal Assets', state: 'ISSUANCE OFF', m: [
-        ['Issuance, freeze and recovery rules', 1], ['Included in the V17 candidate', 1], ['Studio simulator on the web', 1], ['Keyless opening gate: only miner signalling can open it, no administrative keys (devnet tests passed, 28/28)', 1],
-        ['Regulatory GO', 0], ['Public issuance', 0]] },
-      { key: 'sk', label: 'SpectralKey', long: 'SpectralKey — Powered by ConvergenceX', state: 'LAB', m: [
-        ['Research prototype', 1], ['Web Studio demo', 1], ['Post-quantum key wrap with ML-KEM-1024 (lab tests passed, 18/18)', 1],
-        ['Decentralised attempt limiting on a devnet (lab tests passed)', 1], ['Zero-knowledge proofs (lab tests passed)', 1],
-        ['Zero-knowledge integrated into authentication (lab 18/18, browser 18/18)', 1], ['End-to-end authentication validated on a real V17 devnet node (14/14)', 1], ['Zero-knowledge STARK membership proof, no trusted setup, no elliptic curves (lab 29/29)', 1], ['Native SpectralKey STARK tool: anonymous signal, double-vote detection (14/14)', 1], ['Security criteria met', 0],
-        ['Wallet integration', 0]] }
+      { key: "pq", label: "Post-Quantum\nSecurity", short: "PQ", color: "#f472b6", long: "Post-Quantum Security", state: "LAB",
+        simple: "Signatures that a future quantum computer cannot forge, for addresses, wallets and blocks.",
+        tech: "ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) policies in the V17 candidate; every signature of a profile is mandatory, no downgrade path; migration of existing coins is voluntary.",
+        audit: "Internal review only", activation: "Not active (V17 candidate)", m: [
+        ["Cryptographic inventory of the candidate", 1, "R"],
+        ["Public-key exposure measured on the public chain (re-measured every 6 h)", 1, "P"],
+        ["NIST test vectors: ML-DSA and SLH-DSA", 1, "L"],
+        ["ML-DSA cross-test between two independent implementations", 1, "L"],
+        ["SLH-DSA cross-test between two independent implementations", 1, "L"],
+        ["Size, CPU, RAM and sync measurements (lab: 34 KB blocks, ~25 blocks/s sync)", 1, "L"],
+        ["Post-quantum addresses and transactions, no downgrade path (lab tests passed)", 1, "L"],
+        ["Post-quantum wallets: command-line wallet and web wallet signing in a real browser, accepted by a V17 devnet node (7/7)", 1, "D"],
+        ["Change to a fresh address by default, classical and post-quantum, recoverable from the backup (lab tests passed)", 1, "L"],
+        ["SbPoW: separate block-signing, mining-identity, reward and custody keys (lab tests passed)", 1, "L"],
+        ["Voluntary migration of existing coins to post-quantum addresses (lab tests passed)", 1, "L"],
+        ["Policy trees: several alternative post-quantum policies behind one address, only the used one revealed (unit tests passed; devnet test queued)", 1, "L"],
+        ["Adversarial validation", 0, ""]]
+      },
+      { key: "pai", label: "Post-AI\nSecurity", short: "AI", color: "#c084fc", long: "Post-AI Security", state: "LAB · PARTLY LIVE",
+        simple: "Defences that stay valid when attackers use AI: secrets no person chooses, costs that AI cannot shortcut, and rules no AI can rewrite.",
+        tech: "Device-generated secrets (no human choice to model), memory-hard stretching measured against a real GPU attacker, entropy and nonce-reuse watch, continuous fuzzing, deterministic review of every change.",
+        audit: "Internal review only", activation: "Monitors live; wallet features not active", m: [
+        ["Secrets are generated by the device, never chosen by a person: assigned words, uniform and checked (lab 8/8)", 1, "L"],
+        ["Attacker cost measured on a real GPU: memory-hard stretching at 64 MiB, about 1,100–1,400 guesses per second per GPU", 1, "L"],
+        ["Entropy and signature nonce-reuse watch (lab tests passed)", 1, "L"],
+        ["Continuous fuzzing (daily campaign; first run 112 million inputs, 0 crashes)", 1, "P"],
+        ["SENTRY review of every change (automatic on every push, deterministic)", 1, "P"],
+        ["Attacker cost at the real parameters (256 MiB) measured on a GPU", 0, ""],
+        ["Independent red-team review", 0, ""]]
+      },
+      { key: "aegis", label: "AEGIS\nSACS", short: "AEGIS", color: "#a78bfa", long: "SOST AEGIS & SACS — Dynamic Adaptive Security and chain self-healing", state: "PARTLY LIVE",
+        simple: "Watches the network and the code around the clock and helps the chain recover from splits and attacks — without any power over keys, funds or consensus.",
+        tech: "Read-only monitors (WATCH, exposure, vulnerability feeds, second observer), CI gates and secret scanning; SACS rebuilds the chain state deterministically after deep reorganisations and fails closed.",
+        audit: "Internal review only", activation: "Monitors live; SACS V3 in validation", m: [
+        ["WATCH network monitor (every 5 min, read-only)", 1, "P"],
+        ["Quantum-exposure monitor", 1, "P"],
+        ["Secret scanning on every GitHub push", 1, "P"],
+        ["Full test suite mandatory in CI", 1, "P"],
+        ["Health-monitor SSH hardening", 1, "P"],
+        ["Daily vulnerability watch (OSV, CISA KEV, NVD)", 1, "P"],
+        ["Second independent observer (hourly, outside the lab machine, read-only)", 1, "P"],
+        ["Security Control Room (lab tests passed)", 1, "L"],
+        ["Coordinated disclosure process (published, with RFC 9116 security.txt)", 1, "P"],
+        ["Network partition, flood and 10,000-block deep-reorg recovery tests (lab tests passed)", 1, "L"],
+        ["SACS V3 in the candidate", 0, ""],
+        ["Independent review", 0, ""]]
+      },
+      { key: "v17", label: "Core\nCX", short: "Core", color: "#38bdf8", long: "SOST Core & ConvergenceX — V17 candidate", state: "VALIDATION",
+        simple: "The node software and the proof-of-work that every V17 change must pass through before it can ever be activated.",
+        tech: "Regression battery, reproducible builds, replay from genesis against the live network, shadow fork and devnet suites. ConvergenceX Spectral is a research line (no change to mining).",
+        audit: "Internal review only", activation: "Not active; mining unchanged (V16)", m: [
+        ["Regression battery 231/231, also with release switches", 1, "L"],
+        ["Reproducible build", 1, "L"],
+        ["Replay from genesis, 35,815 blocks, identical to the running network", 1, "L"],
+        ["Shadow fork on a real copy of mainnet (31/31)", 1, "L"],
+        ["Devnet end-to-end suite: DTD, Jackpot, post-quantum migration (54/54)", 1, "D"],
+        ["Full sync from genesis to the mainnet tip (35,814 blocks, 0 rejections)", 1, "L"],
+        ["ConvergenceX Spectral research: states of 256 to 8,192 bits measured on CPU — larger states are slower, not yet shown to be more ASIC-resistant", 1, "R"],
+        ["ConvergenceX Spectral compared with current ConvergenceX", 0, ""],
+        ["Post-quantum security gate", 0, ""],
+        ["Consensus freeze", 0, ""],
+        ["Official release", 0, ""],
+        ["Activation", 0, ""]]
+      },
+      { key: "stark", label: "STARK\nEngine", short: "STARK", color: "#fb923c", long: "SOST STARK ENGINE and SOST-P2", state: "LAB",
+        simple: "Our own proof engine: one computer proves a long computation, everybody else checks it in milliseconds. No trusted setup, no elliptic curves.",
+        tech: "FRI-based STARK with LogUp, recursion and an aggregation tree; SOST-P2 algebraic hash with own constants; zero-knowledge mode; distributed proving without a trusted coordinator.",
+        audit: "Internal review only", activation: "Research track", m: [
+        ["SOST-P2 algebraic hash with own constants and invariant-subspace check (lab 21/21)", 1, "L"],
+        ["Proof engine with both hashes (lab 49/49)", 1, "L"],
+        ["Recursive verifier: the verifier runs inside the proof machine (lab 16/16)", 1, "L"],
+        ["Soundness fix found in-house: every column now proven low-degree (lab 26/26)", 1, "L"],
+        ["Aggregation tree: one final proof of 265 KB, verified in 12 ms with 8 threads (lab 13/13)", 1, "L"],
+        ["Distributed proving across independent computers, no trusted coordinator: final proof byte-identical, 7 attacks rejected (lab 16/16)", 1, "L"],
+        ["Zero-knowledge mode (lab 20/20)", 1, "L"],
+        ["Security levels 128/192/256 and accumulated recursion analysis, 13 profiles measured", 1, "R"],
+        ["SHA-256 for the whole recursive structure: cost measured", 0, ""],
+        ["Independent review", 0, ""],
+        ["External audit", 0, ""]]
+      },
+      { key: "vdf", label: "ML-Root\nVDF", short: "VDF", color: "#fbbf24", long: "ML-Root & VDF — Entropic Reward (Jackpot and DTD)", state: "IN CANDIDATE",
+        simple: "Fair, unpredictable selection of the Jackpot and DTD winners: two independent delays must both be broken to predict a winner.",
+        tech: "Class-group VDF plus an ML-Root sequential, memory-hard delay proven by the STARK engine; the beacon output is SHA-256; winners uniform among eligible miners.",
+        audit: "Independent audit of the uniform DTD passed; rest internal", activation: "Not active (switch OFF on mainnet)", m: [
+        ["VDF implementation", 1, "L"],
+        ["VDF tests", 1, "L"],
+        ["Included in the V17 candidate", 1, "L"],
+        ["DTD also VDF-resolved and uniform among eligible miners (lab branch, independent audit passed)", 1, "I"],
+        ["Hybrid rule: winner bound to both the VDF and the ML-Root/STARK beacon (devnet 20/20, switch OFF on mainnet)", 1, "D"],
+        ["ML-Root beacon in the V17 candidate consensus (devnet 20/20, switch OFF)", 1, "D"],
+        ["Production beacon prover: beacons produced and accepted automatically on a V17 devnet (11/11)", 1, "D"],
+        ["Final ML-Root parameters (reads per step, memory, delay)", 0, ""],
+        ["Main-size ML-Root epoch measured", 0, ""],
+        ["Activation", 0, ""]]
+      },
+      { key: "uc", label: "Useful\nCompute", short: "UC", color: "#5eead4", long: "SOST Autonomous Useful Compute", state: "LAB",
+        simple: "A market where customers pay in SOST for computing work that is checked before it is paid — separate from mining.",
+        tech: "Wallet-signed jobs, blind on-chain audits, automatic disputes and slashing; CPU / GPU / hybrid executors.",
+        audit: "Internal review only", activation: "Not active; no real payments", m: [
+        ["Useful Compute market (lab)", 1, "L"],
+        ["Wallet-signed jobs on a 3-node devnet", 1, "D"],
+        ["CPU ONLY / GPU ONLY / FULL executor on real hardware", 1, "L"],
+        ["Included in the V17 candidate", 1, "L"],
+        ["Customers protected when a provider withholds its result: automatic dispute (95/95)", 1, "L"],
+        ["Public testnet", 0, ""],
+        ["Real commercial payments", 0, ""]]
+      },
+      { key: "bridge", label: "Bridge", short: "Bridge", color: "#60a5fa", long: "SOST–wSOST Autonomous Atomic Bridge", state: "LAB · NO REAL FUNDS",
+        simple: "Moves SOST to Ethereum and back 1:1 with no custodian and no key that can mint or move funds.",
+        tech: "Mint/burn contracts and a keyless relay checked by consensus; integration closed on mainnet.",
+        audit: "Internal reviews; critical reviews still open", activation: "Closed to real funds", m: [
+        ["1:1 mint/burn contracts (lab)", 1, "L"],
+        ["Keyless relay end-to-end (lab)", 1, "L"],
+        ["Contract size and limit checks (lab)", 1, "L"],
+        ["Integration into the V17 candidate: keyless, closed on mainnet (candidate tests passed)", 1, "L"],
+        ["Contract test suite 207/207 (lab)", 1, "L"],
+        ["Full end-to-end devnet test of the keyless bridge on the V17 candidate (61/61)", 1, "D"],
+        ["Critical reviews closed", 0, ""],
+        ["Real funds", 0, ""]]
+      },
+      { key: "ua", label: "Universal\nAssets", short: "Assets", color: "#34d399", long: "Universal Assets", state: "ISSUANCE OFF",
+        simple: "Represent real assets on SOST under rules the owner fixes at creation — including how they can be protected if keys are stolen.",
+        tech: "Issuance, transfer restrictions, freeze/recovery powers declared at genesis; keyless opening gate. New (lab): owner-configured freeze (none, 24 h to 365 days, custom or indefinite) with an independent recovery set.",
+        audit: "Internal review only", activation: "Issuance OFF until regulatory GO", m: [
+        ["Issuance, freeze and recovery rules", 1, "L"],
+        ["Included in the V17 candidate", 1, "L"],
+        ["Studio simulator on the web", 1, "P"],
+        ["Keyless opening gate: only miner signalling can open it, no administrative keys (devnet 28/28)", 1, "D"],
+        ["Owner-configured freeze protection with an independent recovery set (code written; tests queued)", 0, "C"],
+        ["Post-quantum signatures for asset actions", 0, ""],
+        ["Regulatory GO", 0, ""],
+        ["Public issuance", 0, ""]]
+      },
+      { key: "vault", label: "Digital\nVault", short: "Vault", color: "#f59e0b", long: "Digital Vault", state: "LAB",
+        simple: "Long-term custody that survives the failure of one cryptographic family: two independent signatures, both required.",
+        tech: "Vault profiles ML-DSA + SLH-DSA at NIST levels 1, 3 and 5; private \"balance at least X\" proofs with the STARK engine.",
+        audit: "Internal review only", activation: "Not active (V17 candidate)", m: [
+        ["Two independent signature families, both mandatory, for long-term custody (decided, in the candidate)", 1, "L"],
+        ["Vault levels 1, 3 and 5 (ML-DSA + SLH-DSA) in the candidate (unit tests passed)", 1, "L"],
+        ["Private \"balance at least X\" proof: 0.77 s to prove, 20 ms to verify (lab)", 1, "L"],
+        ["Level-5 vault spend on a devnet", 0, ""],
+        ["Digital Vault product in the wallet", 0, ""],
+        ["Independent review", 0, ""]]
+      },
+      { key: "sk", label: "Spectral\nKey", short: "SK", color: "#e879f9", long: "SpectralKey — including SpectralKey MAX 8192", state: "LAB",
+        simple: "Turns a song and a few words into a strong key: the song hides a long random secret, the words unlock it.",
+        tech: "Acoustic codec hiding a random secret; MAX 8192: 32 independent 256-bit compartments, AES-256-GCM + XChaCha20-Poly1305, Argon2id 256 MiB; ZK-STARK membership; post-quantum threshold OPRF (own design). Used only where it proves better.",
+        audit: "Internal review only; the PQ OPRF is a new construction needing independent review", activation: "Not in the wallet", m: [
+        ["Research prototype", 1, "R"],
+        ["Web Studio demo", 1, "P"],
+        ["Post-quantum key wrap with ML-KEM-1024 (18/18)", 1, "L"],
+        ["Decentralised attempt limiting on a devnet", 1, "D"],
+        ["Zero-knowledge proofs (lab tests passed)", 1, "L"],
+        ["Zero-knowledge integrated into authentication (lab 18/18, browser 18/18)", 1, "L"],
+        ["End-to-end authentication validated on a real V17 devnet node (14/14)", 1, "D"],
+        ["Zero-knowledge STARK membership proof, no trusted setup, no elliptic curves (lab 29/29)", 1, "L"],
+        ["Native SpectralKey STARK tool: anonymous signal, double-vote detection (14/14)", 1, "L"],
+        ["Post-quantum threshold OPRF: browser client in real Chromium matches the reference implementation (2/2)", 1, "L"],
+        ["MAX 8192: 8,192-bit secret in 32 independent compartments, same result in Python and in a real browser (13/13, 10/10)", 1, "L"],
+        ["8,192-bit capacity inside a normal 3–5 minute song (measurement running)", 0, ""],
+        ["Security criteria met", 0, ""],
+        ["Wallet integration", 0, ""]]
+      },
+      { key: "ska", label: "SK\nAutonomous", short: "SK-A", color: "#f0abfc", long: "SK-AUTONOMOUS and SK-EASY — unlock in seconds", state: "LAB",
+        simple: "Unlock in seconds with no mining, no server and no custodian — or with optional guardians that cap an attacker at a few dozen tries a day.",
+        tech: "SK-AUTONOMOUS: song + assigned words + Argon2id, offline. SK-EASY: guardians with one share per epoch and a daily budget, every release in a hash-chained log. Honest limit: if the song is copied, only the words and the memory-hard cost protect you.",
+        audit: "Internal review only", activation: "Lab only", m: [
+        ["Unlock with the song and the assigned words in under a second, no mining, no guardian, no chip (5/5)", 1, "L"],
+        ["Guardians with a daily budget: at most 30 attacker attempts per day, all visible in a signed log (12/12)", 1, "L"],
+        ["Users with the same song and frequencies get independent secrets (8/8)", 1, "L"],
+        ["Recovery with nothing external: 24 words and a local tool only (8 tests passed)", 1, "L"],
+        ["Real browser timing at full parameters: create 7.8 s, unlock 3.1 s", 1, "L"],
+        ["Human recall study of the assigned words", 0, ""],
+        ["Security criteria met", 0, ""]]
+      },
+      { key: "l5", label: "PQ L5\nAggreg.", short: "L5", color: "#fb7185", long: "PQ Level 5 & Signature Aggregation", state: "RESEARCH · LAB",
+        simple: "The highest NIST security level without filling blocks: level-5 signatures are large, so we study proving many of them with one small proof.",
+        tech: "Level 5 = ML-DSA-87 AND SLH-DSA-256s (37 KB per input, 26 transactions per 1 MB block). Exact hash cost per verification measured; aggregation with the SOST STARK ENGINE under study.",
+        audit: "Internal review only", activation: "Optional profile in the candidate; aggregation is research", m: [
+        ["Level-5 profile available in the candidate (optional, both signatures mandatory)", 1, "L"],
+        ["Block capacity measured for every signature profile", 1, "R"],
+        ["Exact hash cost per level-5 verification measured (311 Keccak / 4,033 SHA-256 + 527 SHA-512)", 1, "R"],
+        ["Level-5 spend on a devnet", 0, ""],
+        ["Aggregation cost measured with the STARK engine", 0, ""],
+        ["Aggregation prototype", 0, ""],
+        ["Owner decision on the default profile", 0, ""]]
+      },
+      { key: "surv", label: "Survival\nRelease", short: "Surv", color: "#94a3b8", long: "Network Survival & Release Security", state: "LAB",
+        simple: "The network restarts by itself after any outage, and every official file can be checked against post-quantum signatures.",
+        tech: "Minimum-difficulty restart after long gaps (real consensus code), 90 % node loss on a devnet, local-seed resync, ML-DSA-87 + SLH-DSA release signatures, mirror watch.",
+        audit: "Internal review only", activation: "Release signing not yet used for an official release", m: [
+        ["Mining restarts at minimum difficulty after any outage, with the real consensus code", 1, "L"],
+        ["Survival: 90% of nodes killed, network keeps running and resyncs from local seeds only (devnet 7/7)", 1, "D"],
+        ["Post-quantum signed official binaries: ML-DSA-87 + SLH-DSA (lab tests passed)", 1, "L"],
+        ["Release mirror watch against the signed manifest (lab tests passed)", 1, "L"],
+        ["Selective pause rules per component, no master key (designed; bridge and Useful Compute implemented)", 0, "C"],
+        ["First official release signed with the post-quantum keys", 0, ""],
+        ["Independent review", 0, ""]]
+      }
     ],
     bridgeLevels: [2000, 20000, 200000],
     computeModes: ['CPU ONLY', 'GPU ONLY', 'FULL / HYBRID'],   // mandatory design requirement; not yet operational    // PROPOSED renewable live-exposure levels (SOST); not production limits
@@ -169,7 +331,11 @@
 '.sost-v17-prog ul{list-style:none;margin:0;padding:0}.sost-v17-prog li{margin:2px 0;padding-left:18px;position:relative;font-size:12px;color:#94a3b8}' +
 '.sost-v17-prog li:before{content:"\\25CB";position:absolute;left:2px;color:#64748b}' +
 '.sost-v17-prog li.d{color:#e2e8f0}.sost-v17-prog li.d:before{content:"\\2713";color:#4ade80;font-weight:800}' +
-'@media (max-width:640px){.sost-v17-eq{padding:2px 11px 9px}.sost-v17-eq .t{max-width:none;flex-basis:100%}.sost-v17-bars{gap:2px;flex-wrap:nowrap;width:100%}.sost-v17-bar{width:auto;flex:1 1 0;min-width:0}.sost-v17-bar .n{font-size:9.5px;letter-spacing:-.2px}.sost-v17-bar .l{font-size:8.5px;white-space:nowrap}.sost-v17-bar .l .lf{display:none}.sost-v17-bar .l .ls{display:inline}.sost-v17-lines{padding:0 11px 8px}.sost-v17-line{white-space:normal}' +
+'.sost-v17-prog .sp{margin:0 0 6px;font-size:12.5px;color:#cbd5e1;line-height:1.45}.sost-v17-prog .tk{margin:0 0 6px;font-size:11.5px;color:#94a3b8}.sost-v17-prog .tk summary{cursor:pointer;color:#7dd3fc}.sost-v17-prog .tk p{margin:4px 0 0;line-height:1.45}' +
+'.sost-v17-prog .lv{font-style:normal;font-size:9.5px;letter-spacing:.4px;text-transform:uppercase;color:var(--lc);border:1px solid var(--lc);border-radius:6px;padding:0 4px;margin-left:4px;white-space:nowrap;opacity:.9}' +
+'.sost-v17-lvl{margin-top:10px;font-size:11px;color:#94a3b8}.sost-v17-lvl .lv{font-style:normal;font-size:9.5px;letter-spacing:.4px;text-transform:uppercase;color:var(--lc);border:1px solid var(--lc);border-radius:6px;padding:0 4px;margin:0 2px}' +
+'.sost-v17-prog .mt{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:10.5px;color:#94a3b8}.sost-v17-prog .mt b{color:#cbd5e1;font-weight:700}' +
+'@media (max-width:640px){.sost-v17-eq{padding:2px 11px 9px}.sost-v17-eq .t{max-width:none;flex-basis:100%}.sost-v17-bars{gap:6px 2px;flex-wrap:wrap;width:100%}.sost-v17-bar{width:auto;flex:0 0 calc(14.28% - 2px);min-width:0}.sost-v17-bar .n{font-size:9.5px;letter-spacing:-.2px}.sost-v17-bar .l{font-size:8.5px;white-space:nowrap}.sost-v17-bar .l .lf{display:none}.sost-v17-bar .l .ls{display:inline}.sost-v17-lines{padding:0 11px 8px}.sost-v17-line{white-space:normal}' +
 '  .sost-v17{margin:8px}.sost-v17-row{padding:10px 11px;gap:8px}.sost-v17-title{font-size:12.5px;white-space:normal}' +
 '  .sost-v17-sp{display:none}.sost-v17-msg{padding:0 11px 10px;font-size:12px}.sost-v17-body{padding:4px 11px 13px;font-size:12.5px}}';
 
@@ -181,19 +347,26 @@
     return '<span class="sost-v17-line ' + l.key + '">' + l.label + ' <s>' + l.status + '</s></span>';
   }).join('');
 
-  var COL = { pq: '#f472b6', aegis: '#a78bfa', v17: '#38bdf8', vdf: '#fbbf24', uc: '#5eead4', bridge: '#60a5fa', ua: '#34d399', sk: '#e879f9', stark: '#fb923c' };
+  var COL = {}; V17.progress.forEach(function (p) { COL[p.key] = p.color || '#94a3b8'; });
+  var LVN = {}, V17D = 0, V17T = 0; V17.progress.forEach(function (p) { p.m.forEach(function (x) { V17T++; if (x[1]) { V17D++; LVN[x[2]] = (LVN[x[2]] || 0) + 1; } }); });
+  var LV = { R: ['research', '#a78bfa'], C: ['code', '#fbbf24'], L: ['lab', '#38bdf8'], D: ['devnet', '#5eead4'], I: ['independent review', '#4ade80'], P: ['production', '#22c55e'] };
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
     var bars = V17.progress.map(function (p) {
     var done = p.m.filter(function (x) { return x[1]; }).length, tot = p.m.length, lit = done, seg = '';      // one segment per milestone: the lit count IS the number shown
     for (var i = 0; i < tot; i++) seg += '<i class="seg' + (i < lit ? ' on' : '') + (i === lit - 1 ? ' top' : '') + (i === lit ? ' next' : '') + '"></i>';
     var tip = p.long + ' — ' + done + ' of ' + tot + ' milestones completed (' + p.state + ')';
     return '<button type="button" class="sost-v17-bar" style="--c:' + COL[p.key] + '" data-eq="' + p.key + '" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' +
-      '<span class="col" aria-hidden="true">' + seg + '</span><span class="n">' + done + '/' + tot + '</span><span class="l"><span class="lf">' + esc(p.label).split('\n').join('<br>') + '</span><span class="ls">' + esc(({pq:'PQ·AI',aegis:'AEGIS',v17:'Core',stark:'STARK',vdf:'VDF',uc:'Compute',bridge:'Bridge',ua:'Assets',sk:'SK'})[p.key] || p.label) + '</span></span></button>';
+      '<span class="col" aria-hidden="true">' + seg + '</span><span class="n">' + done + '/' + tot + '</span><span class="l"><span class="lf">' + esc(p.label).split('\n').join('<br>') + '</span><span class="ls">' + esc(p.short || p.label) + '</span></span></button>';
   }).join('');
   var prog = V17.progress.map(function (p) {
     var done = p.m.filter(function (x) { return x[1]; }).length;
-    return '<div class="p" id="sostV17p-' + p.key + '"><h4 style="color:' + COL[p.key] + '">' + esc(p.long) + ' <span>' + done + '/' + p.m.length + ' &middot; ' + esc(p.state) + '</span></h4><ul>' +
-      p.m.map(function (x) { return '<li class="' + (x[1] ? 'd' : '') + '">' + esc(x[0]) + '</li>'; }).join('') + '</ul></div>';
+    return '<div class="p" id="sostV17p-' + p.key + '"><h4 style="color:' + COL[p.key] + '">' + esc(p.long) + ' <span>' + done + '/' + p.m.length + ' &middot; ' + esc(p.state) + '</span></h4>' +
+      (p.simple ? '<p class="sp">' + esc(p.simple) + '</p>' : '') +
+      (p.tech ? '<details class="tk"><summary>Technical detail</summary><p>' + esc(p.tech) + '</p></details>' : '') +
+      '<ul>' + p.m.map(function (x) { var lv = LV[x[2]]; return '<li class="' + (x[1] ? 'd' : '') + '">' + esc(x[0]) +
+        (lv ? ' <em class="lv" style="--lc:' + lv[1] + '">' + lv[0] + (x[1] ? '' : ' · pending') + '</em>' : '') + '</li>'; }).join('') + '</ul>' +
+      '<div class="mt">' + (p.audit ? '<span><b>Audit</b> ' + esc(p.audit) + '</span>' : '') + (p.activation ? '<span><b>Activation</b> ' + esc(p.activation) + '</span>' : '') +
+      '<span><b>Updated</b> ' + esc(V17.indexUpdated || '') + '</span></div></div>';
   }).join('');
 
   var HTML = '' +
@@ -207,11 +380,11 @@
 '  <span class="sost-v17-links"><a href="' + V17.links.explore + '">Explore V17</a><a href="' + V17.links.guide + '">Operator Upgrade Guide</a>' +
 '   <button type="button" class="sost-v17-more" aria-expanded="false" aria-controls="sostV17Body">Details<i>&#9662;</i></button></span>' +
 ' </div>' +
-' <div class="sost-v17-motto" role="heading" aria-level="2"><span class="k">SOST V17</span><span class="m">Ahead of the Quantum &amp; AI Era</span>' +
-'  <span class="s">Post-quantum signatures &middot; our own STARK proof engine &middot; keyless rules no AI can rewrite &mdash; designed in, not bolted on</span></div>' +
+' <div class="sost-v17-motto" role="heading" aria-level="2"><span class="k">SOST V17</span><span class="m">Ahead of the Post-Quantum &amp; AI Era</span>' +
+'  <span class="s">Designed in. Not bolted on. &middot; <b>Don&rsquo;t trust. Prove.</b></span></div>' +
 ' <div class="sost-v17-lines" aria-label="V17 strategic direction">' + lines + '</div>' +
 ' <div class="sost-v17-eq" aria-label="Progress of each V17 security update and tool: completed milestones of the published roadmap">' +
-'  <span class="t"><b>Security &amp; V17 progress</b>completed milestones</span><span class="sost-v17-bars">' + bars + '</span></div>' +
+'  <span class="t"><b>V17 Security Index</b>completed milestones with evidence</span><span class="sost-v17-bars">' + bars + '</span></div>' +
 ' <div class="sost-v17-msg"><b>Security first.</b> Activation of V17 is <b>on hold</b> until the post-quantum and post-AI security review is complete: ' +
 '  wallets, signatures, mining identity and the migration of existing coins. Block <b>#' + fmt(V17.target) + '</b> remains the preferred target and <b>#' + fmt(V17.altTarget) + '</b> the alternative &mdash; neither is a mandatory deadline, and any change is announced well in advance, never silently. ' +
 '  Current V16 mining continues normally. <b>No official V17 binaries are available yet.</b> ' +
@@ -249,7 +422,8 @@
 '    <li>Live today: network monitor, quantum-exposure monitor, secret scanning on every push, daily vulnerability watch; the other modules are prototypes in validation</li>' +
 '    <li>No access to keys or funds, no consensus changes; an AI alert can never halt the chain</li></ul></div>' +
 '  </div>' +
-'  <div class="sost-v17-prog" aria-label="Milestones of each track">' + prog + '</div>' +
+'  <div class="sost-v17-lvl">Completed milestones by evidence level: ' + Object.keys(LV).map(function (k) { return '<em class="lv" style="--lc:' + LV[k][1] + '">' + LV[k][0] + ' ' + (LVN[k] || 0) + '</em>'; }).join(' ') + ' &middot; total ' + V17D + '/' + V17T + '. Lab and devnet results are not production; nothing of V17 is active on mainnet; research results are never counted as finished features.</div>' +
+'  <div class="sost-v17-prog" aria-label="Milestones of each area">' + prog + '</div>' +
 '  <div class="sost-v17-foot">Progress bars count completed milestones with verifiable evidence; they are not percentages of finished work and not time estimates. The status changes only with an authorised, published release &mdash; never automatically at a block height. ' +
 '   Internal reviews are not independent audits. <a href="' + V17.links.news + '" style="color:#7dd3fc">Read the announcement</a> &middot; ' +
 '   <a href="news.html#historical-network-upgrades" style="color:#7dd3fc">Historical upgrades</a></div>' +
