@@ -28,7 +28,7 @@
     allocation: [                          // PROPOSED V17 allocation of the block subsidy
       { pct: 70, key: 'pow', label: 'PoW', long: 'Proof-of-Work miners (+ all fees)' },
       { pct: 5,  key: 'dtd', label: 'DTD', long: 'Deterministic Token Distribution' },
-      { pct: 5,  key: 'jackpot', label: 'Jackpot', long: 'Jackpot (uniform among eligible miners, resolved by a VDF)' },
+      { pct: 5,  key: 'jackpot', label: 'Jackpot', long: 'Jackpot (uniform per ticket: one ticket per valid block of an eligible miner; resolved by a VDF)' },
       { pct: 20, key: 'uc', label: 'Useful Compute', long: 'Useful Compute Vault (consensus balance, no key; spending OFF)' }
     ],
     today: '50% miner / 50% DTD (V16 rules)',
@@ -134,12 +134,14 @@
       },
       { key: "vdf", label: "ML-Root\nVDF", short: "VDF", color: "#fbbf24", long: "ML-Root & VDF — Entropic Reward (Jackpot and DTD)", state: "IN CANDIDATE",
         simple: "Fair, unpredictable selection of the Jackpot and DTD winners: two independent delays must both be broken to predict a winner.",
-        tech: "Class-group VDF plus an ML-Root sequential, memory-hard delay proven by the SOST STARK ZK ENGINE; the beacon output is SHA-256; winners uniform among eligible miners.",
+        tech: "Class-group VDF plus an ML-Root sequential, memory-hard delay proven by the SOST STARK ZK ENGINE; the beacon output is SHA-256; selection uniform per ticket (one ticket per valid block of an eligible miner).",
         audit: "Independent audit of the uniform DTD passed; beacon audit in progress (selective-publication finding fixed in code, re-tests pending)", activation: "Not active (switch OFF on mainnet)", m: [
         ["VDF implementation", 1, "L"],
         ["VDF tests", 1, "L"],
         ["Included in the V17 candidate", 1, "L"],
-        ["DTD also VDF-resolved and uniform among eligible miners (lab branch, independent audit passed)", 1, "I"],
+        ["DTD also VDF-resolved, uniform per ticket (lab branch, independent audit passed)", 1, "I"],
+        ["VDF algorithm retirement decided by the escrow's selection height (unit 41/41, devnet Jackpot 25/25 and DTD 11/11)", 1, "D"],
+        ["Beacon on the V17 candidate with a real proof from the pinned engine: devnet end-to-end 38/38", 1, "D"],
         ["Hybrid rule: winner bound to both the VDF and the ML-Root/STARK beacon (devnet 20/20, switch OFF on mainnet)", 1, "D"],
         ["ML-Root beacon in the V17 candidate consensus (devnet 20/20, switch OFF)", 1, "D"],
         ["Production beacon prover: beacons produced and accepted automatically on a V17 devnet (11/11)", 1, "D"],
@@ -169,7 +171,8 @@
         ["Keyless relay end-to-end (lab)", 1, "L"],
         ["Contract size and limit checks (lab)", 1, "L"],
         ["Integration into the V17 candidate: keyless, closed on mainnet (candidate tests passed)", 1, "L"],
-        ["Contract test suite 207/207 (lab)", 1, "L"],
+        ["Contract test suite 227/227, every relay variant (lab)", 1, "L"],
+        ["Size margin under the Ethereum contract limit raised from 132 to 669 bytes with typed errors, same checks (lab 227/227)", 1, "L"],
         ["Full end-to-end devnet test of the keyless bridge on the V17 candidate (61/61)", 1, "D"],
         ["Critical reviews closed", 0, ""],
         ["Real funds", 0, ""]]
@@ -240,8 +243,8 @@
         ["Exact hash cost per level-5 verification measured (311 Keccak / 4,033 SHA-256 + 527 SHA-512)", 1, "R"],
         ["Levels 1, 3 and 5 measured: key and signature sizes, signing and verification times (lab 26/26)", 1, "R"],
         ["Level-5 spend on a devnet: single address, policy tree and the web wallet, tampered signature rejected (14/14)", 1, "D"],
-        ["Aggregation cost measured with the SOST STARK ZK ENGINE", 0, ""],
-        ["Aggregation prototype: recursive proof over many SpectralSign signatures (code written; tests pending)", 0, "C"],
+        ["Aggregation cost measured with the SOST STARK ZK ENGINE: 2 signatures in one 392 KB proof vs 586 KB separately, verified in 20 ms", 1, "L"],
+        ["Aggregation prototype: recursive proof over many SpectralSign signatures, forgeries and wrong keys rejected (lab 10/10)", 1, "L"],
         ["Owner decision on the default profile", 0, ""]]
       },
       { key: "surv", label: "Survival\nRelease", short: "Surv", color: "#94a3b8", long: "Network Survival & Release Security", state: "LAB",
