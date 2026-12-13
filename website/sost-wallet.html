@@ -5824,44 +5824,50 @@ function renderTxHistory() {
   const el = document.getElementById('txHistory');
   if (!el) return;
 
-  // Merge sent (localStorage) + received (from UTXOs)
-  const sentHistory = loadTxHistory().map(tx => ({ ...tx, direction: 'sent' }));
-
-  // Build received list from cached UTXOs (from last dashboard refresh)
+  // History (fixed 13-12-2026, owner report: a confirmed 5 SOST send did not appear).
+  //  - SENT entries saved in this browser carry no block height; they used to sort as height 0, i.e. behind every
+  //    received UTXO (past "Load more"). Pending ones now sort first, confirmed ones get their real block height.
+  //  - RECEIVED entries come from the UTXOs we still hold. The change of our own send is NOT a receipt: each visible
+  //    UTXO is checked once on chain (gettransaction, cached) and, when this address is the source, it is shown as
+  //    the SENT transaction it belongs to (amount paid, recipient, fee), even if it was sent from another device.
+  //  - Dates are real block times (getblock, cached by height), never an estimate.
+  const meta = loadTxMeta(), btime = loadBlockTimes();
+  const when = h => (h > 0 && btime[h]) ? new Date(btime[h] * 1000).toISOString() : '';
+  const sentHistory = loadTxHistory().map(tx => {
+    const m = meta[tx.txid];
+    if (m && m.h > 0) return { ...tx, direction: 'sent', height: m.h, timestamp: when(m.h) || tx.timestamp,
+                               status: tx.status === 'pending' ? 'confirmed' : tx.status };
+    return { ...tx, direction: 'sent' };
+  });
   const receivedHistory = [];
   if (window._lastUtxos && wallet) {
     for (const u of window._lastUtxos) {
-      // Each UTXO we own is a "received" event
+      const m = meta[u.txid];
+      if (m && m.h > 0 && m.src === wallet.address) {      // change output of our own send -> show the send
+        receivedHistory.push({ txid: u.txid, from: wallet.address, to: m.to, amount: formatSost(m.pay), fee: formatSost(m.fee),
+                               timestamp: when(m.h), status: 'confirmed', direction: 'sent', height: m.h, fromChain: true });
+        continue;
+      }
       receivedHistory.push({
-        txid: u.txid || '',
-        from: '',
-        to: wallet.address,
+        txid: u.txid || '', from: u.coinbase ? '' : ((m && m.src) || ''), to: wallet.address, coinbase: !!u.coinbase,
         amount: (u.amount || 0).toFixed ? (u.amount || 0).toFixed(8) : String(u.amount || 0),
-        timestamp: u.height ? new Date((1773597600 + (u.height || 0) * 600) * 1000).toISOString() : '',
-        status: 'confirmed',
-        direction: 'received',
-        height: u.height || 0,
+        timestamp: when(u.height || 0), status: 'confirmed', direction: 'received', height: u.height || 0,
       });
     }
   }
-
-  // Combine and sort by height/timestamp DESC
+  // Newest first; a sent entry with no height yet (pending, or not looked up yet) sorts on top.
+  const hk = t => (t.height > 0 ? t.height : (t.direction === 'sent' ? Number.MAX_SAFE_INTEGER : 0));
   const all = [...sentHistory, ...receivedHistory];
-  all.sort((a, b) => {
-    const ha = a.height || 0;
-    const hb = b.height || 0;
-    if (ha !== hb) return hb - ha;
-    return (b.timestamp || '').localeCompare(a.timestamp || '');
-  });
-
-  // Deduplicate by txid (keep first occurrence)
-  const seen = new Set();
-  const unique = all.filter(tx => {
-    const key = tx.txid + tx.direction;
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
+  all.sort((a, b) => (hk(b) - hk(a)) || (b.timestamp || '').localeCompare(a.timestamp || ''));
+  // One row per txid; a SENT row wins over the RECEIVED row of its own change output.
+  const byTxid = new Map(); const unique = [];
+  for (const tx of all) {
+    const k = tx.txid || ('?' + unique.length);
+    const prev = byTxid.get(k);
+    if (prev === undefined) { byTxid.set(k, unique.length); unique.push(tx); }
+    else if (unique[prev].direction === 'received' && tx.direction === 'sent') unique[prev] = tx;
+    else if (unique[prev].direction === 'sent' && tx.direction === 'sent' && !unique[prev].inputs && tx.inputs) unique[prev] = { ...tx, height: unique[prev].height || tx.height };
+  }
 
   const page = window._txHistPage || 0;
   const perPage = 30;
@@ -5882,7 +5888,7 @@ function renderTxHistory() {
     const dirLabel = isSent ? 'SENT' : 'RECEIVED';
     const counterparty = isSent
       ? (tx.to ? tx.to.substring(0, 16) + '...' : '?')
-      : (tx.from ? tx.from.substring(0, 16) + '...' : 'coinbase/transfer');
+      : (tx.coinbase ? 'mining reward' : (tx.from ? tx.from.substring(0, 16) + '...' : 'transfer'));
     let statusColor, statusText;
     if (tx.status === 'confirmed') {
       statusColor = 'var(--green-primary,#4ade80)';
@@ -5900,7 +5906,7 @@ function renderTxHistory() {
       statusColor = 'var(--yellow-primary,#fbbf24)';
       statusText  = 'Pending';
     }
-    const date = tx.timestamp ? new Date(tx.timestamp).toLocaleString() : '';
+    const date = tx.timestamp ? new Date(tx.timestamp).toLocaleString() : (tx.height > 0 ? 'block #' + tx.height : '');
 
     // Cancel button — only for our own pending sent TXs that still
     // have the saved input metadata (older TXs from before this
@@ -5937,6 +5943,44 @@ function renderTxHistory() {
   }
   html += '</div>';
   el.innerHTML = html;
+  enrichTxHistory(paged);
+}
+
+// History metadata from the chain, cached in this browser (confirmed facts never change).
+const TX_META_KEY = 'sost_tx_meta_v1', BLOCK_TIME_KEY = 'sost_block_time_v1';
+function loadTxMeta() { try { return JSON.parse(localStorage.getItem(TX_META_KEY)) || {}; } catch (e) { return {}; } }
+function loadBlockTimes() { try { return JSON.parse(localStorage.getItem(BLOCK_TIME_KEY)) || {}; } catch (e) { return {}; } }
+function saveCapped(key, obj, cap) {
+  try { const k = Object.keys(obj); if (k.length > cap) for (const x of k.slice(0, k.length - cap)) delete obj[x];
+        localStorage.setItem(key, JSON.stringify(obj)); } catch (e) {}
+}
+async function enrichTxHistory(list) {
+  if (window._txEnriching || !wallet) return;
+  window._txEnriching = true; let changed = false;
+  try {
+    const meta = loadTxMeta(), bt = loadBlockTimes();
+    const need = list.filter(t => t.txid && t.txid.length === 64 && !t.coinbase && !(meta[t.txid] && meta[t.txid].h > 0)).slice(0, 40);
+    const work = async t => {
+      try {
+        const r = await rpcCall('gettransaction', [t.txid]);
+        if (r && r.block_height > 0) {
+          const pay = (r.vout || []).find(o => o.address && o.address !== r.source_address);
+          meta[t.txid] = { h: r.block_height, src: r.source_address || '', pay: r.payment_amount || 0,
+                           chg: r.change_amount || 0, fee: r.fee || 0, to: pay ? pay.address : '' };
+          changed = true;
+        }
+      } catch (e) {}
+    };
+    for (let i = 0; i < need.length; i += 4) await Promise.all(need.slice(i, i + 4).map(work));
+    const hs = [...new Set(list.map(t => t.height || (meta[t.txid] && meta[t.txid].h) || 0).filter(h => h > 0 && !bt[h]))].slice(0, 40);
+    const timeOf = async h => {
+      try { const hash = await rpcCall('getblockhash', [h]); const b = await rpcCall('getblock', [hash]);
+            if (b && b.time) { bt[h] = b.time; changed = true; } } catch (e) {}
+    };
+    for (let i = 0; i < hs.length; i += 4) await Promise.all(hs.slice(i, i + 4).map(timeOf));
+    if (changed) { saveCapped(TX_META_KEY, meta, 3000); saveCapped(BLOCK_TIME_KEY, bt, 5000); }
+  } finally { window._txEnriching = false; }
+  if (changed) renderTxHistory();
 }
 
 // ==================== PENDING TX EXPIRY ====================
