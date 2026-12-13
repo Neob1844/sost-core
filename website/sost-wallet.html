@@ -2256,9 +2256,15 @@ function formatSost(stocks) {
 }
 
 function parseSost(str) {
-  const f = parseFloat(str);
-  if (isNaN(f) || f <= 0) return 0;
-  return Math.round(f * SAT);
+  // STRICT amount parser (13-12-2026): digits with at most one '.', at most 8 decimals. No sign, exponent, comma,
+  // spaces inside or trailing text — parseFloat silently read '1,5' as 1 and '12abc' as 12. Exact integer arithmetic
+  // (no float rounding). Returns 0 for anything invalid; callers show 'Invalid amount'.
+  const s = String(str == null ? '' : str).trim();
+  const m = /^(\d*)(?:\.(\d{0,8}))?$/.exec(s);
+  if (!m || !/\d/.test(s)) return 0;
+  const v = BigInt(m[1] || '0') * BigInt(SAT) + BigInt((m[2] || '').padEnd(8, '0') || '0');
+  if (v <= 0n || v > BigInt(Number.MAX_SAFE_INTEGER)) return 0;
+  return Number(v);
 }
 
 // ==================== AES-256-GCM ENCRYPTION ====================
@@ -5046,7 +5052,7 @@ window.sendTransaction = async function() {
 
   if (!validateAddress(toAddr)) return showError('sendResult', 'Invalid recipient address');
   const amountStocks = parseSost(amountStr);
-  if (amountStocks <= 0) return showError('sendResult', 'Invalid amount');
+  if (amountStocks <= 0) return showError('sendResult', 'Invalid amount: use digits and a dot for decimals (e.g. 1.5), at most 8 decimals');
 
   // TOTP check
   if (isTotpEnabled()) {
