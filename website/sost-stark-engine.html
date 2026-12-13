@@ -52,7 +52,7 @@ body{background:#02040a}
 <h2 id="modes"><small>Two modes, one engine</small>STARK MODE and ZK-STARK MODE</h2>
 <p>The same engine runs in two modes. Privacy is used where it is needed, without making every proof pay for it.</p>
 <div class="pillars">
- <div><b>STARK MODE</b>Proves that a computation was done correctly, so nobody has to repeat it or trust whoever ran it. Uses: the ML-Root beacon for the DTD and Jackpot draws, Useful Compute results, recursion and aggregation of proofs. <span class="tag tg-lab">LAB</span></div>
+ <div><b>STARK MODE</b>Proves that a computation was done correctly, so nobody has to repeat it or trust whoever ran it. Uses: the ML-Root beacon for the DTD and Jackpot entropic rewards, Useful Compute results, recursion and aggregation of proofs. <span class="tag tg-lab">LAB</span></div>
  <div><b>ZK-STARK MODE</b>Proves the same, and also hides the secret inputs. Uses: SpectralKey membership, SpectralSign PQ signatures, Digital Vault &ldquo;balance at least X&rdquo; proofs and other confidential operations. A written zero-knowledge argument exists; it has not been independently reviewed. <span class="tag tg-lab">LAB</span></div>
 </div>
 <p>The engine is written as a standalone module, so it can also serve applications outside SOST. Like everything on this page, it is in the lab, not active on mainnet, and not independently audited.</p>
@@ -61,7 +61,7 @@ body{background:#02040a}
 <div class="pillars">
  <div><b>ConvergenceX</b>The Proof-of-Work that secures the chain today. <span class="tag tg-on">OPERATIONAL</span></div>
  <div><b>SOST STARK ZK ENGINE</b>Hash-based proofs, with or without zero knowledge: the subject of this page. <span class="tag tg-lab">EXPERIMENTAL &middot; LAB</span></div>
- <div><b>ML-Root</b>A long sequential memory-hard computation per epoch. It produces the public random beacon for the two DTD draws, proven with the SOST STARK ZK ENGINE. <span class="tag tg-lab">EXPERIMENTAL &middot; LAB</span></div>
+ <div><b>ML-Root</b>A long sequential memory-hard computation per epoch. It produces the public random beacon for the two DTD entropic rewards, proven with the SOST STARK ZK ENGINE. <span class="tag tg-lab">EXPERIMENTAL &middot; LAB</span></div>
  <div><b>SpectralKey</b>Visual key and identity system. A hash-based zero-knowledge membership proof now exists in the lab; the live site still uses the current system. <span class="tag tg-lab">ZK MODE &middot; LAB</span></div>
 </div>
 
@@ -103,7 +103,7 @@ body{background:#02040a}
 <tr><td>STARK core: field, SOST-P2 hash, DEEP-ALI, FRI, proof encoding</td><td><span class="tag tg-val">VALIDATED IN LAB TESTS</span></td></tr>
 <tr><td>Recursion, aggregation tree and final wrap</td><td><span class="tag tg-val">VALIDATED IN LAB TESTS</span></td></tr>
 <tr><td>Distributed proving across independent computers (separate processes, no trusted coordinator) and production beacon prover</td><td><span class="tag tg-val">VALIDATED IN LAB TESTS</span></td></tr>
-<tr><td>ML-Root epoch beacon for the DTD draws (one verified beacon per epoch in a block)</td><td><span class="tag tg-lab">EXPERIMENTAL &middot; V17 CANDIDATE, SWITCH OFF</span></td></tr>
+<tr><td>ML-Root epoch beacon for the DTD entropic rewards (one verified beacon per epoch in a block)</td><td><span class="tag tg-lab">EXPERIMENTAL &middot; V17 CANDIDATE, SWITCH OFF</span></td></tr>
 <tr><td>Main-network parameters (ML-Root delay and table size)</td><td><span class="tag tg-fut">PENDING DECISION</span></td></tr>
 <tr><td>Zero-knowledge mode; SpectralKey ZK-STARK membership proof (native code; not yet in the browser)</td><td><span class="tag tg-lab">EXPERIMENTAL &middot; LAB</span></td></tr>
 <tr><td>SpectralKey post-quantum threshold OPRF</td><td><span class="tag tg-fut">RESEARCH</span></td></tr>
