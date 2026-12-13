@@ -747,7 +747,7 @@
 <main class="wp"><span id="adaptive-node-participation"></span><span id="research-wsost-grv2"></span><span id="research-atomic-bridge"></span><span id="research-horizon"></span><span id="pow-control"></span><span id="pow-control-three-layers"></span><span id="sec-sacs"></span><span id="sec-trading"></span><span id="sec-codebase"></span><span id="btc-eth-sost"></span><span id="sost-vs-btc-eth"></span><header class="wp-hero"><h1>Sovereign Stock Token - <b>SOST</b><br>Technical Whitepaper</h1>
 <div class="sub">Version 4.8 · 28 November 2026</div>
 <div class="wp-meta"><span>Data at block #37,179</span><span>Production rules: V16 (release V30000)</span><span>V17: target #45,000, in development, not active</span>
-<a href="whitepaper.pdf">PDF</a><a href="sost-whitepaper-v4.7-historical.html">v4.7 (historical)</a><a href="sost-whitepaper-v4.6-historical.html">v4.6 (historical)</a><a href="whitepaper-reader.html">Full historical whitepaper</a><a href="whitepaper-v4.0-historical.pdf">v4.0 PDF (historical)</a></div></header><div class="swap-retired-notice" role="alert" style="position:relative;z-index:5;margin:0 0 18px;box-sizing:border-box;padding:12px 16px;border:1px solid #5a1418;border-left:4px solid #fb010d;border-radius:10px;background:#2a0606;color:#ffb3b3;font-size:13.5px;font-weight:600;line-height:1.6;text-align:left">&#9940; SECURITY NOTICE — RETIRED: The affected HTLC atomic swap contracts have been retired following a security finding (H-01). Do not use these contracts or send funds to them. Public atomic swaps are not currently authorized. <span style="font-weight:400;opacity:.85">Reference: security advisory 2026-10-30, finding F-1 (published as H-01).</span></div><nav class="wp-toc" aria-label="Contents"><b>CONTENTS</b><ol><li><a href="#sec-notices">Important notices</a></li><li><a href="#sec-summary">1. Summary</a></li><li><a href="#sec-status">2. Feature status (28 November 2026)</a></li><li><a href="#sec-consensus">3. Consensus</a></li><li><a href="#sec-supply">4. Monetary policy and supply</a></li><li><a href="#sec-dtd">5. Block reward and the DTD</a></li><li><a href="#sec-reserve">6. Gold Funding Vault and PoPC Pool</a></li><li><a href="#sec-upgrades">7. Network upgrades (history)</a></li><li><a href="#sec-decentralization">8. Decentralisation (measured)</a></li><li><a href="#sec-v17">9. V17 — BLOCK #45,000: PROPOSED CONSENSUS UPGRADE</a></li><li><a href="#research-bridge-status">10. SOST–wSOST ATOMIC BRIDGE (INTEGRATED IN V17, EXPOSURE ZERO)</a></li><li><a href="#sec-assets">11. Universal Assets (native assets)</a></li><li><a href="#sec-wallet">12. Wallet and Digital Vault</a></li><li><a href="#sec-positioning">13. Gold reference (unit of account)</a></li><li><a href="#sec-security">14. Security and risks</a></li><li><a href="#sec-verify">15. How to verify</a></li><li><a href="#sec-stark-engine">16. SOST STARK ZK ENGINE (research track)</a></li><li><a href="#sec-revisions">Revision history</a></li></ol></nav><p><strong>Revision:</strong> whitepaper v4.8, 28 November 2026. It supersedes whitepaper v4.7 (16 November 2026), which was written for a #40,000 target; v4.7 and the earlier versions stay available as historical documents.</p>
+<a href="whitepaper.pdf">PDF</a><a href="sost-whitepaper-v4.7-historical.html">v4.7 (historical)</a><a href="sost-whitepaper-v4.6-historical.html">v4.6 (historical)</a><a href="whitepaper-reader.html">Full historical whitepaper</a><a href="whitepaper-v4.0-historical.pdf">v4.0 PDF (historical)</a></div></header><div class="swap-retired-notice" role="alert" style="position:relative;z-index:5;margin:0 0 18px;box-sizing:border-box;padding:12px 16px;border:1px solid #5a1418;border-left:4px solid #fb010d;border-radius:10px;background:#2a0606;color:#ffb3b3;font-size:13.5px;font-weight:600;line-height:1.6;text-align:left">&#9940; SECURITY NOTICE — RETIRED: The affected HTLC atomic swap contracts have been retired following a security finding (H-01). Do not use these contracts or send funds to them. Public atomic swaps are not currently authorized. <span style="font-weight:400;opacity:.85">Reference: security advisory 2026-10-30, finding F-1 (published as H-01).</span></div><nav class="wp-toc" aria-label="Contents"><b>CONTENTS</b><ol><li><a href="#sec-notices">Important notices</a></li><li><a href="#sec-summary">1. Summary</a></li><li><a href="#sec-status">2. Feature status (12 December 2026)</a></li><li><a href="#sec-consensus">3. Consensus</a></li><li><a href="#sec-supply">4. Monetary policy and supply</a></li><li><a href="#sec-dtd">5. Block reward and the DTD</a></li><li><a href="#sec-reserve">6. Gold Funding Vault and PoPC Pool</a></li><li><a href="#sec-upgrades">7. Network upgrades (history)</a></li><li><a href="#sec-decentralization">8. Decentralisation (measured)</a></li><li><a href="#sec-v17">9. V17 — BLOCK #45,000: PROPOSED CONSENSUS UPGRADE</a></li><li><a href="#research-bridge-status">10. SOST–wSOST ATOMIC BRIDGE (INTEGRATED IN V17, EXPOSURE ZERO)</a></li><li><a href="#sec-assets">11. Universal Assets (native assets)</a></li><li><a href="#sec-wallet">12. Wallet and Digital Vault</a></li><li><a href="#sec-positioning">13. Gold reference (unit of account)</a></li><li><a href="#sec-security">14. Security and risks</a></li><li><a href="#sec-verify">15. How to verify</a></li><li><a href="#sec-stark-engine">16. SOST STARK ZK ENGINE (research track)</a></li><li><a href="#sec-revisions">Revision history</a></li></ol></nav><p><strong>Revision:</strong> whitepaper v4.8, 28 November 2026. It supersedes whitepaper v4.7 (16 November 2026), which was written for a #40,000 target; v4.7 and the earlier versions stay available as historical documents.</p>
 <p id="wp-update-45000"><strong>What changed since v4.7:</strong> the V17 target is block <strong>#45,000</strong> (owner decision of 26&ndash;27 November 2026; #40,000 is obsolete); the SOST&ndash;wSOST Atomic Bridge (1:1 lock/mint and burn/release, no pre-mint) is integrated in the V17 candidate with exposure fixed at zero; data refreshed to block #37,179. The 70/5/5/20 allocation and the 4,669,201.54789641 SOST maximum supply are unchanged.</p>
 <p><strong>Data as of:</strong> mainnet block #37,179 (2026-11-28 19:08 UTC), read from the public read-only node RPC on 2026-11-28. Section 8 keeps the window table measured at block #35,246 (15 November 2026) and adds the figures at #37,179.</p>
 <p><strong>Code references:</strong></p>
@@ -777,7 +777,7 @@
 <li>A proposed upgrade, <strong>V17</strong>, would change this to 70 % miner / 5 % DTD / 5 % Jackpot accumulator / 20 % Useful Compute Vault from block #45,000. It is <strong>not active and not released</strong>. <em>Update 30 November 2026:</em> the V17 objective is to activate Useful Compute (UCM-2) and the Vault at #45,000, subject to final validation; the candidate code contains the switch, off in the default build until the release is approved.</li>
 <li>Integrated in the V17 candidate: the SOST&ndash;wSOST Atomic Bridge (lock&rarr;mint, burn&rarr;release, no pre-mint) with exposure fixed at zero; real funds NO-GO (section 10).</li>
 </ul>
-<h2 id="sec-status">2. Feature status (28 November 2026)</h2>
+<h2 id="sec-status">2. Feature status (12 December 2026)</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -811,11 +811,15 @@
 <td><span class="st st-prop">PROPOSED</span>, not released</td>
 </tr>
 <tr>
+<td>Post-quantum signatures (ML-DSA, SLH-DSA; NIST levels 1, 3 and 5, policy trees, post-quantum mining identity)</td>
+<td><span class="st st-prop">PROPOSED</span> in V17, not released; current coins stay spendable with ECDSA</td>
+</tr>
+<tr>
 <td>Native assets / Universal Assets layer</td>
 <td><span class="st st-def">DEFERRED</span> on mainnet (fail-closed)</td>
 </tr>
 <tr>
-<td>Asset activation gate (2-of-3 bootstrap installs 2–5 custodians; 2,016 / 1,008-block notices; single-custodian veto; rotation without a fork)</td>
+<td>Asset activation gate (keyless: miners signal over a 2,016-block window, 90 % threshold, then a 2,016-block notice before arming; earliest arm height #45,000; no keys and no power to restrict, cancel or rotate. Replaces the earlier 2-of-3 bootstrap design)</td>
 <td><span class="st st-lab">LAB</span> only, switched off</td>
 </tr>
 <tr>
@@ -1221,6 +1225,23 @@
 </ul>
 <p>Full description, figures and security status: <a href="#sec-stark-engine">section 16</a>.</p>
 <p><strong>Limits.</strong> SOST-P2 has had no public cryptanalysis. The engine has internal tests only and no independent audit. The main-network delay and table size are not decided. Conjectured security is not a proven guarantee. See <a href="sost-stark-engine.html">SOST STARK ZK ENGINE</a>.</p>
+<h3 id="sec-v17-pq">D. Post-quantum signatures in the V17 candidate (addendum 5, 12 December 2026)</h3>
+<p><strong>Status: in the V17 candidate code, tested on development networks only. Nothing is active on the main network.</strong> Internal review only; no independent audit yet.</p>
+<p><strong>What it adds.</strong> Post-quantum addresses whose spending policy uses the NIST standards ML-DSA (FIPS 204) and SLH-DSA (FIPS 205). Every signature that a policy lists is mandatory: there is no fallback to a weaker signature (no downgrade path). Moving existing coins to a post-quantum address is voluntary. Change goes to a fresh address by default.</p>
+<div class="tw"><table>
+<thead><tr><th>Wallet profile</th><th>Signatures required to spend</th><th>Transactions per 1 MB block (one input each, measured)</th></tr></thead>
+<tbody>
+<tr><td>Classical (today)</td><td>ECDSA secp256k1</td><td>3,636</td></tr>
+<tr><td><code>mldsa44</code></td><td>ML-DSA-44 (NIST level 2)</td><td>256</td></tr>
+<tr><td><code>mldsa65</code></td><td>ML-DSA-65 (level 3)</td><td>184</td></tr>
+<tr><td><code>vault</code></td><td>ML-DSA-44 <em>and</em> SLH-DSA-128s (two independent families)</td><td>84</td></tr>
+<tr><td><code>vault5</code></td><td>ML-DSA-87 <em>and</em> SLH-DSA-256s (level 5, two families)</td><td>26</td></tr>
+</tbody></table></div>
+<p>The limit is block <em>size</em>, not verification time: post-quantum signatures are large. For that reason level 5 is an option for long-term custody, not the default.</p>
+<p><strong>Policy trees.</strong> One address can hold 2 to 16 alternative policies, for example a daily ML-DSA-87 key and a cold <code>vault5</code> backup. Only the policy actually used is revealed when spending, so the everyday spend stays small (about 7.3 KB with an ML-DSA-87 leaf, roughly 135 transactions per block).</p>
+<p><strong>Post-quantum k-of-n multisig (candidate code, not yet tested).</strong> A second policy version lets one address require any <em>k</em> of up to 15 post-quantum keys (for example 2 of 3 ML-DSA keys held by different people). A spend carries exactly <em>k</em> signatures; each signature is bound to its key position, and the network charges verification cost for the signatures actually present. Holders sign separately and offline: one participant prepares an unsigned template that contains every spent output, and each signer recomputes what is being signed before adding a signature. The rule has its own activation switch, so it can be held back without delaying the rest of the post-quantum layer. The same multisig can act as the control or recovery set of a Universal Asset. Status: written in the V17 candidate; unit and devnet tests written but not yet run; independent review pending.</p>
+<p><strong>Exact verification cost (measured, 12 December 2026).</strong> One ML-DSA-87 verification performs 311 Keccak-f permutations; one SLH-DSA-256s verification performs 4,033 SHA-256 and 527 SHA-512 compressions. These counts are the starting point for studying whether the SOST STARK ZK ENGINE could aggregate the signatures of a block into one proof, so that level 5 would no longer reduce capacity. That aggregation is <strong>research only</strong>: it is not in the V17 candidate, and its cost has not yet been measured.</p>
+<p><strong>Limits.</strong> Larger signatures mean fewer transactions per block for anyone who uses them. The post-quantum wallets have been tested only on development networks. The default profile for long-term custody is an open founder decision.</p>
 <h2 id="research-bridge-status">10. SOST–wSOST ATOMIC BRIDGE (INTEGRATED IN V17, EXPOSURE ZERO)</h2>
 <blockquote>
 <p><strong>Status: <span class="st st-prop">PROPOSED</span> in V17. Exposure fixed at zero. Real funds: <span class="st st-blk">NO-GO</span>.</strong></p>
@@ -1271,6 +1292,8 @@
 <li><strong>Governance is pending.</strong> The three bootstrap public keys have not been provided. The official release build refuses to compile without them; a build without them keeps the mainnet gate closed, and it could then only be enabled by a later hard fork.</li>
 <li>The website's "Asset Passport" registry is a web tool that records hashes off-chain. It does not issue on-chain assets.</li>
 </ul>
+<p><strong>Update (addendum 5, 12 December 2026, lab candidate).</strong> The bootstrap-key governance described above is superseded in the lab candidate by a <strong>keyless</strong> gate: the bootstrap key set is a placeholder that no key can sign, and the asset layer can open only by miner signalling. If at least 1,815 of the 2,016 blocks of a window (90&nbsp;%) signal, the opening locks in and takes effect after a further 2,016-block notice period. Miners do not signal by default, and nobody holds a key to restrict, cancel or rotate the gate. Residual risk: signalling measures hash power, so a concentrated miner set decides. Devnet test: 28 of 28 checks.</p>
+<p><strong>Owner freeze protection (lab, not in the candidate).</strong> When an asset is created, its owner can choose whether it can be frozen, how long a freeze lasts (24 hours to 365 days, a custom period of up to 5 years, or indefinite; 30 days by default), whether it can be renewed, and an independent set of recovery keys. Only the recovery keys can lift a freeze early or move the asset to a new key. A stolen control key can at most start a freeze that ends by itself. There is no master key: neither SOST nor its developers, miners or any AI system can freeze another person's asset. Control and recovery keys can also be post-quantum locks. This is lab code awaiting tests and review; it is not active anywhere.</p>
 <h2 id="sec-wallet">12. Wallet and Digital Vault</h2>
 <ul>
 <li>The web wallet is self-custodial. Keys are generated and used in the browser, and the server never receives them.</li>
@@ -1278,6 +1301,7 @@
 <li>Optional TOTP (two-factor) screens are <strong>interface protections only</strong>. They are not part of transaction authorisation and do not change what the key can sign.</li>
 <li>Multisignature (<code>sostms1…</code>) addresses are <strong>not active on mainnet</strong>. Native multisig exists only in the V17 proposal.</li>
 <li>The V17 candidate's Digital Vault (not published) adds: binding a mining address to a node (<code>NODE_BIND</code>, signed in two halves so the node key never enters the browser), heartbeat and DTD/Jackpot status, the maturity of each reward (1,000 or 5,000 blocks), manual coin selection, and a two-signature native multisig workflow that the wallet refuses before #45,000.</li>
+<li>The V17 candidate's post-quantum web wallet (not published) signs in the browser with the same profiles as the command-line wallet: standard (ML-DSA-44), and vault, vault 3 and vault 5 (ML-DSA <em>and</em> SLH-DSA at NIST levels 1, 3 and 5). It never builds a transaction above the 80,000-byte relay limit, and it sends change to a fresh address whose key has never been revealed. On a V17 devnet a browser-signed level-5 spend was accepted by the node, and a tampered signature was rejected. The Digital Vault can also add its signature to a multisig signing file created by <code>sost-cli</code>, so the signers of one multisig can use different devices.</li>
 <li>The wallet has not been externally audited.</li>
 </ul>
 <h2 id="sec-positioning">13. Gold reference (unit of account)</h2>
@@ -1294,13 +1318,14 @@
 <li><strong>Hard-fork coordination.</strong> Operators who do not upgrade before an adopted fork follow a different chain.</li>
 <li><strong>Retired contracts.</strong> The HTLC atomic swap contracts affected by finding H-01 are retired. Do not use them or send funds to them.</li>
 <li><strong>Experimental software.</strong> It may contain defects that cause loss of funds.</li>
+<li><strong>Testing is not an audit.</strong> The V17 lab candidate rc22 was fuzzed for about 735 million executions under AddressSanitizer and UndefinedBehaviorSanitizer (post-quantum transaction parser, V17 post-quantum inputs, JSON reader) with no failure, and rc23 was replayed from genesis with every block hash identical to the production chain. This reduces risk; it does not prove the absence of defects.</li>
 <li><strong>Regulatory uncertainty.</strong> No regulatory assessment, authorisation or legal opinion is claimed.</li>
 </ul>
 <h2 id="sec-verify">15. How to verify</h2>
 <ul>
 <li>Source code: <code>github.com/Neob1844/sost-core</code>.</li>
 <li>Production rules: tag <code>v30000-final.1</code> (commit <code>59a4e666</code>).</li>
-<li>V17 candidate: RC15 commit <code>076762f1</code> (RC14 <code>5bac7c82</code> kept as reference). It has not been published yet, so it cannot be checked from the public repository until the release is published.</li>
+<li>V17 candidate: latest lab-validated build rc23 (commit <code>4b394dee</code>): reproducible build (two builds byte-identical), full test battery, and a full-state replay from genesis (35,815 of 35,815 block hashes, supply, Jackpot history and 202,551 address values identical to the production node). The final candidate is still being assembled and has not been published, so none of this can be checked from the public repository until the release is published.</li>
 <li>Constants: <code>include/sost/params.h</code>, <code>include/sost/consensus_constants.h</code>, <code>src/subsidy.cpp</code>.</li>
 <li>Chain data: the public explorer at <code>sostcore.com/sost-explorer.html</code> and the read-only RPC.</li>
 <li>Concentration figures: <code>ops/mining-concentration.py</code>.</li>
@@ -1326,13 +1351,15 @@
 <li><strong>Recursive verifier.</strong> A circuit that reproduces the full v3 verifier (constraint identity at the out-of-domain point, DEEP combination at every query, FRI). Forged inner proofs make the circuit unsatisfiable (tests R2&ndash;R8).</li>
 <li><strong>Aggregation tree.</strong> Long computations are cut into segments. Each segment is proven independently, pairs of proofs are merged by recursion, and a final wrap produces one proof.</li>
 <li><strong>Distributed proving.</strong> The proof system lets different computers prove different segments with no coordinator to trust: a wrong segment cannot be merged (lab test of the distributed bus, in one process). Measured: about 11.6 &micro;s of proving per ML-Root read. A tool that runs every stage as a separate process exchanging only files lets independent computers share an epoch: its final proof is byte-identical to the single-process prover and seven attacks by a dishonest participant are rejected (lab 16/16). A production prover watches its node, proves each closed epoch and submits the beacon with no human step (V17 devnet 11/11).</li>
-<li><strong>Zero-knowledge mode.</strong> Optional. The trace is masked with random multiples of the vanishing polynomial, the quotient chunks are re-randomised and FRI gets a random mask (20 tests; proofs without this mode are byte-identical to before). The zero-knowledge argument is the standard one; no formal proof is written. Recursion does not accept zero-knowledge proofs.</li>
+<li><strong>Zero-knowledge mode.</strong> Optional. The trace is masked with random multiples of the vanishing polynomial, the quotient chunks are re-randomised and FRI gets a random mask (20 tests; proofs without this mode are byte-identical to before). The per-chip LogUp sums are also blinded (a random ring that cancels in the global sum), so a published sum reveals nothing about the witness. The zero-knowledge argument is the standard one; no formal proof is written. The recursive verifier accepts zero-knowledge inner proofs (lab tests).</li>
+<li><strong>Final wrap commitments.</strong> The outer wrap of an epoch proof was measured with SOST-P2 and with SHA-256 commitments on the same inner proof: about 268 KB either way; SHA-256 proves in 78 s instead of 200 s and verifies in 7.7 ms instead of 22.7 ms (one core, lab). Decision: SOST-P2 inside the recursion, SHA-256 in the outer wrap. A proof made for one mode is rejected in the other.</li>
 </ul>
 <h3 id="sec-stark-mlroot">16.4 ML-Root</h3>
 <p>ML-Root is a sequential, memory-hard delay. Each step makes 64 dependent reads from a large table, so a step cannot start before the previous one ends, and dedicated hardware gains little over an ordinary computer because memory latency dominates. Proving cost after the wide-layout optimisation: about 43 core-hours per epoch (was about 700). Proposed parameters: 64 or 128 reads per step and a 2 GiB table. The delay length (10 minutes or 1 hour) is a founder decision; until it is made, the main-network parameter set is undefined and every beacon would be rejected.</p>
 <h3 id="sec-stark-beacon">16.5 The DTD beacon (both entropic rewards)</h3>
-<p>Per epoch, the ML-Root computation runs over the epoch&rsquo;s block hashes and its proof becomes a public beacon z. The beacon and its proof travel in a 0-input transaction with no fee and no spendable outputs; nodes verify the proof and never repeat the computation. The winner of each DTD entropic reward (normal and Jackpot) is chosen uniformly per ticket from a seed that binds both the class-group VDF output y and the beacon z: predicting a winner requires breaking both delays. The VDF is not post-quantum and ML-Root is new, so neither is the only protection. If no valid beacon appears within its window, the existing VDF rule pays the prize, so prizes cannot be blocked.</p>
+<p>Per epoch, the ML-Root computation runs over the epoch&rsquo;s block hashes and its proof becomes a public beacon z. The beacon and its proof travel in a 0-input transaction with no fee and no spendable outputs; nodes verify the proof and never repeat the computation. The winner of each DTD entropic reward (normal and Jackpot) is chosen uniformly per ticket from a seed that binds both the class-group VDF output y and the beacon z: predicting a winner requires breaking both delays. The VDF is not post-quantum and ML-Root is new, so neither is the only protection. If no valid beacon appears within its window, the entropic reward <strong>waits</strong>: a late beacon is still accepted, and every first beacon gets a full challenge window counted from the block that includes it. If no beacon arrives for a further fixed number of blocks, every node computes ML-Root for that epoch itself. The beacon value is fixed by the epoch&rsquo;s blocks, so this gives exactly the value an honest beacon would carry: withholding, censorship or a failed prover can delay a prize, but can neither block it forever nor change its winner. The cost is one ML-Root evaluation per such epoch on every node, started in the background. (Independent audit, 12 December 2026: the earlier rule paid with the VDF alone after the window, which let a producer able to keep the beacon out of the chain choose between two known winners.) Tested on a development network on 13 December 2026 with the candidate code: the window passes without a beacon, the prize waits, and every node recomputes the epoch in the background (part of a 38-of-38 end-to-end run with a real proof).</p>
 <p>Development-network test with a real proof generated live from the chain (305 s, 270 KB): 20 of 20 checks, including relay between nodes (each node verifies before relaying), reorganisation (the beacon returns to the pending pool by itself), window expiry and a full replay by a fresh node. The rule is in the V17 candidate code switched off on the main network.</p>
+<p><strong>Two different beacons for one epoch (laboratory, 12 December 2026).</strong> A sound proof system can never accept two different beacons for the same epoch. If it ever did, that alone would prove the verifier broken. The rule therefore treats a second valid beacon with a different z as evidence, not as an error: it is recorded on chain, at most once per epoch. From then on no beacon proof is trusted: once their challenge windows close, epochs resolve with the value every node recomputes itself, never with the VDF-only winner, so whoever could forge a proof gains no choice between winners. Winners are only fixed after the challenge window closes, so the evidence has time to arrive. The same beacon sent twice is simply refused. This rule replaced, on 12 December 2026 after the second independent audit, an earlier VDF-only fallback (whose unit and development-network tests had passed). The new code is in the V17 candidate and has not been tested yet.</p>
 <h3 id="sec-stark-apps">16.6 Applications</h3>
 <div class="tw"><table>
 <thead><tr><th>Application</th><th>Status</th><th>Lab figures</th></tr></thead>
@@ -1341,7 +1368,8 @@
 <tr><td>SpectralKey membership + one-time nullifier (replaces Groth16)</td><td><span class="st st-lab">EXPERIMENTAL</span> (native code); the website still uses the current system</td><td>1 million members: &asymp; 1.3 s to prove, 25 ms to verify, 281 KB</td></tr>
 <tr><td>Verified Useful Compute (8-bit matrix product)</td><td><span class="st st-lab">EXPERIMENTAL</span></td><td>32&times;64: &asymp; 9.5 s to prove, 27 ms to verify, 330 KB</td></tr>
 <tr><td>Private &ldquo;balance at least X&rdquo; (Digital Vault, Universal Assets)</td><td><span class="st st-lab">EXPERIMENTAL</span></td><td>&asymp; 0.77 s to prove, 20 ms to verify, 280 KB</td></tr>
-<tr><td>Post-quantum threshold OPRF for SpectralKey</td><td><span class="st st-plan">FUTURE</span> (research memo only)</td><td>&mdash;</td></tr>
+<tr><td>Post-quantum threshold OPRF for SpectralKey (own design: garbled SHA-256 circuit + ML-KEM-768 oblivious transfer, combined with the classical guardians so the key survives if either layer holds)</td><td><span class="st st-lab">EXPERIMENTAL</span> (native + browser code, private test network); new construction, needs independent cryptographic review</td><td>&asymp; 3.8 MB and &asymp; 0.11 s per guardian per unlock (native); browser client &asymp; 0.14&ndash;0.23 s request, 0.44&ndash;0.62 s finish</td></tr>
+<tr><td>DTD draw uniformity (normal and Jackpot index functions)</td><td><span class="st st-lab">MEASURED</span> in the lab</td><td>52/52 statistical checks pass (chi-square and Kolmogorov&ndash;Smirnov per index function, independence between draws); no bias detected at the tested sizes</td></tr>
 </tbody></table></div>
 <h3 id="sec-stark-security">16.7 Security: proven, conjectured, open</h3>
 <div class="tw"><table>
@@ -1349,17 +1377,21 @@
 <tbody>
 <tr><td>LogUp bus, out-of-domain point, random combination, FRI commit phase</td><td>Proven from published results; error below 2<sup>&minus;160</sup> with |E3| &asymp; 2<sup>192</sup></td></tr>
 <tr><td>FRI query phase, default parameters (blowup 8, 38 queries, 16 grinding bits)</td><td>about 130 bits <strong>conjectured</strong> (standard list-decoding conjecture); about <strong>73 bits proven</strong> (Johnson bound). 128 proven bits need about 75 queries (proofs about 90 % larger); a parameter change, not a code change</td></tr>
+<tr><td>FRI final layer</td><td>The last folded layer must hold enough points for its degree bound to be exact (final layer &ge; blowup, one more in zero-knowledge mode); otherwise FRI would test a weaker rate. Enforced by prover and verifier since 12 Dec 2026 (found by internal review)</td></tr>
 <tr><td>Fiat&ndash;Shamir with SOST-P2</td><td>Conjectured (random-oracle model)</td></tr>
 <tr><td>SOST-P2 algebraic security</td><td>Conjectured from the published Poseidon2 analysis; no cryptanalysis of these exact constants</td></tr>
 <tr><td>Recursive composition</td><td>Conjectured (standard practice, no complete proof)</td></tr>
 <tr><td>Accumulated over the recursion tree and the chain lifetime</td><td>Union bound over ~2<sup>10</sup> proofs per epoch and ~2<sup>14</sup> epochs costs ~24 bits: default parameters give ~106 bits conjectured for the whole system; 46 queries (blowup 8) or 28 (blowup 32) restore 128 (calculated; proof sizes for both measured: 552 KB / 358 KB per recursion step)</td></tr>
-<tr><td>192 / 256-bit levels</td><td>Not reachable by parameters: a 4-element digest caps collision security at 128 classical bits and E3 caps the statistical terms; needs a wider permutation and E4/E5 (not done)</td></tr>
-<tr><td>Quantum adversary</td><td>Grover roughly halves the search bits; a post-quantum 128-bit profile needs more queries or grinding (parameter decision pending)</td></tr>
+<tr><td>192 / 256-bit levels</td><td>Not reachable by parameters alone: a 4-element digest caps collision security at 128 classical bits and E3 caps the statistical terms. The missing pieces are <strong>built and tested in the lab</strong> (addenda 10 and 12): a SHA-512 outer digest, a wider permutation SOST-P2W (width 24, 512-bit digest) and a sextic challenge field E6 = E3[y]/(y&sup2;&minus;7), selectable at build time; the reference build is unchanged. Lab results (13 Dec 2026): every engine test program passes with SOST-P2W (180/180) and a full distributed epoch proof verifies end to end (4/4); proofs made in one mode are rejected by every other mode. With the high-security profile (blowup 32, 58 queries) the E3 build now fits a 16 GB machine thanks to a low-memory prover (peak 7.6 GB, byte-identical proofs, about twice the proving time); the E6 build does not fit yet</td></tr>
+<tr><td>Quantum adversary</td><td>An internal security meter (minimum over every link, with the 24-bit accumulation margin) shows that the weakest quantum link today is the challenge field E3 (about 52 bits estimated), not the digest. Only the combination SHA-512 outer digest + SOST-P2W + E6 with blowup 32 and 58 queries reaches about 129 estimated quantum bits. These are estimates in idealised models (ROM/QROM), not proofs; no parameters for mainnet have been chosen</td></tr>
+<tr><td>Zero-knowledge mode</td><td>A written simulator argument (random-oracle model, honest verifier) exists. Internal review found that, with the minimum mask degree, the argument depended on the column layout of each chip; no current circuit was affected, and four extra mask coefficients (256 bits) now make it layout-independent. The quantum (QROM) version of the argument is open</td></tr>
+<tr><td>Recursion and ML-Root against quantum attackers</td><td>Written arguments: recursive composition loses at most the accumulation margin, under the standard assumption that the permutation used inside the circuit behaves like a random oracle (the same step every deployed recursive STARK takes). No known quantum algorithm shortens the ML-Root sequential chain; its quantum resistance remains <strong>conjectural</strong>. A faster attacker would only learn the beacon earlier: it could neither forge it nor choose it</td></tr>
 <tr><td>Independent audit</td><td>Open</td></tr>
 </tbody></table></div>
 <h3 id="sec-stark-next">16.8 What remains before any activation</h3>
 <ul>
-<li>The founder&rsquo;s parameter decisions: ML-Root delay and table size, conjectured or proven security mode, post-quantum profile.</li>
+<li>The founder&rsquo;s parameter decisions: ML-Root delay and table size, conjectured or proven security mode, post-quantum profile (including whether to adopt the lab build with SHA-512, SOST-P2W and E6).</li>
+<li>Running the tests of the post-quantum lab build (frozen until the founder authorises them).</li>
 <li>Independent review of the engine, of SOST-P2 and of the consensus integration.</li>
 <li>Full validation of the frozen V17 candidate.</li>
 </ul>
@@ -1375,9 +1407,44 @@
 </thead>
 <tbody>
 <tr>
-<td>v4.8 naming update</td>
+<td>v4.8 addendum 12</td>
+<td>13 Dec 2026</td>
+<td>Section 16.7 (HTML only): SOST-P2W and E6 now tested in the lab (P2W 180/180 engine tests, 4/4 end to end, cross-mode rejection); a low-memory prover lets the high-security E3 profile run in 16 GB (7.6 GB peak, byte-identical proofs); E6 at that profile does not fit yet. Addenda 5&ndash;10 merged into the public page.</td>
+</tr>
+<tr>
+<td>v4.8 addendum 11</td>
 <td>13 Dec 2026</td>
 <td>Sections 9.C and 16 (HTML only): the engine is renamed SOST STARK ZK ENGINE (slogan &ldquo;Don&rsquo;t Trust. Prove.&rdquo;), with two modes: STARK MODE and ZK-STARK MODE. Cryptographic identifiers and consensus domain strings are unchanged.</td>
+</tr>
+<tr>
+<td>v4.8 addendum 10</td>
+<td>12 Dec 2026</td>
+<td>Section 16.7 (HTML only): post-quantum STARK research status: SHA-512 outer digest, wider permutation SOST-P2W and E6 challenge field built in the lab and not yet tested; weakest quantum link identified (challenge field); written arguments for zero-knowledge, recursion and ML-Root against quantum attackers, with a zero-knowledge hardening found by internal review.</td>
+</tr>
+<tr>
+<td>v4.8 addendum 9</td>
+<td>12 Dec 2026</td>
+<td>Section 18 (HTML only): full challenge window from each beacon&rsquo;s inclusion; epochs without a beacon, and epochs after a proven conflict, resolve by every node recomputing ML-Root (second independent audit).</td>
+</tr>
+<tr>
+<td>v4.8 addendum 8</td>
+<td>12 Dec 2026</td>
+<td>Section 18 (HTML only): an epoch without a beacon now waits for a late beacon instead of falling back to the VDF-only winner (independent audit DB-A01).</td>
+</tr>
+<tr>
+<td>v4.8 addendum 7</td>
+<td>12 Dec 2026</td>
+<td>Section 9.D (HTML only): post-quantum k-of-n multisig (policy version 2, up to 15 keys, offline co-signing, own activation switch) described as candidate code, not yet tested.</td>
+</tr>
+<tr>
+<td>v4.8 addendum 6</td>
+<td>12 Dec 2026</td>
+<td>Section 16.3 and 16.7 (HTML only): zero-knowledge mode now also blinds the LogUp sums and is accepted by the recursive verifier; outer-wrap commitments measured (SHA-256 outside, SOST-P2 inside); FRI final-layer exactness rule added to the security table.</td>
+</tr>
+<tr>
+<td>v4.8 addendum 5</td>
+<td>12 Dec 2026</td>
+<td>New section 9.D (HTML only): post-quantum signatures in the V17 candidate, measured capacity per profile, policy trees, exact verification cost, level-5 aggregation as research. Section 11: keyless miner-signalled asset gate (lab candidate) and owner-configured freeze protection (lab).</td>
 </tr>
 <tr>
 <td>v4.8 addendum 4</td>
