@@ -404,7 +404,7 @@
       </div>
 
       <div class="card">
-        <h3>Recent Transactions</h3>
+        <h3>Transaction History</h3>
         <div id="txHistory">
           <p style="color:var(--text-dim);font-size:12px">No transaction history</p>
         </div>
@@ -1384,7 +1384,60 @@ window.refreshBalance = async function() {
     document.getElementById('balanceVal').textContent = '---';
     document.getElementById('balanceUtxoCount').textContent = 'RPC error: ' + e.message;
   }
+  loadWalletHistory(true);
 };
+
+// ==================== HISTORY (node address index, getaddresshistory) ====================
+// Full history of this address from genesis, from any device: sends (also sweeps with no change), receipts, mining and
+// entropic rewards, fees, pending txs. Change returning to this address is inside the send row, never shown as income.
+let _wh = { rows: [], off: 0, total: 0, pending: [], filter: 'all', busy: false };
+const _whEsc = s => String(s == null ? '' : s).replace(/[^0-9A-Za-z]/g, '');
+async function loadWalletHistory(reset) {
+  const el = document.getElementById('txHistory'); if (!wallet || !el || _wh.busy) return; _wh.busy = true;
+  try {
+    if (reset) { _wh.rows = []; _wh.off = 0; _wh.pending = []; }
+    const r = await rpcCall('getaddresshistory', [wallet.address, String(_wh.off), '50', _wh.filter]);
+    _wh.total = r.total; _wh.rows = _wh.rows.concat(r.entries || []); if (_wh.off === 0) _wh.pending = r.pending || []; _wh.off += (r.entries || []).length;
+    renderWalletHistory();
+  } catch (e) {
+    el.innerHTML = '<p style="color:var(--text-dim);font-size:12px">Full transaction history is not available from this node yet (it needs the address index). Your balance and UTXOs above are complete.</p>';
+  } finally { _wh.busy = false; }
+}
+function _whRow(e, pending) {
+  const fee = e.fee > 0 ? e.fee : 0; let sign = '+', amt = e.received, label = 'RECEIVED', col = 'var(--green,#4ade80)', cp = e.counterparty ? 'from ' + _whEsc(e.counterparty).slice(0, 16) + '...' : '';
+  if (e.kind === 'sent') { sign = '-'; amt = e.sent - e.received - fee; label = 'SENT'; col = 'var(--red,#e63946)'; cp = e.counterparty ? 'to ' + _whEsc(e.counterparty).slice(0, 16) + '...' : ''; }
+  else if (e.kind === 'self') { sign = '-'; amt = Math.max(0, e.sent - e.received); label = 'SELF'; col = 'var(--text-dim,#888)'; cp = 'own address'; }
+  else if (e.kind === 'mining_reward') { label = 'MINING REWARD'; cp = 'block reward'; }
+  else if (e.kind === 'entropic_reward') { label = 'ENTROPIC REWARD'; col = 'var(--gold,#fbbf24)'; cp = 'DTD / Jackpot'; }
+  const cap = e.capsule >= 0 ? ' <span style="font-size:9px;border:1px solid currentColor;border-radius:3px;padding:0 4px">' + ([2, 4, 6].includes(e.capsule) ? 'SEALED NOTE' : 'NOTE') + '</span>' : '';
+  const st = pending ? '<span style="color:var(--gold,#fbbf24)">Pending</span>' : e.confirmations + ' conf · #' + e.height + ' · ' + new Date(e.time * 1000).toLocaleString();
+  return `<div class="utxo-item" style="flex-wrap:wrap"><span class="utxo-txid" title="${_whEsc(e.txid)}"><b style="color:${col}">${label}</b> <a href="/sost-explorer.html?search=${_whEsc(e.txid)}" target="_blank" style="color:inherit">${_whEsc(e.txid).slice(0, 12)}...</a> <span style="color:var(--text-dim)">${cp}</span>${cap}</span>
+    <span class="utxo-amount" style="color:${col}">${sign}${formatSost(amt)} SOST${fee && e.kind !== 'received' ? ' <span style="color:var(--text-dim);font-size:10px">fee ' + formatSost(fee) + '</span>' : ''}</span>
+    <span style="width:100%;font-size:10px;color:var(--text-dim)">${st}</span></div>`;
+}
+function renderWalletHistory() {
+  const el = document.getElementById('txHistory'); if (!el) return;
+  const o = (v, t) => `<option value="${v}"${_wh.filter === v ? ' selected' : ''}>${t}</option>`;
+  let h = `<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;font-size:11px"><select id="whFilter" style="font-size:11px">${o('all', 'All')}${o('sent', 'Sent')}${o('received', 'Received')}${o('mining', 'Mining rewards')}${o('entropic', 'Entropic rewards')}</select>
+    <span style="color:var(--text-dim)">${_wh.total} transactions</span><button class="btn btn-small" id="whCsv" style="margin-left:auto;font-size:10px">Export CSV</button></div>`;
+  h += _wh.pending.map(p => _whRow(p, true)).join('') + _wh.rows.map(e => _whRow(e, false)).join('');
+  if (!_wh.rows.length && !_wh.pending.length) h += '<p style="color:var(--text-dim);font-size:12px">No transaction history</p>';
+  if (_wh.rows.length < _wh.total) h += `<button class="btn btn-small" id="whMore" style="margin-top:6px;font-size:11px">Load more (${_wh.total - _wh.rows.length} remaining)</button>`;
+  el.innerHTML = h;
+  document.getElementById('whFilter').onchange = ev => { _wh.filter = ev.target.value; loadWalletHistory(true); };
+  document.getElementById('whCsv').onclick = exportWalletCsv;
+  const m = document.getElementById('whMore'); if (m) m.onclick = () => loadWalletHistory(false);
+}
+async function exportWalletCsv() {
+  const rows = [['txid', 'height', 'time_utc', 'confirmations', 'kind', 'received_sost', 'sent_sost', 'fee_sost', 'counterparty', 'capsule']]; let off = 0, total = 1;
+  const page = async o => { for (let k = 0; ; k++) { try { return await rpcCall('getaddresshistory', [wallet.address, String(o), '100', _wh.filter]); }
+      catch (e) { if (k >= 4) throw e; await new Promise(r => setTimeout(r, 800 * (k + 1))); } } };
+  try { while (off < total && off < 200000) { const r = await page(off); total = r.total; if (!r.entries.length) break;
+      for (const e of r.entries) rows.push([e.txid, e.height, new Date(e.time * 1000).toISOString(), e.confirmations, e.kind, formatSost(e.received), formatSost(e.sent), e.fee > 0 ? formatSost(e.fee) : '', e.counterparty || '', e.capsule >= 0 ? e.capsule : '']);
+      off += r.entries.length; } } catch (e) { alert('Export failed: ' + e.message); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv' }));
+  a.download = 'sost-history-' + wallet.address.slice(0, 12) + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+}
 
 // ==================== SEND ====================
 
@@ -1701,7 +1754,7 @@ init();
 })();
 </script>
 <script src="js/developer-note.js?v=v393" defer></script>
-<script src="js/v16-jackpot-notice.js?v=v17p1213c" defer></script>
+<script src="js/v16-jackpot-notice.js?v=v17p1213d" defer></script>
 <script src="js/sost-music.js?v=v392"></script>
 <!-- ════════════════════════════════════════════════════════════ -->
 <!-- SOST Watch films (2026-11 cinematic rebuild, 1920x1080, H.264 / AAC, EN/ES subtitles; music Scott Buckley, CC BY 4.0) -->

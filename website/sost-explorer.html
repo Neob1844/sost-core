@@ -7540,6 +7540,36 @@ function _addrInfoGet(addr){
     return a;
   });
 }
+// ---- Address TRANSACTION HISTORY (node address index, getaddresshistory; RPC-only, rebuilt from the chain, reorg-safe) ----
+function _ahClean(e){return {txid:String(e.txid||'').replace(/[^0-9a-f]/g,''),counterparty:String(e.counterparty||'').replace(/[^0-9A-Za-z]/g,''),kind:String(e.kind||'').replace(/[^a-z_]/g,''),
+  height:+e.height||0,time:+e.time||0,confirmations:+e.confirmations||0,received:+e.received||0,sent:+e.sent||0,fee:+e.fee,capsule:(e.capsule===undefined?-1:+e.capsule)};}
+async function _addrHistLoad(reset){var st=window.__ah;if(!st||st.busy)return;st.busy=true;
+  try{if(reset){st.rows=[];st.off=0;st.pending=[];}
+    var r=await rpc('getaddresshistory',[st.addr,String(st.off),'50',st.filter]);if(st!==window.__ah||st.gen!==window.__addrGen)return;
+    st.total=+r.total||0;var ent=(r.entries||[]).map(_ahClean);st.rows=st.rows.concat(ent);if(st.off===0)st.pending=(r.pending||[]).map(_ahClean);st.off+=ent.length;_addrHistRender();
+  }catch(e){var bx=document.getElementById('addrHistBox');if(bx)bx.style.display='none';}   // node without the address index: hide the section
+  finally{st.busy=false;}}
+function _addrHistRender(){var st=window.__ah,el=document.getElementById('addrHist');if(!st||!el)return;
+  var f=function(v){return (v/1e8).toFixed(8);};
+  var opt=function(v,t){return '<option value="'+v+'"'+(st.filter===v?' selected':'')+'>'+t+'</option>';};
+  var h='<div style="display:flex;gap:10px;align-items:center;margin-bottom:6px;font-size:10px;color:var(--text3)"><select onchange="window.__ah.filter=this.value;_addrHistLoad(true)" style="background:var(--bg2);color:var(--text1,#ddd);border:1px solid var(--border);font-size:10px">'
+    +opt('all','all')+opt('sent','sent')+opt('received','received')+opt('mining','mining rewards')+opt('entropic','entropic rewards')+'</select><span>'+st.total+' transactions</span></div>';
+  h+='<table class="tbl"><thead><tr><th>TX</th><th>KIND</th><th>AMOUNT</th><th>FEE</th><th>COUNTERPARTY</th><th>HEIGHT</th><th>TIME</th></tr></thead><tbody>';
+  var row=function(e,pend){var fee=e.fee>0?e.fee:0,amt,col,lab;
+    if(e.kind==='sent'){amt='-'+f(e.sent-e.received-fee);col='#fb010d';lab='SENT';}
+    else if(e.kind==='self'){amt='-'+f(Math.max(0,e.sent-e.received));col='var(--text3)';lab='SELF';}
+    else if(e.kind==='mining_reward'){amt='+'+f(e.received);col='#fbbf24';lab='MINING REWARD';}
+    else if(e.kind==='entropic_reward'){amt='+'+f(e.received);col='var(--gold)';lab='ENTROPIC REWARD';}
+    else {amt='+'+f(e.received);col='#00ff88';lab='RECEIVED';}
+    var cap=e.capsule>=0?' <span style="font-size:8px;border:1px solid var(--cyan);color:var(--cyan);padding:0 3px">'+([2,4,6].indexOf(e.capsule)>=0?'SEALED NOTE':'NOTE')+'</span>':'';
+    return '<tr><td><span style="color:var(--cyan);cursor:pointer" onclick="showTxDetail(\''+e.txid+'\')">'+e.txid.substring(0,14)+'…</span>'+cap+'</td><td style="color:'+col+'">'+lab+'</td><td style="color:'+col+';text-align:right">'+amt+'</td>'
+      +'<td style="text-align:right">'+(fee&&e.kind!=='received'?f(fee):'')+'</td><td>'+(e.counterparty?'<span style="cursor:pointer;color:var(--cyan)" onclick="showAddress(\''+e.counterparty+'\')">'+e.counterparty.substring(0,16)+'…</span>':'')+'</td>'
+      +(pend?'<td colspan="2" style="color:var(--gold)">pending (mempool)</td>':'<td><span style="cursor:pointer;color:var(--cyan)" onclick="showBlockByHeight('+e.height+')">#'+e.height+'</span> <span style="color:var(--text3)">'+e.confirmations+' conf</span></td><td style="color:var(--text3)">'+new Date(e.time*1000).toISOString().replace('T',' ').substring(0,16)+' UTC</td>')+'</tr>';};
+  st.pending.forEach(function(p){h+=row(p,true);});st.rows.forEach(function(e){h+=row(e,false);});
+  if(!st.rows.length&&!st.pending.length)h+='<tr><td colspan="7" style="text-align:center;color:var(--text3);padding:16px">no transactions</td></tr>';
+  h+='</tbody></table>';
+  if(st.rows.length<st.total)h+='<div style="margin-top:6px"><button class="btn" style="font-size:10px" onclick="_addrHistLoad(false)">load more ('+(st.total-st.rows.length)+' remaining)</button></div>';
+  el.innerHTML=h;}
 async function showAddress(addr){
   openDetail();var c=document.getElementById('detailContent');
   pushNav('addr',sH(addr),addr);
@@ -7867,6 +7897,8 @@ async function showAddress(addr){
         '<div id="addrMatBar" style="display:flex;height:20px;border-radius:3px;overflow:hidden;"></div>'+
         '<div id="addrMatLegend" style="font-size:9px;color:var(--text3);margin-top:4px;"></div>'+
       '</div>'+
+      '<div style="margin-top:16px" id="addrHistBox"><div class="sec-title" style="margin-bottom:6px">// <b>TRANSACTION HISTORY</b> <span style="color:var(--text3);font-weight:400;font-size:10px">full on-chain history from the node address index \u00B7 sends, receipts, mining and entropic rewards</span></div>'+
+        '<div id="addrHist"><div class="ld">reading address index</div></div></div>'+
       '<div style="margin-top:16px">'+
         '<div class="sec-title" style="margin-bottom:6px">// <b>UTXOs</b> <span style="color:var(--text3);font-weight:400;font-size:10px">click outpoint \u2192 tx detail \u00B7 click height \u2192 block</span></div>'+
         '<table class="tbl"><thead><tr><th>OUTPOINT</th><th>AMOUNT</th><th>TYPE</th><th>HEIGHT</th><th>MATURITY</th></tr></thead>'+
@@ -7890,6 +7922,7 @@ async function showAddress(addr){
     // effort: failures fall back to the legacy heuristic that ships
     // with _buildUtxoRow.
     _enrichUtxosWithChangeSelf(a.address).catch(function(){});
+    window.__ah={addr:a.address,gen:_gen,rows:[],off:0,total:0,pending:[],filter:'all'}; _addrHistLoad(true);
     _loadEarnings().then(function(doc){
       var box=document.getElementById('addrEarnings');
       if(box&&_gen===window.__addrGen) box.innerHTML=_earningsHtml(addr,doc,H);
@@ -10163,7 +10196,7 @@ window.addEventListener('resize',function(){['xaut','paxg','xautbtc','paxgbtc','
 <link rel="stylesheet" href="css/crt-effects.css?v=v392">
 <script src="js/sost-pwa-install.js?v=v392"></script>
 <script src="js/crt-effects.js?v=v392"></script>
-<script src="js/v16-jackpot-notice.js?v=v17p1213c" defer></script>
+<script src="js/v16-jackpot-notice.js?v=v17p1213d" defer></script>
 <link rel="stylesheet" href="universe/core/u-audio.css?v=gm-20261104">
 <script src="universe/core/u-audio.js?v=gm-20261130" data-autoplay data-wait-ready data-dock="low" defer></script>
 <script src="universe/core/u-cursor.js?v=p0-20261105" defer></script>   <!-- gravitational cursor (one shared engine; off on touch, reduced motion and secret pages) -->

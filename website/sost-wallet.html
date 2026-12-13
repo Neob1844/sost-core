@@ -4302,7 +4302,7 @@ window.refreshBalance = async function() {
     }
 
     // Render TX history
-    renderTxHistory();
+    if (window._chSupported === true) loadChainHistory(true); else renderTxHistory();
   } catch (e) {
     document.getElementById('balanceVal').textContent = '---';
     document.getElementById('balanceUtxoCount').textContent = 'Cannot connect to node: ' + e.message;
@@ -5823,6 +5823,10 @@ function saveTxToHistory(tx) {
 function renderTxHistory() {
   const el = document.getElementById('txHistory');
   if (!el) return;
+  if (window._chSupported !== false && wallet) {          // full on-chain history (node address index), when the node has it
+    if (window._chSupported === true && window._chAddr === wallet.address) { renderChainHistory(el); return; }
+    if (window._chSupported === undefined || window._chAddr !== wallet.address) { loadChainHistory(true); }
+  }
 
   // History (fixed 13-12-2026, owner report: a confirmed 5 SOST send did not appear).
   //  - SENT entries saved in this browser carry no block height; they used to sort as height 0, i.e. behind every
@@ -5945,6 +5949,76 @@ function renderTxHistory() {
   el.innerHTML = html;
   enrichTxHistory(paged);
 }
+
+// ==================== FULL HISTORY (node address index, getaddresshistory) ====================
+// Every send, receipt, mining and entropic reward of the address from genesis, from any device: the node indexes the chain
+// (RPC-only, rebuilt from the blockchain, reorg-safe). Falls back to the local view above when the node lacks the method.
+const CH_PAGE = 50;
+async function loadChainHistory(reset) {
+  if (!wallet || window._chLoading) return;
+  window._chLoading = true;
+  try {
+    if (reset || window._chAddr !== wallet.address) { window._chAddr = wallet.address; window._chRows = []; window._chOff = 0; window._chPending = []; }
+    const r = await rpcCall('getaddresshistory', [wallet.address, String(window._chOff), String(CH_PAGE), window._chFilter || 'all']);
+    if (!r || !Array.isArray(r.entries)) throw new Error('no entries');
+    window._chSupported = true; window._chTotal = r.total; window._chTip = r.tip;
+    const clean = e => Object.assign({}, e, { txid: String(e.txid || '').replace(/[^0-9a-f]/g, ''), counterparty: String(e.counterparty || '').replace(/[^0-9A-Za-z]/g, ''),
+      height: +e.height || 0, time: +e.time || 0, confirmations: +e.confirmations || 0, received: +e.received || 0, sent: +e.sent || 0, fee: +e.fee, capsule: +e.capsule });
+    window._chRows = (window._chRows || []).concat(r.entries.map(clean)); window._chOff += r.entries.length;
+    if (window._chOff === r.entries.length) window._chPending = (r.pending || []).map(clean);
+  } catch (e) {
+    if (window._chSupported !== true) window._chSupported = false;     // node without the index: keep the local view
+  } finally { window._chLoading = false; }
+  renderTxHistory();
+}
+function chRowView(e) {
+  const fee = e.fee > 0 ? e.fee : 0;
+  if (e.kind === 'sent') return { arrow: '↑', color: 'var(--red-primary,#e63946)', label: 'SENT', amt: '-' + formatSost(e.sent - e.received - fee), cp: e.counterparty ? '→ ' + e.counterparty.substring(0, 16) + '...' : '', fee };
+  if (e.kind === 'self') return { arrow: '↺', color: 'var(--text-dim,#888)', label: 'SELF', amt: '-' + formatSost(Math.max(0, e.sent - e.received)), cp: 'to own address', fee };
+  if (e.kind === 'mining_reward') return { arrow: '↓', color: 'var(--green-primary,#4ade80)', label: 'MINING REWARD', amt: '+' + formatSost(e.received), cp: 'block reward', fee: 0 };
+  if (e.kind === 'entropic_reward') return { arrow: '↓', color: 'var(--gold-primary,#fbbf24)', label: 'ENTROPIC REWARD', amt: '+' + formatSost(e.received), cp: 'DTD / Jackpot', fee: 0 };
+  return { arrow: '↓', color: 'var(--green-primary,#4ade80)', label: 'RECEIVED', amt: '+' + formatSost(e.received), cp: e.counterparty ? '← ' + e.counterparty.substring(0, 16) + '...' : '', fee: 0 };
+}
+function chCapsule(c) { if (c === undefined || c < 0) return ''; const sealed = c === 2 || c === 4 || c === 6;
+  return `<span style="margin-left:6px;font-size:9px;padding:1px 5px;border:1px solid var(--cyan-primary,#67e8f9);border-radius:3px;color:var(--cyan-primary,#67e8f9)">${sealed ? 'SEALED NOTE' : 'NOTE'}</span>`; }
+function renderChainHistory(el) {
+  const ex = 'https://sostcore.com/sost-explorer.html', f = window._chFilter || 'all';
+  const opt = (v, t) => `<option value="${v}"${f === v ? ' selected' : ''}>${t}</option>`;
+  let html = `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;font-size:11px">
+    <select onchange="window._chFilter=this.value;loadChainHistory(true)" style="font-size:11px;padding:2px 6px;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.15);border-radius:4px">
+      ${opt('all', 'All')}${opt('sent', 'Sent')}${opt('received', 'Received')}${opt('mining', 'Mining rewards')}${opt('entropic', 'Entropic rewards')}</select>
+    <span style="color:var(--text-dim)">${window._chTotal || 0} transactions · full on-chain history</span>
+    <button class="btn btn-small" style="font-size:10px;padding:2px 8px;margin-left:auto" onclick="exportHistoryCsv()">Export CSV</button></div><div style="font-size:12px">`;
+  const row = (e, pending) => { const v = chRowView(e); const d = pending ? '' : new Date(e.time * 1000).toLocaleString();
+    return `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05)">
+      <div><span style="color:${v.color};font-weight:700;font-size:14px;margin-right:4px">${v.arrow}</span>
+        <a href="${ex}?search=${e.txid}" target="_blank" style="color:var(--cyan-primary,#67e8f9);text-decoration:none;font-family:monospace">${e.txid.substring(0, 12)}...</a>
+        <span style="color:var(--text-dim);margin-left:6px;font-size:10px">${v.label}</span><span style="color:var(--text-dim);margin-left:6px">${v.cp}</span>${chCapsule(e.capsule)}</div>
+      <div style="text-align:right"><span style="color:${v.color};font-weight:600">${v.amt} SOST</span>
+        <br><span style="color:${pending ? 'var(--yellow-primary,#fbbf24)' : 'var(--green-primary,#4ade80)'};font-size:10px">${pending ? 'Pending' : 'Confirmed · ' + e.confirmations + ' conf · block #' + e.height}</span>
+        ${v.fee > 0 ? `<span style="color:var(--text-dim);font-size:10px;margin-left:4px">fee ${formatSost(v.fee)}</span>` : ''}
+        <span style="color:var(--text-dim);font-size:10px;margin-left:4px">${d}</span></div></div>`; };
+  for (const p of (window._chPending || [])) html += row(p, true);
+  for (const e of (window._chRows || [])) html += row(e, false);
+  if (!(window._chRows || []).length && !(window._chPending || []).length) html += '<p style="color:var(--text-dim);font-size:12px">No transaction history</p>';
+  if ((window._chRows || []).length < (window._chTotal || 0))
+    html += `<button class="btn btn-small" style="margin-top:8px;font-size:11px" onclick="loadChainHistory(false)">Load more (${window._chTotal - window._chRows.length} remaining)</button>`;
+  el.innerHTML = html + '</div>';
+}
+async function exportHistoryCsv() {
+  if (!wallet) return; const rows = [['txid', 'height', 'time_utc', 'confirmations', 'kind', 'received_sost', 'sent_sost', 'net_sost', 'fee_sost', 'counterparty', 'capsule']];
+  let off = 0, total = 1;
+  const page = async o => { for (let k = 0; ; k++) { try { return await rpcCall('getaddresshistory', [wallet.address, String(o), '100', window._chFilter || 'all']); }
+      catch (e) { if (k >= 4) throw e; await new Promise(r => setTimeout(r, 800 * (k + 1))); } } };   // public proxy rate limit: back off
+  try { while (off < total && off < 200000) { const r = await page(off); total = r.total;
+      if (!r.entries.length) break; for (const e of r.entries) rows.push([e.txid, e.height, new Date(e.time * 1000).toISOString(), e.confirmations, e.kind, formatSost(e.received), formatSost(e.sent),
+        (e.net < 0 ? '-' : '') + formatSost(Math.abs(e.net)), e.fee > 0 ? formatSost(e.fee) : '', e.counterparty || '', e.capsule >= 0 ? e.capsule : '']); off += r.entries.length; } }
+  catch (e) { return alert('History export needs a node with the address index: ' + e.message); }
+  const csv = rows.map(r => r.map(x => /[",\n]/.test(String(x)) ? '"' + String(x).replace(/"/g, '""') + '"' : String(x)).join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  a.download = 'sost-history-' + wallet.address.substring(0, 12) + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+}
+window.loadChainHistory = loadChainHistory; window.exportHistoryCsv = exportHistoryCsv;
 
 // History metadata from the chain, cached in this browser (confirmed facts never change).
 const TX_META_KEY = 'sost_tx_meta_v1', BLOCK_TIME_KEY = 'sost_block_time_v1';
@@ -7173,7 +7247,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <script src="js/developer-note.js?v=v393" defer></script>
-<script src="js/v16-jackpot-notice.js?v=v17p1213c" defer></script>
+<script src="js/v16-jackpot-notice.js?v=v17p1213d" defer></script>
 <script src="js/sost-music.js?v=v392"></script>
 <!-- ════════════════════════════════════════════════════════════ -->
 <!-- SOST Watch films (2026-11 cinematic rebuild, 1920x1080, H.264 / AAC, EN/ES subtitles; music Scott Buckley, CC BY 4.0) -->
