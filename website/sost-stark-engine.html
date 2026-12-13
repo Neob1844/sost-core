@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SOST STARK Engine — SOST</title>
-<meta name="description" content="SOST STARK Engine: a hash-based proof system built for SOST (Goldilocks field, SOST-P2 hash, DEEP-ALI, FRI, recursion and aggregation). Lab status, measured numbers and what is not proven.">
+<title>SOST STARK ZK ENGINE — SOST</title>
+<meta name="description" content="SOST STARK ZK ENGINE: a hash-based proof system built for SOST, with a STARK mode and a zero-knowledge mode (Goldilocks field, SOST-P2 hash, DEEP-ALI, FRI, recursion and aggregation). Lab status, measured numbers and what is not proven.">
 <link rel="canonical" href="https://sostcore.com/sost-stark-engine.html">
-<meta property="og:title" content="SOST STARK Engine — SOST">
+<meta property="og:title" content="SOST STARK ZK ENGINE — SOST">
 <meta property="og:description" content="Hash-based, post-quantum proofs for SOST. In the lab, not active on mainnet.">
 <meta property="og:url" content="https://sostcore.com/sost-stark-engine.html">
 <meta name="theme-color" content="#000000">
@@ -43,17 +43,25 @@ body{background:#02040a}
 <div class="se-page v17">
 <section class="se-hero" aria-labelledby="seH">
  <div class="eb">Sovereign Stock Token - SOST</div>
- <h1 id="seH">SOST STARK Engine</h1>
+ <h1 id="seH">SOST STARK ZK ENGINE</h1>
  <p><b>Don&rsquo;t trust. Prove.</b> A proof system written for SOST from the ground up. It proves that a long computation was done correctly, and anyone can check that proof in milliseconds.</p>
  <p>It relies only on hash functions, so no trusted setup and no elliptic-curve assumptions. That is why it is a candidate for the post-quantum era.</p>
  <p><span class="tag tg-lab">LAB &middot; NOT ACTIVE ON MAINNET</span></p>
 </section>
 
+<h2 id="modes"><small>Two modes, one engine</small>STARK MODE and ZK-STARK MODE</h2>
+<p>The same engine runs in two modes. Privacy is used where it is needed, without making every proof pay for it.</p>
+<div class="pillars">
+ <div><b>STARK MODE</b>Proves that a computation was done correctly, so nobody has to repeat it or trust whoever ran it. Uses: the ML-Root beacon for the DTD and Jackpot draws, Useful Compute results, recursion and aggregation of proofs. <span class="tag tg-lab">LAB</span></div>
+ <div><b>ZK-STARK MODE</b>Proves the same, and also hides the secret inputs. Uses: SpectralKey membership, SpectralSign PQ signatures, Digital Vault &ldquo;balance at least X&rdquo; proofs and other confidential operations. A written zero-knowledge argument exists; it has not been independently reviewed. <span class="tag tg-lab">LAB</span></div>
+</div>
+<p>The engine is written as a standalone module, so it can also serve applications outside SOST. Like everything on this page, it is in the lab, not active on mainnet, and not independently audited.</p>
+
 <h2 id="pillars"><small>Where it fits</small>The four technical pillars of SOST</h2>
 <div class="pillars">
  <div><b>ConvergenceX</b>The Proof-of-Work that secures the chain today. <span class="tag tg-on">OPERATIONAL</span></div>
- <div><b>SOST STARK Engine</b>Hash-based proofs: the subject of this page. <span class="tag tg-lab">EXPERIMENTAL &middot; LAB</span></div>
- <div><b>ML-Root</b>A long sequential memory-hard computation per epoch. It produces the public random beacon for the two DTD draws, proven with the STARK Engine. <span class="tag tg-lab">EXPERIMENTAL &middot; LAB</span></div>
+ <div><b>SOST STARK ZK ENGINE</b>Hash-based proofs, with or without zero knowledge: the subject of this page. <span class="tag tg-lab">EXPERIMENTAL &middot; LAB</span></div>
+ <div><b>ML-Root</b>A long sequential memory-hard computation per epoch. It produces the public random beacon for the two DTD draws, proven with the SOST STARK ZK ENGINE. <span class="tag tg-lab">EXPERIMENTAL &middot; LAB</span></div>
  <div><b>SpectralKey</b>Visual key and identity system. A hash-based zero-knowledge membership proof now exists in the lab; the live site still uses the current system. <span class="tag tg-lab">ZK MODE &middot; LAB</span></div>
 </div>
 
@@ -104,7 +112,7 @@ body{background:#02040a}
 
 <h2 id="faq"><small>Questions</small>Short answers</h2>
 <ul>
-<li><b>Does the STARK Engine change mining?</b> No. ConvergenceX keeps securing the chain.</li>
+<li><b>Does the SOST STARK ZK ENGINE change mining?</b> No. ConvergenceX keeps securing the chain.</li>
 <li><b>Is it active?</b> No. In the V17 candidate the beacon rule is compiled in but switched off. It only runs on development networks.</li>
 <li><b>Why build it in-house?</b> To make its post-quantum design fit SOST&rsquo;s own computations (ML-Root, SpectralKey) and to keep every rule inside SOST&rsquo;s consensus code. Being in-house is also why it still needs outside review.</li>
 </ul>

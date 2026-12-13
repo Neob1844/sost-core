@@ -112,7 +112,7 @@
         ["Official release", 0, ""],
         ["Activation", 0, ""]]
       },
-      { key: "stark", label: "STARK\nEngine", short: "STARK", color: "#fb923c", long: "SOST STARK ENGINE and SOST-P2", state: "LAB",
+      { key: "stark", label: "STARK ZK\nEngine", short: "STARK", color: "#fb923c", long: "SOST STARK ZK ENGINE and SOST-P2", state: "LAB",
         simple: "Our own proof engine: one computer proves a long computation, everybody else checks it in milliseconds. No trusted setup, no elliptic curves.",
         tech: "FRI-based STARK with LogUp, recursion and an aggregation tree; SOST-P2 algebraic hash with own constants; zero-knowledge mode; distributed proving without a trusted coordinator.",
         audit: "Internal review only", activation: "Research track", m: [
@@ -132,7 +132,7 @@
       },
       { key: "vdf", label: "ML-Root\nVDF", short: "VDF", color: "#fbbf24", long: "ML-Root & VDF — Entropic Reward (Jackpot and DTD)", state: "IN CANDIDATE",
         simple: "Fair, unpredictable selection of the Jackpot and DTD winners: two independent delays must both be broken to predict a winner.",
-        tech: "Class-group VDF plus an ML-Root sequential, memory-hard delay proven by the STARK engine; the beacon output is SHA-256; winners uniform among eligible miners.",
+        tech: "Class-group VDF plus an ML-Root sequential, memory-hard delay proven by the SOST STARK ZK ENGINE; the beacon output is SHA-256; winners uniform among eligible miners.",
         audit: "Independent audit of the uniform DTD passed; beacon audit in progress (selective-publication finding fixed in code, re-tests pending)", activation: "Not active (switch OFF on mainnet)", m: [
         ["VDF implementation", 1, "L"],
         ["VDF tests", 1, "L"],
@@ -187,7 +187,7 @@
       },
       { key: "vault", label: "Digital\nVault", short: "Vault", color: "#f59e0b", long: "Digital Vault", state: "LAB",
         simple: "Long-term custody that survives the failure of one cryptographic family: two independent signatures, both required.",
-        tech: "Vault profiles ML-DSA + SLH-DSA at NIST levels 1, 3 and 5; private \"balance at least X\" proofs with the STARK engine.",
+        tech: "Vault profiles ML-DSA + SLH-DSA at NIST levels 1, 3 and 5; private \"balance at least X\" proofs with the SOST STARK ZK ENGINE (ZK-STARK mode).",
         audit: "Internal review only", activation: "Not active (V17 candidate)", m: [
         ["Two independent signature families, both mandatory, for long-term custody (decided, in the candidate)", 1, "L"],
         ["Vault levels 1, 3 and 5 (ML-DSA + SLH-DSA) in the candidate (unit tests passed)", 1, "L"],
@@ -231,14 +231,14 @@
       },
       { key: "l5", label: "PQ L5\nAggreg.", short: "L5", color: "#fb7185", long: "PQ Level 5 & Signature Aggregation", state: "RESEARCH · LAB",
         simple: "The highest NIST security level without filling blocks: level-5 signatures are large, so we study proving many of them with one small proof.",
-        tech: "Level 5 = ML-DSA-87 AND SLH-DSA-256s (37 KB per input, 26 transactions per 1 MB block). Exact hash cost per verification measured; aggregation with the SOST STARK ENGINE under study.",
+        tech: "Level 5 = ML-DSA-87 AND SLH-DSA-256s (37 KB per input, 26 transactions per 1 MB block). Exact hash cost per verification measured; aggregation with the SOST STARK ZK ENGINE under study.",
         audit: "Internal review only", activation: "Optional profile in the candidate; aggregation is research", m: [
         ["Level-5 profile available in the candidate (optional, both signatures mandatory)", 1, "L"],
         ["Block capacity measured for every signature profile", 1, "R"],
         ["Exact hash cost per level-5 verification measured (311 Keccak / 4,033 SHA-256 + 527 SHA-512)", 1, "R"],
         ["Levels 1, 3 and 5 measured: key and signature sizes, signing and verification times (lab 26/26)", 1, "R"],
         ["Level-5 spend on a devnet: single address, policy tree and the web wallet, tampered signature rejected (14/14)", 1, "D"],
-        ["Aggregation cost measured with the STARK engine", 0, ""],
+        ["Aggregation cost measured with the SOST STARK ZK ENGINE", 0, ""],
         ["Aggregation prototype: recursive proof over many SpectralSign signatures (code written; tests pending)", 0, "C"],
         ["Owner decision on the default profile", 0, ""]]
       },

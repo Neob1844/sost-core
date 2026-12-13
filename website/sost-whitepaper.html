@@ -747,7 +747,7 @@
 <main class="wp"><span id="adaptive-node-participation"></span><span id="research-wsost-grv2"></span><span id="research-atomic-bridge"></span><span id="research-horizon"></span><span id="pow-control"></span><span id="pow-control-three-layers"></span><span id="sec-sacs"></span><span id="sec-trading"></span><span id="sec-codebase"></span><span id="btc-eth-sost"></span><span id="sost-vs-btc-eth"></span><header class="wp-hero"><h1>Sovereign Stock Token - <b>SOST</b><br>Technical Whitepaper</h1>
 <div class="sub">Version 4.8 · 28 November 2026</div>
 <div class="wp-meta"><span>Data at block #37,179</span><span>Production rules: V16 (release V30000)</span><span>V17: target #45,000, in development, not active</span>
-<a href="whitepaper.pdf">PDF</a><a href="sost-whitepaper-v4.7-historical.html">v4.7 (historical)</a><a href="sost-whitepaper-v4.6-historical.html">v4.6 (historical)</a><a href="whitepaper-reader.html">Full historical whitepaper</a><a href="whitepaper-v4.0-historical.pdf">v4.0 PDF (historical)</a></div></header><div class="swap-retired-notice" role="alert" style="position:relative;z-index:5;margin:0 0 18px;box-sizing:border-box;padding:12px 16px;border:1px solid #5a1418;border-left:4px solid #fb010d;border-radius:10px;background:#2a0606;color:#ffb3b3;font-size:13.5px;font-weight:600;line-height:1.6;text-align:left">&#9940; SECURITY NOTICE — RETIRED: The affected HTLC atomic swap contracts have been retired following a security finding (H-01). Do not use these contracts or send funds to them. Public atomic swaps are not currently authorized. <span style="font-weight:400;opacity:.85">Reference: security advisory 2026-10-30, finding F-1 (published as H-01).</span></div><nav class="wp-toc" aria-label="Contents"><b>CONTENTS</b><ol><li><a href="#sec-notices">Important notices</a></li><li><a href="#sec-summary">1. Summary</a></li><li><a href="#sec-status">2. Feature status (28 November 2026)</a></li><li><a href="#sec-consensus">3. Consensus</a></li><li><a href="#sec-supply">4. Monetary policy and supply</a></li><li><a href="#sec-dtd">5. Block reward and the DTD</a></li><li><a href="#sec-reserve">6. Gold Funding Vault and PoPC Pool</a></li><li><a href="#sec-upgrades">7. Network upgrades (history)</a></li><li><a href="#sec-decentralization">8. Decentralisation (measured)</a></li><li><a href="#sec-v17">9. V17 — BLOCK #45,000: PROPOSED CONSENSUS UPGRADE</a></li><li><a href="#research-bridge-status">10. SOST–wSOST ATOMIC BRIDGE (INTEGRATED IN V17, EXPOSURE ZERO)</a></li><li><a href="#sec-assets">11. Universal Assets (native assets)</a></li><li><a href="#sec-wallet">12. Wallet and Digital Vault</a></li><li><a href="#sec-positioning">13. Gold reference (unit of account)</a></li><li><a href="#sec-security">14. Security and risks</a></li><li><a href="#sec-verify">15. How to verify</a></li><li><a href="#sec-stark-engine">16. SOST STARK ENGINE (research track)</a></li><li><a href="#sec-revisions">Revision history</a></li></ol></nav><p><strong>Revision:</strong> whitepaper v4.8, 28 November 2026. It supersedes whitepaper v4.7 (16 November 2026), which was written for a #40,000 target; v4.7 and the earlier versions stay available as historical documents.</p>
+<a href="whitepaper.pdf">PDF</a><a href="sost-whitepaper-v4.7-historical.html">v4.7 (historical)</a><a href="sost-whitepaper-v4.6-historical.html">v4.6 (historical)</a><a href="whitepaper-reader.html">Full historical whitepaper</a><a href="whitepaper-v4.0-historical.pdf">v4.0 PDF (historical)</a></div></header><div class="swap-retired-notice" role="alert" style="position:relative;z-index:5;margin:0 0 18px;box-sizing:border-box;padding:12px 16px;border:1px solid #5a1418;border-left:4px solid #fb010d;border-radius:10px;background:#2a0606;color:#ffb3b3;font-size:13.5px;font-weight:600;line-height:1.6;text-align:left">&#9940; SECURITY NOTICE — RETIRED: The affected HTLC atomic swap contracts have been retired following a security finding (H-01). Do not use these contracts or send funds to them. Public atomic swaps are not currently authorized. <span style="font-weight:400;opacity:.85">Reference: security advisory 2026-10-30, finding F-1 (published as H-01).</span></div><nav class="wp-toc" aria-label="Contents"><b>CONTENTS</b><ol><li><a href="#sec-notices">Important notices</a></li><li><a href="#sec-summary">1. Summary</a></li><li><a href="#sec-status">2. Feature status (28 November 2026)</a></li><li><a href="#sec-consensus">3. Consensus</a></li><li><a href="#sec-supply">4. Monetary policy and supply</a></li><li><a href="#sec-dtd">5. Block reward and the DTD</a></li><li><a href="#sec-reserve">6. Gold Funding Vault and PoPC Pool</a></li><li><a href="#sec-upgrades">7. Network upgrades (history)</a></li><li><a href="#sec-decentralization">8. Decentralisation (measured)</a></li><li><a href="#sec-v17">9. V17 — BLOCK #45,000: PROPOSED CONSENSUS UPGRADE</a></li><li><a href="#research-bridge-status">10. SOST–wSOST ATOMIC BRIDGE (INTEGRATED IN V17, EXPOSURE ZERO)</a></li><li><a href="#sec-assets">11. Universal Assets (native assets)</a></li><li><a href="#sec-wallet">12. Wallet and Digital Vault</a></li><li><a href="#sec-positioning">13. Gold reference (unit of account)</a></li><li><a href="#sec-security">14. Security and risks</a></li><li><a href="#sec-verify">15. How to verify</a></li><li><a href="#sec-stark-engine">16. SOST STARK ZK ENGINE (research track)</a></li><li><a href="#sec-revisions">Revision history</a></li></ol></nav><p><strong>Revision:</strong> whitepaper v4.8, 28 November 2026. It supersedes whitepaper v4.7 (16 November 2026), which was written for a #40,000 target; v4.7 and the earlier versions stay available as historical documents.</p>
 <p id="wp-update-45000"><strong>What changed since v4.7:</strong> the V17 target is block <strong>#45,000</strong> (owner decision of 26&ndash;27 November 2026; #40,000 is obsolete); the SOST&ndash;wSOST Atomic Bridge (1:1 lock/mint and burn/release, no pre-mint) is integrated in the V17 candidate with exposure fixed at zero; data refreshed to block #37,179. The 70/5/5/20 allocation and the 4,669,201.54789641 SOST maximum supply are unchanged.</p>
 <p><strong>Data as of:</strong> mainnet block #37,179 (2026-11-28 19:08 UTC), read from the public read-only node RPC on 2026-11-28. Section 8 keeps the window table measured at block #35,246 (15 November 2026) and adds the figures at #37,179.</p>
 <p><strong>Code references:</strong></p>
@@ -1194,9 +1194,9 @@
 <li>The height is never changed unilaterally.</li>
 </ul>
 <p><strong>Timing.</strong> At 600 s per block, #45,000 is 7,821 blocks after #37,179, around 22 January 2027. Block production is bursty, so the date can move. This is an estimate, not a commitment.</p>
-<h3 id="sec-v17-stark">C. Research track: SOST STARK Engine and the ML-Root DTD beacon (addendum, 11 December 2026)</h3>
+<h3 id="sec-v17-stark">C. Research track: SOST STARK ZK ENGINE and the ML-Root DTD beacon (addendum, 11 December 2026)</h3>
 <p><strong>Status: EXPERIMENTAL. Not part of the proposed V17 rules above.</strong> This work can enter V17 only after it is validated and the founder approves it. Until then, the rule ships switched off in the V17 candidate and runs only on development networks.</p>
-<p><strong>SOST STARK Engine.</strong> An in-house hash-based proof system. Its parts:</p>
+<p><strong>SOST STARK ZK ENGINE.</strong> An in-house hash-based proof system with two modes: STARK MODE (verifiable computation) and ZK-STARK MODE (the same, hiding secret inputs). Its parts:</p>
 <ul>
 <li>the Goldilocks field (p = 2<sup>64</sup> &minus; 2<sup>32</sup> + 1) and a cubic extension;</li>
 <li>SOST-P2, an algebraic hash in the Poseidon2 style (width 12, &alpha; = 7);</li>
@@ -1220,7 +1220,7 @@
 <li><strong>Engine modules (lab).</strong> A verifiable 8-bit matrix product for Useful Compute (32&times;64: 27 ms to verify, 330 KB) and a zero-knowledge &ldquo;balance at least X&rdquo; proof (20 ms to verify, 280 KB).</li>
 </ul>
 <p>Full description, figures and security status: <a href="#sec-stark-engine">section 16</a>.</p>
-<p><strong>Limits.</strong> SOST-P2 has had no public cryptanalysis. The engine has internal tests only and no independent audit. The main-network delay and table size are not decided. Conjectured security is not a proven guarantee. See <a href="sost-stark-engine.html">SOST STARK Engine</a>.</p>
+<p><strong>Limits.</strong> SOST-P2 has had no public cryptanalysis. The engine has internal tests only and no independent audit. The main-network delay and table size are not decided. Conjectured security is not a proven guarantee. See <a href="sost-stark-engine.html">SOST STARK ZK ENGINE</a>.</p>
 <h2 id="research-bridge-status">10. SOST–wSOST ATOMIC BRIDGE (INTEGRATED IN V17, EXPOSURE ZERO)</h2>
 <blockquote>
 <p><strong>Status: <span class="st st-prop">PROPOSED</span> in V17. Exposure fixed at zero. Real funds: <span class="st st-blk">NO-GO</span>.</strong></p>
@@ -1305,7 +1305,7 @@
 <li>Chain data: the public explorer at <code>sostcore.com/sost-explorer.html</code> and the read-only RPC.</li>
 <li>Concentration figures: <code>ops/mining-concentration.py</code>.</li>
 </ul>
-<h2 id="sec-stark-engine">16. SOST STARK ENGINE (research track)</h2>
+<h2 id="sec-stark-engine">16. SOST STARK ZK ENGINE (research track)</h2>
 <blockquote>
 <p><strong>Status: <span class="st st-lab">EXPERIMENTAL (LAB)</span>.</strong> Nothing in this chapter is active on the main network. Every figure is a lab measurement on one machine, with internal tests only and no independent audit. &ldquo;Conjectured&rdquo; security is not a proven guarantee. Labels used below: <span class="st st-ok">OPERATIONAL</span> (live on the main network), <span class="st st-prop">VALIDATED</span> (passed the full V17 validation), <span class="st st-lab">EXPERIMENTAL</span> (built and tested in the lab), <span class="st st-plan">FUTURE</span> (designed or researched, not built).</p>
 </blockquote>
@@ -1363,7 +1363,7 @@
 <li>Independent review of the engine, of SOST-P2 and of the consensus integration.</li>
 <li>Full validation of the frozen V17 candidate.</li>
 </ul>
-<p>See also <a href="sost-stark-engine.html">SOST STARK Engine</a>.</p>
+<p>See also <a href="sost-stark-engine.html">SOST STARK ZK ENGINE</a>.</p>
 <h2 id="sec-revisions">Revision history</h2>
 <div class="tw"><table>
 <thead>
@@ -1374,6 +1374,11 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v4.8 naming update</td>
+<td>13 Dec 2026</td>
+<td>Sections 9.C and 16 (HTML only): the engine is renamed SOST STARK ZK ENGINE (slogan &ldquo;Don&rsquo;t Trust. Prove.&rdquo;), with two modes: STARK MODE and ZK-STARK MODE. Cryptographic identifiers and consensus domain strings are unchanged.</td>
+</tr>
 <tr>
 <td>v4.8 addendum 4</td>
 <td>11 Dec 2026</td>
