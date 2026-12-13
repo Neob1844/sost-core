@@ -126,6 +126,8 @@
         ["Security levels 128/192/256 and accumulated recursion analysis, 13 profiles measured", 1, "R"],
         ["SpectralSign: post-quantum signature made of a STARK proof of key knowledge; honest signatures verify, forgeries and altered messages rejected (lab 24/24)", 1, "L"],
         ["HYBRID ULTRA: release files signed with SpectralSign on top of ML-DSA-87 + SLH-DSA-256s, any single failure rejects (lab 10/10)", 1, "L"],
+        ["SOST-P2W: wider permutation (width 24, 512-bit digest) generated and checked; its constants are now fixed (lab 12/12)", 1, "L"],
+        ["E6 challenge field (384 bits) across the whole engine: all 8 test programs pass, including recursion, aggregation and zero-knowledge mode (lab 180/180); not yet a mainnet choice", 1, "L"],
         ["SHA-256 for the whole recursive structure: cost measured", 0, ""],
         ["Independent review", 0, ""],
         ["External audit", 0, ""]]
