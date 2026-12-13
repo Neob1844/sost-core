@@ -128,6 +128,8 @@
         ["HYBRID ULTRA: release files signed with SpectralSign on top of ML-DSA-87 + SLH-DSA-256s, any single failure rejects (lab 10/10)", 1, "L"],
         ["SOST-P2W: wider permutation (width 24, 512-bit digest) generated and checked; its constants are now fixed (lab 12/12)", 1, "L"],
         ["E6 challenge field (384 bits) across the whole engine: all 8 test programs pass, including recursion, aggregation and zero-knowledge mode (lab 180/180); not yet a mainnet choice", 1, "L"],
+        ["SOST-P2W through the whole engine, recursion and aggregation included (lab 180/180); end-to-end epoch proof with cross-mode rejection (lab 4/4)", 1, "L"],
+        ["Low-memory prover: the 306-bit conjectured profile now proves in under 8 GB per step instead of failing at 15 GB, with byte-identical proofs (lab 15/15)", 1, "L"],
         ["SHA-256 for the whole recursive structure: cost measured", 0, ""],
         ["Independent review", 0, ""],
         ["External audit", 0, ""]]
