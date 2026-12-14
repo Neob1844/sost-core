@@ -1407,7 +1407,7 @@ function _whRow(e, pending) {
   const fee = e.fee > 0 ? e.fee : 0; let sign = '+', amt = e.received, label = 'RECEIVED', col = 'var(--green,#4ade80)', cp = e.counterparty ? 'from ' + _whEsc(e.counterparty).slice(0, 16) + '...' : '';
   if (e.kind === 'sent') { sign = '-'; amt = e.sent - e.received - fee; label = 'SENT'; col = 'var(--red,#e63946)'; cp = e.counterparty ? 'to ' + _whEsc(e.counterparty).slice(0, 16) + '...' : ''; }
   else if (e.kind === 'self') { sign = '-'; amt = Math.max(0, e.sent - e.received); label = 'SELF'; col = 'var(--text-dim,#888)'; cp = 'own address'; }
-  else if (e.kind === 'mining_reward') { label = 'MINING REWARD'; cp = 'block reward'; }
+  else if (e.kind === 'mining_reward') { label = 'MINING REWARD'; const en = Number(e.entropic) || 0; cp = 'block reward' + (en > 0 ? ' · incl. Entropic Reward ' + formatSost(en) + ' SOST' : ''); }
   else if (e.kind === 'entropic_reward') { label = 'ENTROPIC REWARD'; col = 'var(--gold,#fbbf24)'; cp = 'DTD / Jackpot'; }
   const cap = e.capsule >= 0 ? ' <span style="font-size:9px;border:1px solid currentColor;border-radius:3px;padding:0 4px">' + ([2, 4, 6].includes(e.capsule) ? 'SEALED NOTE' : 'NOTE') + '</span>' : '';
   const st = pending ? '<span style="color:var(--gold,#fbbf24)">Pending</span>' : e.confirmations + ' conf · #' + e.height + ' · ' + new Date(e.time * 1000).toLocaleString();

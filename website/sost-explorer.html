@@ -7542,7 +7542,7 @@ function _addrInfoGet(addr){
 }
 // ---- Address TRANSACTION HISTORY (node address index, getaddresshistory; RPC-only, rebuilt from the chain, reorg-safe) ----
 function _ahClean(e){return {txid:String(e.txid||'').replace(/[^0-9a-f]/g,''),counterparty:String(e.counterparty||'').replace(/[^0-9A-Za-z]/g,''),kind:String(e.kind||'').replace(/[^a-z_]/g,''),
-  height:+e.height||0,time:+e.time||0,confirmations:+e.confirmations||0,received:+e.received||0,sent:+e.sent||0,fee:+e.fee,capsule:(e.capsule===undefined?-1:+e.capsule)};}
+  height:+e.height||0,time:+e.time||0,confirmations:+e.confirmations||0,received:+e.received||0,entropic:+e.entropic||0,sent:+e.sent||0,fee:+e.fee,capsule:(e.capsule===undefined?-1:+e.capsule)};}
 async function _addrHistLoad(reset){var st=window.__ah;if(!st||st.busy)return;st.busy=true;
   try{if(reset){st.rows=[];st.off=0;st.pending=[];}
     var r=await rpc('getaddresshistory',[st.addr,String(st.off),'50',st.filter]);if(st!==window.__ah||st.gen!==window.__addrGen)return;
@@ -7558,7 +7558,7 @@ function _addrHistRender(){var st=window.__ah,el=document.getElementById('addrHi
   var row=function(e,pend){var fee=e.fee>0?e.fee:0,amt,col,lab;
     if(e.kind==='sent'){amt='-'+f(e.sent-e.received-fee);col='#fb010d';lab='SENT';}
     else if(e.kind==='self'){amt='-'+f(Math.max(0,e.sent-e.received));col='var(--text3)';lab='SELF';}
-    else if(e.kind==='mining_reward'){amt='+'+f(e.received);col='#fbbf24';lab='MINING REWARD';}
+    else if(e.kind==='mining_reward'){amt='+'+f(e.received);col='#fbbf24';lab='MINING REWARD'+(e.entropic>0?'<br><span style="font-size:9px;color:var(--gold)">incl. Entropic Reward '+f(e.entropic)+'</span>':'');}
     else if(e.kind==='entropic_reward'){amt='+'+f(e.received);col='var(--gold)';lab='ENTROPIC REWARD';}
     else {amt='+'+f(e.received);col='#00ff88';lab='RECEIVED';}
     var cap=e.capsule>=0?' <span style="font-size:8px;border:1px solid var(--cyan);color:var(--cyan);padding:0 3px">'+([2,4,6].indexOf(e.capsule)>=0?'SEALED NOTE':'NOTE')+'</span>':'';

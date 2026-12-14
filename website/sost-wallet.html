@@ -5975,7 +5975,7 @@ function chRowView(e) {
   const fee = e.fee > 0 ? e.fee : 0;
   if (e.kind === 'sent') return { arrow: '↑', color: 'var(--red-primary,#e63946)', label: 'SENT', amt: '-' + formatSost(e.sent - e.received - fee), cp: e.counterparty ? '→ ' + e.counterparty.substring(0, 16) + '...' : '', fee };
   if (e.kind === 'self') return { arrow: '↺', color: 'var(--text-dim,#888)', label: 'SELF', amt: '-' + formatSost(Math.max(0, e.sent - e.received)), cp: 'to own address', fee };
-  if (e.kind === 'mining_reward') return { arrow: '↓', color: 'var(--green-primary,#4ade80)', label: 'MINING REWARD', amt: '+' + formatSost(e.received), cp: 'block reward', fee: 0 };
+  if (e.kind === 'mining_reward') return { arrow: '↓', color: 'var(--green-primary,#4ade80)', label: 'MINING REWARD', amt: '+' + formatSost(e.received), cp: 'block reward' + ((Number(e.entropic) || 0) > 0 ? ' · incl. Entropic Reward ' + formatSost(Number(e.entropic)) + ' SOST' : ''), fee: 0 };
   if (e.kind === 'entropic_reward') return { arrow: '↓', color: 'var(--gold-primary,#fbbf24)', label: 'ENTROPIC REWARD', amt: '+' + formatSost(e.received), cp: 'DTD / Jackpot', fee: 0 };
   return { arrow: '↓', color: 'var(--green-primary,#4ade80)', label: 'RECEIVED', amt: '+' + formatSost(e.received), cp: e.counterparty ? '← ' + e.counterparty.substring(0, 16) + '...' : '', fee: 0 };
 }
