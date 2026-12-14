@@ -131,6 +131,7 @@
         ["E6 challenge field (384 bits) across the whole engine: all 8 test programs pass, including recursion, aggregation and zero-knowledge mode (lab 180/180); not yet a mainnet choice", 1, "L"],
         ["SOST-P2W through the whole engine, recursion and aggregation included (lab 180/180); end-to-end epoch proof with cross-mode rejection (lab 4/4)", 1, "L"],
         ["Low-memory prover: the 306-bit conjectured profile now proves in under 8 GB per step instead of failing at 15 GB, with byte-identical proofs (lab 15/15)", 1, "L"],
+        ["Memory levers, byte-identical proofs: E6 and SOST-P2W keys complete in about 6.5 GB (previously failed under 15 GB); in the candidate engine the real devnet epoch proof is reproduced bit for bit with 0.87 GB instead of 6 GB (lab, test-db-beacon 92/0)", 1, "L"],
         ["SHA-256 for the whole recursive structure: cost measured — the recursive verifier uses 9,239 (level 1) and 24,903 (level N) internal hash calls; SHA-256 inside it would mean about 735–840 times more rows and roughly 20–54 hours per proof (estimate from measured parts)", 1, "R"],
         ["Independent review", 0, ""],
         ["External audit", 0, ""]]
