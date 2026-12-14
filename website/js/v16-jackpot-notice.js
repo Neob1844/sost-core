@@ -227,9 +227,9 @@
         ["Design: two independent 24-word phrases, one per signature family, versioned format, no recovery path that bypasses the dual signature", 0, ""],
         ["Phrase A derives the ML-DSA-87 key and phrase B the SLH-DSA-256s key; the address requires both signatures (Vault 5 policy) (lab: each key depends on one phrase only, 15/15)", 1, "L"],
         ["Web and command-line wallets derive identical keys and address from the two phrases (cross test 15/15)", 1, "L"],
-        ["Wallet creation: 12 / 24 / 48 selector, both phrases shown and checked separately, guidance to store them in different places", 0, ""],
-        ["Restore from both phrases; one phrase alone can never spend", 0, ""],
-        ["Spend and voluntary migration tested on a V17 devnet", 0, ""],
+        ["Wallet creation: 12 / 24 / 48 selector, both phrases shown and checked separately, guidance to store them in different places (browser test 5/5: two screens, 2 words of each phrase checked, address equal to the command line, no secret in the public registry)", 1, "L"],
+        ["Restore from both phrases; one phrase alone can never spend (devnet: the 48 words restore the same account in the browser; phrase A alone opens an empty account)", 1, "L"],
+        ["Spend and voluntary migration tested on a V17 devnet (7/7: funded from an existing account, spent from the browser and the command line with both signatures)", 1, "L"],
         ["Transaction-size reduction with SOST STARK ZK ENGINE aggregation (research)", 0, ""],
         ["Optional SpectralSign PQ / SpectralKey ULTRA layer, only once proven (research)", 0, ""],
         ["Independent review", 0, ""]]
