@@ -216,8 +216,22 @@
         ["Post-quantum accounts from the same recovery phrase, separate and versioned derivation: identical keys in the web and command-line wallets for all six profiles up to Vault 5 (lab)", 1, "L"],
         ["Multi-account dashboard: classic, HD, post-quantum and watch-only mining accounts in one view; secrets only in the encrypted account vault, none in the public account list (browser E2E 8/0, lab)", 1, "L"],
         ["Voluntary migration assistant to post-quantum addresses: preview, double confirmation and spend protection showing the real post-quantum destination; the migration was mined on a V17 devnet and the coins arrived exactly (E2E 9/0, lab)", 1, "L"],
-        ["Mining payout to a post-quantum address keeping the miner's history", 0, ""],
+        ["Mining payout to a post-quantum address keeping the miner's node participation history and existing funds, without forced migration (unit succession signed by the old and new identity; consensus, in development)", 0, ""],
         ["Cross tests of every format between the web and command-line wallets: classic, BIP44 with and without passphrase, post-quantum accounts in six profiles, 24-word backups (31/0, 14/0, 9/0, lab)", 1, "L"],
+        ["Independent review", 0, ""]]
+      },
+      { key: "ultra", label: "Hybrid\nUltra", short: "Ultra", color: "#f472b6", long: "SOST Wallet HYBRID ULTRA — 48 words, two independent secrets, two signature families", state: "IN DEVELOPMENT · OPTIONAL",
+        simple: "For large holdings: two separate 24-word phrases. One creates a lattice key, the other a hash-based key, and every payment needs both signatures. Stealing one phrase is not enough, and breaking one algorithm is not enough.",
+        tech: "Phrase A (24 words, 256 bits) derives an ML-DSA-87 key (FIPS 204, lattices); phrase B (24 words, 256 bits) derives an SLH-DSA-SHA2-256s key (FIPS 205, hash-based). The address is a Vault 5 policy that requires BOTH signatures on every spend. 48 words = 512 bits of initial entropy across two secrets: this is a SOST extension, each phrase is a standard BIP39 phrase but the pair is not, and initial entropy is not the same as effective signature security. Wallet-only: Vault 5 is already in the V17 candidate, no new consensus rule.",
+        audit: "Not yet reviewed", activation: "Optional mode; ships with the V17 wallet only if validated", m: [
+        ["Design: two independent 24-word phrases, one per signature family, versioned format, no recovery path that bypasses the dual signature", 0, ""],
+        ["Phrase A derives the ML-DSA-87 key and phrase B the SLH-DSA-256s key; the address requires both signatures (Vault 5 policy)", 0, ""],
+        ["Web and command-line wallets derive identical keys and address from the two phrases", 0, ""],
+        ["Wallet creation: 12 / 24 / 48 selector, both phrases shown and checked separately, guidance to store them in different places", 0, ""],
+        ["Restore from both phrases; one phrase alone can never spend", 0, ""],
+        ["Spend and voluntary migration tested on a V17 devnet", 0, ""],
+        ["Transaction-size reduction with SOST STARK ZK ENGINE aggregation (research)", 0, ""],
+        ["Optional SpectralSign PQ / SpectralKey ULTRA layer, only once proven (research)", 0, ""],
         ["Independent review", 0, ""]]
       },
       { key: "sk", label: "Spectral\nKey", short: "SK", color: "#e879f9", long: "SpectralKey — including SpectralKey MAX 8192", state: "LAB",
