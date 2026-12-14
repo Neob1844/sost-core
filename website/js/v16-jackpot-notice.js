@@ -189,7 +189,7 @@
         ["Studio simulator on the web", 1, "P"],
         ["Keyless opening gate: only miner signalling can open it, no administrative keys (devnet 28/28)", 1, "D"],
         ["Owner-configured freeze protection (none, 24 h to 365 days, custom or indefinite) with an independent recovery set (lab 150/150)", 1, "L"],
-        ["Post-quantum control and recovery slots for asset actions, including k-of-n post-quantum multisig (code written; tests pending)", 0, "C"],
+        ["Post-quantum control and recovery slots for asset actions, including k-of-n post-quantum multisig: slots spent with real post-quantum signatures, also across a reorg (lab 41/41); control and recovery keys proven independent before an asset is created (lab 9/9)", 1, "L"],
         ["Regulatory GO", 0, ""],
         ["Public issuance", 0, ""]]
       },
