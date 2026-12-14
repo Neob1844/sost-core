@@ -200,7 +200,7 @@
         ["Two independent signature families, both mandatory, for long-term custody (decided, in the candidate)", 1, "L"],
         ["Vault levels 1, 3 and 5 (ML-DSA + SLH-DSA) in the candidate (unit tests passed)", 1, "L"],
         ["Private \"balance at least X\" proof: 0.77 s to prove, 20 ms to verify (lab)", 1, "L"],
-        ["Level-5 vault spend on a devnet", 0, ""],
+        ["Level-5 vault spend on a devnet: a reward locked to an ML-DSA-87 + SLH-DSA-256s key, signed in a real browser and accepted by a node of the V17 candidate (devnet 7/7)", 1, "D"],
         ["Digital Vault product in the wallet", 0, ""],
         ["Independent review", 0, ""]]
       },
