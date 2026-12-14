@@ -44,7 +44,7 @@
     // level]. done = 1 ONLY with verifiable evidence. Levels: R research, C code, L lab tests, D devnet, I independent review,
     // P production. Research results are research milestones, never finished features. Single source for the web and the
     // Explorer (both load this file). Updated BY HAND with the evidence (audits/v17-final/REGISTRO_HOJA_DE_RUTA.md).
-    indexUpdated: '2026-12-13',
+    indexUpdated: '2026-12-14',
     progress: [
       { key: "pq", label: "Post-Quantum\nSecurity", short: "PQ", color: "#f472b6", long: "Post-Quantum Security", state: "LAB",
         simple: "Signatures that a future quantum computer cannot forge, for addresses, wallets and blocks.",
@@ -105,7 +105,7 @@
         ["Shadow fork on a real copy of mainnet (31/31)", 1, "L"],
         ["Devnet end-to-end suite: DTD, Jackpot, post-quantum migration (54/54)", 1, "D"],
         ["Full sync from genesis to the mainnet tip (35,814 blocks, 0 rejections)", 1, "L"],
-        ["Address index in the node: full history of any address from genesis (sends, receipts, mining and Entropic Rewards, fees, pending), rebuilt from the chain and correct after reorgs; both web wallets and the Explorer read it (devnet 20/0)", 1, "D"],
+        ["Address index in the node: full history of any address from genesis (sends, receipts, mining and Entropic Rewards, fees, pending), rebuilt from the chain and correct after reorgs; both web wallets and the Explorer read it. LIVE on the public node since 14 Dec (mainnet copy 5/5: index balance = UTXO balance on every checked address; devnet 20/0)", 1, "P"],
         ["ConvergenceX Spectral research: states of 256 to 8,192 bits measured on CPU — larger states are slower, not yet shown to be more ASIC-resistant", 1, "R"],
         ["ConvergenceX Spectral compared with current ConvergenceX", 0, ""],
         ["Post-quantum security gate", 0, ""],
