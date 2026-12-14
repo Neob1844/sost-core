@@ -205,6 +205,21 @@
         ["Digital Vault product in the wallet", 0, ""],
         ["Independent review", 0, ""]]
       },
+      { key: "wallet", label: "Wallet\nV17", short: "Wallet", color: "#22d3ee", long: "SOST Wallet V17 — accounts, recovery and migration", state: "LAB · WALLET ONLY",
+        simple: "One wallet for every account: old phrases keep working, new ones are stronger, and moving coins to post-quantum addresses is voluntary.",
+        tech: "24-word recovery by default; BIP32/BIP44 accounts with the registered SLIP-0044 coin type 1869902947 for new wallets only; separate, versioned post-quantum derivation; multi-account dashboard; migration assistant. No consensus change.",
+        audit: "Internal review only", activation: "Ships with the V17 binaries; old wallets unchanged", m: [
+        ["24-word (256-bit) recovery phrase by default in the command-line and web wallets; 12-word wallets restore to the same address (web and command-line cross test 14/0, lab)", 1, "L"],
+        ["Recovery-phrase selector at creation (12 or 24 words)", 0, ""],
+        ["Post-quantum seed backup as 24 words", 0, ""],
+        ["BIP32/BIP44 accounts with SLIP-0044 coin type 1869902947 (new wallets only)", 0, ""],
+        ["Separate, versioned post-quantum account derivation", 0, ""],
+        ["Multi-account dashboard: classic, post-quantum, Vault and mining accounts", 0, ""],
+        ["Voluntary migration assistant to post-quantum addresses", 0, ""],
+        ["Mining payout to a post-quantum address keeping the miner's history", 0, ""],
+        ["Cross tests of every format between the web and command-line wallets", 0, ""],
+        ["Independent review", 0, ""]]
+      },
       { key: "sk", label: "Spectral\nKey", short: "SK", color: "#e879f9", long: "SpectralKey — including SpectralKey MAX 8192", state: "LAB",
         simple: "Turns a song and a few words into a strong key: the song hides a long random secret, the words unlock it.",
         tech: "Acoustic codec hiding a random secret; MAX 8192: 32 independent 256-bit compartments, AES-256-GCM + XChaCha20-Poly1305, Argon2id 256 MiB; ZK-STARK membership; post-quantum threshold OPRF (own design). Used only where it proves better.",
