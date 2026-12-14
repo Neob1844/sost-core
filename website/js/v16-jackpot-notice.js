@@ -225,8 +225,8 @@
         tech: "Phrase A (24 words, 256 bits) derives an ML-DSA-87 key (FIPS 204, lattices); phrase B (24 words, 256 bits) derives an SLH-DSA-SHA2-256s key (FIPS 205, hash-based). The address is a Vault 5 policy that requires BOTH signatures on every spend. 48 words = 512 bits of initial entropy across two secrets: this is a SOST extension, each phrase is a standard BIP39 phrase but the pair is not, and initial entropy is not the same as effective signature security. Wallet-only: Vault 5 is already in the V17 candidate, no new consensus rule.",
         audit: "Not yet reviewed", activation: "Optional mode; ships with the V17 wallet only if validated", m: [
         ["Design: two independent 24-word phrases, one per signature family, versioned format, no recovery path that bypasses the dual signature", 0, ""],
-        ["Phrase A derives the ML-DSA-87 key and phrase B the SLH-DSA-256s key; the address requires both signatures (Vault 5 policy)", 0, ""],
-        ["Web and command-line wallets derive identical keys and address from the two phrases", 0, ""],
+        ["Phrase A derives the ML-DSA-87 key and phrase B the SLH-DSA-256s key; the address requires both signatures (Vault 5 policy) (lab: each key depends on one phrase only, 15/15)", 1, "L"],
+        ["Web and command-line wallets derive identical keys and address from the two phrases (cross test 15/15)", 1, "L"],
         ["Wallet creation: 12 / 24 / 48 selector, both phrases shown and checked separately, guidance to store them in different places", 0, ""],
         ["Restore from both phrases; one phrase alone can never spend", 0, ""],
         ["Spend and voluntary migration tested on a V17 devnet", 0, ""],
