@@ -757,7 +757,7 @@ curl -s -u myuser:mypass -X POST -H "Content-Type: application/json" \
           <div class="spec-icon cyan"></div>
           <span class="spec-label">RPC Methods</span>
         </div>
-        <span class="spec-tag">17 METHODS</span>
+        <span class="spec-tag">18 METHODS</span>
       </div>
       <div class="spec-body">
         <table class="code-table">
@@ -767,6 +767,7 @@ curl -s -u myuser:mypass -X POST -H "Content-Type: application/json" \
           <tr><td class="value" style="font-family:var(--font-mono)">getblockhash</td><td class="label">height</td><td class="value">Block hash at given height</td></tr>
           <tr><td class="value" style="font-family:var(--font-mono)">getblock</td><td class="label">hash</td><td class="value">Block details including cASERT mode</td></tr>
           <tr><td class="value" style="font-family:var(--font-mono)">getaddressinfo</td><td class="label">address</td><td class="value">Address balance, UTXO count</td></tr>
+          <tr><td class="value" style="font-family:var(--font-mono)">getaddresshistory</td><td class="label">address [offset] [limit] [filter]</td><td class="value">Full transaction history from the node address index: sends, receipts, mining and Entropic Reward rows (limit &le; 100; filter all|sent|received|mining|entropic; rate limited)</td></tr>
           <tr><td class="value" style="font-family:var(--font-mono)">getbalance</td><td class="label">—</td><td class="value">Wallet balance</td></tr>
           <tr><td class="value" style="font-family:var(--font-mono)">listunspent</td><td class="label">—</td><td class="value">Wallet UTXOs</td></tr>
           <tr><td class="value" style="font-family:var(--font-mono)">gettxout</td><td class="label">txid, vout</td><td class="value">Query specific UTXO</td></tr>
