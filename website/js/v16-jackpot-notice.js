@@ -62,7 +62,7 @@
         ["SbPoW: separate block-signing, mining-identity, reward and custody keys (lab tests passed)", 1, "L"],
         ["Voluntary migration of existing coins to post-quantum addresses (lab tests passed)", 1, "L"],
         ["Policy trees: several alternative post-quantum policies behind one address, only the used one revealed (unit tests passed; devnet test queued)", 1, "L"],
-        ["Post-quantum k-of-n multisig: up to 15 post-quantum keys, offline co-signing, exactly k signatures per spend (code written; tests pending)", 0, "C"],
+        ["Post-quantum k-of-n multisig: up to 15 post-quantum keys, offline co-signing, exactly k signatures per spend; a 2-of-3 spend mined on a devnet, 11 misuse cases refused with their exact reason (devnet 19/0)", 1, "D"],
         ["Adversarial validation", 0, ""]]
       },
       { key: "pai", label: "Post-AI\nSecurity", short: "AI", color: "#c084fc", long: "Post-AI Security", state: "LAB · PARTLY LIVE",
