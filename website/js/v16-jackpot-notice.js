@@ -138,7 +138,7 @@
       { key: "vdf", label: "ML-Root\nVDF", short: "VDF", color: "#fbbf24", long: "ML-Root & VDF — Entropic Reward (Jackpot and DTD)", state: "IN CANDIDATE",
         simple: "Fair, unpredictable selection of the Jackpot and DTD winners: two independent delays must both be broken to predict a winner.",
         tech: "Class-group VDF plus an ML-Root sequential, memory-hard delay proven by the SOST STARK ZK ENGINE; the beacon output is SHA-256; selection uniform per ticket (one ticket per valid block of an eligible miner).",
-        audit: "Independent audit of the uniform DTD passed; beacon audit in progress (selective-publication finding fixed in code, re-tests pending)", activation: "Not active (switch OFF on mainnet)", m: [
+        audit: "Independent audit of the uniform DTD passed; beacon audit in progress (selective-publication finding fixed in code and re-tested on a devnet of the candidate)", activation: "Not active (switch OFF on mainnet)", m: [
         ["VDF implementation", 1, "L"],
         ["VDF tests", 1, "L"],
         ["Included in the V17 candidate", 1, "L"],
@@ -148,8 +148,8 @@
         ["Hybrid rule: winner bound to both the VDF and the ML-Root/STARK beacon (devnet 20/20, switch OFF on mainnet)", 1, "D"],
         ["ML-Root beacon in the V17 candidate consensus (devnet 20/20, switch OFF)", 1, "D"],
         ["Production beacon prover: beacons produced and accepted automatically on a V17 devnet (11/11)", 1, "D"],
-        ["Broken-verifier safeguard: two conflicting beacons are recorded on chain as proof; epochs then resolve by every node recomputing ML-Root, never by a selectable VDF-only winner (rule changed after the second audit; code written, re-tests pending)", 0, "C"],
-        ["No selectable fallback and no blocked prizes: an epoch without a beacon waits, then every node recomputes ML-Root itself (same winner an honest beacon gives; code written, tests pending)", 0, "C"],
+        ["Broken-verifier safeguard: two conflicting beacons are recorded on chain as proof; epochs then resolve by every node recomputing ML-Root, never by a selectable VDF-only winner (rule changed after the second audit; re-tested on a devnet of the candidate with a deliberately broken test verifier: claims wait for the challenge end, then use the recomputed value, 17/17)", 1, "D"],
+        ["No selectable fallback and no blocked prizes: an epoch without a beacon waits, then every node recomputes ML-Root itself (same winner an honest beacon gives; devnet of the candidate: epoch recomputed in the background, prizes claimed, a late beacon refused, 38/38)", 1, "D"],
         ["Final ML-Root parameters (reads per step, memory, delay)", 0, ""],
         ["Main-size ML-Root epoch measured", 0, ""],
         ["Activation", 0, ""]]
