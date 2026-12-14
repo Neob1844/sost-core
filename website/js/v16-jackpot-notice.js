@@ -216,7 +216,7 @@
         ["Post-quantum accounts from the same recovery phrase, separate and versioned derivation: identical keys in the web and command-line wallets for all six profiles up to Vault 5 (lab)", 1, "L"],
         ["Multi-account dashboard: classic, HD, post-quantum and watch-only mining accounts in one view; secrets only in the encrypted account vault, none in the public account list (browser E2E 8/0, lab)", 1, "L"],
         ["Voluntary migration assistant to post-quantum addresses: preview, double confirmation and spend protection showing the real post-quantum destination; the migration was mined on a V17 devnet and the coins arrived exactly (E2E 9/0, lab)", 1, "L"],
-        ["Mining payout to a post-quantum address keeping the miner's node participation history and existing funds, without forced migration (unit succession signed by the old and new identity; consensus, in development)", 0, ""],
+        ["Mining payout to a post-quantum address keeping the miner's node participation history and existing funds, without forced migration (unit succession signed by the old and new identity; consensus rule, OFF until V17 validation; V17 devnet 11/11: V16 key to post-quantum at the fork keeps its tickets and 5-block maturity, custody change keeps participation, survives restart, a second successor is rejected)", 1, "D"],
         ["Cross tests of every format between the web and command-line wallets: classic, BIP44 with and without passphrase, post-quantum accounts in six profiles, 24-word backups (31/0, 14/0, 9/0, lab)", 1, "L"],
         ["Independent review", 0, ""]]
       },
