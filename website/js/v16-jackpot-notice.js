@@ -210,11 +210,11 @@
         tech: "24-word recovery by default; BIP32/BIP44 accounts with the registered SLIP-0044 coin type 1869902947 for new wallets only; separate, versioned post-quantum derivation; multi-account dashboard; migration assistant. No consensus change.",
         audit: "Internal review only", activation: "Ships with the V17 binaries; old wallets unchanged", m: [
         ["24-word (256-bit) recovery phrase by default in the command-line and web wallets; 12-word wallets restore to the same address (web and command-line cross test 14/0, lab)", 1, "L"],
-        ["Recovery-phrase selector at creation (12 or 24 words)", 0, ""],
+        ["Recovery-phrase selector at creation (12 or 24 words): both produce valid phrases, the copy check refuses a wrong word, and the accounts match the command-line wallet (browser E2E 8/0, lab)", 1, "L"],
         ["Post-quantum seed backup as 24 words: an account created in the wallet dashboard is restored from its 24 words in the post-quantum wallet page and spent on a V17 devnet (lab)", 1, "L"],
         ["BIP32/BIP44 accounts with the registered SLIP-0044 coin type 1869902947 for new wallets: web and command-line wallets derive the same addresses, official BIP32 vectors and an independent implementation agree; old phrases keep their address (lab 35/0 and 31/0)", 1, "L"],
         ["Post-quantum accounts from the same recovery phrase, separate and versioned derivation: identical keys in the web and command-line wallets for all six profiles up to Vault 5 (lab)", 1, "L"],
-        ["Multi-account dashboard: classic, post-quantum, Vault and mining accounts", 0, ""],
+        ["Multi-account dashboard: classic, HD, post-quantum and watch-only mining accounts in one view; secrets only in the encrypted account vault, none in the public account list (browser E2E 8/0, lab)", 1, "L"],
         ["Voluntary migration assistant to post-quantum addresses: preview, double confirmation and spend protection showing the real post-quantum destination; the migration was mined on a V17 devnet and the coins arrived exactly (E2E 9/0, lab)", 1, "L"],
         ["Mining payout to a post-quantum address keeping the miner's history", 0, ""],
         ["Cross tests of every format between the web and command-line wallets: classic, BIP44 with and without passphrase, post-quantum accounts in six profiles, 24-word backups (31/0, 14/0, 9/0, lab)", 1, "L"],
