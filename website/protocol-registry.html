@@ -181,6 +181,7 @@
 <link rel="preload" href="fonts/inter-latin-wght400-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/spacegrotesk-500-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="universe/core/u-type.css?v=id30000">
+<style>html:not(.pr2-es) .lead.es{display:none}</style>
 </head>
 <body>
 
@@ -1160,7 +1161,7 @@ python3 sost-registry-verify.py --rpc http://127.0.0.1:18232 --rpc-user USER --r
   // ---------- guide language (EN / ES); always English by default (owner 30-Nov), Spanish only on an explicit click
   (function(){
     var body=$('pr2-guide-body'); if(!body) return;
-    function set(l,user){ body.dataset.lang=l; document.querySelectorAll('.pr2-lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lang===l?'true':'false'); });
+    function set(l,user){ body.dataset.lang=l; document.documentElement.classList.toggle('pr2-es', l==='es'); document.querySelectorAll('.pr2-lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lang===l?'true':'false'); });
       if(user) try{ localStorage.setItem('pr2-guide-lang-choice',l); }catch(e){} }
     document.querySelectorAll('.pr2-lang button').forEach(function(b){ b.addEventListener('click',function(){ set(b.dataset.lang,true); }); });
     var saved=null; try{ localStorage.removeItem('pr2-guide-lang'); saved=localStorage.getItem('pr2-guide-lang-choice'); }catch(e){}
