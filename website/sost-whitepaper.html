@@ -1220,7 +1220,7 @@
 <ul>
 <li><strong>Beacon rule in the V17 candidate code (switch off on the main network).</strong> An end-to-end test on a development network used a real proof generated live from the chain (305 s, 270 KB). It passed 20 of 20 checks: the beacon is relayed between nodes and verified before relay; entropic rewards wait for it; wrong or altered beacons are rejected; after a chain reorganisation it returns to the pending pool by itself; if the window closes, the existing VDF rule pays the prizes; a fresh node replays the whole chain with the same result.</li>
 <li><strong>Zero-knowledge mode.</strong> The engine can hide the private data inside a proof (20 internal tests). The zero-knowledge argument is the standard one; no formal proof is written yet.</li>
-<li><strong>SpectralKey membership proof (lab, native code).</strong> A post-quantum STARK proof of group membership with a one-time nullifier, intended to replace the current Groth16 proof. For one million members: about 1.3 s to prove, 25 ms to verify, 281 KB. The website still uses the current system.</li>
+<li><strong>SpectralKey membership proof (lab, native code).</strong> A hash-based STARK proof of group membership (no elliptic curves; post-quantum only under the conditions of §16.7) with a one-time nullifier, intended to replace the current Groth16 proof. For one million members: about 1.3 s to prove, 25 ms to verify, 281 KB. The website still uses the current system.</li>
 <li><strong>Engine modules (lab).</strong> A verifiable 8-bit matrix product for Useful Compute (32&times;64: 27 ms to verify, 330 KB) and a zero-knowledge &ldquo;balance at least X&rdquo; proof (20 ms to verify, 280 KB).</li>
 </ul>
 <p>Full description, figures and security status: <a href="#sec-stark-engine">section 16</a>.</p>
@@ -1338,7 +1338,7 @@
 <p><strong>Status: <span class="st st-lab">EXPERIMENTAL (LAB)</span>.</strong> Nothing in this chapter is active on the main network. Every figure is a lab measurement on one machine, with internal tests only and no independent audit. &ldquo;Conjectured&rdquo; security is not a proven guarantee. Labels used below: <span class="st st-ok">OPERATIONAL</span> (live on the main network), <span class="st st-prop">VALIDATED</span> (passed the full V17 validation), <span class="st st-lab">EXPERIMENTAL</span> (built and tested in the lab), <span class="st st-plan">FUTURE</span> (designed or researched, not built).</p>
 </blockquote>
 <h3 id="sec-stark-why">16.1 Purpose</h3>
-<p>The engine is a general proof system: a prover runs a computation once and publishes a short proof; anyone checks the proof in milliseconds instead of repeating the work. It uses only hash functions and error-correcting codes: no trusted setup, no elliptic curves, no pairings and no lattices. Proof systems of this family are considered resistant to quantum computers.</p>
+<p>The engine is a general proof system: a prover runs a computation once and publishes a short proof; anyone checks the proof in milliseconds instead of repeating the work. It uses only hash functions and error-correcting codes: no trusted setup, no elliptic curves, no pairings and no lattices. Proof systems of this family avoid the assumptions that Shor&rsquo;s algorithm breaks. That alone does not make them post-quantum: their security against a quantum attacker depends on the hash function, the challenge field and the parameters, and is stated with its conditions in §16.7.</p>
 <h3 id="sec-stark-math">16.2 Mathematical building blocks</h3>
 <ul>
 <li><strong>Field.</strong> Goldilocks, p = 2<sup>64</sup> &minus; 2<sup>32</sup> + 1, and the cubic extension E3 = F<sub>p</sub>[X]/(X<sup>3</sup> &minus; 2), of size about 2<sup>192</sup>. X<sup>3</sup> &minus; 2 was checked to be irreducible (2 is not a cube modulo p).</li>
@@ -1412,7 +1412,7 @@
 <tr>
 <td>v4.8 addendum 15</td>
 <td>15 Dec 2026</td>
-<td>Section 9 table: DTD and Jackpot eligibility need a minimum number of blocks in the window (2 and 3 in the current candidate, final value pending). Section 9.C (HTML only): an epoch without a beacon waits and is then recomputed by every node, with no fallback to the VDF alone (stale sentence aligned with Section 16.5). Section 14: network notices require ML-DSA-87 from #45,000 (lab, not active).</td>
+<td>Sections 11 and 16.1: STARK proofs described as free of the assumptions Shor&rsquo;s algorithm breaks, with post-quantum security conditional (§16.7), not as post-quantum by default. Section 9 table: DTD and Jackpot eligibility need a minimum number of blocks in the window (2 and 3 in the current candidate, final value pending). Section 9.C (HTML only): an epoch without a beacon waits and is then recomputed by every node, with no fallback to the VDF alone (stale sentence aligned with Section 16.5). Section 14: network notices require ML-DSA-87 from #45,000 (lab, not active).</td>
 </tr>
 <tr>
 <td>v4.8 addendum 14</td>
