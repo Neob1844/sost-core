@@ -1208,7 +1208,7 @@
 <li>recursion, an aggregation tree and a final wrap.</li>
 </ul>
 <p>It needs no trusted setup and no elliptic-curve assumption.</p>
-<p><strong>ML-Root beacon.</strong> Per epoch, a long sequential memory-hard computation runs over the epoch's block hashes. One STARK proof of that computation becomes a public beacon. Together with the class-group VDF, that beacon chooses the winners of both DTD entropic rewards: the winner seed binds the VDF output and the beacon, so predicting a winner requires breaking both delays. The beacon and its proof travel in a special 0-input transaction with no fee and no spendable outputs. Nodes only verify the proof; they do not repeat the computation. If no valid beacon appears within its window, the existing VDF rule applies, so prizes cannot be blocked.</p>
+<p><strong>ML-Root beacon.</strong> Per epoch, a long sequential memory-hard computation runs over the epoch's block hashes. One STARK proof of that computation becomes a public beacon. Together with the class-group VDF, that beacon chooses the winners of both DTD entropic rewards: the winner seed binds the VDF output and the beacon, so predicting a winner requires breaking both delays. The beacon and its proof travel in a special 0-input transaction with no fee and no spendable outputs. Nodes only verify the proof; they do not repeat the computation. If no valid beacon appears within its window, the prize waits; after a further fixed number of blocks every node computes the beacon value itself (§16.5). There is no fallback to the VDF alone, so prizes can be delayed but not blocked or chosen.</p>
 <div class="tw"><table>
 <thead><tr><th>Measure (lab, one machine)</th><th>Value</th></tr></thead>
 <tbody>
@@ -1321,6 +1321,7 @@
 <li><strong>Retired contracts.</strong> The HTLC atomic swap contracts affected by finding H-01 are retired. Do not use them or send funds to them.</li>
 <li><strong>Experimental software.</strong> It may contain defects that cause loss of funds.</li>
 <li><strong>Testing is not an audit.</strong> The V17 lab candidate rc22 was fuzzed for about 735 million executions under AddressSanitizer and UndefinedBehaviorSanitizer (post-quantum transaction parser, V17 post-quantum inputs, JSON reader) with no failure, and rc23 was replayed from genesis with every block hash identical to the production chain. This reduces risk; it does not prove the absence of defects.</li>
+<li><strong>Network notices.</strong> Operator notices shown by nodes are signed with ECDSA today, which is not post-quantum. The V17 candidate requires an ML-DSA-87 signature on every notice from block #45,000 (the ECDSA signature, if present, must also verify), with a domain-separated message, so an ECDSA-only notice can neither replace nor forge a post-quantum one. Until the post-quantum notice key is installed, nodes refuse every notice from #45,000 rather than accept a classical one. Notices never change consensus. Tested in the lab (20/20), not active.</li>
 <li><strong>Regulatory uncertainty.</strong> No regulatory assessment, authorisation or legal opinion is claimed.</li>
 </ul>
 <h2 id="sec-verify">15. How to verify</h2>
@@ -1408,6 +1409,11 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v4.8 addendum 15</td>
+<td>15 Dec 2026</td>
+<td>Section 9.C (HTML only): an epoch without a beacon waits and is then recomputed by every node, with no fallback to the VDF alone (stale sentence aligned with Section 16.5). Section 14: network notices require ML-DSA-87 from #45,000 (lab, not active).</td>
+</tr>
 <tr>
 <td>v4.8 addendum 14</td>
 <td>14 Dec 2026</td>
