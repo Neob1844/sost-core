@@ -650,6 +650,7 @@
 <link rel="preload" href="fonts/inter-latin-wght400-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/spacegrotesk-500-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="universe/core/u-type.css?v=id30000">
+<style id="es-optin">[lang="es"]:not(html){display:none!important}html.show-es [lang="es"]:not(html){display:block!important}.es-toggle{position:fixed;right:14px;bottom:14px;z-index:50;background:#111;border:1px solid #444;color:#ddd;font:600 12px system-ui;padding:6px 10px;border-radius:8px;cursor:pointer}</style>
 </head>
 <body>
 <div class="sost-gold-discarded" role="note" style="position:relative;z-index:50;margin:0;padding:12px 18px;background:#2a1a00;border-bottom:2px solid #f59e0b;color:#ffe2a8;font:600 13.5px/1.6 system-ui,-apple-system,Segoe UI,Arial,sans-serif;text-align:left">&#9888; DISCARDED MODEL &mdash; HISTORICAL RECORD ONLY. SOST has <b>no gold backing</b>, <b>no committed reserves</b> and <b>no obligation to acquire, hold or contribute gold, XAUT or PAXG</b>. There is no convertibility, redemption right or guarantee linked to gold or to any external asset. <span style="font-weight:400">The current model is Proof of Work + DTD and DTD Jackpot, which distribute SOST itself (V16, active: 50&nbsp;% miner / 50&nbsp;% DTD). The proposed V17 split (80&nbsp;% / 15&nbsp;% / 5&nbsp;%) is not active. Gold-related content below describes abandoned plans and is not in force.</span></div>
@@ -2498,4 +2499,8 @@ SUCCESSOR        GoldReserveVaultV3      EXECUTION  WAITING</div>
 <script>window.SOSTU_NAV_FROM_ROOT=true;window.SOSTU_SECTION='ecosystem'</script>
 <script src="universe/core/u-nav.js?v=er1208"></script>
 <script src="universe/core/u-legacy-skin.js?v=rs20261112g"></script>
+<button type="button" class="es-toggle" id="esToggle" aria-pressed="false" title="Show the Spanish summaries">Español</button>
+<script>(function(){var b=document.getElementById('esToggle'),h=document.documentElement;
+function set(on){h.classList.toggle('show-es',on);b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'English only':'Español';}
+b.addEventListener('click',function(){set(!h.classList.contains('show-es'));});})();</script>
 </body></html>
