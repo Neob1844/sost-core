@@ -92,7 +92,7 @@
         ["Coordinated disclosure process (published, with RFC 9116 security.txt)", 1, "P"],
         ["Network partition, flood and 10,000-block deep-reorg recovery tests (lab tests passed)", 1, "L"],
         ["AEGIS module test suite: monitors, canary, control room, vulnerability and release watches, code-review rules (lab 239/239)", 1, "L"],
-        ["SACS V3 in the candidate: deep-reorg rebuild 5/5, flood 4/4, 10,000-block reorg and network partition recovered, inert on mainnet profile (lab tests passed)", 1, "L"],
+        ["SACS V3 in the candidate: V3-2 (refuse any reorg deeper than the undo journals, before touching state) active on mainnet; V3-1 rebuild tested on devnet only (5/5, flood 4/4, 10,000-block reorg, partition) and inactive on mainnet", 1, "L"],
         ["Independent review", 0, ""]]
       },
       { key: "v17", label: "Core\nCX", short: "Core", color: "#38bdf8", long: "SOST Core & ConvergenceX — V17 candidate", state: "VALIDATION",
