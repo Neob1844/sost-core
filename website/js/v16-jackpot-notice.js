@@ -74,7 +74,7 @@
         ["Entropy and signature nonce-reuse watch (lab tests passed)", 1, "L"],
         ["Continuous fuzzing (daily campaign; first run 112 million inputs, 0 crashes)", 1, "P"],
         ["SENTRY review of every change (automatic on every push, deterministic)", 1, "P"],
-        ["Attacker cost at the real parameters (256 MiB) measured on a GPU", 0, ""],
+        ["Attacker cost at the real parameters measured on a GPU: 256 MiB, about 160 guesses per second per pass, about 53 per second at 3 passes (bit-exact against the reference implementation)", 1, "L"],
         ["Independent red-team review", 0, ""]]
       },
       { key: "aegis", label: "AEGIS\nSACS", short: "AEGIS", color: "#a78bfa", long: "SOST AEGIS & SACS — Dynamic Adaptive Security and chain self-healing", state: "PARTLY LIVE",
@@ -92,7 +92,7 @@
         ["Coordinated disclosure process (published, with RFC 9116 security.txt)", 1, "P"],
         ["Network partition, flood and 10,000-block deep-reorg recovery tests (lab tests passed)", 1, "L"],
         ["AEGIS module test suite: monitors, canary, control room, vulnerability and release watches, code-review rules (lab 239/239)", 1, "L"],
-        ["SACS V3 in the candidate", 0, ""],
+        ["SACS V3 in the candidate: deep-reorg rebuild 5/5, flood 4/4, 10,000-block reorg and network partition recovered, inert on mainnet profile (lab tests passed)", 1, "L"],
         ["Independent review", 0, ""]]
       },
       { key: "v17", label: "Core\nCX", short: "Core", color: "#38bdf8", long: "SOST Core & ConvergenceX — V17 candidate", state: "VALIDATION",
@@ -225,7 +225,7 @@
         simple: "For large holdings: two separate 24-word phrases. One creates a lattice key, the other a hash-based key, and every payment needs both signatures. Stealing one phrase is not enough, and breaking one algorithm is not enough.",
         tech: "Phrase A (24 words, 256 bits) derives an ML-DSA-87 key (FIPS 204, lattices); phrase B (24 words, 256 bits) derives an SLH-DSA-SHA2-256s key (FIPS 205, hash-based). The address is a Vault 5 policy that requires BOTH signatures on every spend. 48 words = 512 bits of initial entropy across two secrets: this is a SOST extension, each phrase is a standard BIP39 phrase but the pair is not, and initial entropy is not the same as effective signature security. Wallet-only: Vault 5 is already in the V17 candidate, no new consensus rule.",
         audit: "Not yet reviewed", activation: "Optional mode; ships with the V17 wallet only if validated", m: [
-        ["Design: two independent 24-word phrases, one per signature family, versioned format, no recovery path that bypasses the dual signature", 0, ""],
+        ["Design: two independent 24-word phrases, one per signature family, versioned format pq-hybrid48-v1, no recovery path that bypasses the dual signature (lab 36/36)", 1, "L"],
         ["Phrase A derives the ML-DSA-87 key and phrase B the SLH-DSA-256s key; the address requires both signatures (Vault 5 policy) (lab: each key depends on one phrase only, 15/15)", 1, "L"],
         ["Web and command-line wallets derive identical keys and address from the two phrases (cross test 15/15)", 1, "L"],
         ["Wallet creation: 12 / 24 / 48 selector, both phrases shown and checked separately, guidance to store them in different places (browser test 5/5: two screens, 2 words of each phrase checked, address equal to the command line, no secret in the public registry)", 1, "L"],
@@ -289,7 +289,7 @@
         ["Survival: 90% of nodes killed, network keeps running and resyncs from local seeds only (devnet 7/7)", 1, "D"],
         ["Post-quantum signed official binaries: ML-DSA-87 + SLH-DSA (lab tests passed)", 1, "L"],
         ["Release mirror watch against the signed manifest (lab tests passed)", 1, "L"],
-        ["Selective pause rules per component, no master key (designed; bridge and Useful Compute implemented)", 0, "C"],
+        ["Selective pause rules per component, no master key: bridge, Useful Compute, Universal Assets, SpectralKey and the STARK verifiers (lab tests passed)", 1, "L"],
         ["First official release signed with the post-quantum keys", 0, ""],
         ["Independent review", 0, ""]]
       }
