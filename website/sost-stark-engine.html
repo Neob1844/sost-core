@@ -93,7 +93,7 @@ body{background:#02040a}
 <li><b>SOST-P2 hash.</b> A new instance of a known design (Poseidon2 style). It has had no public cryptanalysis yet.</li>
 <li><b>Review.</b> The code has been tested internally. It has <b>not</b> been audited independently.</li>
 <li><b>Post-quantum.</b> Hash-based proofs need no assumption that a quantum computer breaks. Even so, &ldquo;post-quantum&rdquo; describes the design, not a certified level.</li>
-<li><b>Quantum estimate.</b> An internal meter that takes the weakest of all links shows that today the challenge field, not the hash, limits quantum security (about 52 bits estimated). Only the full lab build with blowup 32 and 58 queries reaches about 129 estimated quantum bits. These are estimates in idealised models, not proofs.</li>
+<li><b>Quantum estimate.</b> An internal meter that takes the weakest of all links shows that today the challenge field, not the hash, limits quantum security (about 52 bits estimated). The full lab build with blowup 32 and 58 queries reaches about 129 bits on that meter. That number is not a claim of 128-bit quantum security: the query count is only one link, and the commitments, the challenge field, the permutation and the recursion each need their own argument (several are still open, see the whitepaper §16.7). It is also not the parameter set proposed for the main network. These are estimates in idealised models, not proofs.</li>
 </ul>
 
 <h2 id="status"><small>Status</small>What exists today</h2>
