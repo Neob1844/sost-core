@@ -28,7 +28,7 @@
     allocation: [                          // PROPOSED V17 allocation of the block subsidy
       { pct: 70, key: 'pow', label: 'PoW', long: 'Proof-of-Work miners (+ all fees)' },
       { pct: 5,  key: 'dtd', label: 'DTD', long: 'Deterministic Token Distribution' },
-      { pct: 5,  key: 'jackpot', label: 'Jackpot', long: 'Jackpot (uniform per ticket: one ticket per valid block of an eligible miner; resolved by a VDF)' },
+      { pct: 5,  key: 'jackpot', label: 'Jackpot', long: 'Jackpot (equal probability for every eligible miner; resolved by a VDF)' },
       { pct: 20, key: 'uc', label: 'Useful Compute', long: 'Useful Compute Vault (consensus balance, no key; spending OFF)' }
     ],
     today: '50% miner / 50% DTD (V16 rules)',
@@ -138,12 +138,13 @@
       },
       { key: "vdf", label: "ML-Root\nVDF", short: "VDF", color: "#fbbf24", long: "ML-Root & VDF — Entropic Reward (Jackpot and DTD)", state: "IN CANDIDATE",
         simple: "Fair, unpredictable selection of the Jackpot and DTD winners: two independent delays must both be broken to predict a winner.",
-        tech: "Class-group VDF plus an ML-Root sequential, memory-hard delay proven by the SOST STARK ZK ENGINE; the beacon output is SHA-256; selection uniform per ticket (one ticket per valid block of an eligible miner).",
+        tech: "Class-group VDF plus an ML-Root sequential, memory-hard delay proven by the SOST STARK ZK ENGINE; the beacon output is SHA-256; selection with equal probability for every eligible miner (one entry per eligible mining unit, whatever its hashrate or blocks; owner decision 15-12-2026, tests in progress).",
         audit: "Independent audit of the uniform DTD passed; beacon audit in progress (selective-publication finding fixed in code and re-tested on a devnet of the candidate)", activation: "Not active (switch OFF on mainnet)", m: [
         ["VDF implementation", 1, "L"],
         ["VDF tests", 1, "L"],
         ["Included in the V17 candidate", 1, "L"],
-        ["DTD also VDF-resolved, uniform per ticket (lab branch, independent audit passed)", 1, "I"],
+        ["DTD also VDF-resolved with uniform selection (lab branch, independent audit passed)", 1, "I"],
+        ["Equal probability per eligible miner, one entry per unit (owner decision 15-12; code changed, tests in progress)", 0, "L"],
         ["VDF algorithm retirement decided by the escrow's selection height (unit 41/41, devnet Jackpot 25/25 and DTD 11/11)", 1, "D"],
         ["Beacon on the V17 candidate with a real proof from the pinned engine: devnet end-to-end 38/38", 1, "D"],
         ["Hybrid rule: winner bound to both the VDF and the ML-Root/STARK beacon (devnet 20/20, switch OFF on mainnet)", 1, "D"],
