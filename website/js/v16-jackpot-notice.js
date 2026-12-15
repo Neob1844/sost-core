@@ -99,7 +99,9 @@
         simple: "The node software and the proof-of-work that every V17 change must pass through before it can ever be activated.",
         tech: "Regression battery, reproducible builds, replay from genesis against the live network, shadow fork and devnet suites. ConvergenceX Spectral is a research line (no change to mining).",
         audit: "Internal review only", activation: "Not active; mining unchanged (V16)", m: [
-        ["Regression battery 231/231, also with release switches", 1, "L"],
+        ["Regression battery 238/238 on the current candidate (15 Dec 2026)", 1, "L"],
+        ["ConvergenceX Transcript V3: from #45,000 every node re-executes the winning attempt in full instead of checking sampled witnesses (0.5 to 1 s and about 13 MB per block on a laptop CPU; 12 real mainnet blocks re-executed; forged or altered proofs rejected; history before #45,000 unchanged; lab tests passed)", 1, "L"],
+        ["Transcript V3 determinism checked on a second CPU architecture (ARM)", 0, ""],
         ["Reproducible build", 1, "L"],
         ["Replay from genesis, 35,815 blocks, identical to the running network", 1, "L"],
         ["Shadow fork on a real copy of mainnet (31/31)", 1, "L"],
