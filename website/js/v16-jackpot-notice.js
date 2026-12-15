@@ -63,7 +63,7 @@
         ["Voluntary migration of existing coins to post-quantum addresses (lab tests passed)", 1, "L"],
         ["Policy trees: several alternative post-quantum policies behind one address, only the used one revealed (unit tests passed; devnet test queued)", 1, "L"],
         ["Post-quantum k-of-n multisig: up to 15 post-quantum keys, offline co-signing, exactly k signatures per spend; a 2-of-3 spend mined on a devnet, 11 misuse cases refused with their exact reason (devnet 19/0)", 1, "D"],
-        ["Adversarial validation", 0, ""]]
+        ["Adversarial validation in the lab: 36 consensus-level attacks refused (replay, cross-network, edits after signing, downgrade) and about 735 million fuzzing runs with 0 crashes (lab tests passed)", 1, "L"]]
       },
       { key: "pai", label: "Post-AI\nSecurity", short: "AI", color: "#c084fc", long: "Post-AI Security", state: "LAB · PARTLY LIVE",
         simple: "Defences that stay valid when attackers use AI: secrets no person chooses, costs that AI cannot shortcut, and rules no AI can rewrite.",
