@@ -279,7 +279,7 @@
         ["Level-5 spend on a devnet: single address, policy tree and the web wallet, tampered signature rejected (14/14)", 1, "D"],
         ["Aggregation cost measured with the SOST STARK ZK ENGINE: 2 signatures in one 392 KB proof vs 586 KB separately, verified in 20 ms", 1, "L"],
         ["Aggregation prototype: recursive proof over many SpectralSign signatures, forgeries and wrong keys rejected (lab 10/10)", 1, "L"],
-        ["Owner decision on the default profile", 0, ""]]
+        ["Owner decision (15-12-2026): level 5 optional, selectable by the user in the wallet", 1, "L"]]
       },
       { key: "surv", label: "Survival\nRelease", short: "Surv", color: "#94a3b8", long: "Network Survival & Release Security", state: "LAB",
         simple: "The network restarts by itself after any outage, and every official file can be checked against post-quantum signatures.",
