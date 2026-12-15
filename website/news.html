@@ -1190,7 +1190,7 @@ NODE STAYS ALIVE</pre></div>
           <div style="flex:1 1 120px;border:1px solid #7a8a00;border-radius:8px;padding:9px 11px;background:rgba(215,255,0,.04)"><div style="font:900 18px ui-monospace;color:#d7ff00">5%</div><div style="font-size:10.5px;color:#cfe88a">Jackpot accumulator J</div></div>
           <div style="flex:1 1 120px;border:1px solid #7a8a00;border-radius:8px;padding:9px 11px;background:rgba(215,255,0,.04)"><div style="font:900 18px ui-monospace;color:#d7ff00">20%</div><div style="font-size:10.5px;color:#cfe88a">Useful Compute vault U (withheld, OFF)</div></div>
         </div>
-        <p style="font-size:12px;line-height:1.7;margin:0 0 6px;color:#e8ffb0"><b style="color:#d7ff00">Jackpot:</b> every 288 blocks, winner drawn with a chance proportional to the valid PoW blocks of each eligible miner (active NODE_BIND, heartbeats, at least 3 blocks), so splitting hashpower across identities gives no advantage. <b style="color:#d7ff00">DTD</b> stays the same entropic reward. <b style="color:#d7ff00">Useful Compute</b> is OFF: U accumulates and cannot be spent until a later consensus release.</p>
+        <p style="font-size:12px;line-height:1.7;margin:0 0 6px;color:#e8ffb0"><b style="color:#d7ff00">Jackpot:</b> every 288 blocks, winner selected with a chance proportional to the valid PoW blocks of each eligible miner (active NODE_BIND, heartbeats, at least 3 blocks), so splitting hashpower across identities gives no advantage. <b style="color:#d7ff00">DTD</b> stays the same entropic reward. <b style="color:#d7ff00">Useful Compute</b> is OFF: U accumulates and cannot be spent until a later consensus release.</p>
         <p style="font-size:11.5px;line-height:1.7;margin:6px 0 0;color:#cfe88a"><b style="color:#d7ff00">No new supply.</b> All four parts come from the existing block emission; the maximum supply does not change.</p>
       </div>
 
@@ -1431,7 +1431,7 @@ NODE STAYS ALIVE</pre></div>
     <div class="info-card">
       <p><b>What activates.</b> Two things, one activation. <b>DTD-normal eligibility</b> is re-pointed at current miners — recency drops to <b>288 blocks</b> at every height, the 6-block producer cooldown <b>yields</b> when applying it would leave the entropic selection with nobody, and the 10%/288 anti-dominance gate is <b>armed only at 11 or more distinct miners</b>. And the <b>DTD Jackpot becomes an independent entropic selection</b> (V2): node-gated by NODE_BIND plus heartbeats, weighted linearly by SbPoW blocks in the previous <b>2,016</b>, with no cooldown and no anti-dominance.</p>
       <ul style="margin:8px 0 0;padding-left:20px;line-height:1.8;color:#c9d4e0">
-        <li><b>First DTD Accumulated Reward V2 draw:</b> block <b>#30,186</b> — it requires a valid NODE_BIND and &ge;3 SbPoW blocks in the previous 2,016, but <b>zero heartbeats (0/0)</b>: no epoch has completed yet, so nobody is excluded for lacking history. The requirement ramps 1/1 &rarr; 2/2 &rarr; 3/3 and settles at the permanent 3-of-4 from <b>#31,338</b>. That ramp is one rule counting epochs, <b>not</b> a second fork.</li>
+        <li><b>First DTD Accumulated Reward V2 selection:</b> block <b>#30,186</b> — it requires a valid NODE_BIND and &ge;3 SbPoW blocks in the previous 2,016, but <b>zero heartbeats (0/0)</b>: no epoch has completed yet, so nobody is excluded for lacking history. The requirement ramps 1/1 &rarr; 2/2 &rarr; 3/3 and settles at the permanent 3-of-4 from <b>#31,338</b>. That ramp is one rule counting epochs, <b>not</b> a second fork.</li>
         <li><b>Payout economics unchanged:</b> base 100&nbsp;SOST, rollover to a 500&nbsp;SOST cap, spent from the existing historical reserve. <b>No new emission.</b></li>
         <li><b>DTD-normal needs no NODE_BIND, no heartbeats and no PoPC bond</b> — it stays permissionless at every height.</li>
         <li><b>A validating node still on pre-V16 software after #30,000 may diverge.</b> The window is a coordination decision, not a consensus rule.</li>
@@ -1520,7 +1520,7 @@ NODE STAYS ALIVE</pre></div>
       <div class="section-id">// DTD JACKPOT &middot; first-ever payout &middot; block&nbsp;25,290 &middot; verified on-chain</div>
       <div class="section-dates">Published: 2026-09-07 &middot; Last updated: 2026-09-07</div>
       <h2 class="section-title">The first DTD Jackpot paid <span class="accent" style="color:#39ff14">100&nbsp;SOST</span> at block&nbsp;25,290</h2>
-      <div class="section-sub">The network's <b>first-ever</b> DTD Jackpot was drawn at block&nbsp;<b>25,290</b> and paid <b style="color:#39ff14">100&nbsp;SOST</b> to a single canonical DTD winner &mdash; <b>verified on-chain</b>.</div>
+      <div class="section-sub">The network's <b>first-ever</b> DTD Jackpot was awarded at block&nbsp;<b>25,290</b> and paid <b style="color:#39ff14">100&nbsp;SOST</b> to a single canonical DTD winner &mdash; <b>verified on-chain</b>.</div>
     </div>
     <div class="info-card">
       <p><b>What happened.</b> At block&nbsp;25,290 the consensus selected a DTD Jackpot winner and paid <b style="color:#39ff14">100&nbsp;SOST</b> as a dedicated <code>TX_TYPE_JACKPOT</code> transaction (on top of that block's normal DTD payout of ~3.9255&nbsp;SOST to the same address).</p>

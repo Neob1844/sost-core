@@ -71,7 +71,7 @@ body{background:#02040a}
  <li><b>Match.</b> Providers publish offers (hardware class, price, capacity, bond). Among the offers that fit the job and the customer&rsquo;s price limit, the <b>protocol entropic selections</b> the providers at random, weighted by bond, from a seed fixed after the job is opened. Nobody picks the winners.</li>
  <li><b>Assign.</b> The job is split into work units, each sent to one or more providers.</li>
  <li><b>Execute.</b> Providers run the work units on their CPUs or GPUs with the reference software.</li>
- <li><b>Verify.</b> Results are checked automatically by <b>Autonomous Verification Nodes</b>: bonded nodes drawn by the protocol that re-execute randomly selected pieces, after a commit&ndash;reveal that stops copying. Disagreements go to larger drawn committees and are decided by the consensus rules. No human auditor, moderator or arbitrator approves anything.</li>
+ <li><b>Verify.</b> Results are checked automatically by <b>Autonomous Verification Nodes</b>: bonded nodes selected by the protocol that re-execute randomly selected pieces, after a commit&ndash;reveal that stops copying. Disagreements go to larger randomly selected committees and are decided by the consensus rules. No human auditor, moderator or arbitrator approves anything.</li>
  <li><b>Settle.</b> Verified results go to the customer and SOST is released from the deposit to the providers under the contract rules.</li>
  <li><b>Close.</b> Work that fails verification is not paid; the unused part of the deposit stays available to the customer.</li>
 </ol>
@@ -110,7 +110,7 @@ body{background:#02040a}
 <li><b>Can I earn SOST with my computer today?</b> Only by mining. The compute market is not open.</li>
 <li><b>Does V17 open the market?</b> That is the objective: the UCM-2 market and the Vault are planned to activate at #45,000, subject to final validation. Until an approved release reaches that block, nothing is open.</li>
 <li><b>Is there a compute token?</b> No. Compute Credits are deposits of SOST.</li>
-<li><b>Who decides who gets paid?</b> The consensus rules. A provider is paid when its result passes the verification drawn by the protocol; no person decides who gets paid.</li>
+<li><b>Who decides who gets paid?</b> The consensus rules. A provider is paid when its result passes the verification selected by the protocol; no person decides who gets paid.</li>
 <li><b>Does autonomy mean nobody reviews the code?</b> No. Operation is autonomous; the cryptography and the code still need independent review before real use.</li>
 </ul>
 <p style="margin-top:22px"><a class="btn primary" href="sost-v17.html">Explore V17</a> <a class="btn" href="news.html#v17-45000">Read the announcement</a> <a class="btn" href="/">Home</a></p>

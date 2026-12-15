@@ -1407,7 +1407,7 @@
     </div>
 
     <p class="fade-in delay-1" style="max-width:860px;margin:0 auto 22px;color:var(--text-dim);font-size:14px;line-height:1.65;text-align:center">
-      The <b style="color:#39ff14">DTD (Deterministic Token Distribution)</b> is a consensus-run, per-draw distribution of
+      The <b style="color:#39ff14">DTD (Deterministic Token Distribution)</b> is a consensus-run, per-block distribution of
       the block&rsquo;s value to eligible network participants &mdash; <b>deterministic</b> (the winner is computed by the
       rules, not chosen by anyone), <b>keyless</b> at SOST layer, and <b>supply-neutral</b> (it moves coins, it never
       mints them). It runs today and intensified at V15 (#25,000), where the split became 50% miner / 50% DTD.
@@ -1440,12 +1440,12 @@
         <rect x="90" y="44" width="270" height="34" rx="4" fill="#3a1116" stroke="#e63946"/><text x="225" y="66" fill="#ff8a94" font-family="monospace" font-size="12" text-anchor="middle">50% &mdash; Miner (PoW)</text>
         <rect x="90" y="86" width="135" height="34" rx="4" fill="#332711" stroke="#d4af37"/><text x="157" y="108" fill="#e8c65a" font-family="monospace" font-size="11" text-anchor="middle">25% Gold Vault</text>
         <rect x="225" y="86" width="135" height="34" rx="4" fill="#332711" stroke="#d4af37"/><text x="292" y="108" fill="#e8c65a" font-family="monospace" font-size="11" text-anchor="middle">25% PoPC</text>
-        <rect x="90" y="128" width="270" height="30" rx="4" fill="#0f2417" stroke="#2b7a3d"/><text x="225" y="148" fill="#7CFFA0" font-family="monospace" font-size="11" text-anchor="middle">DTD draw: 1 of every 3 blocks</text>
+        <rect x="90" y="128" width="270" height="30" rx="4" fill="#0f2417" stroke="#2b7a3d"/><text x="225" y="148" fill="#7CFFA0" font-family="monospace" font-size="11" text-anchor="middle">DTD selection: 1 of every 3 blocks</text>
         <text x="450" y="150" fill="#39ff14" font-family="monospace" font-size="30" text-anchor="middle">&#8594;</text>
         <text x="675" y="26" fill="#8aa" font-family="monospace" font-size="13" text-anchor="middle">AT V15 (&ge; #25,000)</text>
         <rect x="540" y="44" width="270" height="34" rx="4" fill="#3a1116" stroke="#e63946"/><text x="675" y="66" fill="#ff8a94" font-family="monospace" font-size="12" text-anchor="middle">50% &mdash; Miner (PoW) &middot; unchanged</text>
         <rect x="540" y="86" width="270" height="34" rx="4" fill="#0f2417" stroke="#39ff14"/><text x="675" y="108" fill="#39ff14" font-family="monospace" font-size="12" text-anchor="middle">50% &mdash; DTD (was Gold Vault + PoPC)</text>
-        <rect x="540" y="128" width="270" height="30" rx="4" fill="#0f2417" stroke="#2b7a3d"/><text x="675" y="148" fill="#7CFFA0" font-family="monospace" font-size="11" text-anchor="middle">DTD draw: EVERY block (3-of-3)</text>
+        <rect x="540" y="128" width="270" height="30" rx="4" fill="#0f2417" stroke="#2b7a3d"/><text x="675" y="148" fill="#7CFFA0" font-family="monospace" font-size="11" text-anchor="middle">DTD selection: EVERY block (3-of-3)</text>
         <text x="450" y="188" fill="#6b7d76" font-family="monospace" font-size="10.5" text-anchor="middle">Supply-neutral &middot; height-anchored at #25,000 &middot; miner share never changes</text>
       </svg>
     </div>
@@ -1475,7 +1475,7 @@
         <div style="margin-top:12px;border:1px solid #2b7a3d;border-radius:8px;background:rgba(57,255,20,.05);padding:12px 14px">
           <div style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:1.4px;color:#39ff14;margin-bottom:7px">WHO IS ELIGIBLE TO WIN</div>
           <p class="four-pillar-body" style="margin:0;font-size:12.5px">
-            The winner is drawn <b>deterministically and uniformly</b> from the set of addresses that pass <b>every</b> gate (any one excludes an address):<br><br>
+            The winner is selected <b>deterministically and uniformly</b> from the set of addresses that pass <b>every</b> gate (any one excludes an address):<br><br>
             <b style="color:#39ff14">Active signed miner</b> — must be a real SbPoW-signed miner identity (its most recent block at height &ge; <b>#7,100</b>); enforced from #12,100. No signed identity, no eligibility.<br>
             <b style="color:#39ff14">Active miner (recency)</b> — from #25,000, must have mined <b>&ge;1 block in the last 5,000 blocks</b>. <b style="color:#ffd166">From #30,000 (V16) this tightens to the last 288 blocks</b> (~2 days), at every height including jackpot heights; dormant addresses drop out until they mine again.<br>
             <b style="color:#39ff14">Recent-producer cooldown</b> — excluded if it produced any of the previous <b>6 blocks</b> (5 before V13) — stops back-to-back wins. Note it keys on <b>having mined</b>, not on having won. <b style="color:#ffd166">From #30,000 it yields when applying it would leave the entropic selection with nobody</b>.<br>
