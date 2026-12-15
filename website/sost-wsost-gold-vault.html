@@ -986,7 +986,10 @@
    <li><b>1:1 reserves, checked by rules.</b> The SOST side verifies Ethereum events (light-client proofs); the Ethereum side verifies SOST deposits. Releases are exactly 1:1, with no bridge fee.</li>
    <li><b>Verifiers, relayers and watchers.</b> Anyone can relay proofs; independent watchers can pause on inconsistency. Reorganizations on either chain are handled and tested.</li>
    <li><b>Automatic exposure limits</b> cap deposits, exits and the total reserve; there is no custodian key that can move the reserve.</li>
-   <li><b>Status:</b> developed and tested in the lab and integrated into the V17 development branch. It is <b>closed to real funds</b>: no contract is deployed on Ethereum mainnet and no wSOST exists. Opening it needs a separate, authorised decision.</li>
+   <li><b>No keys and no governance.</b> No custodian, committee or vote can move the reserve, mint unbacked wSOST or change the 1:1 rule. A custodian-held reserve was considered and discarded.</li>
+<li><b>Dependency on Ethereum.</b> wSOST exists only on Ethereum. If Ethereum stops, censors bridge transactions or reorganises deeply, minting and redemption stop or are delayed until its events can be proven again. Bridge users take on Ethereum&rsquo;s risks as well as SOST&rsquo;s.</li>
+<li><b>Risk of immobilised reserves.</b> Because no key can move the reserve, a defect in the Ethereum contract, or wSOST that is lost or never redeemed, can leave the matching native SOST locked indefinitely. This is the price of having no custodian; there is no rescue key.</li>
+<li><b>Status:</b> developed and tested in the lab and integrated into the V17 development branch. It is <b>closed to real funds</b>: no contract is deployed on Ethereum mainnet and no wSOST exists. Opening it needs an external security audit and a separate, explicit go-ahead.</li>
   </ul>
   <p style="margin:10px 0 0;color:#fcd34d;font-size:13.5px"><b>The sections below describe earlier research, including a fixed pre-issued wSOST inventory. That inventory design is SUPERSEDED and is not the current design.</b> They are kept for the record.</p>
  </div>
