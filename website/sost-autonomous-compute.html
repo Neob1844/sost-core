@@ -40,7 +40,7 @@ body{background:#02040a}
   <p class="auc-sub">The world&rsquo;s computing power. Connected by SOST.</p>
   <p class="auc-lead">An autonomous marketplace where customers request computational work, independent CPU and GPU providers compete to execute it, verifiable results unlock settlement, and payments are made in SOST.</p>
   <p class="auc-lead" style="font-weight:600">Human-requested. Machine-executed. Autonomously verified. Protocol-settled.</p>
-  <p class="auc-lead" style="font-size:.95em">This page is the overview. How the protocol works step by step (UCM-2): <a href="universe/useful-compute.html">Useful Compute &mdash; technical</a>.</p>
+  <p class="auc-lead" style="font-size:.95em">This page is the overview. How the protocol works step by step (UCM-2): <a href="universe/useful-compute.html">Useful Compute &mdash; technical</a>. Researchers and companies: <a href="universe/useful-compute.html#researchers">bring your own program</a>.</p>
   <div class="auc-stage" role="img" aria-label="Concept animation of a compute job flowing through request, match, execute, verify and settle. Conceptual illustration, not live data.">
    <canvas aria-hidden="true"></canvas>
    <div class="auc-core" aria-hidden="true"><b>SOST</b><span>COMPUTE</span></div>
@@ -68,7 +68,7 @@ body{background:#02040a}
 <ol class="auc-flow">
  <li><b>Quote.</b> The customer describes the job (software, inputs, size) and the verification method, and receives a price estimate.</li>
  <li><b>Deposit.</b> The customer funds <b>Compute Credits</b>: a prepaid deposit of SOST reserved for the job.</li>
- <li><b>Match.</b> Providers publish offers (hardware class, price, capacity, bond). Among the offers that fit the job and the customer&rsquo;s price limit, the <b>protocol entropic selections</b> the providers at random, weighted by bond, from a seed fixed after the job is opened. Nobody picks the winners.</li>
+ <li><b>Match.</b> Providers publish offers (hardware class, price, capacity, bond). Among the offers that fit the job and the customer&rsquo;s price limit, the <b>protocol selects</b> the providers at random, weighted by bond, from a seed fixed after the job is opened. Nobody picks the winners.</li>
  <li><b>Assign.</b> The job is split into work units, each sent to one or more providers.</li>
  <li><b>Execute.</b> Providers run the work units on their CPUs or GPUs with the reference software.</li>
  <li><b>Verify.</b> Results are checked automatically by <b>Autonomous Verification Nodes</b>: bonded nodes selected by the protocol that re-execute randomly selected pieces, after a commit&ndash;reveal that stops copying. Disagreements go to larger randomly selected committees and are decided by the consensus rules. No human auditor, moderator or arbitrator approves anything.</li>
