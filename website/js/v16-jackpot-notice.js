@@ -47,6 +47,7 @@
     indexUpdated: '2026-12-14',
     progress: [
       { key: "pq", label: "Post-Quantum\nSecurity", short: "PQ", color: "#f472b6", long: "Post-Quantum Security", state: "LAB",
+        origin: "Technology adapted to SOST — NIST standard algorithms ML-DSA (FIPS 204) and SLH-DSA (FIPS 205); the policies, profiles and migration are designed for SOST.",
         simple: "Signatures that a future quantum computer cannot forge, for addresses, wallets and blocks.",
         tech: "ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) policies in the V17 candidate; every signature of a profile is mandatory, no downgrade path; migration of existing coins is voluntary.",
         audit: "Internal review; independent audit in progress (findings addressed in code, re-tests pending)", activation: "Not active (V17 candidate)", m: [
@@ -66,6 +67,7 @@
         ["Adversarial validation in the lab: 36 consensus-level attacks refused (replay, cross-network, edits after signing, downgrade) and about 735 million fuzzing runs with 0 crashes (lab tests passed)", 1, "L"]]
       },
       { key: "pai", label: "Post-AI\nSecurity", short: "AI", color: "#c084fc", long: "Post-AI Security", state: "LAB · PARTLY LIVE",
+        origin: "Own SOST technology — Defence design built for SOST on standard primitives (SHA-256, Argon2id).",
         simple: "Defences that stay valid when attackers use AI: secrets no person chooses, costs that AI cannot shortcut, and rules no AI can rewrite.",
         tech: "Device-generated secrets (no human choice to model), memory-hard stretching measured against a real GPU attacker, entropy and nonce-reuse watch, continuous fuzzing, deterministic review of every change.",
         audit: "Internal review only", activation: "Monitors live; wallet features not active", m: [
@@ -78,6 +80,7 @@
         ["Independent red-team review", 0, ""]]
       },
       { key: "aegis", label: "AEGIS\nSACS", short: "AEGIS", color: "#a78bfa", long: "SOST AEGIS & SACS — Dynamic Adaptive Security and chain self-healing", state: "PARTLY LIVE",
+        origin: "Own SOST technology — AEGIS and SACS are designed and built for SOST.",
         simple: "Watches the network and the code around the clock and helps the chain recover from splits and attacks — without any power over keys, funds or consensus.",
         tech: "Read-only monitors (WATCH, exposure, vulnerability feeds, second observer), CI gates and secret scanning; SACS rebuilds the chain state deterministically after deep reorganisations and fails closed.",
         audit: "Internal review only", activation: "Monitors live; SACS V3 in validation", m: [
@@ -96,6 +99,7 @@
         ["Independent review", 0, ""]]
       },
       { key: "v17", label: "Core\nCX", short: "Core", color: "#38bdf8", long: "SOST Core & ConvergenceX — V17 candidate", state: "VALIDATION",
+        origin: "Own SOST technology — The SOST node and the ConvergenceX proof-of-work are SOST’s own code and design; SHA-256 and secp256k1 are standards.",
         simple: "The node software and the proof-of-work that every V17 change must pass through before it can ever be activated.",
         tech: "Regression battery, reproducible builds, replay from genesis against the live network, shadow fork and devnet suites. ConvergenceX Spectral is a research line (no change to mining).",
         audit: "Internal review only", activation: "Not active; mining unchanged (V16)", m: [
@@ -116,6 +120,7 @@
         ["Activation", 0, ""]]
       },
       { key: "stark", label: "STARK ZK\nEngine", short: "STARK", color: "#fb923c", long: "SOST STARK ZK ENGINE and SOST-P2", state: "LAB",
+        origin: "Own SOST technology — SOST’s own proof engine and SOST-P2 hash with its own constants, built on the published STARK proof technique.",
         simple: "Our own proof engine: one computer proves a long computation, everybody else checks it in milliseconds. No trusted setup, no elliptic curves.",
         tech: "FRI-based STARK with LogUp, recursion and an aggregation tree; SOST-P2 algebraic hash with own constants; zero-knowledge mode; distributed proving without a trusted coordinator.",
         audit: "Internal review only", activation: "Research track", m: [
@@ -139,6 +144,7 @@
         ["External audit", 0, ""]]
       },
       { key: "vdf", label: "ML-Root\nVDF", short: "VDF", color: "#fbbf24", long: "ML-Root & VDF — Entropic Reward (Jackpot and DTD)", state: "IN CANDIDATE",
+        origin: "Own SOST technology — ML-Root is SOST’s own design; the class-group VDF is a published technique adapted to SOST.",
         simple: "Fair, unpredictable selection of the Jackpot and DTD winners: two independent delays must both be broken to predict a winner.",
         tech: "Class-group VDF plus an ML-Root sequential, memory-hard delay proven by the SOST STARK ZK ENGINE; the beacon output is SHA-256; selection with equal probability for every eligible miner (one entry per eligible mining unit, whatever its hashrate or blocks; owner decision 15-12-2026, lab tests passed, not active).",
         audit: "Independent audit of the uniform DTD passed; beacon audit in progress (selective-publication finding fixed in code and re-tested on a devnet of the candidate)", activation: "Not active (switch OFF on mainnet)", m: [
@@ -159,6 +165,7 @@
         ["Activation", 0, ""]]
       },
       { key: "uc", label: "Useful\nCompute", short: "UC", color: "#5eead4", long: "SOST Autonomous Useful Compute", state: "LAB",
+        origin: "Own SOST technology — Market, verification and settlement rules designed for SOST.",
         simple: "A market where customers pay in SOST for computing work that is checked before it is paid — separate from mining.",
         tech: "Wallet-signed jobs, blind on-chain audits, automatic disputes and slashing; CPU / GPU / hybrid executors.",
         audit: "Internal review only", activation: "Not active; no real payments", m: [
@@ -171,6 +178,7 @@
         ["Real commercial payments", 0, ""]]
       },
       { key: "bridge", label: "Bridge", short: "Bridge", color: "#60a5fa", long: "SOST–wSOST Autonomous Atomic Bridge", state: "LAB · NO REAL FUNDS",
+        origin: "Technology adapted to SOST — Keyless relay designed for SOST, on the standard Ethereum token contracts.",
         simple: "Moves SOST to Ethereum and back 1:1 with no custodian and no key that can mint or move funds.",
         tech: "Mint/burn contracts and a keyless relay checked by consensus; integration closed on mainnet.",
         audit: "Internal reviews; critical reviews still open", activation: "Closed to real funds", m: [
@@ -185,6 +193,7 @@
         ["Real funds", 0, ""]]
       },
       { key: "ua", label: "Universal\nAssets", short: "Assets", color: "#34d399", long: "Universal Assets", state: "ISSUANCE OFF",
+        origin: "Own SOST technology — Native asset rules designed for SOST.",
         simple: "Represent real assets on SOST under rules the owner fixes at creation — including how they can be protected if keys are stolen.",
         tech: "Issuance, transfer restrictions, freeze/recovery powers declared at genesis; keyless opening gate. New (lab): owner-configured freeze (none, 24 h to 365 days, custom or indefinite) with an independent recovery set.",
         audit: "Internal review only", activation: "Issuance OFF until regulatory GO", m: [
@@ -198,6 +207,7 @@
         ["Public issuance", 0, ""]]
       },
       { key: "vault", label: "Digital\nVault", short: "Vault", color: "#f59e0b", long: "Digital Vault", state: "LAB",
+        origin: "Technology adapted to SOST — NIST standard signatures (ML-DSA, SLH-DSA) combined by SOST into dual-signature vault profiles.",
         simple: "Long-term custody that survives the failure of one cryptographic family: two independent signatures, both required.",
         tech: "Vault profiles ML-DSA + SLH-DSA at NIST levels 1, 3 and 5; private \"balance at least X\" proofs with the SOST STARK ZK ENGINE (ZK-STARK mode).",
         audit: "Internal review only", activation: "Not active (V17 candidate)", m: [
@@ -209,6 +219,7 @@
         ["Independent review", 0, ""]]
       },
       { key: "wallet", label: "Wallet\nV17", short: "Wallet", color: "#22d3ee", long: "SOST Wallet V17 — accounts, recovery and migration", state: "LAB · WALLET ONLY",
+        origin: "Technology adapted to SOST — Standard wallet techniques (BIP39, BIP32/BIP44, SLIP-0044) with SOST’s own post-quantum accounts and migration.",
         simple: "One wallet for every account: old phrases keep working, new ones are stronger, and moving coins to post-quantum addresses is voluntary.",
         tech: "24-word recovery by default; BIP32/BIP44 accounts with the registered SLIP-0044 coin type 1869902947 for new wallets only; separate, versioned post-quantum derivation; multi-account dashboard; migration assistant. No consensus change.",
         audit: "Internal review only", activation: "Ships with the V17 binaries; old wallets unchanged", m: [
@@ -224,6 +235,7 @@
         ["Independent review", 0, ""]]
       },
       { key: "ultra", label: "Hybrid\nUltra", short: "Ultra", color: "#f472b6", long: "SOST Wallet HYBRID ULTRA — 48 words, two independent secrets, two signature families", state: "IN DEVELOPMENT · OPTIONAL",
+        origin: "Own SOST technology — SOST’s own two-phrase design; each phrase is standard BIP39 and the two signature families are NIST standards.",
         simple: "For large holdings: two separate 24-word phrases. One creates a lattice key, the other a hash-based key, and every payment needs both signatures. Stealing one phrase is not enough, and breaking one algorithm is not enough.",
         tech: "Phrase A (24 words, 256 bits) derives an ML-DSA-87 key (FIPS 204, lattices); phrase B (24 words, 256 bits) derives an SLH-DSA-SHA2-256s key (FIPS 205, hash-based). The address is a Vault 5 policy that requires BOTH signatures on every spend. 48 words = 512 bits of initial entropy across two secrets: this is a SOST extension, each phrase is a standard BIP39 phrase but the pair is not, and initial entropy is not the same as effective signature security. Wallet-only: Vault 5 is already in the V17 candidate, no new consensus rule.",
         audit: "Not yet reviewed", activation: "Optional mode; ships with the V17 wallet only if validated", m: [
@@ -238,6 +250,7 @@
         ["Independent review", 0, ""]]
       },
       { key: "sk", label: "Spectral\nKey", short: "SK", color: "#e879f9", long: "SpectralKey — including SpectralKey MAX 8192", state: "LAB",
+        origin: "Own SOST technology — SpectralKey is SOST’s own design; it uses standard ciphers (AES-256-GCM, XChaCha20-Poly1305, Argon2id).",
         simple: "Turns a song and a few words into a strong key: the song hides a long random secret, the words unlock it.",
         tech: "Acoustic codec hiding a random secret; MAX 8192: 32 independent 256-bit compartments, AES-256-GCM + XChaCha20-Poly1305, Argon2id 256 MiB; ZK-STARK membership; post-quantum threshold OPRF (own design). Used only where it proves better.",
         audit: "Internal review only; the PQ OPRF is a new construction needing independent review", activation: "Not in the wallet", m: [
@@ -259,6 +272,7 @@
         ["Wallet integration", 0, ""]]
       },
       { key: "ska", label: "SK\nAutonomous", short: "SK-A", color: "#f0abfc", long: "SK-AUTONOMOUS and SK-EASY — unlock in seconds", state: "LAB",
+        origin: "Own SOST technology — SK-AUTONOMOUS and SK-EASY are SOST’s own design.",
         simple: "Unlock in seconds with no mining, no server and no custodian — or with optional guardians that cap an attacker at a few dozen tries a day.",
         tech: "SK-AUTONOMOUS: song + assigned words + Argon2id, offline. SK-EASY: guardians with one share per epoch and a daily budget, every release in a hash-chained log. Honest limit: if the song is copied, only the words and the memory-hard cost protect you.",
         audit: "Internal review only", activation: "Lab only", m: [
@@ -271,6 +285,7 @@
         ["Security criteria met", 0, ""]]
       },
       { key: "l5", label: "PQ L5\nAggreg.", short: "L5", color: "#fb7185", long: "PQ Level 5 & Signature Aggregation", state: "RESEARCH · LAB",
+        origin: "Technology adapted to SOST — NIST level-5 standard signatures; aggregation with SOST’s own STARK engine (under study).",
         simple: "The highest NIST security level without filling blocks: level-5 signatures are large, so we study proving many of them with one small proof.",
         tech: "Level 5 = ML-DSA-87 AND SLH-DSA-256s (37 KB per input, 26 transactions per 1 MB block). Exact hash cost per verification measured; aggregation with the SOST STARK ZK ENGINE under study.",
         audit: "Internal review only", activation: "Optional profile in the candidate; aggregation is research", m: [
@@ -284,6 +299,7 @@
         ["Owner decision (15-12-2026): level 5 optional, selectable by the user in the wallet", 1, "L"]]
       },
       { key: "surv", label: "Survival\nRelease", short: "Surv", color: "#94a3b8", long: "Network Survival & Release Security", state: "LAB",
+        origin: "Own SOST technology — Restart rules and release-signing procedure designed for SOST, with NIST standard signatures.",
         simple: "The network restarts by itself after any outage, and every official file can be checked against post-quantum signatures.",
         tech: "Minimum-difficulty restart after long gaps (real consensus code), 90 % node loss on a devnet, local-seed resync, ML-DSA-87 + SLH-DSA release signatures, mirror watch.",
         audit: "Internal review only", activation: "Release signing not yet used for an official release", m: [
@@ -412,6 +428,7 @@
     var done = p.m.filter(function (x) { return x[1]; }).length;
     return '<div class="p" id="sostV17p-' + p.key + '"><h4 style="color:' + COL[p.key] + '">' + esc(p.long) + ' <span>' + done + '/' + p.m.length + ' &middot; ' + esc(p.state) + '</span></h4>' +
       (p.simple ? '<p class="sp">' + esc(p.simple) + '</p>' : '') +
+      (p.origin ? '<p class="og" style="margin:4px 0 6px;font:700 11.5px/1.45 system-ui;color:#a5f3fc;letter-spacing:.2px">' + esc(p.origin) + '</p>' : '') +
       (p.tech ? '<details class="tk"><summary>Technical detail</summary><p>' + esc(p.tech) + '</p></details>' : '') +
       '<ul>' + p.m.map(function (x) { var lv = LV[x[2]]; return '<li class="' + (x[1] ? 'd' : '') + '">' + esc(x[0]) +
         (lv ? ' <em class="lv" style="--lc:' + lv[1] + '">' + lv[0] + (x[1] ? '' : ' · pending') + '</em>' : '') + '</li>'; }).join('') + '</ul>' +
