@@ -44,7 +44,7 @@
     // level]. done = 1 ONLY with verifiable evidence. Levels: R research, C code, L lab tests, D devnet, I independent review,
     // P production. Research results are research milestones, never finished features. Single source for the web and the
     // Explorer (both load this file). Updated BY HAND with the evidence (audits/v17-final/REGISTRO_HOJA_DE_RUTA.md).
-    indexUpdated: '2026-12-14',
+    indexUpdated: '2026-12-17',
     progress: [
       { key: "pq", label: "Post-Quantum\nSecurity", short: "PQ", color: "#f472b6", long: "Post-Quantum Security", state: "LAB",
         origin: "Technology adapted to SOST — NIST standard algorithms ML-DSA (FIPS 204) and SLH-DSA (FIPS 205); the policies, profiles and migration are designed for SOST.",
@@ -64,6 +64,8 @@
         ["Voluntary migration of existing coins to post-quantum addresses (lab tests passed)", 1, "L"],
         ["Policy trees: several alternative post-quantum policies behind one address, only the used one revealed (unit tests passed; devnet test queued)", 1, "L"],
         ["Post-quantum k-of-n multisig: up to 15 post-quantum keys, offline co-signing, exactly k signatures per spend; a 2-of-3 spend mined on a devnet, 11 misuse cases refused with their exact reason (devnet 19/0)", 1, "D"],
+        ["Four wallet protection profiles: STANDARD ML-DSA-44, ADVANCED ML-DSA-65, ULTRA ML-DSA-87 and HYBRID ULTRA ML-DSA-87 + SLH-DSA-256s", 0, ""],
+        ["Cryptographic agility for the long term: versioned slots so SHA-384, SHA-512 and future signatures can be added later without a downgrade path or loss of funds", 0, ""],
         ["Adversarial validation in the lab: 36 consensus-level attacks refused (replay, cross-network, edits after signing, downgrade) and about 735 million fuzzing runs with 0 crashes (lab tests passed)", 1, "L"]]
       },
       { key: "pai", label: "Post-AI\nSecurity", short: "AI", color: "#c084fc", long: "Post-AI Security", state: "LAB · PARTLY LIVE",
@@ -245,8 +247,8 @@
         ["Wallet creation: 12 / 24 / 48 selector, both phrases shown and checked separately, guidance to store them in different places (browser test 5/5: two screens, 2 words of each phrase checked, address equal to the command line, no secret in the public registry)", 1, "L"],
         ["Restore from both phrases; one phrase alone can never spend (devnet: the 48 words restore the same account in the browser; phrase A alone opens an empty account)", 1, "L"],
         ["Spend and voluntary migration tested on a V17 devnet (7/7: funded from an existing account, spent from the browser and the command line with both signatures)", 1, "L"],
-        ["Transaction-size reduction with SOST STARK ZK ENGINE aggregation (research)", 0, ""],
-        ["Optional SpectralSign PQ / SpectralKey ULTRA layer, only once proven (research)", 0, ""],
+        ["SOST STARK ZK ENGINE signature aggregation finished and tested before the fork (reserved slot; active only once it is smaller and fast enough)", 0, ""],
+        ["SOST SpectralSign PQ finished and tested before the fork, only as an ADDITIONAL layer: it never replaces the standard ML-DSA / SLH-DSA signatures", 0, ""],
         ["Independent review", 0, ""]]
       },
       { key: "sk", label: "Spectral\nKey", short: "SK", color: "#e879f9", long: "SpectralKey — including SpectralKey MAX 8192", state: "LAB",
@@ -267,7 +269,7 @@
         ["MAX 8192: 8,192-bit secret in 32 independent compartments, same result in Python and in a real browser (13/13, 10/10)", 1, "L"],
         ["Capacity measured: 1,024 bits survive a 3-minute song in WAV, MP3, Opus and AAC (45/45: 9 songs × 5 formats); 2,048 bits are not reliable (25/45)", 1, "L"],
         ["SK-ROOT: an 8,192-bit root secret split into k-of-n sealed shares, any k recover it, fewer reveal nothing (lab 12/12)", 1, "L"],
-        ["8,192 bits inside a normal 3–5 minute song (does not fit yet: shares kept on paper or card)", 0, ""],
+        ["SpectralKey MAX 8192 kept as an option on compatible media (paper, card, file); a song is not required", 0, ""],
         ["Security criteria met", 0, ""],
         ["Wallet integration", 0, ""]]
       },
