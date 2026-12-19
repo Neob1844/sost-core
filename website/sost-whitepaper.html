@@ -1261,6 +1261,14 @@
 <li><strong>Web wallet</strong> limits, content security policy and browser tests passed; ConvergenceX ran 50 attempts per profile with stable results and no undefined-behaviour errors.</li>
 </ul>
 <p><strong>Limits of this validation.</strong> The ARM check ran as a simulation on an x86 processor, not on real ARM hardware. ML-Root final parameters and production verification are not closed. The validation is internal; the release, the activation at block 45,000 and opening the bridge to real funds each still require a separate founder decision.</p>
+<p><strong>Status by component and closure of the independent review (addendum 19, 19 December 2026).</strong> An independent review of the validation package asked for the remaining points to be closed. Each component is reported as <em>built</em> (code in the candidate), <em>tested</em> (own tests), <em>reviewed</em> (independent review) and <em>operational</em> (active on mainnet). <strong>No V17 component is operational yet</strong>: mainnet runs the current rules until block 45,000 and the founder's activation decision.</p>
+<ul>
+<li><strong>Second shadow fork on a recent copy of mainnet</strong> (block 39,621, V17 rules from 39,625): 31 of 31 checks, including exact 70/5/5/20 rewards with the compute market and U services active and conserved, a reorganisation that undoes the market state exactly, and an unmodified current node refusing the first V17 block. The test harness was hardened so that an empty node response can never count as a pass.</li>
+<li><strong>Release build guard:</strong> a check refuses any build with a development, test-only or laboratory option enabled; the reproducible node, wallet CLI and miner binaries contain no test-only code.</li>
+<li><strong>ML-Root epoch proof</strong> (271,485 bytes): it verifies in 17.4 ms with the engine version that produced it and every one of 10 tampered variants is refused; the candidate's verifier, which includes later engine hardening, rejects it as a proof from another engine version, as it should. A new full epoch is being generated with the candidate engine. The D-B beacon stays <strong>off</strong> at block 45,000 and needs its own decision and parameters.</li>
+<li><strong>Entropic rewards:</strong> both the DTD and the Jackpot give exactly one equal chance per eligible mining unit. A residual risk remains and is stated openly: an entity can split its mining across several units (with the 288-block, two-block rule, a miner with 40 % of the hash facing ten honest units would expect about 85 % of these rewards); without bonds, identity checks or weighting this cannot be fully removed.</li>
+<li><strong>Not yet done:</strong> tests on real ARM hardware, and an independent formal verification of the final candidate.</li>
+</ul>
 <h3 id="sec-v17-ucm">E. Useful Compute for third parties (addendum 16, 16 December 2026)</h3>
 <p>The Useful Compute market (UCM-2) in the V17 candidate is application-neutral: consensus records only hashes of a program, of the inputs (a Merkle root over up to 1,048,576 tasks) and of the results, and settles payments from the customer's own deposit. A researcher, university or company can therefore add a new application <strong>without any change to SOST consensus</strong>, by supplying a deterministic WebAssembly program or a checker.</p>
 <div class="tw"><table><thead><tr><th>Verification</th><th>How</th><th>Status</th></tr></thead><tbody>
@@ -1439,6 +1447,11 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v4.8 addendum 19</td>
+<td>19 Dec 2026</td>
+<td>Status by component (built / tested / reviewed / operational; nothing operational yet), second shadow fork on a recent mainnet copy, release build guard, ML-Root proof verification by engine version, residual multi-unit risk stated, open items (real ARM, formal verification)</td>
+</tr>
 <tr>
 <td>v4.8 addendum 18</td>
 <td>19 Dec 2026</td>
