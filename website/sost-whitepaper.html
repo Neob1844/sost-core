@@ -1250,6 +1250,17 @@
 <li><strong>Hash.</strong> Addresses keep the SHA-256 commitment (finding a second policy with the same commitment costs about 2<sup>128</sup> quantum operations). A second, complete address format with a <strong>SHA-512</strong> commitment is built into the candidate with its spending rule fully defined (the revealed policy must match all 64 bytes, then the same standard signatures); it has its own switch, <strong>off</strong> until a separate activation decision, and while it is off such outputs are invalid, so no coin can be sent to an undefined format. SHA-256 addresses stay valid forever: moving to SHA-512 is voluntary. Switching it on is a consensus change: inside this fork if it is set at block 45,000, otherwise a coordinated upgrade.</li>
 </ul>
 <p><strong>Limits.</strong> Larger signatures mean fewer transactions per block for anyone who uses them. The post-quantum wallets have been tested only on development networks. The default profile for long-term custody is an open founder decision.</p>
+<p><strong>Integral validation of the final candidate (addendum 18, 19 December 2026; laboratory and development networks only, not active on mainnet).</strong> The V17 candidate was frozen and validated end to end before any release decision:</p>
+<ul>
+<li><strong>Full test battery:</strong> 240 of 240 suites passed (consensus, post-quantum, adversarial, DTD/Jackpot VDF, assets gate, bridge closed, multisig, reorganisations).</li>
+<li><strong>Reproducible build:</strong> two builds from two different paths produce byte-identical node binaries.</li>
+<li><strong>Full replay from genesis:</strong> the candidate re-validated the real chain to block 35,814 with 0 differences against the current node (35,815 of 35,815 block hashes, supply, historical Jackpot state and 202,551 address-history values of the compared addresses identical), and survived a hard kill and restart.</li>
+<li><strong>Shadow fork:</strong> on an isolated copy of the real mainnet chain, the V17 rules were activated at a test height: supply identity held on every block, the 70/5/5/20 split was exact, a reorganisation across the fork was undone correctly, and an unmodified current node accepted every pre-fork block and refused the first V17 block (31 of 31 checks).</li>
+<li><strong>Development network scenarios:</strong> 16 of 16, including post-quantum block keys, post-quantum spends at level 5, policy trees, post-quantum k-of-n multisig, the keyless VDF escrow of the Jackpot, the DTD VDF, the D-B beacon (including a deliberately faulty verifier being detected), node loss and an attack matrix of modified blocks, each refused by the rule it targets.</li>
+<li><strong>Keyless bridge</strong> on a development network and a local Ethereum test chain: 65 of 65 checks, including the emergency halt, the 1,008-block settlement period and pro-rata exits. No real funds.</li>
+<li><strong>Web wallet</strong> limits, content security policy and browser tests passed; ConvergenceX ran 50 attempts per profile with stable results and no undefined-behaviour errors.</li>
+</ul>
+<p><strong>Limits of this validation.</strong> The ARM check ran as a simulation on an x86 processor, not on real ARM hardware. ML-Root final parameters and production verification are not closed. The validation is internal; the release, the activation at block 45,000 and opening the bridge to real funds each still require a separate founder decision.</p>
 <h3 id="sec-v17-ucm">E. Useful Compute for third parties (addendum 16, 16 December 2026)</h3>
 <p>The Useful Compute market (UCM-2) in the V17 candidate is application-neutral: consensus records only hashes of a program, of the inputs (a Merkle root over up to 1,048,576 tasks) and of the results, and settles payments from the customer's own deposit. A researcher, university or company can therefore add a new application <strong>without any change to SOST consensus</strong>, by supplying a deterministic WebAssembly program or a checker.</p>
 <div class="tw"><table><thead><tr><th>Verification</th><th>How</th><th>Status</th></tr></thead><tbody>
@@ -1428,6 +1439,11 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v4.8 addendum 18</td>
+<td>19 Dec 2026</td>
+<td>Integral validation of the final V17 candidate: full battery, reproducible build, replay from genesis, shadow fork on a copy of mainnet, devnet scenarios, keyless bridge; limits stated (not active)</td>
+</tr>
 <tr>
 <td>v4.8 addendum 16</td>
 <td>16 Dec 2026</td>
