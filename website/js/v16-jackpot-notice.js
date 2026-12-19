@@ -44,7 +44,7 @@
     // level]. done = 1 ONLY with verifiable evidence. Levels: R research, C code, L lab tests, D devnet, I independent review,
     // P production. Research results are research milestones, never finished features. Single source for the web and the
     // Explorer (both load this file). Updated BY HAND with the evidence (audits/v17-final/REGISTRO_HOJA_DE_RUTA.md).
-    indexUpdated: '2026-12-17',
+    indexUpdated: '2026-12-19',
     progress: [
       { key: "pq", label: "Post-Quantum\nSecurity", short: "PQ", color: "#f472b6", long: "Post-Quantum Security", state: "LAB",
         origin: "Technology adapted to SOST — NIST standard algorithms ML-DSA (FIPS 204) and SLH-DSA (FIPS 205); the policies, profiles and migration are designed for SOST.",
@@ -65,7 +65,7 @@
         ["Policy trees: several alternative post-quantum policies behind one address, only the used one revealed (unit tests passed; devnet test queued)", 1, "L"],
         ["Post-quantum k-of-n multisig: up to 15 post-quantum keys, offline co-signing, exactly k signatures per spend; a 2-of-3 spend mined on a devnet, 11 misuse cases refused with their exact reason (devnet 19/0)", 1, "D"],
         ["Four wallet protection profiles: STANDARD ML-DSA-44, ADVANCED ML-DSA-65, ULTRA ML-DSA-87 and HYBRID ULTRA ML-DSA-87 + SLH-DSA-256s", 0, ""],
-        ["Cryptographic agility for the long term: versioned slots so SHA-384, SHA-512 and future signatures can be added later without a downgrade path or loss of funds", 0, ""],
+        ["Cryptographic agility for the long term: versioned slots so SHA-384, SHA-512 and future signatures can be added later without a downgrade path or loss of funds", 1, "L"],
         ["Adversarial validation in the lab: 36 consensus-level attacks refused (replay, cross-network, edits after signing, downgrade) and about 735 million fuzzing runs with 0 crashes (lab tests passed)", 1, "L"]]
       },
       { key: "pai", label: "Post-AI\nSecurity", short: "AI", color: "#c084fc", long: "Post-AI Security", state: "LAB · PARTLY LIVE",
@@ -163,7 +163,7 @@
         ["Broken-verifier safeguard: two conflicting beacons are recorded on chain as proof; epochs then resolve by every node recomputing ML-Root, never by a selectable VDF-only winner (rule changed after the second audit; re-tested on a devnet of the candidate with a deliberately broken test verifier: claims wait for the challenge end, then use the recomputed value, 17/17)", 1, "D"],
         ["No selectable fallback and no blocked prizes: an epoch without a beacon waits, then every node recomputes ML-Root itself (same winner an honest beacon gives; devnet of the candidate: epoch recomputed in the background, prizes claimed, a late beacon refused, 38/38)", 1, "D"],
         ["Final ML-Root parameters (reads per step, memory, delay)", 0, ""],
-        ["Main-size ML-Root epoch measured", 0, ""],
+        ["Main-size ML-Root epoch measured", 1, "L"],
         ["Activation", 0, ""]]
       },
       { key: "uc", label: "Useful\nCompute", short: "UC", color: "#5eead4", long: "SOST Autonomous Useful Compute", state: "LAB",
