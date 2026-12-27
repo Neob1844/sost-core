@@ -23,8 +23,8 @@
     statusLong: 'IN DEVELOPMENT — NOT ACTIVE',
     released: false,                       // no official V17 binaries, tag or checksums exist
     candidate: 'RC17',                     // main V17 candidate (07-Dec-2026): in validation, not frozen, not a release
-    altTarget: 50000,                      // owner 05-Dec-2026: #45,000 preferred, #50,000 alternative; security before any date
-    securityHold: true,                    // activation on hold until the post-quantum / post-AI security review is complete
+    mandatory: true,                       // owner 27-Dec-2026: activation at #45,000 is mandatory; #50,000 is no longer the planned alternative
+    securityHold: true,                    // no release until the post-quantum / post-AI security review is complete
     allocation: [                          // PROPOSED V17 allocation of the block subsidy
       { pct: 70, key: 'pow', label: 'PoW', long: 'Proof-of-Work miners (+ all fees)' },
       { pct: 5,  key: 'dtd', label: 'DTD', long: 'Deterministic Token Distribution' },
@@ -454,9 +454,9 @@
 ' <div class="sost-v17-lines" aria-label="V17 strategic direction">' + lines + '</div>' +
 ' <div class="sost-v17-eq" aria-label="Progress of each V17 security update and tool: completed milestones of the published roadmap">' +
 '  <span class="t"><b>V17 Security Index</b>completed milestones with evidence</span><span class="sost-v17-bars">' + bars + '</span></div>' +
-' <div class="sost-v17-msg"><b>Security first.</b> Activation of V17 is <b>on hold</b> until the post-quantum and post-AI security review is complete: ' +
-'  wallets, signatures, mining identity and the migration of existing coins. Block <b>#' + fmt(V17.target) + '</b> remains the preferred target and <b>#' + fmt(V17.altTarget) + '</b> the alternative &mdash; neither is a mandatory deadline, and any change is announced well in advance, never silently. ' +
-'  Current V16 mining continues normally. <b>No official V17 binaries are available yet.</b> ' +
+' <div class="sost-v17-msg"><b>Security first.</b> Activation of V17 at block <b>#' + fmt(V17.target) + '</b> is <b>mandatory</b>. No release is published until the post-quantum and post-AI security review is complete: ' +
+'  wallets, signatures, mining identity and the migration of existing coins. Any change is announced well in advance, never silently. ' +
+'  Current V16 mining continues normally until block #' + fmt(V17.target) + '. <b>No official V17 binaries are available yet.</b> ' +
 '  <span class="sost-v17-live" data-v17-live></span></div>' +
 ' <div class="sost-v17-body" id="sostV17Body" hidden>' +
 '  <div class="sost-v17-grid">' +
