@@ -74,7 +74,7 @@
         ["Four wallet protection profiles: STANDARD ML-DSA-44, ADVANCED ML-DSA-65, ULTRA ML-DSA-87 and HYBRID ULTRA ML-DSA-87 + SLH-DSA-256s", 0, "", ""],
         ["Cryptographic agility for the long term: versioned slots so SHA-384, SHA-512 and future signatures can be added later without a downgrade path or loss of funds", 1, "L", "M"],
         ["Adversarial validation in the lab: 36 consensus-level attacks refused (replay, cross-network, edits after signing, downgrade) and about 735 million fuzzing runs with 0 crashes (lab tests passed)", 1, "L", "M"],
-        ["Emergency retirement of a broken signature family studied (design study only, no consensus change): lab 74/0 with devnet and mainnet parameters. A retirement cannot protect coins created before it and could lock vaults and multisig coins created after it, so nothing changes at #45,000", 1, "R", "X"]]
+        ["Emergency retirement of a broken signature family studied (design study only, no consensus change): lab 74/0 with devnet and mainnet parameters. The existing retirement table, used as is, cannot protect coins created before a retirement and could lock vaults and multisig coins created after it; recommendation: no change at #45,000 (owner decision pending)", 1, "R", "X"]]
       },
       { key: "pai", label: "Post-AI\nSecurity", short: "AI", color: "#c084fc", long: "Post-AI Security", state: "LAB · PARTLY LIVE",
         origin: "Own SOST technology — Defence design built for SOST on standard primitives (SHA-256, Argon2id).",
@@ -113,7 +113,7 @@
         simple: "The node software and the proof-of-work that every V17 change must pass through before it can ever be activated.",
         tech: "Regression battery, reproducible builds, replay from genesis against the live network, shadow fork and devnet suites. ConvergenceX Spectral is a research line (no change to mining).",
         audit: "Internal reviews only, no external audit. Red team of candidate RC30 (29 Dec 2026): one HIGH regression in the ML-Root recomputation worker (if starting the worker thread fails once, blocks that need it stay deferred until a restart). RC30 is NO-GO for release; the fix RC30b is in progress with red-to-green tests and independent review", activation: "Not active; mining unchanged (V16)", m: [
-        ["Regression battery: 21/21 sections on the previous candidate RC29b (27 Dec 2026); on RC30 (29 Dec) 21 of 22 sections passed and the rollback section, which failed in the test harness, passed after the harness fix (12/12 twice); to be repeated on RC30b", 1, "L", "V", "RC29b tree: job 20261227-093919-audit-comb-0456-r1 VERIFIED_COMPLETE; RC30: job 20261228-164435-rc30-battery-r1 (all sections rc=0 except rollback) + job 20261229-015926-rc30-rollback-r4 VERIFIED_COMPLETE"],
+        ["Regression battery: 21/21 sections on the previous candidate RC29b (27 Dec 2026); on RC30 (29 Dec) 21 of 22 sections passed and the rollback section, which failed in the test harness, passed after the harness fix (12/12 twice); to be repeated on RC30b", 1, "L", "V", "RC29b tree: job 20261227-093919-audit-comb-0456-r1 VERIFIED_COMPLETE; RC30: job 20261228-164435-rc30-battery-r1 FAILED on the rollback section only (all other sections rc=0) + job 20261229-015926-rc30-rollback-r4 VERIFIED_COMPLETE"],
         ["ConvergenceX Transcript V3: from #45,000 every node re-executes the winning attempt in full instead of checking sampled witnesses (0.5 to 1 s and about 13 MB per block on a laptop CPU; 12 real mainnet blocks re-executed; forged or altered proofs rejected; history before #45,000 unchanged; lab tests passed)", 1, "L", "M"],
         ["Transcript V3 determinism checked on a second CPU architecture (ARM)", 0, "", ""],
         ["Reproducible build", 1, "L", "M"],
@@ -184,7 +184,7 @@
         ["CPU ONLY / GPU ONLY / FULL executor on real hardware", 1, "L", "M"],
         ["Included in the V17 candidate", 1, "L", "M"],
         ["Customers protected when a provider withholds its result: automatic dispute (95/95)", 1, "L", "M"],
-        ["Proof that a real catalogue job was computed exactly: a STARK proof that every int8 matrix product is correct, bound to the job's input and to the job (lab 156/0; independent attack reviews 104/0 and 1,902/0; about 121 bits of proven security; experimental client option outside consensus, no payments)", 1, "L", "X"],
+        ["Proof that a real catalogue job was computed exactly: a STARK proof that every int8 matrix product is correct, bound to the job's input and to the job (lab 156/0, current version 576/0; independent attack reviews 104/0 and 1,902/0; about 121 bits proven in the random-oracle model; experimental client option outside consensus, no payments)", 1, "L", "X"],
         ["Public testnet", 0, "", ""],
         ["Real commercial payments", 0, "", ""]]
       },
@@ -199,7 +199,7 @@
         ["Integration into the V17 candidate: keyless, closed on mainnet (candidate tests passed)", 1, "L", "M"],
         ["Contract test suite 227/227, every relay variant (lab)", 1, "L", "M"],
         ["Size margin under the Ethereum contract limit raised from 132 to 669 bytes with typed errors, same checks (lab 227/227)", 1, "L", "M"],
-        ["Full end-to-end devnet test of the keyless bridge on the current candidate RC30 (68/68, 29 Dec 2026; also passed on RC29b); deposits stay closed and real funds remain NO-GO", 1, "D", "V", "RC30: job 20261229-023509-vrub-rc30-bridge VERIFIED_COMPLETE (WSOST_KEYLESS_DEVNET_E2E 68/68, ARV ctest, C7-61 green); RC29b tree: job 20261227-093919-audit-comb-0456-r1 (step arve2e rc=0)"],
+        ["Full end-to-end devnet test of the keyless bridge on the current candidate RC30 (68/68, 29 Dec 2026; also passed on RC29b); deposits stay closed and real funds remain NO-GO", 1, "D", "V", "RC30: job 20261229-023509-vrub-rc30-bridge VERIFIED_COMPLETE (WSOST_KEYLESS_DEVNET_E2E 68/68, ARV ctest, C7-61 green); RC29b: job 20261227-203238-vrub-rc29b-bridge-r2 VERIFIED_COMPLETE"],
         ["Critical reviews closed", 0, "", ""],
         ["Real funds", 0, "", ""]]
       },
@@ -469,10 +469,10 @@
 '  <span class="t"><b>V17 Security Index</b>completed milestones with evidence</span><span class="sost-v17-bars">' + bars + '</span></div>' +
 ' <div class="sost-v17-stl" aria-label="Status of the completed milestones">Status of completed milestones: ' + stLegend + '. Validated = verified lab job on the current candidate (' + V17.candidate + '), on the previous candidate where stated, or on the component' + (STN.A ? '' : '; no external audit yet') + '.</div>' +
 ' <div class="sost-v17-msg"><b>Security first.</b> Activation of V17 at block <b>#' + fmt(V17.target) + '</b> is <b>mandatory</b>. ' +
-'  Estimated date: about <b>' + V17.estimate + '</b>, recomputed every day from the public block height (an estimate, not a fixed date: it moves with the real block rate). ' +
+'  Estimated date: about <b>' + V17.estimate + '</b>, computed on 29 Dec 2026 from the public block height and the 7-day block rate (an estimate, not a fixed date: it moves with the real block rate). ' +
 '  Official V17 binaries will be published only after the final candidate passes validation, including the post-quantum and post-AI security review ' +
 '  (wallets, signatures, mining identity and the migration of existing coins); target ' + V17.binariesTarget + '. <b>No official V17 binaries are available yet.</b> ' +
-'  Current V16 mining continues normally. Any change is announced well in advance, never silently. ' +
+'  If the final candidate does not pass validation, no release is published and V16 continues. Current V16 mining continues normally. Any change is announced well in advance, never silently. ' +
 '  <span class="sost-v17-live" data-v17-live></span></div>' +
 ' <div class="sost-v17-body" id="sostV17Body" hidden>' +
 '  <div class="sost-v17-grid">' +
