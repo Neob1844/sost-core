@@ -22,7 +22,10 @@
     status: 'IN DEVELOPMENT',
     statusLong: 'IN DEVELOPMENT — NOT ACTIVE',
     released: false,                       // no official V17 binaries, tag or checksums exist
-    candidate: 'RC17',                     // main V17 candidate (07-Dec-2026): in validation, not frozen, not a release
+    candidate: 'RC30',                     // current V17 candidate (378da69cc, tree dd803fd06): in validation, not frozen, not a release; NO-GO for release until the fix RC30b
+    candidateNote: 'a red-team finding is being fixed in RC30b',
+    estimate: '21\u201322 January 2027',  // #45,000 estimate from the daily public-height computation (audits/v17-final/evidence/mainnet_height_daily.tsv, 27/28/29-Dec)
+    binariesTarget: '15 January 2027',     // target only: binaries are published after the final candidate passes validation
     mandatory: true,                       // owner 27-Dec-2026: activation at #45,000 is mandatory; #50,000 is no longer the planned alternative
     securityHold: true,                    // no release until the post-quantum / post-AI security review is complete
     allocation: [                          // PROPOSED V17 allocation of the block subsidy
@@ -46,8 +49,9 @@
     // Explorer (both load this file). Updated BY HAND with the evidence (audits/v17-final/REGISTRO_HOJA_DE_RUTA.md).
     // Owner 27-12-2026: element 4 = status level of a completed milestone: X experimental, M implemented, V validated,
     // A externally audited ('' while pending). V ONLY with a VERIFIED_COMPLETE job id (element 5): on the current
-    // candidate RC29b (dc6f9acf3, or its identical tree) or a component-level lab job. A ONLY if an external party did it.
-    indexUpdated: '2026-12-27',
+    // candidate RC30 (378da69cc, tree dd803fd06), on the previous candidate RC29b (dc6f9acf3) when the text says so, or a
+    // component-level lab job. A ONLY if an external party did it. Updated 29-12-2026 (RC30 validations, red team, studies).
+    indexUpdated: '2026-12-29',
     progress: [
       { key: "pq", label: "Post-Quantum\nSecurity", short: "PQ", color: "#f472b6", long: "Post-Quantum Security", state: "LAB",
         origin: "Technology adapted to SOST — NIST standard algorithms ML-DSA (FIPS 204) and SLH-DSA (FIPS 205); the policies, profiles and migration are designed for SOST.",
@@ -69,7 +73,8 @@
         ["Post-quantum k-of-n multisig: up to 15 post-quantum keys, offline co-signing, exactly k signatures per spend; a 2-of-3 spend mined on a devnet, 11 misuse cases refused with their exact reason (devnet 19/0)", 1, "D", "M"],
         ["Four wallet protection profiles: STANDARD ML-DSA-44, ADVANCED ML-DSA-65, ULTRA ML-DSA-87 and HYBRID ULTRA ML-DSA-87 + SLH-DSA-256s", 0, "", ""],
         ["Cryptographic agility for the long term: versioned slots so SHA-384, SHA-512 and future signatures can be added later without a downgrade path or loss of funds", 1, "L", "M"],
-        ["Adversarial validation in the lab: 36 consensus-level attacks refused (replay, cross-network, edits after signing, downgrade) and about 735 million fuzzing runs with 0 crashes (lab tests passed)", 1, "L", "M"]]
+        ["Adversarial validation in the lab: 36 consensus-level attacks refused (replay, cross-network, edits after signing, downgrade) and about 735 million fuzzing runs with 0 crashes (lab tests passed)", 1, "L", "M"],
+        ["Emergency retirement of a broken signature family studied (design study only, no consensus change): lab 74/0 with devnet and mainnet parameters. A retirement cannot protect coins created before it and could lock vaults and multisig coins created after it, so nothing changes at #45,000", 1, "R", "X"]]
       },
       { key: "pai", label: "Post-AI\nSecurity", short: "AI", color: "#c084fc", long: "Post-AI Security", state: "LAB · PARTLY LIVE",
         origin: "Own SOST technology — Defence design built for SOST on standard primitives (SHA-256, Argon2id).",
@@ -107,12 +112,12 @@
         origin: "Own SOST technology — The SOST node and the ConvergenceX proof-of-work are SOST’s own code and design; SHA-256 and secp256k1 are standards.",
         simple: "The node software and the proof-of-work that every V17 change must pass through before it can ever be activated.",
         tech: "Regression battery, reproducible builds, replay from genesis against the live network, shadow fork and devnet suites. ConvergenceX Spectral is a research line (no change to mining).",
-        audit: "Internal review only", activation: "Not active; mining unchanged (V16)", m: [
-        ["Regression battery 238/238 on an earlier candidate (15 Dec 2026); to be repeated on the final candidate", 1, "L", "V", "RC29b tree: job 20261227-093919-audit-comb-0456-r1 VERIFIED_COMPLETE (21/21 steps rc=0, ctest included; tree identical to dc6f9acf3)"],
+        audit: "Internal reviews only, no external audit. Red team of candidate RC30 (29 Dec 2026): one HIGH regression in the ML-Root recomputation worker (if starting the worker thread fails once, blocks that need it stay deferred until a restart). RC30 is NO-GO for release; the fix RC30b is in progress with red-to-green tests and independent review", activation: "Not active; mining unchanged (V16)", m: [
+        ["Regression battery: 21/21 sections on the previous candidate RC29b (27 Dec 2026); on RC30 (29 Dec) 21 of 22 sections passed and the rollback section, which failed in the test harness, passed after the harness fix (12/12 twice); to be repeated on RC30b", 1, "L", "V", "RC29b tree: job 20261227-093919-audit-comb-0456-r1 VERIFIED_COMPLETE; RC30: job 20261228-164435-rc30-battery-r1 (all sections rc=0 except rollback) + job 20261229-015926-rc30-rollback-r4 VERIFIED_COMPLETE"],
         ["ConvergenceX Transcript V3: from #45,000 every node re-executes the winning attempt in full instead of checking sampled witnesses (0.5 to 1 s and about 13 MB per block on a laptop CPU; 12 real mainnet blocks re-executed; forged or altered proofs rejected; history before #45,000 unchanged; lab tests passed)", 1, "L", "M"],
         ["Transcript V3 determinism checked on a second CPU architecture (ARM)", 0, "", ""],
         ["Reproducible build", 1, "L", "M"],
-        ["Replay from genesis, 35,815 blocks, identical to the running network (on an earlier candidate; to be repeated on the final candidate)", 1, "L", "V", "RC29b tree: job 20261227-093919-audit-comb-0456-r1 VERIFIED_COMPLETE (full replay #0..#41,049, V16 vs candidate)"],
+        ["Replay of mainnet from genesis to #41,049, identical to the running network, on RC29b (27 Dec) and RC30 (29 Dec); to be repeated on RC30b", 1, "L", "V", "RC29b tree: job 20261227-093919-audit-comb-0456-r1 VERIFIED_COMPLETE (full replay #0..#41,049, V16 vs candidate); RC30: replay section rc=0 in job 20261228-164435-rc30-battery-r1"],
         ["Shadow fork on a real copy of mainnet: 31/31 on an earlier candidate; pending on the current candidate", 0, "", ""],
         ["Devnet end-to-end suite: DTD, Jackpot, post-quantum migration (54/54)", 1, "D", "M"],
         ["Full sync from genesis to the mainnet tip (35,814 blocks, 0 rejections) on an earlier candidate; to be repeated on the final candidate", 1, "L", "M"],
@@ -179,6 +184,7 @@
         ["CPU ONLY / GPU ONLY / FULL executor on real hardware", 1, "L", "M"],
         ["Included in the V17 candidate", 1, "L", "M"],
         ["Customers protected when a provider withholds its result: automatic dispute (95/95)", 1, "L", "M"],
+        ["Proof that a real catalogue job was computed exactly: a STARK proof that every int8 matrix product is correct, bound to the job's input and to the job (lab 156/0; independent attack reviews 104/0 and 1,902/0; about 121 bits of proven security; experimental client option outside consensus, no payments)", 1, "L", "X"],
         ["Public testnet", 0, "", ""],
         ["Real commercial payments", 0, "", ""]]
       },
@@ -193,7 +199,7 @@
         ["Integration into the V17 candidate: keyless, closed on mainnet (candidate tests passed)", 1, "L", "M"],
         ["Contract test suite 227/227, every relay variant (lab)", 1, "L", "M"],
         ["Size margin under the Ethereum contract limit raised from 132 to 669 bytes with typed errors, same checks (lab 227/227)", 1, "L", "M"],
-        ["Full end-to-end devnet test of the keyless bridge (61/61) on an earlier candidate (RC20, before fixes C7-01/C7-58/C7-61); to be re-run on the new candidate; deposits stay closed", 1, "D", "V", "RC29b tree: job 20261227-093919-audit-comb-0456-r1 VERIFIED_COMPLETE (step arve2e = keyless devnet E2E, rc=0)"],
+        ["Full end-to-end devnet test of the keyless bridge on the current candidate RC30 (68/68, 29 Dec 2026; also passed on RC29b); deposits stay closed and real funds remain NO-GO", 1, "D", "V", "RC30: job 20261229-023509-vrub-rc30-bridge VERIFIED_COMPLETE (WSOST_KEYLESS_DEVNET_E2E 68/68, ARV ctest, C7-61 green); RC29b tree: job 20261227-093919-audit-comb-0456-r1 (step arve2e rc=0)"],
         ["Critical reviews closed", 0, "", ""],
         ["Real funds", 0, "", ""]]
       },
@@ -202,7 +208,7 @@
         simple: "Represent real assets on SOST under rules the owner fixes at creation — including how they can be protected if keys are stolen.",
         tech: "Issuance, transfer restrictions, freeze/recovery powers declared at genesis; keyless opening gate. New (lab): owner-configured freeze (none, 24 h to 365 days, custom or indefinite) with an independent recovery set.",
         audit: "Internal review only", activation: "Issuance OFF until regulatory GO", m: [
-        ["Issuance, freeze and recovery rules", 1, "L", "V", "Component lab: job 20261227-101409-vrub27-ua-rwa-r2 VERIFIED_COMPLETE (RWA devnet E2E 46/0, 0456de7dd binaries)"],
+        ["Issuance, freeze and recovery rules", 1, "L", "V", "RC30: job 20261229-023508-vrub-rc30-rwa VERIFIED_COMPLETE (RWA devnet E2E 46/0); earlier component lab: job 20261227-101409-vrub27-ua-rwa-r2 (46/0, 0456de7dd binaries)"],
         ["Included in the V17 candidate", 1, "L", "M"],
         ["Studio simulator on the web", 1, "P", "X"],
         ["Keyless opening gate: only miner signalling can open it, no administrative keys (devnet 28/28)", 1, "D", "M"],
@@ -273,7 +279,7 @@
         ["Capacity measured: 1,024 bits survive a 3-minute song in WAV, MP3, Opus and AAC (45/45: 9 songs × 5 formats); 2,048 bits are not reliable (25/45)", 1, "L", "X"],
         ["SK-ROOT: an 8,192-bit root secret split into k-of-n sealed shares, any k recover it, fewer reveal nothing (lab 12/12)", 1, "L", "X"],
         ["SpectralKey MAX 8192 kept as an option on compatible media (paper, card, file); a song is not required", 0, "", ""],
-        ["Security criteria met", 0, "", ""],
+        ["Security criteria met (in progress: two medium review findings closed in the lab on 28\u201329 Dec \u2014 epoch-seed agreement in real devnet end-to-end tests, and the distributed key generation; an independent adversarial review is still open)", 0, "", ""],
         ["Wallet integration", 0, "", ""]]
       },
       { key: "ska", label: "SK\nAutonomous", short: "SK-A", color: "#f0abfc", long: "SK-AUTONOMOUS and SK-EASY — unlock in seconds", state: "LAB",
@@ -461,10 +467,12 @@
 ' <div class="sost-v17-lines" aria-label="V17 strategic direction">' + lines + '</div>' +
 ' <div class="sost-v17-eq" aria-label="Progress of each V17 security update and tool: completed milestones of the published roadmap">' +
 '  <span class="t"><b>V17 Security Index</b>completed milestones with evidence</span><span class="sost-v17-bars">' + bars + '</span></div>' +
-' <div class="sost-v17-stl" aria-label="Status of the completed milestones">Status of completed milestones: ' + stLegend + '. Validated = verified lab job on the current candidate or component' + (STN.A ? '' : '; no external audit yet') + '.</div>' +
-' <div class="sost-v17-msg"><b>Security first.</b> Activation of V17 at block <b>#' + fmt(V17.target) + '</b> is <b>mandatory</b>. No release is published until the post-quantum and post-AI security review is complete: ' +
-'  wallets, signatures, mining identity and the migration of existing coins. Any change is announced well in advance, never silently. ' +
-'  Current V16 mining continues normally until block #' + fmt(V17.target) + '. <b>No official V17 binaries are available yet.</b> ' +
+' <div class="sost-v17-stl" aria-label="Status of the completed milestones">Status of completed milestones: ' + stLegend + '. Validated = verified lab job on the current candidate (' + V17.candidate + '), on the previous candidate where stated, or on the component' + (STN.A ? '' : '; no external audit yet') + '.</div>' +
+' <div class="sost-v17-msg"><b>Security first.</b> Activation of V17 at block <b>#' + fmt(V17.target) + '</b> is <b>mandatory</b>. ' +
+'  Estimated date: about <b>' + V17.estimate + '</b>, recomputed every day from the public block height (an estimate, not a fixed date: it moves with the real block rate). ' +
+'  Official V17 binaries will be published only after the final candidate passes validation, including the post-quantum and post-AI security review ' +
+'  (wallets, signatures, mining identity and the migration of existing coins); target ' + V17.binariesTarget + '. <b>No official V17 binaries are available yet.</b> ' +
+'  Current V16 mining continues normally. Any change is announced well in advance, never silently. ' +
 '  <span class="sost-v17-live" data-v17-live></span></div>' +
 ' <div class="sost-v17-body" id="sostV17Body" hidden>' +
 '  <div class="sost-v17-grid">' +
@@ -476,7 +484,7 @@
 '    <li>Miner coinbase maturity ' + fmt(V17.maturity.participant) + ' / ' + fmt(V17.maturity.other) + ' blocks per UTXO</li>' +
 '    <li>P2P, reorg and consensus hardening; multisig</li>' +
 '    <li>Mandatory security gates for release-critical tests</li>' +
-'    <li>Current candidate: <b>' + V17.candidate + '</b> &mdash; in validation; not frozen and not a release</li></ul></div>' +
+'    <li>Current candidate: <b>' + V17.candidate + '</b> &mdash; in validation; not frozen and not a release; ' + V17.candidateNote + '</li></ul></div>' +
 '   <div class="sost-v17-box off"><h4>Developed, closed to the public</h4><ul>' +
 '    <li>Useful Compute marketplace (lab only)</li><li>Universal Assets (public issuance OFF)</li>' +
 '    <li>SOST&harr;wSOST bridge (1:1 mint/burn, no pre-mint, closed to real funds)</li></ul></div>' +
