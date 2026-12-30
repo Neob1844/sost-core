@@ -14,7 +14,7 @@ K=~/.ssh/sost_webdeploy
 PUB=$(cat "$K.pub")
 scp -q "$HERE/sost-web-deploy" "root@$HOST:/tmp/sost-web-deploy.new"
 ssh "root@$HOST" "set -e
-TS=\$(date -u +%Y%m%d_%H%M%S); B=/opt/sost/web-backups; mkdir -p \$B && chmod 700 \$B
+TS=\$(date -u +%Y%m%d_%H%M%S); B=/opt/sost/web-backups; mkdir -p \$B
 # back up everything this installer overwrites (script, sudoers entry, sostdeploy authorized_keys) before touching it
 [ ! -f /usr/local/sbin/sost-web-deploy ] || cp -p /usr/local/sbin/sost-web-deploy \$B/sost-web-deploy.bak-\$TS
 [ ! -f /etc/sudoers.d/sost-web-deploy ] || cp -p /etc/sudoers.d/sost-web-deploy \$B/sudoers-sost-web-deploy.bak-\$TS
