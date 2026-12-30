@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style id="sost-global-zoom">html{zoom:1.0}</style>
+<!-- M26 favicon + icon pack -->
+<link rel="icon" href="/favicon.ico?v=fv20261117" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=fv20261117">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=fv20261117">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=fv20261117">
+<link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png?v=fv20261117">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=fv20261117">
+<link rel="manifest" href="/site.webmanifest?v=sl20261114a">
+<meta name="theme-color" content="#05070a">
+<!-- M26 OG / Twitter fallback -->
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta charset="UTF-8">
+<link rel="canonical" href="https://sostcore.com/sost-whitepaper-v4.8-historical.html">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOST Whitepaper v4.8 (historical, 28 Nov 2026)</title>
+<meta name="description" content="Sovereign Stock Token - SOST technical whitepaper v4.8, 28 November 2026: ConvergenceX PoW, cASERT, exact supply 4,669,201.54789641 SOST, 50% miner / 50% DTD since #25,000, V17 target #45,000 (in development, not active), SOST-wSOST Atomic Bridge integrated in V17 with exposure zero (no wSOST deployed).">
+<meta name="keywords" content="SOST whitepaper, ConvergenceX whitepaper, proof of work whitepaper, metals reserve (historical, no longer funded) whitepaper, cASERT, constitutional protocol">
+<meta name="author" content="SOST">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SOST Whitepaper v4.8 (28 Nov 2026)">
+<meta property="og:description" content="Sovereign Stock Token - SOST technical whitepaper v4.8, 28 November 2026. Current rules; V17 proposal for block #45,000 (not active) with the SOST-wSOST Atomic Bridge integrated at exposure zero (no wSOST deployed).">
+<meta property="og:url" content="https://sostcore.com/sost-whitepaper.html">
+<meta property="og:site_name" content="SOST">
+<meta property="og:image" content="https://sostcore.com/og-sost-logo.png?v=sl20261113">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SOST Whitepaper v4.8 (28 Nov 2026)">
+<meta name="twitter:description" content="Sovereign Stock Token - SOST technical whitepaper v4.8, 28 November 2026. Current rules; V17 proposal for block #45,000 (not active) with the SOST-wSOST Atomic Bridge integrated at exposure zero (no wSOST deployed).">
+<meta name="twitter:image" content="https://sostcore.com/og-sost-logo.png?v=sl20261113">
+<style>
+  :root {
+    --bg-deep: #000000;
+    --bg-panel: #050505;
+    --bg-card: #0a0a0a;
+    --bg-hover: #111111;
+    --border-dim: #1a1a1a;
+    --border-med: #2a2a2a;
+    --border-bright: #3a3a3a;
+    --red-primary: #fb010d;
+    --red-bright: #ff2d3b;
+    --red-dim: #8b1a22;
+    --red-glow: #fb010d33;
+    --red-subtle: #fb010d18;
+    --green-primary: #4ade80;
+    --green-dim: #22c55e44;
+    --cyan-primary: #22d3ee;
+    --cyan-dim: #22d3ee33;
+    --red-accent: #fb010d;
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --text-dim: #64748b;
+    --text-muted: #475569;
+    --font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+    --font-display: 'Space Grotesk', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-med) var(--bg-deep);
+  }
+
+  body {
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 60px, var(--border-dim) 60px, var(--border-dim) 61px),
+      repeating-linear-gradient(90deg, transparent, transparent 60px, var(--border-dim) 60px, var(--border-dim) 61px);
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(0,0,0,0.94);
+    border-bottom: 1px solid var(--border-dim);
+    backdrop-filter: blur(16px);
+    padding: 12px 0;
+  }
+  nav .container{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;flex-wrap:wrap;}
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--text-primary);
+    letter-spacing: 2px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-logo .brand-sost {
+    color: var(--red-primary);font-size:1.76em}
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 13.2px;
+    font-weight: 400;
+    padding: 4px 10px;
+    border-radius: 4px;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .nav-links a:hover {
+    color: var(--text-primary);
+    background: var(--bg-card);
+  }
+  .nav-links a.active {
+
+    color: var(--red-primary);
+    background: var(--red-subtle);
+    border-bottom: none;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    padding: 80px 0 60px;
+    border-bottom: 1px solid var(--border-dim);
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 300px;
+    background: radial-gradient(ellipse 80% 50% at 20% 0%, rgba(230,57,70,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-size: 11px;
+    color: var(--red-primary);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-label::before {
+    content: '//';
+    color: var(--text-muted);
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+  }
+  .hero h1 span {
+    color: var(--red-primary);
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: var(--text-secondary);
+    max-width: 680px;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .protocol-badge {
+    margin-top: 32px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    border: 1px solid var(--border-med);
+    border-radius: 6px;
+    background: var(--bg-card);
+    font-size: 11px;
+  }
+  .protocol-badge .tag {
+    color: var(--green-primary);
+    font-weight: 600;
+  }
+  .protocol-badge .sep {
+    color: var(--text-muted);
+  }
+  .protocol-badge .val {
+    color: var(--text-secondary);
+  }
+
+  /* ---- DOWNLOAD BAR ---- */
+  .download-bar {
+    margin-top: 24px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .dl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: 1px solid var(--red-dim);
+    border-radius: 5px;
+    background: linear-gradient(135deg, rgba(230,57,70,0.12), rgba(230,57,70,0.04));
+    color: var(--red-primary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+  .dl-btn:hover {
+    background: linear-gradient(135deg, rgba(230,57,70,0.22), rgba(230,57,70,0.10));
+    border-color: var(--red-primary);
+    box-shadow: 0 0 16px rgba(230,57,70,0.15);
+    transform: translateY(-1px);
+  }
+  .dl-btn svg {
+    width: 14px; height: 14px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .dl-btn.secondary {
+    border-color: var(--border-med);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+  }
+  .dl-btn.secondary:hover {
+    border-color: var(--border-bright);
+    color: var(--text-primary);
+    box-shadow: none;
+  }
+
+  /* ---- SECTION ---- */
+  .section {
+    padding: 64px 0;
+    border-bottom: 1px solid var(--border-dim);
+  }
+  .section-header {
+    margin-bottom: 40px;
+  }
+  .section-id {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+  }
+  .section-title .accent {
+    color: var(--red-primary);
+  }
+
+  /* ---- SPEC BLOCK ---- */
+  .spec-block {
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    transition: border-color 0.3s;
+  }
+  .spec-block:hover {
+    border-color: var(--border-med);
+  }
+  .spec-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-dim);
+    background: var(--bg-panel);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .spec-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .spec-icon {
+    width: 10px; height: 10px;
+    border-radius: 2px;
+  }
+  .spec-icon.red { background: var(--red-primary); box-shadow: 0 0 8px var(--red-glow); }
+  .spec-icon.green { background: var(--green-primary); box-shadow: 0 0 6px var(--green-dim); }
+  .spec-icon.cyan { background: var(--cyan-primary); box-shadow: 0 0 6px var(--cyan-dim); }
+
+  .spec-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-primary);
+    letter-spacing: 0.5px;
+  }
+  .spec-tag {
+    font-size: 10px;
+    color: var(--text-muted);
+    padding: 2px 8px;
+    border: 1px solid var(--border-dim);
+    border-radius: 3px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .spec-tag.consensus { color: var(--green-primary); border-color: var(--green-dim); }
+  .spec-tag.overlay { color: var(--cyan-primary); border-color: var(--cyan-dim); }
+  .spec-tag.immutable { color: var(--red-primary); border-color: var(--red-glow); }
+
+  .spec-body {
+    padding: 20px;
+  }
+  .spec-desc {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+
+  /* ---- CODE TABLE ---- */
+  .code-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+  .code-table tr {
+    border-bottom: 1px solid var(--border-dim);
+    transition: background 0.15s;
+  }
+  .code-table tr:last-child { border-bottom: none; }
+  .code-table tr:hover { background: var(--bg-hover); }
+  .code-table td {
+    padding: 8px 12px;
+    vertical-align: top;
+  }
+  .code-table .key {
+    color: var(--red-primary);
+    font-weight: 500;
+    white-space: nowrap;
+    width: 240px;
+    min-width: 180px;
+  }
+  .code-table .val {
+    color: var(--text-secondary);
+    font-weight: 300;
+  }
+  .code-table .val code {
+    color: var(--green-primary);
+    background: rgba(34, 197, 94, 0.08);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+  }
+  .code-table .val .comment {
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  /* ---- ARCH DIAGRAM ---- */
+  .arch-flow {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin: 32px 0;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  .arch-node {
+    flex: 1;
+    min-width: 160px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    padding: 20px 16px;
+    text-align: center;
+    position: relative;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+  .arch-node:first-child { border-radius: 8px 0 0 8px; }
+  .arch-node:last-child { border-radius: 0 8px 8px 0; }
+  .arch-node:hover {
+    border-color: var(--red-primary);
+    z-index: 2;
+    transform: translateY(-2px);
+  }
+  .arch-node::after {
+    content: '→';
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 14px;
+    z-index: 3;
+  }
+  .arch-node:last-child::after { display: none; }
+  .arch-node .node-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+  }
+  .arch-node .node-name {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+  .arch-node .node-detail {
+    font-size: 11px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  /* ---- CODE SNIPPET ---- */
+  .code-snippet {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-dim);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    overflow-x: auto;
+    font-size: 11px;
+    line-height: 1.8;
+    position: relative;
+  }
+  .code-snippet::before {
+    content: attr(data-label);
+    position: absolute;
+    top: 0; right: 0;
+    background: var(--border-dim);
+    color: var(--text-muted);
+    font-size: 10px;
+    padding: 2px 10px;
+    border-radius: 0 6px 0 4px;
+    letter-spacing: 1px;
+  }
+  .code-snippet .kw { color: var(--cyan-primary); }
+  .code-snippet .fn { color: var(--red-primary); }
+  .code-snippet .str { color: var(--green-primary); }
+  .code-snippet .num { color: var(--red-primary); }
+  .code-snippet .cmt { color: var(--text-muted); font-style: italic; }
+
+  /* ---- MODE GRID ---- */
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .mode-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-dim);
+    border-radius: 6px;
+    padding: 16px;
+    transition: border-color 0.3s;
+  }
+  .mode-card:hover { border-color: var(--border-med); }
+  .mode-card .mode-name {
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mode-card .mode-name .indicator {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+  }
+  .mode-card .mode-params {
+    font-size: 11px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+  .mode-card .mode-params span {
+    color: var(--text-secondary);
+  }
+
+  /* ---- PRINCIPLE CARDS ---- */
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .principle-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    border-radius: 8px;
+    padding: 24px;
+    transition: border-color 0.3s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .principle-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--card-accent, var(--red-primary));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .principle-card:hover {
+    border-color: var(--border-med);
+    transform: translateY(-2px);
+  }
+  .principle-card:hover::before { opacity: 1; }
+  .principle-card .p-label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+  .principle-card .p-desc {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    padding: 48px 0;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  footer a {
+    color: var(--red-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  footer a:hover { color: var(--red-primary); }
+  .footer-logo {
+    width: 32px; height: 32px;
+    margin: 0 auto 12px;
+    opacity: 0.4;
+    filter: grayscale(0.3);
+  }
+
+  /* ---- ANIMATIONS ---- */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeUp 0.6s ease forwards;
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+  .delay-4 { animation-delay: 0.4s; }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 768px) {
+    .hero { padding: 48px 0 40px; }
+    .section { padding: 40px 0; }
+    .arch-flow { flex-direction: column; }
+    .arch-node { border-radius: 0 !important; }
+    .arch-node:first-child { border-radius: 8px 8px 0 0 !important; }
+    .arch-node:last-child { border-radius: 0 0 8px 8px !important; }
+    .arch-node::after {
+      content: '↓';
+      right: 50%; top: auto; bottom: -8px;
+      transform: translateX(50%);
+    }
+    .code-table .key { width: auto; min-width: 140px; }
+    .nav-links { display: none; width:100%; } .nav-links.open { display:flex; } .nav-hamburger { display:block; }
+    .download-bar { flex-direction: column; }
+  }
+
+  /* === CANONICAL NAV CSS === */
+  nav { position: sticky; top: 0; z-index: 100; background: rgba(0,0,0,0.94); border-bottom: 1px solid var(--border-dim); backdrop-filter: blur(16px); padding: 12px 0; }
+  nav .container{ display: flex; align-items: center; justify-content: space-between; gap: 16px;flex-wrap:wrap;}
+  .nav-logo { font-family: var(--font-display); font-weight: 700; font-size: 26px; color: var(--text-primary); letter-spacing: 3px; text-decoration: none; display: flex; align-items: center; gap: 14px; }
+  .nav-logo .brand-sost { color: var(--red-primary);font-size:1.76em}
+  .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+  .nav-links a { color: var(--text-dim); text-decoration: none; font-size: 13.2px; font-weight: 400; padding: 4px 10px; border-radius: 4px; transition: all 0.2s; letter-spacing: 0.5px; white-space: nowrap; }
+  .nav-links a:hover { color: var(--text-primary); background: rgba(255,255,255,0.05); }
+  .nav-links a.active { color: var(--red-primary); border-bottom: 1px solid var(--red-primary); }
+  .nav-hamburger { display: none; background: none; border: 1px solid var(--border-dim); color: var(--text-dim); font-size: 20px; padding: 4px 8px; cursor: pointer; border-radius: 4px; line-height: 1; }
+  @media (max-width: 768px) { .nav-hamburger { display: block; } .nav-links { display: none; width: 100%; } .nav-links.open { display: flex; } }
+  /* === END NAV CSS === */
+@keyframes dexBtnRainbow{0%{background-position:0% center}100%{background-position:200% center}}@keyframes dexBtnGlow{0%,100%{box-shadow:0 0 16px rgba(245,158,11,0.5),0 0 32px rgba(74,222,128,0.2)}50%{box-shadow:0 0 24px rgba(245,158,11,0.8),0 0 48px rgba(74,222,128,0.4),0 0 64px rgba(192,132,252,0.3)}}@keyframes asBtnGlow{0%,100%{box-shadow:0 0 10px rgba(255,212,0,.45),0 0 18px rgba(123,45,126,.3)}50%{box-shadow:0 0 26px rgba(255,212,0,1),0 0 52px rgba(123,45,126,.75),0 0 80px rgba(91,42,94,.5)}}
+</style>
+
+<script src="js/security.js?v=v576"></script>
+<script src="js/nav-toggle.js?v=rs20261112g-f20261117d"></script>
+<link rel="stylesheet" href="css/atomix-btn.css?v=v481">
+<link rel="preload" href="fonts/goldman-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/sost-wordmark.css?v=v569">
+<!-- u-skin (DIRECTIVA 4D §5-E) -->
+<link rel="stylesheet" href="universe/core/u-legacy-skin.css">
+<script>(function(c){c.add('u-skin-pre');addEventListener('load',function(){if(!c.contains('u-skin'))c.remove('u-skin-pre')})})(document.documentElement.classList)</script>
+<link rel="preload" href="fonts/inter-latin-wght400-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/spacegrotesk-500-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="universe/core/u-type.css?v=id30000">
+<style>
+.wp{max-width:980px;margin:0 auto;padding:0 24px 60px;position:relative;z-index:1}
+.wp-hero{padding:36px 0 18px;border-bottom:1px solid var(--border-dim);margin-bottom:22px}
+.wp-hero h1{font-family:var(--font-display);font-size:clamp(26px,5vw,42px);letter-spacing:.02em;line-height:1.15}
+.wp-hero h1 b{color:var(--red-primary)}
+.wp-hero .sub{color:#e3b23c;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-top:8px}
+.wp-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.wp-meta a,.wp-meta span{font-size:12px;border:1px solid var(--border-med);border-radius:8px;padding:6px 10px;color:var(--text-secondary);text-decoration:none}
+.wp-meta a:hover{border-color:var(--red-primary);color:#fff}
+.wp-toc{position:static;z-index:auto;backdrop-filter:none;background:var(--bg-card);border:1px solid var(--border-dim);border-radius:10px;padding:14px 18px;margin:0 0 26px}
+.wp-toc b{font-size:12px;letter-spacing:.14em;color:var(--text-dim)}
+.wp-toc ol{margin:8px 0 0 18px;columns:2;column-gap:28px;font-size:13px}
+.wp-toc a{color:var(--cyan-primary);text-decoration:none}
+.wp h2{font-family:var(--font-display);font-size:22px;margin:38px 0 12px;padding-top:8px;border-top:1px solid var(--border-dim);color:#fff;scroll-margin-top:150px}
+.wp h3{font-size:15px;margin:22px 0 8px;color:#e3b23c}
+.wp p,.wp li{color:var(--text-primary);font-size:14px}
+.wp p{margin:0 0 12px}.wp ul,.wp ol{margin:0 0 12px 22px}
+.wp hr{border:0;border-top:1px solid var(--border-dim);margin:22px 0}
+.wp blockquote{border-left:3px solid var(--red-primary);background:rgba(251,1,13,.06);padding:10px 16px;margin:0 0 14px;border-radius:0 8px 8px 0}
+.wp code{font-size:12.5px;color:#fda4af;word-break:break-all}
+.wp .tw{overflow-x:auto;margin:0 0 16px;border:1px solid var(--border-dim);border-radius:8px}
+.wp table{border-collapse:collapse;width:100%;font-size:13px}
+.wp th,.wp td{padding:8px 10px;border-bottom:1px solid var(--border-dim);text-align:left;vertical-align:top}
+.wp th{background:#0d0d0d;color:var(--text-secondary);font-weight:600}
+.st{display:inline-block;white-space:nowrap;font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:1px 6px;border-radius:4px;border:1px solid}
+.st-ok{color:#4ade80;border-color:#22c55e66}.st-prop{color:#fbbf24;border-color:#f59e0b66}.st-lab{color:#67e8f9;border-color:#22d3ee66}
+.st-plan{color:#c4b5fd;border-color:#8b5cf666}.st-def{color:#94a3b8;border-color:#64748b88}.st-ret{color:#fca5a5;border-color:#ef444466}.st-blk{color:#fb923c;border-color:#f9731666}
+@media(max-width:640px){.wp-toc ol{columns:1}.wp{padding:0 16px 40px}.wp th,.wp td{padding:6px 7px;font-size:12px}}
+@media print{nav,footer,.swap-retired-notice{display:none!important}}
+@media print{@page{size:A4;margin:16mm 15mm}html,body{background:#fff!important;color:#111!important;font-size:10.5pt!important}*{background:transparent!important;color:#111!important;box-shadow:none!important;text-shadow:none!important;-webkit-text-fill-color:#111!important}a{color:#0645ad!important;-webkit-text-fill-color:#0645ad!important}main.wp,.wp-hero{max-width:none!important;padding:0!important;margin:0!important;border:0!important}.wp-meta span,.wp-meta a{border:0!important;padding:0 8px 0 0!important;display:inline!important}.wp-hero h1{font-size:22pt!important}table,th,td{border-color:#999!important}.st{border:1px solid #666!important}canvas,.bg,.stars,#stars{display:none!important}}
+</style>
+</head>
+<body>
+
+
+
+
+
+
+<nav>
+  <div class="container">
+    <a href="sost-explorer.html" class="nav-logo">
+      <img src="universe/assets/brand/sost-eye-256.png?v=sl20261113" alt="SOST" style="height:110px;width:110px;object-fit:cover;filter:drop-shadow(0 0 12px rgba(251,1,13,.95)) drop-shadow(0 0 30px rgba(251,1,13,.6))"><span><span class="brand-sost">SOST</span></span>
+    </a>
+    <a href="casert-spec.html" style="flex:1 1 0;display:flex;justify-content:center;align-items:center;text-decoration:none;" title="ConvergenceX — memory-hard PoW">
+      <img src="convergencex-logo.png?v=v392" alt="ConvergenceX" style="width:110px;height:110px;border-radius:20%;object-fit:contain;filter:drop-shadow(0 0 12px rgba(34,211,238,.95)) drop-shadow(0 0 30px rgba(34,211,238,.6));image-rendering:-webkit-optimize-contrast">
+    </a>
+    
+      <!-- 4th nav icon: open the SOST 2-minute intro video in a modal -->
+      <a href="sost-dex.html" class="atomix-btn" style="display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:110px;height:110px;min-width:110px;border-radius:20%;border:1px solid #a855f7;text-decoration:none;line-height:1;flex:0 0 auto;" title="Atomic Swap DEX" aria-label="Atomic Swap DEX"><span class="atomix-icon" style="font-size:34px;font-weight:900;margin-bottom:2px">&#9883;</span><span class="atomix-label" style="font-size:11px;font-weight:700;letter-spacing:.5px;text-align:center">ATOMIC<br>SWAP DEX</span></a>
+    <button class="nav-hamburger" onclick="this.nextElementSibling.classList.toggle('open')">&#9776;</button>
+    <div class="nav-links">
+            <a href="javascript:void(0)" data-watch="1" onclick="openSv()" title="Watch · SOST videos">▶ Watch</a>
+            <a href="index.html">Home</a>
+      <a href="sost-protocol-spec.html">Layer 1</a>
+      <a href="sost-genesis.html">Genesis</a>
+      <a href="sost-technology.html">Technology</a>
+      <a href="sost-transactions.html">Transactions</a>
+      <a href="sost-gold-reserve.html">Gold model (discarded)</a>
+      <a href="sost-reference.html" style="color:#e3b23c">Gold reference (info only)</a>
+      <a href="sost-tokenomics.html">Tokenomics</a>
+      <a href="sost-roadmap.html">Roadmap</a>
+      <a href="sost-protocol-spec.html">Protocol Spec</a>
+      <a href="sost-whitepaper.html" class="active">Whitepaper</a>
+      <a href="sost-mine.html" style="color:var(--red-primary)">Mine</a>
+      <a href="sost-network-status.html">Network</a>
+      <a href="sost-mining-calculator.html">Calculator</a>
+      <a href="sost-why-no-pools.html">Why No Pools</a>
+      <a href="sost-getting-started.html">Getting Started</a>
+      <a href="sost-quickstart.html">Quick Start</a>
+      <a href="sost-community.html">Community</a>
+      <a href="sost-foundation.html">Governance</a>
+      <a href="sost-foundation-balances.html">Governance Balances</a>
+      <a href="sost-e2e.html" style="color:var(--green-primary)">E2E Protocol</a>
+      <!-- DEX link replaced by rainbow button next to logo -->
+      <a href="sost-gold-dex.html">Atomic Swap DEX</a>
+      <a href="sost-security.html">Security</a>
+      <a href="sost-faq.html">FAQ</a>
+      <a href="protocol-registry.html" style="color:#d946ef">Protocol Registry</a>
+      <a href="casert-spec.html">cASERT</a>
+      <a href="sost-explorer.html" style="color:#fbbf24">Explorer</a>
+      <a href="sost-help.html">Help</a>
+      <a href="sost-miner-troubleshooter.html">Troubleshooter</a>
+      <a href="sost-markets.html">Markets <span style="display:inline-block;font-size:7px;color:#4ade80;background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.25);border-radius:3px;padding:1px 4px;vertical-align:middle;margin-left:2px;letter-spacing:0.5px;font-weight:600;line-height:1;text-shadow:0 0 6px rgba(74,222,128,0.4);">LIVE</span></a>
+      <a href="sost-infrastructure.html">Infrastructure</a>
+      <a href="sost-otc.html" style="color:var(--green-primary)">OTC / P2P</a>
+      <a href="sost-wallet.html" style="color:#fb010d">Wallet</a>
+      <a href="universe/install.html" style="color:var(--cyan-primary)">📱 App</a>
+      <a href="sost-talk.html" style="color:var(--gold)"><span style="color:var(--red-primary)">SOST</span> Talk</a>
+      <a href="sost-contact.html">Contact</a>
+    </div>
+  </div>
+</nav>
+<div id="wpHistoricalBanner" role="note" style="max-width:1100px;margin:16px auto 0;padding:0 24px;position:relative;z-index:5"><div style="background:#1a1203;border:1px solid #5c4410;border-left:4px solid #e3b23c;border-radius:10px;padding:12px 16px;color:#f5d98b;font-size:13px;line-height:1.6"><b>HISTORICAL DOCUMENT — whitepaper v4.8 (28 November 2026, addenda to 29 December 2026).</b> Content kept as published on sostcore.com on 29 December 2026. It is superseded by <a href="sost-whitepaper.html" style="color:#fff">whitepaper v4.9 (30 December 2026)</a>. This version was written for a V17 activation at block #45,000; the activation height is now <b>#50,000</b>. It does not yet state the 32-bit block-timestamp limit (7 February 2106) described in v4.9. The PDF of this version is <a href="whitepaper-v4.8-historical.pdf" style="color:#fff">whitepaper-v4.8-historical.pdf</a>.</div></div>
+<main class="wp"><span id="adaptive-node-participation"></span><span id="research-wsost-grv2"></span><span id="research-atomic-bridge"></span><span id="research-horizon"></span><span id="pow-control"></span><span id="pow-control-three-layers"></span><span id="sec-sacs"></span><span id="sec-trading"></span><span id="sec-codebase"></span><span id="btc-eth-sost"></span><span id="sost-vs-btc-eth"></span><header class="wp-hero"><h1>Sovereign Stock Token - <b>SOST</b><br>Technical Whitepaper</h1>
+<div class="sub">Version 4.8 · 28 November 2026</div>
+<div class="wp-meta"><span>Data at block #37,179</span><span>Production rules: V16 (release V30000)</span><span>V17: target #45,000, in development, not active</span>
+<a href="whitepaper.pdf">PDF</a><a href="sost-whitepaper-v4.7-historical.html">v4.7 (historical)</a><a href="sost-whitepaper-v4.6-historical.html">v4.6 (historical)</a><a href="whitepaper-reader.html">Full historical whitepaper</a><a href="whitepaper-v4.0-historical.pdf">v4.0 PDF (historical)</a></div></header><div class="swap-retired-notice" role="alert" style="position:relative;z-index:5;margin:0 0 18px;box-sizing:border-box;padding:12px 16px;border:1px solid #5a1418;border-left:4px solid #fb010d;border-radius:10px;background:#2a0606;color:#ffb3b3;font-size:13.5px;font-weight:600;line-height:1.6;text-align:left">&#9940; SECURITY NOTICE — RETIRED: The affected HTLC atomic swap contracts have been retired following a security finding (H-01). Do not use these contracts or send funds to them. Public atomic swaps are not currently authorized. <span style="font-weight:400;opacity:.85">Reference: security advisory 2026-10-30, finding F-1 (published as H-01).</span></div><nav class="wp-toc" aria-label="Contents"><b>CONTENTS</b><ol><li><a href="#sec-notices">Important notices</a></li><li><a href="#sec-summary">1. Summary</a></li><li><a href="#sec-status">2. Feature status (12 December 2026)</a></li><li><a href="#sec-consensus">3. Consensus</a></li><li><a href="#sec-supply">4. Monetary policy and supply</a></li><li><a href="#sec-dtd">5. Block reward and the DTD</a></li><li><a href="#sec-reserve">6. Gold Funding Vault and PoPC Pool</a></li><li><a href="#sec-upgrades">7. Network upgrades (history)</a></li><li><a href="#sec-decentralization">8. Decentralisation (measured)</a></li><li><a href="#sec-v17">9. V17 — BLOCK #45,000: PROPOSED CONSENSUS UPGRADE</a></li><li><a href="#research-bridge-status">10. SOST–wSOST ATOMIC BRIDGE (INTEGRATED IN V17, EXPOSURE ZERO)</a></li><li><a href="#sec-assets">11. Universal Assets (native assets)</a></li><li><a href="#sec-wallet">12. Wallet and Digital Vault</a></li><li><a href="#sec-positioning">13. Gold reference (unit of account)</a></li><li><a href="#sec-security">14. Security and risks</a></li><li><a href="#sec-verify">15. How to verify</a></li><li><a href="#sec-stark-engine">16. SOST STARK ZK ENGINE (research track)</a></li><li><a href="#sec-revisions">Revision history</a></li></ol></nav><p><strong>Revision:</strong> whitepaper v4.8, 28 November 2026. It supersedes whitepaper v4.7 (16 November 2026), which was written for a #40,000 target; v4.7 and the earlier versions stay available as historical documents.</p>
+<p id="wp-update-45000"><strong>What changed since v4.7:</strong> the V17 target is block <strong>#45,000</strong> (owner decision of 26&ndash;27 November 2026; #40,000 is obsolete); the SOST&ndash;wSOST Atomic Bridge (1:1 lock/mint and burn/release, no pre-mint) is integrated in the V17 candidate with exposure fixed at zero; data refreshed to block #37,179. The 70/5/5/20 allocation and the 4,669,201.54789641 SOST maximum supply are unchanged.</p>
+<p><strong>Data as of:</strong> mainnet block #37,179 (2026-11-28 19:08 UTC), read from the public read-only node RPC on 2026-11-28. Section 8 keeps the window table measured at block #35,246 (15 November 2026) and adds the figures at #37,179.</p>
+<p><strong>Code references:</strong></p>
+<ul>
+<li>production node: tag <code>v30000-final.1</code>, commit <code>59a4e666</code>;</li>
+<li>V17 candidate: <strong>RC15</strong>, commit <code>076762f1</code>, the main candidate (founder decision of 28 November 2026). It is RC14 plus a stricter bridge incident rule, a permissionless light-client keeper and a single-path transaction parser; its build is reproducible and its mainnet unit tests pass (202/202 with UCM-2 on and off). Its complete validation is in progress; it is not frozen and not a release. RC14 (commit <code>5bac7c82</code>) is kept as a technical reference. Neither is published;</li>
+<li>repository: <code>github.com/Neob1844/sost-core</code>.</li>
+</ul>
+<hr />
+<h2 id="sec-notices">Important notices</h2>
+<ul>
+<li><strong>Not a MiCAR white paper.</strong> This document is not a crypto-asset white paper within the meaning of Regulation (EU) 2023/1114 (MiCAR). It has not been notified to, reviewed by or approved by any competent authority.</li>
+<li><strong>Not an offer.</strong> It is a technical description of experimental open-source software. It is not an offer to the public, an invitation to invest or investment advice.</li>
+<li><strong>No exchange approval.</strong> No exchange (CEX or otherwise) has approved, reviewed or endorsed SOST or this document. Any listing application is preliminary, and its outcome is unknown.</li>
+<li><strong>No ERC-20 token exists.</strong> The SOST&ndash;wSOST Atomic Bridge is integrated in the V17 candidate with exposure fixed at zero, but no wSOST contract is deployed and no wSOST address exists.</li>
+<li><strong>No market price.</strong> SOST is not listed on any exchange and has no market price. SOST gives no shares, equity, debt, dividends, profit participation, voting rights or redemption rights.</li>
+<li><strong>No backing, no gold commitments.</strong> SOST is not backed by gold or any external asset, has no gold reserves, no obligation to acquire, hold or contribute gold, XAUT or PAXG, no peg, no convertibility and gives no right to redeem anything. DTD and the DTD Jackpot distribute SOST itself; they are not backing mechanisms.</li>
+<li><strong>Statuses.</strong> Every feature below carries one: <strong><span class="st st-ok">ACTIVE</span></strong> (in force on mainnet today) · <strong><span class="st st-prop">PROPOSED</span></strong> (in the V17 candidate, not active) · <strong><span class="st st-lab">LAB</span></strong> (implemented and tested only in a laboratory) · <strong><span class="st st-plan">PLANNED</span></strong> (design) · <strong><span class="st st-def">DEFERRED</span></strong> (in code, switched off on mainnet) · <strong><span class="st st-ret">RETIRED</span></strong> · <strong><span class="st st-blk">BLOCKED</span></strong> (cannot proceed until stated conditions are met).</li>
+</ul>
+<hr />
+<h2 id="sec-summary">1. Summary</h2>
+<ul>
+<li>SOST is an independent Layer-1 proof-of-work blockchain. Mainnet has run since 15 March 2026 18:00 UTC, with no premine and no ICO.</li>
+<li>Blocks target 600 seconds. Their proof of work is <strong>ConvergenceX</strong>, a memory-hard, sequential function about 8 GB in size.</li>
+<li>Emission decays smoothly by a factor of e^−1/4 per epoch of 131,553 blocks, towards a maximum of <strong>4,669,201.54789641 SOST</strong>.</li>
+<li>Since block #25,000 every block pays 50 % to its miner and 50 % to the <strong>DTD</strong> (Deterministic Token Distribution), an entropic selection among recent miners.</li>
+<li>A proposed upgrade, <strong>V17</strong>, would change this to 70 % miner / 5 % DTD / 5 % Jackpot accumulator / 20 % Useful Compute Vault from block #45,000. It is <strong>not active and not released</strong>. <em>Update 30 November 2026:</em> the V17 objective is to activate Useful Compute (UCM-2) and the Vault at #45,000, subject to final validation; the candidate code contains the switch, off in the default build until the release is approved.</li>
+<li>Integrated in the V17 candidate: the SOST&ndash;wSOST Atomic Bridge (lock&rarr;mint, burn&rarr;release, no pre-mint) with exposure fixed at zero; real funds NO-GO (section 10).</li>
+</ul>
+<h2 id="sec-status">2. Feature status (12 December 2026)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ConvergenceX PoW, cASERT difficulty (bitsQ + Equalizer)</td>
+<td><span class="st st-ok">ACTIVE</span></td>
+</tr>
+<tr>
+<td>Reward 50 % miner / 50 % DTD (since #25,000)</td>
+<td><span class="st st-ok">ACTIVE</span></td>
+</tr>
+<tr>
+<td>DTD Jackpot V2 (since #30,000), funded by the frozen reserve</td>
+<td><span class="st st-ok">ACTIVE</span></td>
+</tr>
+<tr>
+<td>Gold Funding Vault / PoPC Pool emission (25 % + 25 %, blocks 0–24,999)</td>
+<td><span class="st st-ret">RETIRED</span>; balances frozen by consensus</td>
+</tr>
+<tr>
+<td>PoPC custody commitments</td>
+<td>paused / legacy</td>
+</tr>
+<tr>
+<td>V17 upgrade at #45,000 (70/5/5/20, J, U — Vault and UCM-2 planned to activate at #45,000, subject to final validation —, DTD-F1, Transcript V3, native multisig, Atomic Bridge at exposure zero)</td>
+<td><span class="st st-prop">PROPOSED</span>, not released</td>
+</tr>
+<tr>
+<td>Post-quantum signatures (ML-DSA, SLH-DSA; NIST levels 1, 3 and 5, policy trees, post-quantum mining identity)</td>
+<td><span class="st st-prop">PROPOSED</span> in V17, not released; current coins stay spendable with ECDSA</td>
+</tr>
+<tr>
+<td>Native assets / Universal Assets layer</td>
+<td><span class="st st-def">DEFERRED</span> on mainnet (fail-closed)</td>
+</tr>
+<tr>
+<td>Asset activation gate (keyless: miners signal over a 2,016-block window, 90 % threshold, then a 2,016-block notice before arming; earliest arm height #45,000; no keys and no power to restrict, cancel or rotate. Replaces the earlier 2-of-3 bootstrap design)</td>
+<td><span class="st st-lab">LAB</span> only, switched off</td>
+</tr>
+<tr>
+<td>SOST ↔ wSOST Atomic Bridge (consensus side) and wSOST ERC-20</td>
+<td><span class="st st-prop">PROPOSED</span> in V17 with exposure zero; no wSOST contract deployed; <span class="st st-blk">BLOCKED</span> for real funds</td>
+</tr>
+<tr>
+<td>Web wallet (self-custodial)</td>
+<td><span class="st st-ok">ACTIVE</span></td>
+</tr>
+<tr>
+<td>Multisig addresses (<code>sostms1…</code>)</td>
+<td>not active on mainnet</td>
+</tr>
+<tr>
+<td>HTLC atomic swap contracts affected by finding H-01</td>
+<td><span class="st st-ret">RETIRED</span> — do not use</td>
+</tr>
+<tr>
+<td>Independent external security audit</td>
+<td>none performed</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sec-consensus">3. Consensus</h2>
+<h3>3.1 Proof of work: ConvergenceX</h3>
+<ul>
+<li>Each attempt runs 100,000 sequential rounds over a 32×32 integer problem.</li>
+<li>It uses a 4 GB dataset and a 4 GB scratchpad. Memory reads depend on the running state, and a program is generated per block.</li>
+<li>A stability check closes the attempt. The result is a 32-byte commitment.</li>
+<li>The reference miner is CPU-oriented; consensus does not enforce CPU-only mining.</li>
+<li>Verification needs only a few megabytes.</li>
+</ul>
+<h3>3.2 Difficulty: cASERT</h3>
+<p>cASERT combines two independent controls:</p>
+<ul>
+<li><strong>bitsQ</strong> (Q16.16 fixed point, integer-only, per block) sets how rare a winning commitment must be.</li>
+<li>The <strong>Equalizer</strong> selects one of 43 hardness profiles (E7 easing … B0 normal … H35 maximum). That profile sets the stability parameters every attempt must satisfy.</li>
+</ul>
+<p>Every node recomputes both values and rejects a block that declares anything else.</p>
+<h3>3.3 Chain selection and finality</h3>
+<ul>
+<li>Nodes follow the valid chain with the most cumulative work.</li>
+<li>Reorganisations deeper than 500 blocks are rejected.</li>
+<li>On exactly equal cumulative work a node keeps the tip it saw first. V17 proposes TB-1: from #45,000, equal-work tips are ordered by a deterministic hash so every node picks the same one (section B). TB-1 only breaks ties; it never overrides more work and does not reduce what a majority of the hash power can do.</li>
+<li>Coinbase outputs mature after 1,000 blocks. (V17 proposes 5,000 blocks for the miner reward of a miner that is not a DTD node participant; see section B.)</li>
+<li>Hard-coded checkpoints in the source release fix the early history: 14 checkpoints, up to block #3,554.</li>
+<li>Beyond those checkpoints, security is probabilistic proof of work. There is no validator quorum and no miner vote. A party with a majority of the hash power can produce a heavier chain (see §8).</li>
+</ul>
+<h3>3.4 Block identity</h3>
+<ul>
+<li>Since #7,100 every block carries a mandatory miner public key and a Schnorr (BIP-340) signature (SbPoW).</li>
+<li>The DTD uses this as the miner's on-chain identity.</li>
+</ul>
+<h2 id="sec-supply">4. Monetary policy and supply</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit</td>
+<td>1 SOST = 100,000,000 stocks</td>
+</tr>
+<tr>
+<td>Initial reward R0</td>
+<td>7.85100863 SOST per block</td>
+</tr>
+<tr>
+<td>Epoch</td>
+<td>131,553 blocks (≈ 2.5 years)</td>
+</tr>
+<tr>
+<td>Decay per epoch</td>
+<td>q = e^−1/4 ≈ 0.7788, integer fixed point (≈ 9 % per year, no halvings)</td>
+</tr>
+<tr>
+<td>Last epoch paying a subsidy</td>
+<td>81 (1 stock per block)</td>
+</tr>
+<tr>
+<td><strong>Maximum emission (sum of the schedule)</strong></td>
+<td><strong>466,920,154,789,641 stocks = 4,669,201.54789641 SOST</strong></td>
+</tr>
+<tr>
+<td>Validation cap <code>SUPPLY_MAX_STOCKS</code></td>
+<td>466,920,160,910,299 stocks — a technical upper bound the schedule never reaches (difference 0.06120658 SOST, never issued)</td>
+</tr>
+<tr>
+<td>Emitted by block #37,179 (schedule; equals the node's reported supply)</td>
+<td>291,900.50086340 SOST (6.25 % of the maximum); circulating outside the frozen reserves: 227,926.21439068 SOST</td>
+</tr>
+<tr>
+<td>Premine / ICO</td>
+<td>none</td>
+</tr>
+</tbody>
+</table></div>
+<p>The maximum is often rounded to "≈ 4,669,201 SOST", which corresponds to Feigenbaum's δ × 10⁶. Fees create no supply.</p>
+<h2 id="sec-dtd">5. Block reward and the DTD</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Heights</th>
+<th>Rule</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–24,999</td>
+<td>normal blocks 50 % miner / 25 % Gold Funding Vault / 25 % PoPC Pool; from #7,100, entropic selection blocks 50 % miner / 50 % DTD</td>
+<td><span class="st st-ret">RETIRED</span></td>
+</tr>
+<tr>
+<td><strong>25,000 onwards</strong></td>
+<td><strong>every block: 50 % miner / 50 % DTD of subsidy + fees</strong>; 0 % to the vault and pool</td>
+<td><strong><span class="st st-ok">ACTIVE</span></strong></td>
+</tr>
+<tr>
+<td>45,000 onwards (if V17 is adopted)</td>
+<td>70 % miner / 5 % DTD / 5 % J / 20 % U (withheld); fees 100 % to the miner</td>
+<td><span class="st st-prop">PROPOSED</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Normal DTD (<span class="st st-ok">ACTIVE</span>)</strong></p>
+<ul>
+<li>Each block entropic selections one winner, uniformly, among addresses that produced a signed block in the last 288 blocks.</li>
+<li>Cooldown rules apply. An unpaid share rolls over.</li>
+<li>An anti-dominance rule excludes any address with ≥ 10 % of the last 288 blocks. Since #30,000 it is armed only when at least 11 distinct miners are in that window. Today the window holds 2, so the rule is not armed.</li>
+</ul>
+<p><strong>DTD Jackpot V2 (<span class="st st-ok">ACTIVE</span> since #30,000)</strong></p>
+<ul>
+<li>Paid every 288 blocks since #25,290: base 100 SOST, cap 500 SOST, with rollover.</li>
+<li>It is funded only by the frozen reserve (§6).</li>
+<li>A winner needs ≥ 3 PoW blocks in the last 2,016, an active <code>NODE_BIND</code> and heartbeats in 3 of the last 4 epochs.</li>
+<li>Weight is linear in PoW blocks, so running more nodes adds no weight.</li>
+</ul>
+<h2 id="sec-reserve">6. Gold Funding Vault and PoPC Pool</h2>
+<ul>
+<li><strong>History.</strong> Until block #24,999 consensus sent 25 % of each normal block to the Gold Funding Vault and 25 % to the PoPC Pool.</li>
+<li><strong>Since #25,000 (<span class="st st-ok">ACTIVE</span>).</strong> Both receive nothing. Their balances form a frozen consensus reserve ("H"), which only the DTD Jackpot spends.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Address</th>
+<th>Balance on 2026-11-15 (public RPC)</th>
+<th>UTXOs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gold Funding Vault <code>sost11a9c6fe1de076fc31c8e74ee084f8e5025d2bb4d</code></td>
+<td>32,337.91815416 SOST</td>
+<td>16,508</td>
+</tr>
+<tr>
+<td>PoPC Pool <code>sost1d876c5b8580ca8d2818ab0fed393df9cb1c3a30f</code></td>
+<td>32,336.36831856 SOST</td>
+<td>16,475</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>These balances are not gold, not a peg and not a redemption fund. "50/25/25" describes only blocks 0–24,999; it is not the current rule.</li>
+<li>Custody of the keys of these addresses is to be confirmed by the founder.</li>
+<li><strong>Discarded plans, not in force and carrying no commitment:</strong> a tokenized-gold reserve, conversion of vault SOST to XAUT/PAXG, and allocation of vault SOST to exchange listings. SOST has no gold reserves and no obligation to acquire, hold or contribute gold, XAUT or PAXG. Any use of these balances other than the consensus Jackpot rule would require a network-adopted consensus change.</li>
+</ul>
+<h2 id="sec-upgrades">7. Network upgrades (history)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Height</th>
+<th>Upgrade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,450 – 5,175</td>
+<td>early cASERT calibration upgrades (V2–V6)</td>
+</tr>
+<tr>
+<td>7,000 / 7,100</td>
+<td>cASERT V11; SbPoW signed blocks and the DTD entropic selection (phase 2)</td>
+</tr>
+<tr>
+<td>7,350</td>
+<td>V12 difficulty relief cascade</td>
+</tr>
+<tr>
+<td>12,000 / 12,100</td>
+<td>V13: full Equalizer range E7–H35, 30 s future-timestamp cap, DTD anti-dominance and SbPoW-activity gates</td>
+</tr>
+<tr>
+<td>15,000</td>
+<td>V14 validation hardening</td>
+</tr>
+<tr>
+<td>16,000 / 17,000</td>
+<td>V14.5 native HTLC claim/refund rules; V14.7 relay/policy flag-day for atomic-swap transactions</td>
+</tr>
+<tr>
+<td>25,000</td>
+<td>V15: DTD on every block, vault/pool emission stopped, Historical Jackpot from #25,290</td>
+</tr>
+<tr>
+<td>30,000</td>
+<td>V16 (release V30000): DTD Jackpot V2; native assets kept deferred</td>
+</tr>
+<tr>
+<td>45,000</td>
+<td>V17 — proposed, see §9 (the earlier #40,000 target is obsolete)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every rule change so far has been a hard fork at an announced height, adopted by the nodes that run the release. No party can change the rules of nodes that do not upgrade.</p>
+<h2 id="sec-decentralization">8. Decentralisation (measured)</h2>
+<p><strong>At block #37,179 (28 November 2026):</strong> the top producing address mined 65.10 % of the last 1,000 blocks and the top two 95.70 %. The table below is the measurement at block #35,246 (15 November 2026).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Window to #35,246</th>
+<th>Producing addresses</th>
+<th>Top address</th>
+<th>Top two</th>
+<th>Nakamoto coefficient</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>last 288 blocks</td>
+<td>2</td>
+<td>93.06 %</td>
+<td>100 %</td>
+<td>1</td>
+</tr>
+<tr>
+<td>last 2,016 blocks</td>
+<td>51</td>
+<td>73.16 %</td>
+<td>97.56 %</td>
+<td>1</td>
+</tr>
+<tr>
+<td>last 30 days (4,320 blocks)</td>
+<td>52</td>
+<td>52.75 %</td>
+<td>96.45 %</td>
+<td>1</td>
+</tr>
+<tr>
+<td>all time</td>
+<td>230</td>
+<td>22.81 %</td>
+<td>—</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Addresses are not miners.</strong> One operator can use many addresses, so 230 producing addresses do not mean 230 miners. The number of independent operators cannot be derived from the chain and is likely lower.</li>
+<li>Block production is currently highly concentrated. A single majority producer could reorganise up to 500 blocks.</li>
+<li>The public node had 4 inbound peers when this revision was measured.</li>
+<li>The only operating DNS seed runs on the same server as the website and the public node.</li>
+</ul>
+<h2 id="sec-v17">9. V17 — BLOCK #45,000: PROPOSED CONSENSUS UPGRADE</h2>
+<p>The target was moved from #40,000 to <strong>#45,000</strong> on 26&ndash;27 November 2026. #45,000 is planned as the last hard fork; the only alternative height prepared is #50,000.</p>
+<blockquote>
+<p><strong>Status: <span class="st st-prop">PROPOSED</span>, NOT YET ACTIVE.</strong></p>
+<ul>
+<li>No V17 release, tag, binary or checksum has been published.</li>
+<li>Activation needs a published release, adopted by validating nodes and miners before block #45,000. The release decision depends on the P0 criteria below.</li>
+</ul>
+</blockquote>
+<h3>A. V16 — <span class="st st-ok">ACTIVE</span> TODAY</h3>
+<ul>
+<li>50 % miner / 50 % DTD of subsidy + fees.</li>
+<li>DTD Jackpot V2 funded only by the frozen reserve.</li>
+<li>Winner seeds derived from the block id.</li>
+<li>ConvergenceX Transcript V2.</li>
+<li>No native multisig; native assets deferred.</li>
+<li>Maturity 1,000 blocks; reorg cap 500.</li>
+</ul>
+<h3>B. V17 — <span class="st st-prop">PROPOSED</span>, NOT YET ACTIVE</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Proposed rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block reward</td>
+<td>70 % miner / 5 % DTD / 5 % Jackpot accumulator J / 20 % Useful Compute vault U (DTD, J and U rounded down; the miner takes the remainder). U has no address and no key. In the v4.8 candidate U is withheld while Useful Compute is off; <em>update 30 November 2026:</em> Useful Compute and the Vault are planned to activate at #45,000, subject to final validation</td>
+</tr>
+<tr>
+<td>Fees</td>
+<td>100 % to the block miner</td>
+</tr>
+<tr>
+<td>J</td>
+<td>integer consensus balance with no address, key or custodian. Jackpots pay from the frozen reserve first, then from J</td>
+</tr>
+<tr>
+<td>Jackpot entropic selection</td>
+<td>equal probability: every eligible miner (NODE_BIND, heartbeats, at least 2 valid blocks in the last 288 blocks, the same window as the normal DTD: candidate rule chosen on 15 December 2026, not active until the final go-ahead) holds exactly one entry, whatever its hashrate, blocks or balance (rule of 15-12-2026, lab tests passed, not active). The prize goes to a keyless escrow; a class-group VDF (2<sup>32</sup> sequential steps) over the entropic selection seed decides the winner, and a permissionless claim pays the winner exactly the escrowed amount after 1,000 blocks. No expiry, no re-selection; the chain never waits for the proof</td>
+</tr>
+<tr>
+<td>Winner seed (DTD-F1)</td>
+<td>from the PoW commitment, so re-signing a block cannot change a winner</td>
+</tr>
+<tr>
+<td>Normal DTD eligibility</td>
+<td>an active <code>NODE_BIND</code>, the heartbeat rule and at least 2 blocks mined in the last 288 blocks (candidate rule chosen on 15 December 2026, not active until the final go-ahead); one entry per eligible miner, exactly the same probability (the recent-winner cooldown and the 10&nbsp;% dominance exclusion are retired)</td>
+</tr>
+<tr>
+<td>Proof of work</td>
+<td>Transcript V3: full re-execution of every block proof</td>
+</tr>
+<tr>
+<td>Miner reward maturity</td>
+<td>1,000 blocks if the block's miner is a DTD node participant at that block (an active <code>NODE_BIND</code> and the heartbeat rule, the same test as normal DTD eligibility); 5,000 blocks otherwise. It applies only to the miner output, is fixed when the output is created and is never re-evaluated. Fees are paid inside the miner output, so they follow the same maturity (decision D10, approved 15 November 2026: fees and subsidy are not separated). DTD, Jackpot and every output created before #45,000 keep 1,000</td>
+</tr>
+<tr>
+<td>Fork choice on equal work (TB-1)</td>
+<td>The chain with the most cumulative work still wins. Only when two tips have exactly equal work and both are at or above #45,000, every node picks the one whose <code>SHA-256("SOST/fork-choice/tiebreak/v1" ‖ block id)</code> is lower, instead of the first one it saw. This is fork choice only: no block becomes valid or invalid because of it</td>
+</tr>
+<tr>
+<td>Native multisig</td>
+<td>M-of-N (N ≤ 15), <code>sostms1…</code> addresses</td>
+</tr>
+<tr>
+<td>Limits</td>
+<td>1 MB, 65,536 transactions and 12,000 signature checks per block. Worst case measured in the lab (11 Dec 2026): the signatures of the most expensive possible block verify in at most about 0.6 s on one laptop core; a block full of post-quantum signatures costs about 0.12 s, because the 1 MB limit admits few large signatures</td>
+</tr>
+<tr>
+<td>Unchanged</td>
+<td>schedule and maximum supply, reorg cap 500, most-work selection</td>
+</tr>
+<tr>
+<td>Not included</td>
+<td>public issuance of native assets (see section 11), opening of the bridge to real funds (the bridge rules are included, but its exposure is fixed at zero; see section 10), any change to reserves or keys, the per-epoch difficulty rule D&prime; in chain selection (kept as research: after a sharp hashrate drop it could leave intervals of several hours between blocks for two to three days)</td>
+</tr>
+<tr>
+<td>Node hardening (not consensus)</td>
+<td>block relay and sync liveness, tip polling, deferred proof-of-work checks with limits, recovery after failed reorganisations, peer penalties. These help nodes follow the existing most-work rule reliably; unlike TB-1 they do not change which chain wins, and neither they nor TB-1 protect against a majority of the hash power</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Compatibility</strong></p>
+<ul>
+<li>Before #45,000 a V17 node validates exactly like V30000.</li>
+<li>From #45,000, V16 nodes reject V17 blocks, so every node and miner must upgrade before that height.</li>
+</ul>
+<p><strong>Release criteria</strong> (all must be met):</p>
+<ul>
+<li>gates pass on the exact release commit;</li>
+<li>a replay of mainnet history reproduces the production UTXO-set root;</li>
+<li>two independent nodes sync the full history;</li>
+<li>fork-boundary tests pass;</li>
+<li>the maturity decision is recorded (done on 15 November 2026: 1,000 / 5,000);</li>
+<li>the build is reproducible;</li>
+<li>operators are ready;</li>
+<li>no P0 defect is open.</li>
+</ul>
+<p><strong>NO-GO procedure.</strong></p>
+<ul>
+<li>If a criterion fails, no release is published and V30000 keeps running. This creates no chain split.</li>
+<li>The only alternative height prepared is #50,000, with a new build and full gates.</li>
+<li>The height is never changed unilaterally.</li>
+</ul>
+<p><strong>Timing.</strong> At 600 s per block, #45,000 is 7,821 blocks after #37,179, around 22 January 2027. Block production is bursty, so the date can move. This is an estimate, not a commitment.</p>
+<h3 id="sec-v17-stark">C. Research track: SOST STARK ZK ENGINE and the ML-Root DTD beacon (addendum, 11 December 2026)</h3>
+<p><strong>Status: EXPERIMENTAL. Not part of the proposed V17 rules above.</strong> This work can enter V17 only after it is validated and the founder approves it. Until then, the rule ships switched off in the V17 candidate and runs only on development networks.</p>
+<p><strong>SOST STARK ZK ENGINE.</strong> An in-house hash-based proof system with two modes: STARK MODE (verifiable computation) and ZK-STARK MODE (the same, hiding secret inputs). Its parts:</p>
+<ul>
+<li>the Goldilocks field (p = 2<sup>64</sup> &minus; 2<sup>32</sup> + 1) and a cubic extension;</li>
+<li>SOST-P2, an algebraic hash in the Poseidon2 style (width 12, &alpha; = 7);</li>
+<li>DEEP-ALI constraint checking and FRI low-degree testing;</li>
+<li>recursion, an aggregation tree and a final wrap.</li>
+</ul>
+<p>It needs no trusted setup and no elliptic-curve assumption.</p>
+<p><strong>ML-Root beacon.</strong> Per epoch, a long sequential memory-hard computation runs over the epoch's block hashes. One STARK proof of that computation becomes a public beacon. Together with the class-group VDF, that beacon chooses the winners of both DTD entropic rewards: the winner seed binds the VDF output and the beacon, so predicting a winner requires breaking both delays. The beacon and its proof travel in a special 0-input transaction with no fee and no spendable outputs. Nodes only verify the proof; they do not repeat the computation. If no valid beacon appears within its window, the prize waits; after a further fixed number of blocks every node computes the beacon value itself (§16.5). There is no fallback to the VDF alone, so prizes can be delayed but not blocked or chosen.</p>
+<div class="tw"><table>
+<thead><tr><th>Measure (lab, one machine)</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Final epoch proof</td><td>&asymp; 265&ndash;327 KB</td></tr>
+<tr><td>Verification</td><td>&asymp; 12 ms (8 threads), 27 ms (1 thread)</td></tr>
+<tr><td>Security parameters</td><td>128 bits under the standard FRI conjecture; about 73 bits proven (Johnson bound)</td></tr>
+</tbody></table></div>
+<p><strong>Lab results (11 December 2026, development network only).</strong></p>
+<ul>
+<li><strong>Beacon rule in the V17 candidate code (switch off on the main network).</strong> An end-to-end test on a development network used a real proof generated live from the chain (305 s, 270 KB). It passed 20 of 20 checks: the beacon is relayed between nodes and verified before relay; entropic rewards wait for it; wrong or altered beacons are rejected; after a chain reorganisation it returns to the pending pool by itself; if the window closes, the existing VDF rule pays the prizes; a fresh node replays the whole chain with the same result.</li>
+<li><strong>Zero-knowledge mode.</strong> The engine can hide the private data inside a proof (20 internal tests). The zero-knowledge argument is the standard one; no formal proof is written yet.</li>
+<li><strong>SpectralKey membership proof (lab, native code).</strong> A hash-based STARK proof of group membership (no elliptic curves; post-quantum only under the conditions of §16.7) with a one-time nullifier, intended to replace the current Groth16 proof. For one million members: about 1.3 s to prove, 25 ms to verify, 281 KB. The website still uses the current system.</li>
+<li><strong>Engine modules (lab).</strong> A verifiable 8-bit matrix product for Useful Compute (32&times;64: 27 ms to verify, 330 KB) and a zero-knowledge &ldquo;balance at least X&rdquo; proof (20 ms to verify, 280 KB).</li>
+</ul>
+<p>Full description, figures and security status: <a href="#sec-stark-engine">section 16</a>.</p>
+<p><strong>Limits.</strong> SOST-P2 has had no public cryptanalysis. The engine has internal tests only and no independent audit. The main-network delay and table size are not decided. Conjectured security is not a proven guarantee. See <a href="sost-stark-engine.html">SOST STARK ZK ENGINE</a>.</p>
+<h3 id="sec-v17-pq">D. Post-quantum signatures in the V17 candidate (addendum 5, 12 December 2026)</h3>
+<p><strong>Status: in the V17 candidate code, tested on development networks only. Nothing is active on the main network.</strong> Internal review only; no independent audit yet.</p>
+<p><strong>What it adds.</strong> Post-quantum addresses whose spending policy uses the NIST standards ML-DSA (FIPS 204) and SLH-DSA (FIPS 205). Every signature that a policy lists is mandatory: there is no fallback to a weaker signature (no downgrade path). Moving existing coins to a post-quantum address is voluntary. Change goes to a fresh address by default.</p>
+<div class="tw"><table>
+<thead><tr><th>Wallet profile</th><th>Signatures required to spend</th><th>Transactions per 1 MB block (one input each, measured)</th></tr></thead>
+<tbody>
+<tr><td>Classical (today)</td><td>ECDSA secp256k1</td><td>3,636</td></tr>
+<tr><td><code>mldsa44</code></td><td>ML-DSA-44 (NIST level 2)</td><td>256</td></tr>
+<tr><td><code>mldsa65</code></td><td>ML-DSA-65 (level 3)</td><td>184</td></tr>
+<tr><td><code>vault</code></td><td>ML-DSA-44 <em>and</em> SLH-DSA-128s (two independent families)</td><td>84</td></tr>
+<tr><td><code>vault5</code></td><td>ML-DSA-87 <em>and</em> SLH-DSA-256s (level 5, two families)</td><td>26</td></tr>
+</tbody></table></div>
+<p>The limit is block <em>size</em>, not verification time: post-quantum signatures are large. For that reason level 5 is an option for long-term custody, not the default.</p>
+<p><strong>Policy trees.</strong> One address can hold 2 to 16 alternative policies, for example a daily ML-DSA-87 key and a cold <code>vault5</code> backup. Only the policy actually used is revealed when spending, so the everyday spend stays small (about 7.3 KB with an ML-DSA-87 leaf, roughly 135 transactions per block).</p>
+<p><strong>Post-quantum k-of-n multisig (candidate code, not yet tested).</strong> A second policy version lets one address require any <em>k</em> of up to 15 post-quantum keys (for example 2 of 3 ML-DSA keys held by different people). A spend carries exactly <em>k</em> signatures; each signature is bound to its key position, and the network charges verification cost for the signatures actually present. Holders sign separately and offline: one participant prepares an unsigned template that contains every spent output, and each signer recomputes what is being signed before adding a signature. The rule has its own activation switch, so it can be held back without delaying the rest of the post-quantum layer. The same multisig can act as the control or recovery set of a Universal Asset. Status: written in the V17 candidate; unit and devnet tests written but not yet run; independent review pending.</p>
+<p><strong>Exact verification cost (measured, 12 December 2026).</strong> One ML-DSA-87 verification performs 311 Keccak-f permutations; one SLH-DSA-256s verification performs 4,033 SHA-256 and 527 SHA-512 compressions. These counts are the starting point for studying whether the SOST STARK ZK ENGINE could aggregate the signatures of a block into one proof, so that level 5 would no longer reduce capacity. That aggregation is <strong>research only</strong>: it is not in the V17 candidate, and its cost has not yet been measured.</p>
+<p><strong>Built for the long term (addendum 17, 17 December 2026; candidate code, not yet tested).</strong> V17 at block 45,000 may be the last hard fork, so the candidate is built to be extended without another one:</p>
+<ul>
+<li><strong>Four protection profiles</strong> in the wallet: STANDARD (ML-DSA-44), ADVANCED (ML-DSA-65), ULTRA (ML-DSA-87) and HYBRID ULTRA (ML-DSA-87 <em>and</em> SLH-DSA-256s from two independent 24-word phrases), next to the Vault 1/3/5 profiles.</li>
+<li><strong>Public keys stay hidden until the first spend.</strong> An address is a hash commitment to its policy, change goes to a fresh address, and when a payment reveals a key the wallet moves the other coins of that same key in the same transaction; coins that do not fit are flagged with the follow-up step, and spending mining rewards prompts the miner to renew the payout custody (unit succession keeps the miner's history and eligibility).</li>
+<li><strong>Cryptographic agility.</strong> Sixteen signature slots (0x30&ndash;0x3F) are reserved in the post-quantum policy format. A reserved slot is accepted only <em>next to</em> a standard ML-DSA or SLH-DSA key, and every key of the policy must sign, so a new algorithm can only add protection and never replaces the standard signatures. Until a slot is activated its signature is not verified and the network does not relay such spends; activating it later is a soft fork, not a new hard fork. Slot 0x31 is planned for SOST SpectralSign PQ and 0x32 for SOST STARK ZK ENGINE signature aggregation.</li>
+<li><strong>Measured activation criteria.</strong> Neither experimental technology meets them today: a SpectralSign PQ signature is 286&ndash;547 KB and an aggregation proof about 265 KB with at least 86 hours of proving per block. Each needs to reach 60 KB or less (and, for aggregation, under 10 minutes per block) plus an independent review before activation. A future signature larger than 64 KB would still need a hard fork; this is the only known limit of the design.</li>
+<li><strong>Hash.</strong> Addresses keep the SHA-256 commitment (finding a second policy with the same commitment costs about 2<sup>128</sup> quantum operations). A second, complete address format with a <strong>SHA-512</strong> commitment is built into the candidate with its spending rule fully defined (the revealed policy must match all 64 bytes, then the same standard signatures); it has its own switch, <strong>off</strong> until a separate activation decision, and while it is off such outputs are invalid, so no coin can be sent to an undefined format. SHA-256 addresses stay valid forever: moving to SHA-512 is voluntary. Switching it on is a consensus change: inside this fork if it is set at block 45,000, otherwise a coordinated upgrade.</li>
+</ul>
+<p><strong>Limits.</strong> Larger signatures mean fewer transactions per block for anyone who uses them. The post-quantum wallets have been tested only on development networks. The default profile for long-term custody is an open founder decision.</p>
+<p><strong>Integral validation of the final candidate (addendum 18, 19 December 2026; laboratory and development networks only, not active on mainnet).</strong> The V17 candidate was frozen and validated end to end before any release decision:</p>
+<ul>
+<li><strong>Full test battery:</strong> 240 of 240 suites passed (consensus, post-quantum, adversarial, DTD/Jackpot VDF, assets gate, bridge closed, multisig, reorganisations).</li>
+<li><strong>Reproducible build:</strong> two builds from two different paths produce byte-identical node binaries.</li>
+<li><strong>Full replay from genesis:</strong> the candidate re-validated the real chain to block 35,814 with 0 differences against the current node (35,815 of 35,815 block hashes, supply, historical Jackpot state and 202,551 address-history values of the compared addresses identical), and survived a hard kill and restart.</li>
+<li><strong>Shadow fork:</strong> on an isolated copy of the real mainnet chain, the V17 rules were activated at a test height: supply identity held on every block, the 70/5/5/20 split was exact, a reorganisation across the fork was undone correctly, and an unmodified current node accepted every pre-fork block and refused the first V17 block (31 of 31 checks).</li>
+<li><strong>Development network scenarios:</strong> 16 of 16, including post-quantum block keys, post-quantum spends at level 5, policy trees, post-quantum k-of-n multisig, the keyless VDF escrow of the Jackpot, the DTD VDF, the D-B beacon (including a deliberately faulty verifier being detected), node loss and an attack matrix of modified blocks, each refused by the rule it targets.</li>
+<li><strong>Keyless bridge</strong> on a development network and a local Ethereum test chain: 65 of 65 checks, including the emergency halt, the 1,008-block settlement period and pro-rata exits. No real funds.</li>
+<li><strong>Web wallet</strong> limits, content security policy and browser tests passed; ConvergenceX ran 50 attempts per profile with stable results and no undefined-behaviour errors.</li>
+</ul>
+<p><strong>Limits of this validation.</strong> The ARM check ran as a simulation on an x86 processor, not on real ARM hardware. ML-Root final parameters and production verification are not closed. The validation is internal; the release, the activation at block 45,000 and opening the bridge to real funds each still require a separate founder decision.</p>
+<p><strong>Status by component and closure of the independent review (addendum 19, 19 December 2026).</strong> An independent review of the validation package asked for the remaining points to be closed. Each component is reported as <em>built</em> (code in the candidate), <em>tested</em> (own tests), <em>reviewed</em> (independent review) and <em>operational</em> (active on mainnet). <strong>No V17 component is operational yet</strong>: mainnet runs the current rules until block 45,000 and the founder's activation decision.</p>
+<ul>
+<li><strong>Second shadow fork on a recent copy of mainnet</strong> (block 39,621, V17 rules from 39,625): 31 of 31 checks, including exact 70/5/5/20 rewards with the compute market and U services active and conserved, a reorganisation that undoes the market state exactly, and an unmodified current node refusing the first V17 block. The test harness was hardened so that an empty node response can never count as a pass.</li>
+<li><strong>Release build guard:</strong> a check refuses any build with a development, test-only or laboratory option enabled; the reproducible node, wallet CLI and miner binaries contain no test-only code.</li>
+<li><strong>ML-Root epoch proof</strong> (271,485 bytes): it verifies in 17.4 ms with the engine version that produced it and every one of 10 tampered variants is refused; the candidate's verifier, which includes later engine hardening, rejects it as a proof from another engine version, as it should. A new full epoch is being generated with the candidate engine. The D-B beacon stays <strong>off</strong> at block 45,000 and needs its own decision and parameters.</li>
+<li><strong>Entropic rewards:</strong> both the DTD and the Jackpot give exactly one equal chance per eligible mining unit. A residual risk remains and is stated openly: an entity can split its mining across several units (with the 288-block, two-block rule, a miner with 40 % of the hash facing ten honest units would expect about 85 % of these rewards); without bonds, identity checks or weighting this cannot be fully removed.</li>
+<li><strong>Not yet done:</strong> tests on real ARM hardware, and an independent formal verification of the final candidate.</li>
+</ul>
+<h3 id="sec-v17-ucm">E. Useful Compute for third parties (addendum 16, 16 December 2026)</h3>
+<p>The Useful Compute market (UCM-2) in the V17 candidate is application-neutral: consensus records only hashes of a program, of the inputs (a Merkle root over up to 1,048,576 tasks) and of the results, and settles payments from the customer's own deposit. A researcher, university or company can therefore add a new application <strong>without any change to SOST consensus</strong>, by supplying a deterministic WebAssembly program or a checker.</p>
+<div class="tw"><table><thead><tr><th>Verification</th><th>How</th><th>Status</th></tr></thead><tbody>
+<tr><td>Replication (class A)</td><td>Deterministic WebAssembly with a fuel limit; independent providers must agree exactly; auditors selected at random re-run a sample after committing blind</td><td>Built and tested in the lab</td></tr>
+<tr><td>Objective checker (class V)</td><td>Any hardware, including GPUs, produces; three auditors selected at random run a deterministic WebAssembly checker (exact int8 matrix checker: error &le; 2<sup>&minus;40</sup>)</td><td>Built and tested in the lab</td></tr>
+<tr><td>STARK proof</td><td>Verified in milliseconds with no honest-majority assumption</td><td>Specific lab circuits only; not yet connected to the market</td></tr>
+<tr><td>Not verifiable (class C)</td><td>Open-ended AI generation, training without a checker, GPU rental</td><td>Not admitted in consensus</td></tr>
+</tbody></table></div>
+<p>Splitting a job into tasks is not distribution: every selected provider computes the whole batch. Selection randomness comes from the chain plus an optional customer secret and can be biased by a block producer with a large share of the hashrate (the VDF beacon against this is lab-only, off on mainnet). Replication and checkers assume an honest majority of the selected bond. Physics and medicine with GPU floating point, and multi-agent simulations driven by large language models, are not bit-reproducible and are not presented as verifiable. Inputs and outputs are public unless the application encrypts them. No new token is created. UCM-2 is built and tested in the lab and is <strong>not active on mainnet</strong>; it starts at #45,000 only with the final go-ahead. The guide for third parties is on the <a href="universe/useful-compute.html#researchers">Useful Compute page</a>.</p>
+
+<h2 id="research-bridge-status">10. SOST–wSOST ATOMIC BRIDGE (INTEGRATED IN V17, EXPOSURE ZERO)</h2>
+<blockquote>
+<p><strong>Status: <span class="st st-prop">PROPOSED</span> in V17. Exposure fixed at zero. Real funds: <span class="st st-blk">NO-GO</span>.</strong></p>
+<ul>
+<li>No wSOST contract exists on Ethereum mainnet or on any public test network, and no contract address has been published. Any address presented as "wSOST" is not from this project.</li>
+<li>The bridge rules are part of the V17 candidate, but reaching block #45,000 does not open the bridge, create wSOST or list it. Integrating the code, activating V17 and opening the bridge are three separate milestones.</li>
+</ul>
+</blockquote>
+<p><strong>Design</strong> (V17 candidate; tested in a local laboratory and on devnet only):</p>
+<ul>
+<li>wSOST is an ERC-20 representation at 1 SOST = 1 wSOST.</li>
+<li><strong>Lock &rarr; mint.</strong> A keyless SOST deposit is locked by consensus; once proven on Ethereum, the bridge contract mints the same amount of wSOST. There is <strong>no pre-mint and no pre-issued inventory</strong>.</li>
+<li><strong>Burn &rarr; release.</strong> A wSOST burn, proven to SOST consensus through an Ethereum light client inside the SOST node, releases the same amount of native SOST.</li>
+<li><strong>Conservation.</strong> One native SOST stays locked for each outstanding wSOST. Every deposit and burn has a unique identity, and replays are rejected on both chains.</li>
+<li>No administrator can mint, release or transfer funds. There is no manual pause, blacklist or upgrade path, and the protocol fee is zero: users pay only network fees.</li>
+<li>Each settlement step is atomic and replay-safe on its own chain. Cross-chain completion depends on proofs, confirmations and reorganisation handling.</li>
+</ul>
+<p><strong>Exposure levels</strong> (renewable caps on outstanding exposure):</p>
+<div class="tw"><table>
+<thead><tr><th>Level</th><th>Outstanding cap</th><th>Sliding ≈ daily window</th><th>Clean period before it applies</th></tr></thead>
+<tbody>
+<tr><td>1 — initial</td><td>2,000 SOST</td><td>500 SOST</td><td>none (after the opening delay)</td></tr>
+<tr><td>2 — controlled expansion</td><td>20,000 SOST</td><td>5,000 SOST</td><td>8,640 blocks (≈ 60 days)</td></tr>
+<tr><td>3 — expanded capacity</td><td>200,000 SOST</td><td>50,000 SOST</td><td>25,920 blocks (≈ 180 days)</td></tr>
+</tbody></table></div>
+<ul>
+<li>At most 500 SOST per operation. A completed redemption frees capacity.</li>
+<li>Opening needs the audited contract proven on Ethereum, approval by 2 of 3 authorised deployer keys and then a delay of 4,320 blocks (≈ 30 days). Raising a level needs 2-of-3 approval <strong>and</strong> the clean period. These keys cannot mint, withdraw or transfer funds. <em>Superseded design decision, 30 November 2026:</em> the bridge is being rebuilt with <strong>zero governance keys from the start</strong> (option A) and a permissionless breach circuit-breaker; how capacity is opened and raised without keys is part of the design under validation. The v4.8 text above describes the earlier candidate.</li>
+<li>Any incident (a stale light client) drops capacity to zero while it lasts and restarts the clean period. No block height alone opens the bridge or raises a level.</li>
+<li><strong>Why exposure is zero today:</strong> in the candidate the deployer set and the audited contract code hash are empty by design, so the rule cannot open and every bridge deposit from #45,000 is rejected.</li>
+</ul>
+<p><strong>Conditions before any operation with real funds:</strong></p>
+<ol>
+<li>decentralised block production (today's concentration does not meet even the Level 1 criterion, §8);</li>
+<li>an independent external audit of the contract and the consensus side;</li>
+<li>legal and regulatory review;</li>
+<li>an express decision by the founder.</li>
+</ol>
+<p><strong>Security assumption.</strong> The bridge inherits the security of both chains. A light client does not independently validate every SOST transaction, and additional confirmations do not remove the risk of a sustained hostile mining majority on SOST. Exposure limits reduce potential losses; they cannot remove the proof-of-work assumption.</p>
+<p><strong>Retired designs:</strong> lock/mint with an off-chain authoriser; a mandatory "Gold Access Key" paid in XAUT; and the fixed-inventory model described in v4.7 (an inventory equal to the maximum supply, held without mint or burn).</p>
+<p><strong>Not wSOST, not a reserve:</strong> an Ethereum account (<code>0xd389…C7a6</code>) that earlier versions of the website linked as network-held tokenized gold is an externally owned account, not a contract. It is not a SOST reserve and carries no commitment: SOST has no obligation to hold, add or maintain any gold, XAUT or PAXG, and holders have no claim on that account. It is not wSOST.</p>
+<h2 id="sec-assets">11. Universal Assets (native assets)</h2>
+<ul>
+<li>The native-asset layer (issuance, transfer and burn of user assets) exists in the code.</li>
+<li>It is <strong><span class="st st-def">DEFERRED</span> on mainnet</strong>: its activation height is <code>INT64_MAX</code>, so every asset operation is rejected (fail-closed). V17 does not change this.</li>
+<li>The V17 candidate includes the asset rules and a threshold-signature activation gate. <strong>Public issuance stays closed:</strong> reaching #45,000 does not open it, and no RPC, CLI, wallet or hand-built transaction can open it (36 tests on the mainnet build).</li>
+<li>Gate governance (candidate, 15 November 2026): a one-time 2-of-3 <strong>bootstrap</strong> (three public keys compiled into the V17 rules; one key alone is not enough) can only install the first group of 2 to 5 custodians, with at least 2,016 blocks of notice, and has no power afterwards. This initial set is multi-signature protection, not decentralised governance by itself; custody is spread to independent custodians later by key rotation, without a fork. Custodians act with a quorum of at least 2-of-2, 2-of-3, 3-of-4 or 4-of-5 and can be replaced or re-sized later without a fork. A first opening or a key rotation needs 2,016 blocks of notice; lifting an emergency restriction needs 1,008. Any single custodian can veto a pending opening. The gate can only open or restrict the creation of new assets. It cannot move, freeze or confiscate SOST or existing assets.</li>
+<li><strong>Governance is pending.</strong> The three bootstrap public keys have not been provided. The official release build refuses to compile without them; a build without them keeps the mainnet gate closed, and it could then only be enabled by a later hard fork.</li>
+<li>The website's "Asset Passport" registry is a web tool that records hashes off-chain. It does not issue on-chain assets.</li>
+</ul>
+<p><strong>Update (addendum 5, 12 December 2026, lab candidate).</strong> The bootstrap-key governance described above is superseded in the lab candidate by a <strong>keyless</strong> gate: the bootstrap key set is a placeholder that no key can sign, and the asset layer can open only by miner signalling. If at least 1,815 of the 2,016 blocks of a window (90&nbsp;%) signal, the opening locks in and takes effect after a further 2,016-block notice period. Miners do not signal by default, and nobody holds a key to restrict, cancel or rotate the gate. Residual risk: signalling measures hash power, so a concentrated miner set decides. Devnet test: 28 of 28 checks.</p>
+<p><strong>Owner freeze protection (lab, not in the candidate).</strong> When an asset is created, its owner can choose whether it can be frozen, how long a freeze lasts (24 hours to 365 days, a custom period of up to 5 years, or indefinite; 30 days by default), whether it can be renewed, and an independent set of recovery keys. Only the recovery keys can lift a freeze early or move the asset to a new key. A stolen control key can at most start a freeze that ends by itself. There is no master key: neither SOST nor its developers, miners or any AI system can freeze another person's asset. Control and recovery keys can also be post-quantum locks. This is lab code awaiting tests and review; it is not active anywhere.</p>
+<h2 id="sec-wallet">12. Wallet and Digital Vault</h2>
+<ul>
+<li>The web wallet is self-custodial. Keys are generated and used in the browser, and the server never receives them.</li>
+<li>Keys are encrypted locally with AES-256-GCM, using a key derived with PBKDF2 (100,000 iterations). The wallet auto-locks after inactivity.</li>
+<li>Optional TOTP (two-factor) screens are <strong>interface protections only</strong>. They are not part of transaction authorisation and do not change what the key can sign.</li>
+<li>Multisignature (<code>sostms1…</code>) addresses are <strong>not active on mainnet</strong>. Native multisig exists only in the V17 proposal.</li>
+<li>The V17 candidate's Digital Vault (not published) adds: binding a mining address to a node (<code>NODE_BIND</code>, signed in two halves so the node key never enters the browser), heartbeat and DTD/Jackpot status, the maturity of each reward (1,000 or 5,000 blocks), manual coin selection, and a two-signature native multisig workflow that the wallet refuses before #45,000.</li>
+<li>The V17 candidate's post-quantum web wallet (not published) signs in the browser with the same profiles as the command-line wallet: standard (ML-DSA-44), and vault, vault 3 and vault 5 (ML-DSA <em>and</em> SLH-DSA at NIST levels 1, 3 and 5). It never builds a transaction above the 80,000-byte relay limit, and it sends change to a fresh address whose key has never been revealed. On a V17 devnet a browser-signed level-5 spend was accepted by the node, and a tampered signature was rejected. The Digital Vault can also add its signature to a multisig signing file created by <code>sost-cli</code>, so the signers of one multisig can use different devices.</li>
+<li><strong>V17 wallet (laboratory, not published, addendum 13).</strong> Recovery phrases have 24 words (256 bits) by default; 12-word phrases keep working and restore to the same address. New wallets can choose BIP32/BIP44 accounts on the path <code>m/44'/1869902947'/account'/change/index</code> (SOST&rsquo;s registered SLIP-0044 coin type), with an optional BIP39 passphrase. Post-quantum accounts can be derived from the same phrase through a separate, versioned rule (HKDF-SHA512, never BIP32 on ML-DSA or SLH-DSA keys), and an independent post-quantum key is backed up as 24 words. Every account records its format, so a phrase is never reinterpreted silently. A multi-account dashboard and a voluntary migration assistant send coins to a post-quantum address through the same spend protection as any other payment. No consensus rule changes. Lab evidence: the web and command-line wallets derive identical keys and addresses for every format, and a migration was mined and spent on a V17 devnet. A single 48-word BIP39 phrase is not used: post-quantum keys are generated from 32 bytes, so a longer single phrase adds no measurable security. Changing a miner&rsquo;s payout address starts a new mining unit, as in V16, unless the miner declares a unit succession (next item); moving funds does not affect mining.</li>
+<li><strong>HYBRID ULTRA and mining payouts to post-quantum addresses (tested on a V17 development network, not active, addendum 14).</strong> An optional wallet mode uses two independent 24-word phrases (48 words in total, two secrets of 256 bits each). Phrase A alone generates an ML-DSA-87 key and phrase B alone an SLH-DSA-256s key; every spend needs both signatures (the Vault 5 policy already in the V17 candidate). The 512 bits are initial entropy, not 512 bits of signature security: each algorithm keeps its own NIST category 5 level, and the gain is that one leaked phrase, or a break of one signature family, is not enough to spend. There is no recovery path that bypasses either signature, so both phrases must be stored, in different places. The pair is not a standard BIP39 phrase. Separately, a <em>unit succession</em> rule lets a miner who changes its payout to a post-quantum address, or who moves from a V16 key to a post-quantum identity at the fork, carry over its node participation history and Entropic Reward tickets, signed by both the old and the new key; existing funds are never moved or locked and nobody is forced to migrate. Both have been tested end to end on a V17 development network: a HYBRID ULTRA account created in the browser, restored from its 48 words and spent with both signatures from the browser and the command line; a V16 miner keeping its tickets and short reward maturity after moving to a post-quantum identity at the fork, and after a later custody change. Like a node binding, a succession takes effect two blocks after the block that declares it. Each HYBRID ULTRA input is about 37 KB, so at most two fit one standard transaction; aggregating the signatures with the STARK engine was studied and is not practical today. Nothing is active, and activation depends on the integral validation of V17.</li>
+<li>The wallet has not been externally audited.</li>
+</ul>
+<h2 id="sec-positioning">13. Gold reference (unit of account)</h2>
+<ul>
+<li>SOST publishes an informational reference of 1 SOST ≡ 0.8886707657 mg of gold: one thousandth of the gold content of a 1944 Bretton Woods dollar.</li>
+<li>The reference tracks the live gold price. It is <strong>not a market price, a peg, a floor, backing, a guarantee, a redemption or exchange right, or an economic commitment</strong>, and no reserve stands behind it. It is informational only and is not part of SOST tokenomics, which consist of Proof of Work + DTD and DTD Jackpot.</li>
+<li>If SOST is ever traded, its price would be set by the market.</li>
+</ul>
+<h2 id="sec-security">14. Security and risks</h2>
+<ul>
+<li><strong>No independent external audit</strong> of the node, the wallet or any contract.</li>
+<li><strong>Concentrated block production</strong> (§8). A majority producer can reorganise up to 500 blocks and could censor transactions.</li>
+<li><strong>Small network.</strong> Few peers, one DNS seed, and the public infrastructure on one server.</li>
+<li><strong>Hard-fork coordination.</strong> Operators who do not upgrade before an adopted fork follow a different chain.</li>
+<li><strong>Retired contracts.</strong> The HTLC atomic swap contracts affected by finding H-01 are retired. Do not use them or send funds to them.</li>
+<li><strong>Experimental software.</strong> It may contain defects that cause loss of funds.</li>
+<li><strong>Testing is not an audit.</strong> The V17 lab candidate rc22 was fuzzed for about 735 million executions under AddressSanitizer and UndefinedBehaviorSanitizer (post-quantum transaction parser, V17 post-quantum inputs, JSON reader) with no failure, and rc23 was replayed from genesis with every block hash identical to the production chain. This reduces risk; it does not prove the absence of defects.</li>
+<li><strong>Identity splitting (Sybil) in the V17 entropic rewards.</strong> In the V17 candidate every eligible miner identity has exactly the same chance in the normal DTD and the Jackpot, whatever its hashrate. Identities cost nothing, so a large miner can split its blocks over several identities and hold several entries. The candidate rule (at least 2 blocks in the last 288, for both rewards) limits how many identities one miner can keep eligible, but does not remove the advantage: in the closed-form model, a miner with 40&nbsp;% of the hashrate facing 10 honest miners would hold about 85&nbsp;% of the entries in each reward, against 92&nbsp;% (normal DTD) and 99&nbsp;% (Jackpot) under the earlier one-block rule. This is a model estimate, not an observed attack. No bonds, identity checks or weighting are used. The residual risk is documented, not solved, and the rule is not active without the final go-ahead.</li>
+<li><strong>Network notices.</strong> Operator notices shown by nodes are signed with ECDSA today, which is not post-quantum. The V17 candidate requires an ML-DSA-87 signature on every notice from block #45,000 (the ECDSA signature, if present, must also verify), with a domain-separated message, so an ECDSA-only notice can neither replace nor forge a post-quantum one. Until the post-quantum notice key is installed, nodes refuse every notice from #45,000 rather than accept a classical one. Notices never change consensus. Tested in the lab (20/20), not active.</li>
+<li><strong>Regulatory uncertainty.</strong> No regulatory assessment, authorisation or legal opinion is claimed.</li>
+</ul>
+<h2 id="sec-verify">15. How to verify</h2>
+<ul>
+<li>Source code: <code>github.com/Neob1844/sost-core</code>.</li>
+<li>Production rules: tag <code>v30000-final.1</code> (commit <code>59a4e666</code>).</li>
+<li>V17 candidate: latest lab-validated build rc23 (commit <code>4b394dee</code>): reproducible build (two builds byte-identical), full test battery, and a full-state replay from genesis (35,815 of 35,815 block hashes, supply, Jackpot history and 202,551 address values identical to the production node). The final candidate is still being assembled and has not been published, so none of this can be checked from the public repository until the release is published.</li>
+<li>Constants: <code>include/sost/params.h</code>, <code>include/sost/consensus_constants.h</code>, <code>src/subsidy.cpp</code>.</li>
+<li>Chain data: the public explorer at <code>sostcore.com/sost-explorer.html</code> and the read-only RPC.</li>
+<li>Concentration figures: <code>ops/mining-concentration.py</code>.</li>
+</ul>
+<h2 id="sec-stark-engine">16. SOST STARK ZK ENGINE (research track)</h2>
+<blockquote>
+<p><strong>Status: <span class="st st-lab">EXPERIMENTAL (LAB)</span>.</strong> Nothing in this chapter is active on the main network. Every figure is a lab measurement on one machine, with internal tests only and no independent audit. &ldquo;Conjectured&rdquo; security is not a proven guarantee. Labels used below: <span class="st st-ok">OPERATIONAL</span> (live on the main network), <span class="st st-prop">VALIDATED</span> (passed the full V17 validation), <span class="st st-lab">EXPERIMENTAL</span> (built and tested in the lab), <span class="st st-plan">FUTURE</span> (designed or researched, not built).</p>
+</blockquote>
+<h3 id="sec-stark-why">16.1 Purpose</h3>
+<p>The engine is a general proof system: a prover runs a computation once and publishes a short proof; anyone checks the proof in milliseconds instead of repeating the work. It uses only hash functions and error-correcting codes: no trusted setup, no elliptic curves, no pairings and no lattices. Proof systems of this family avoid the assumptions that Shor&rsquo;s algorithm breaks. That alone does not make them post-quantum: their security against a quantum attacker depends on the hash function, the challenge field and the parameters, and is stated with its conditions in §16.7.</p>
+<h3 id="sec-stark-math">16.2 Mathematical building blocks</h3>
+<ul>
+<li><strong>Field.</strong> Goldilocks, p = 2<sup>64</sup> &minus; 2<sup>32</sup> + 1, and the cubic extension E3 = F<sub>p</sub>[X]/(X<sup>3</sup> &minus; 2), of size about 2<sup>192</sup>. X<sup>3</sup> &minus; 2 was checked to be irreducible (2 is not a cube modulo p).</li>
+<li><strong>Hash.</strong> SOST-P2, a permutation in the Poseidon2 style with its own constants: width 12, &alpha; = 7, 8 full rounds and 24 partial rounds (two more than the usual 22), capacity 4 elements (256 bits). The constants come from a public seed; the MDS property and the absence of invariant subspaces were checked (21 tests). The older SOST-RP permutation is kept.</li>
+<li><strong>Commitments.</strong> Merkle trees over SOST-P2.</li>
+<li><strong>Constraints.</strong> An algebraic machine (AIR) with periodic columns and a LogUp lookup bus over E3.</li>
+<li><strong>Low-degree testing.</strong> DEEP-ALI: the prover sends every column at one random out-of-domain point; the verifier checks the constraints once at that point; FRI (arity 8, over E3) then proves that every committed column &mdash; trace, auxiliary and quotient &mdash; is a low-degree polynomial.</li>
+<li><strong>Grinding.</strong> 16 bits of proof-of-work on the transcript.</li>
+</ul>
+<p><strong>Own finding, corrected (11 December 2026).</strong> The first engine versions ran FRI on the composition only, so the trace columns were never proven low-degree. Proof sizes and times measured before that date are performance figures, not sound proofs. Machine v3 applies FRI to the whole DEEP combination; four adversarial tests (a non-low-degree trace column, a false composition, false values at the out-of-domain point) are rejected.</p>
+<h3 id="sec-stark-recursion">16.3 Recursion, aggregation and distributed proving</h3>
+<ul>
+<li><strong>Recursive verifier.</strong> A circuit that reproduces the full v3 verifier (constraint identity at the out-of-domain point, DEEP combination at every query, FRI). Forged inner proofs make the circuit unsatisfiable (tests R2&ndash;R8).</li>
+<li><strong>Aggregation tree.</strong> Long computations are cut into segments. Each segment is proven independently, pairs of proofs are merged by recursion, and a final wrap produces one proof.</li>
+<li><strong>Distributed proving.</strong> The proof system lets different computers prove different segments with no coordinator to trust: a wrong segment cannot be merged (lab test of the distributed bus, in one process). Measured: about 11.6 &micro;s of proving per ML-Root read. A tool that runs every stage as a separate process exchanging only files lets independent computers share an epoch: its final proof is byte-identical to the single-process prover and seven attacks by a dishonest participant are rejected (lab 16/16). A production prover watches its node, proves each closed epoch and submits the beacon with no human step (V17 devnet 11/11).</li>
+<li><strong>Zero-knowledge mode.</strong> Optional. The trace is masked with random multiples of the vanishing polynomial, the quotient chunks are re-randomised and FRI gets a random mask (20 tests; proofs without this mode are byte-identical to before). The per-chip LogUp sums are also blinded (a random ring that cancels in the global sum), so a published sum reveals nothing about the witness. The zero-knowledge argument is the standard one; no formal proof is written. The recursive verifier accepts zero-knowledge inner proofs (lab tests).</li>
+<li><strong>Final wrap commitments.</strong> The outer wrap of an epoch proof was measured with SOST-P2 and with SHA-256 commitments on the same inner proof: about 268 KB either way; SHA-256 proves in 78 s instead of 200 s and verifies in 7.7 ms instead of 22.7 ms (one core, lab). Decision: SOST-P2 inside the recursion, SHA-256 in the outer wrap. A proof made for one mode is rejected in the other.</li>
+</ul>
+<h3 id="sec-stark-mlroot">16.4 ML-Root</h3>
+<p>ML-Root is a sequential, memory-hard delay. Each step makes 64 dependent reads from a large table, so a step cannot start before the previous one ends, and dedicated hardware gains little over an ordinary computer because memory latency dominates. Proving cost after the wide-layout optimisation: about 43 core-hours per epoch (was about 700). Proposed parameters: 64 or 128 reads per step and a 2 GiB table. The delay length (10 minutes or 1 hour) is a founder decision; until it is made, the main-network parameter set is undefined and every beacon would be rejected.</p>
+<h3 id="sec-stark-beacon">16.5 The DTD beacon (both entropic rewards)</h3>
+<p>Per epoch, the ML-Root computation runs over the epoch&rsquo;s block hashes and its proof becomes a public beacon z. The beacon and its proof travel in a 0-input transaction with no fee and no spendable outputs; nodes verify the proof and never repeat the computation. The winner of each DTD entropic reward (normal and Jackpot) is chosen uniformly among the eligible miners (one entry each) from a seed that binds both the class-group VDF output y and the beacon z: predicting a winner requires breaking both delays. The VDF is not post-quantum and ML-Root is new, so neither is the only protection. If no valid beacon appears within its window, the entropic reward <strong>waits</strong>: a late beacon is still accepted, and every first beacon gets a full challenge window counted from the block that includes it. If no beacon arrives for a further fixed number of blocks, every node computes ML-Root for that epoch itself. The beacon value is fixed by the epoch&rsquo;s blocks, so this gives exactly the value an honest beacon would carry: withholding, censorship or a failed prover can delay a prize, but can neither block it forever nor change its winner. The cost is one ML-Root evaluation per such epoch on every node, started in the background. (Independent audit, 12 December 2026: the earlier rule paid with the VDF alone after the window, which let a producer able to keep the beacon out of the chain choose between two known winners.) Tested on a development network on 13 December 2026 with the candidate code: the window passes without a beacon, the prize waits, and every node recomputes the epoch in the background (part of a 38-of-38 end-to-end run with a real proof).</p>
+<p>Development-network test with a real proof generated live from the chain (305 s, 270 KB): 20 of 20 checks, including relay between nodes (each node verifies before relaying), reorganisation (the beacon returns to the pending pool by itself), window expiry and a full replay by a fresh node. The rule is in the V17 candidate code switched off on the main network.</p>
+<p><strong>Two different beacons for one epoch (laboratory, 12 December 2026).</strong> A sound proof system can never accept two different beacons for the same epoch. If it ever did, that alone would prove the verifier broken. The rule therefore treats a second valid beacon with a different z as evidence, not as an error: it is recorded on chain, at most once per epoch. From then on no beacon proof is trusted: once their challenge windows close, epochs resolve with the value every node recomputes itself, never with the VDF-only winner, so whoever could forge a proof gains no choice between winners. Winners are only fixed after the challenge window closes, so the evidence has time to arrive. The same beacon sent twice is simply refused. This rule replaced, on 12 December 2026 after the second independent audit, an earlier VDF-only fallback (whose unit and development-network tests had passed). The new code is in the V17 candidate and has not been tested yet.</p>
+<h3 id="sec-stark-apps">16.6 Applications</h3>
+<div class="tw"><table>
+<thead><tr><th>Application</th><th>Status</th><th>Lab figures</th></tr></thead>
+<tbody>
+<tr><td>DTD beacon (normal and Jackpot entropic rewards)</td><td><span class="st st-lab">EXPERIMENTAL</span>, in V17 candidate code, off on the main network</td><td>final proof &asymp; 265&ndash;327 KB; verification &asymp; 27 ms (1 thread), 12 ms (8 threads)</td></tr>
+<tr><td>SpectralKey membership + one-time nullifier (replaces Groth16)</td><td><span class="st st-lab">EXPERIMENTAL</span> (native code); the website still uses the current system</td><td>1 million members: &asymp; 1.3 s to prove, 25 ms to verify, 281 KB</td></tr>
+<tr><td>Verified Useful Compute (8-bit matrix product)</td><td><span class="st st-lab">EXPERIMENTAL</span></td><td>32&times;64: &asymp; 9.5 s to prove, 27 ms to verify, 330 KB</td></tr>
+<tr><td>Private &ldquo;balance at least X&rdquo; (Digital Vault, Universal Assets)</td><td><span class="st st-lab">EXPERIMENTAL</span></td><td>&asymp; 0.77 s to prove, 20 ms to verify, 280 KB</td></tr>
+<tr><td>Post-quantum threshold OPRF for SpectralKey (own design: garbled SHA-256 circuit + ML-KEM-768 oblivious transfer, combined with the classical guardians so the key survives if either layer holds)</td><td><span class="st st-lab">EXPERIMENTAL</span> (native + browser code, private test network); new construction, needs independent cryptographic review</td><td>&asymp; 3.8 MB and &asymp; 0.11 s per guardian per unlock (native); browser client &asymp; 0.14&ndash;0.23 s request, 0.44&ndash;0.62 s finish</td></tr>
+<tr><td>DTD selection uniformity (normal and Jackpot index functions)</td><td><span class="st st-lab">MEASURED</span> in the lab</td><td>52/52 statistical checks pass (chi-square and Kolmogorov&ndash;Smirnov per index function, independence between selections); no bias detected at the tested sizes</td></tr>
+</tbody></table></div>
+<h3 id="sec-stark-security">16.7 Security: proven, conjectured, open</h3>
+<div class="tw"><table>
+<thead><tr><th>Part</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>LogUp bus, out-of-domain point, random combination, FRI commit phase</td><td>Proven from published results; error below 2<sup>&minus;160</sup> with |E3| &asymp; 2<sup>192</sup></td></tr>
+<tr><td>FRI query phase, default parameters (blowup 8, 38 queries, 16 grinding bits)</td><td>about 130 bits <strong>conjectured</strong> (standard list-decoding conjecture); about <strong>73 bits proven</strong> (Johnson bound). 128 proven bits need about 75 queries (proofs about 90 % larger); a parameter change, not a code change</td></tr>
+<tr><td>FRI final layer</td><td>The last folded layer must hold enough points for its degree bound to be exact (final layer &ge; blowup, one more in zero-knowledge mode); otherwise FRI would test a weaker rate. Enforced by prover and verifier since 12 Dec 2026 (found by internal review)</td></tr>
+<tr><td>Fiat&ndash;Shamir with SOST-P2</td><td>Conjectured (random-oracle model)</td></tr>
+<tr><td>SOST-P2 algebraic security</td><td>Conjectured from the published Poseidon2 analysis; no cryptanalysis of these exact constants</td></tr>
+<tr><td>Recursive composition</td><td>Conjectured (standard practice, no complete proof)</td></tr>
+<tr><td>Accumulated over the recursion tree and the chain lifetime</td><td>Union bound over ~2<sup>10</sup> proofs per epoch and ~2<sup>14</sup> epochs costs ~24 bits: default parameters give ~106 bits conjectured for the whole system; 46 queries (blowup 8) or 28 (blowup 32) restore 128 (calculated; proof sizes for both measured: 552 KB / 358 KB per recursion step)</td></tr>
+<tr><td>192 / 256-bit levels</td><td>Not reachable by parameters alone: a 4-element digest caps collision security at 128 classical bits and E3 caps the statistical terms. The missing pieces are <strong>built and tested in the lab</strong> (addenda 10 and 12): a SHA-512 outer digest, a wider permutation SOST-P2W (width 24, 512-bit digest) and a sextic challenge field E6 = E3[y]/(y&sup2;&minus;7), selectable at build time; the reference build is unchanged. Lab results (13 Dec 2026): every engine test program passes with SOST-P2W (180/180) and a full distributed epoch proof verifies end to end (4/4); proofs made in one mode are rejected by the other modes tested. With the high-security profile (blowup 32, 58 queries) the E3 build now fits a 16 GB machine thanks to a low-memory prover (peak 7.6 GB, byte-identical proofs, about twice the proving time); the E6 build does not fit yet</td></tr>
+<tr><td>Quantum adversary</td><td>An internal security meter (minimum over every link, with the 24-bit accumulation margin) shows that the weakest quantum link today is the challenge field E3 (about 52 bits estimated), not the digest. Only the combination SHA-512 outer digest + SOST-P2W + E6 with blowup 32 and 58 queries reaches about 129 estimated quantum bits. These are estimates in idealised models (ROM/QROM), not proofs; no parameters for mainnet have been chosen</td></tr>
+<tr><td>Zero-knowledge mode</td><td>A written simulator argument (random-oracle model, honest verifier) exists. Internal review found that, with the minimum mask degree, the argument depended on the column layout of each chip; no current circuit was affected, and four extra mask coefficients (256 bits) now make it layout-independent. The quantum (QROM) version of the argument is open</td></tr>
+<tr><td>Recursion and ML-Root against quantum attackers</td><td>Written arguments: recursive composition loses at most the accumulation margin, under the standard assumption that the permutation used inside the circuit behaves like a random oracle (the same step every deployed recursive STARK takes). No known quantum algorithm shortens the ML-Root sequential chain; its quantum resistance remains <strong>conjectural</strong>. A faster attacker would only learn the beacon earlier: it could neither forge it nor choose it</td></tr>
+<tr><td>Independent audit</td><td>Open</td></tr>
+</tbody></table></div>
+<h3 id="sec-stark-next">16.8 What remains before any activation</h3>
+<ul>
+<li>The founder&rsquo;s parameter decisions: ML-Root delay and table size, conjectured or proven security mode, post-quantum profile (including whether to adopt the lab build with SHA-512, SOST-P2W and E6).</li>
+<li>Running the tests of the post-quantum lab build (frozen until the founder authorises them).</li>
+<li>Independent review of the engine, of SOST-P2 and of the consensus integration.</li>
+<li>Full validation of the frozen V17 candidate.</li>
+</ul>
+<p>See also <a href="sost-stark-engine.html">SOST STARK ZK ENGINE</a>.</p>
+<h2 id="sec-revisions">Revision history</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Revision</th>
+<th>Date</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v4.8 addendum 19</td>
+<td>19 Dec 2026</td>
+<td>Status by component (built / tested / reviewed / operational; nothing operational yet), second shadow fork on a recent mainnet copy, release build guard, ML-Root proof verification by engine version, residual multi-unit risk stated, open items (real ARM, formal verification)</td>
+</tr>
+<tr>
+<td>v4.8 addendum 18</td>
+<td>19 Dec 2026</td>
+<td>Integral validation of the final V17 candidate: full battery, reproducible build, replay from genesis, shadow fork on a copy of mainnet, devnet scenarios, keyless bridge; limits stated (not active)</td>
+</tr>
+<tr>
+<td>v4.8 addendum 16</td>
+<td>16 Dec 2026</td>
+<td>9.E: Useful Compute for third parties (application-neutral consensus, classes A/V, STARK only for specific circuits, explicit limits; not active)</td>
+</tr>
+<tr>
+<td>v4.8 addendum 15</td>
+<td>15 Dec 2026</td>
+<td>Sections 9.C and 16.1: STARK proofs described as free of the assumptions Shor&rsquo;s algorithm breaks, with post-quantum security conditional (§16.7), not as post-quantum by default. Section 9 table: DTD and Jackpot eligibility need at least 2 blocks in the same 288-block window (candidate, not active). This narrows but does not remove the advantage of splitting one miner into many identities. Section 9.C (HTML only): an epoch without a beacon waits and is then recomputed by every node, with no fallback to the VDF alone (stale sentence aligned with Section 16.5). Section 14: network notices require ML-DSA-87 from #45,000 (lab, not active).</td>
+</tr>
+<tr>
+<td>v4.8 addendum 14</td>
+<td>14 Dec 2026</td>
+<td>Section 12 (HTML only): HYBRID ULTRA (two independent 24-word phrases, ML-DSA-87 + SLH-DSA-256s, both signatures required; entropy is not security) and unit succession for mining payouts to post-quantum addresses; tested on a V17 development network, not active (revised 14-12).</td>
+</tr>
+<tr>
+<td>v4.8 addendum 13</td>
+<td>14 Dec 2026</td>
+<td>Section 12 (HTML only): V17 wallet in the laboratory: 24-word phrases by default, BIP32/BIP44 accounts with the SLIP-0044 coin type, post-quantum accounts from the same phrase, 24-word post-quantum backups, multi-account dashboard and voluntary migration; wallet only, no consensus change, not published.</td>
+</tr>
+<tr>
+<td>v4.8 addendum 12</td>
+<td>13 Dec 2026</td>
+<td>Section 16.7 (HTML only): SOST-P2W and E6 now tested in the lab (P2W 180/180 engine tests, 4/4 end to end, cross-mode rejection); a low-memory prover lets the high-security E3 profile run in 16 GB (7.6 GB peak, byte-identical proofs); E6 at that profile does not fit yet. Addenda 5&ndash;10 merged into the public page.</td>
+</tr>
+<tr>
+<td>v4.8 addendum 11</td>
+<td>13 Dec 2026</td>
+<td>Sections 9.C and 16 (HTML only): the engine is renamed SOST STARK ZK ENGINE (slogan &ldquo;Don&rsquo;t Trust. Prove.&rdquo;), with two modes: STARK MODE and ZK-STARK MODE. Cryptographic identifiers and consensus domain strings are unchanged.</td>
+</tr>
+<tr>
+<td>v4.8 addendum 10</td>
+<td>12 Dec 2026</td>
+<td>Section 16.7 (HTML only): post-quantum STARK research status: SHA-512 outer digest, wider permutation SOST-P2W and E6 challenge field built in the lab and not yet tested; weakest quantum link identified (challenge field); written arguments for zero-knowledge, recursion and ML-Root against quantum attackers, with a zero-knowledge hardening found by internal review.</td>
+</tr>
+<tr>
+<td>v4.8 addendum 9</td>
+<td>12 Dec 2026</td>
+<td>Section 18 (HTML only): full challenge window from each beacon&rsquo;s inclusion; epochs without a beacon, and epochs after a proven conflict, resolve by every node recomputing ML-Root (second independent audit).</td>
+</tr>
+<tr>
+<td>v4.8 addendum 8</td>
+<td>12 Dec 2026</td>
+<td>Section 18 (HTML only): an epoch without a beacon now waits for a late beacon instead of falling back to the VDF-only winner (independent audit DB-A01).</td>
+</tr>
+<tr>
+<td>v4.8 addendum 7</td>
+<td>12 Dec 2026</td>
+<td>Section 9.D (HTML only): post-quantum k-of-n multisig (policy version 2, up to 15 keys, offline co-signing, own activation switch) described as candidate code, not yet tested.</td>
+</tr>
+<tr>
+<td>v4.8 addendum 6</td>
+<td>12 Dec 2026</td>
+<td>Section 16.3 and 16.7 (HTML only): zero-knowledge mode now also blinds the LogUp sums and is accepted by the recursive verifier; outer-wrap commitments measured (SHA-256 outside, SOST-P2 inside); FRI final-layer exactness rule added to the security table.</td>
+</tr>
+<tr>
+<td>v4.8 addendum 5</td>
+<td>12 Dec 2026</td>
+<td>New section 9.D (HTML only): post-quantum signatures in the V17 candidate, measured capacity per profile, policy trees, exact verification cost, level-5 aggregation as research. Section 11: keyless miner-signalled asset gate (lab candidate) and owner-configured freeze protection (lab).</td>
+</tr>
+<tr>
+<td>v4.8 addendum 4</td>
+<td>11 Dec 2026</td>
+<td>Section 16.3 (HTML only): distributed proving across separate processes validated (16/16, byte-identical) and production beacon prover validated on a V17 devnet (11/11).</td>
+</tr>
+<tr>
+<td>v4.8 addendum 3</td>
+<td>11 Dec 2026</td>
+<td>Section 16.3 and 16.7 (HTML only): distributed proving wording corrected (the multi-computer tool is under validation); accumulated security over the recursion tree and chain lifetime (~106 bits conjectured with default parameters, 128 with 46 queries; sizes measured); 192/256-bit levels need design changes.</td>
+</tr>
+<tr>
+<td>v4.8 addendum 2</td>
+<td>11 Dec 2026</td>
+<td>Section 16 added (HTML only; the PDF is unchanged): SOST STARK ENGINE chapter &mdash; mathematics, recursion and distributed proving, ML-Root, the hybrid VDF + beacon DTD rule, applications, and proven / conjectured / open security. Experimental research track.</td>
+</tr>
+<tr>
+<td>v4.8 addendum</td>
+<td>11 Dec 2026</td>
+<td>Section 9.C added (HTML only; the PDF is unchanged): SOST STARK Engine and ML-Root DTD beacon, experimental research track, not part of the proposed V17 rules.</td>
+</tr>
+<tr>
+<td>v4.8</td>
+<td>28 Nov 2026</td>
+<td>This document: V17 target #45,000 (replaces #40,000); SOST&ndash;wSOST Atomic Bridge (1:1 lock/mint and burn/release, no pre-mint) integrated in V17 with exposure zero, replacing the fixed-inventory model; DTD named Deterministic Token Distribution; official name Sovereign Stock Token - SOST; multisig prefix <code>sostms1</code>; main candidate RC15 (RC14 kept as reference); data at #37,179</td>
+</tr>
+<tr>
+<td>v4.7</td>
+<td>16 Nov 2026</td>
+<td>historical (archived as sost-whitepaper-v4.7-historical.html): consolidated technical revision of 15 Nov 2026 (current state, V17 proposal, wSOST disclosure, measured decentralisation, exact supply), approved and published; gold commitments of earlier versions explicitly withdrawn (16 Nov 2026)</td>
+</tr>
+<tr>
+<td>v4.6</td>
+<td>12 Nov 2026</td>
+<td>historical; archived</td>
+</tr>
+<tr>
+<td>v4.5 / v4.0</td>
+<td>Mar 2026</td>
+<td>historical genesis design (includes the retired 50/25/25 reserve model)</td>
+</tr>
+</tbody>
+</table></div></main>
+<footer>
+  <div class="container">
+    <p style="margin-bottom:8px;letter-spacing:4px;font-size:14px;color:var(--text-dim);">SOST</p>
+    <p>Sovereign Stock Token &middot; <a href="https://github.com/Neob1844/sost-core" target="_blank" rel="noopener">GitHub</a> &middot; <a href="sost-whitepaper.html">Whitepaper</a> &middot; <a href="#">BTCTalk ANN</a></p>
+    <p style="margin-top:8px;">Genesis: 2026-03-15 18:00:00 UTC &middot; <span style="color:hsl(240,85%,65%)">C</span><span style="color:hsl(220,85%,60%)">o</span><span style="color:hsl(190,85%,55%)">n</span><span style="color:hsl(160,85%,50%)">v</span><span style="color:hsl(130,85%,50%)">e</span><span style="color:hsl(100,85%,50%)">r</span><span style="color:hsl(70,85%,50%)">g</span><span style="color:hsl(50,85%,50%)">e</span><span style="color:hsl(35,85%,50%)">n</span><span style="color:hsl(20,85%,50%)">c</span><span style="color:hsl(5,85%,45%)">e</span><span style="color:#fb010d">X</span> proof-of-work</p>
+    <p style="margin-top:4px;font-size:11px;color:var(--text-dim);">Open source. <a href="sost-license.html" style="color:inherit;">MIT License — fully open source</a></p>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('.dl-btn[data-download]').forEach(function(btn) {
+  btn.addEventListener('click', function(e) {
+    e.preventDefault();
+    var html = document.documentElement.outerHTML;
+    var blob = new Blob(['<!DOCTYPE html>\n' + html], { type: 'text/html' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = btn.getAttribute('data-download');
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+});
+</script>
+
+<script src="sost-search.js?v=v553"></script>
+<link rel="stylesheet" href="css/crt-effects.css?v=v392">
+<script src="js/sost-pwa-install.js?v=v392"></script>
+<script src="js/crt-effects.js?v=v392"></script>
+<script src="js/developer-note.js?v=v393" defer></script>
+<script src="js/v16-jackpot-notice.js?v=v17p1230a" defer></script>
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- SOST Watch films (2026-11 cinematic rebuild, 1920x1080, H.264 / AAC, EN/ES subtitles; music Scott Buckley, CC BY 4.0) -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div id="sv-modal" class="sv-modal" aria-hidden="true" onclick="closeSv(event)">
+  <div class="sv-content" onclick="event.stopPropagation()">
+    <button class="sv-close" type="button" onclick="closeSv(null,true)" aria-label="Close">&times;</button>
+    <!-- STEP 1 — chooser -->
+    <div id="sv-chooser" class="sv-chooser">
+      <div class="sv-ch-title">&#9654; CHOOSE A VIDEO</div>
+      <div class="sv-cards">
+        <button class="sv-card sv-card-sost" type="button"
+          onclick="pickSv('sost-film-universe.mp4?v=f20261117d','SOST: A New Digital Universe &middot; 2:23')">
+          <span class="sv-thumb" style="background-image:url('sost-film-universe-poster.jpg?v=f20261117d')"><span class="sv-play">&#9654;</span></span>
+          <span class="sv-card-h">SOST: A New Digital Universe</span>
+          <span class="sv-card-s">Cinematic overview &middot; 2:23</span>
+        </button>
+        <button class="sv-card sv-card-mech" type="button"
+          onclick="pickSv('sost-film-inside.mp4?v=f20261117d','Inside SOST: The Protocol in Motion &middot; 2:20')">
+          <span class="sv-thumb" style="background-image:url('sost-film-inside-poster.jpg?v=f20261117d')"><span class="sv-play">&#9654;</span></span>
+          <span class="sv-card-h">Inside SOST</span>
+          <span class="sv-card-s">How the protocol works today: mining, blocks, DTD, Jackpot, V17 &middot; 2:20</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 2 — player -->
+    <div id="sv-player" class="sv-player" style="display:none">
+      <video id="sv-video" class="sv-video" controls preload="metadata" playsinline>
+        <source id="sv-source" src="" type="video/mp4">
+        Your browser does not support HTML5 video.
+      </video>
+      <div class="sv-caption" id="sv-caption"></div>
+      <button class="sv-back" type="button" onclick="backSv()">&larr;&nbsp; Choose another video</button>
+    </div>
+  </div>
+</div>
+<style>
+  .sv-modal{
+    display:none; position:fixed; inset:0; z-index:9999;
+    background:rgba(0,0,0,.975); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    align-items:center; justify-content:center;
+  }
+  .sv-modal.open{ display:flex; }
+  .sv-content{ position:relative; max-width:92vw; max-height:88vh;
+    display:flex; flex-direction:column; gap:14px; align-items:center; }
+  .sv-video{ max-width:92vw; max-height:80vh; background:#000;
+    border-radius:10px; box-shadow:0 0 60px rgba(251,1,13,.18); outline:none; }
+  .sv-close{
+    position:absolute; top:-46px; right:-2px;
+    background:rgba(0,0,0,.8); border:1px solid rgba(255,255,255,.22);
+    color:#fff; width:38px; height:38px; border-radius:50%;
+    font-size:22px; line-height:1; cursor:pointer; padding:0;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .sv-close:hover{ background:rgba(251,1,13,.4); border-color:#fb010d; }
+  .sv-caption{ text-align:center; font-size:11px; letter-spacing:3px;
+    color:#94a3b8; font-family:'JetBrains Mono','IBM Plex Mono',monospace;
+    text-transform:uppercase; }
+  .sv-player{ flex-direction:column; gap:14px; align-items:center; }
+  /* chooser */
+  .sv-ch-title{ text-align:center; font-size:12px; letter-spacing:4px; color:#22d3ee;
+    font-family:'JetBrains Mono','IBM Plex Mono',monospace; text-transform:uppercase; margin-bottom:6px; }
+  .sv-cards{ display:flex; gap:22px; flex-wrap:wrap; justify-content:center; max-width:92vw; }
+  /* A single film must look chosen, not like a card went missing: the chooser widens and
+     the heading says how many there are. */
+  .sv-cards .sv-card:only-child{width:560px;max-width:76vw}
+  .sv-cards .sv-card:only-child .sv-thumb{aspect-ratio:16/9}
+
+  .sv-card{ width:340px; max-width:42vw; min-width:240px; background:linear-gradient(160deg,#0a1117,#0c1620);
+    border:1px solid rgba(34,211,238,.30); border-radius:14px; padding:0 0 16px; cursor:pointer;
+    display:flex; flex-direction:column; align-items:stretch; overflow:hidden; text-align:left;
+    transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+  .sv-card:hover{ transform:translateY(-4px); }
+  .sv-card-sost:hover{ border-color:#22d3ee; box-shadow:0 0 26px rgba(34,211,238,.35); }
+  .sv-card-gea{ border-color:rgba(0,255,65,.30); }
+  .sv-card-gea:hover{ border-color:#00ff41; box-shadow:0 0 26px rgba(0,255,65,.30); }
+  .sv-thumb{ position:relative; width:100%; aspect-ratio:16/9; background:#000 center/cover no-repeat;
+    display:flex; align-items:center; justify-content:center; }
+  .sv-play{ width:58px; height:58px; border-radius:50%; background:rgba(0,0,0,.55);
+    border:2px solid rgba(255,255,255,.85); color:#fff; font-size:22px;
+    display:flex; align-items:center; justify-content:center; padding-left:4px; transition:transform .18s ease; }
+  .sv-card:hover .sv-play{ transform:scale(1.12); }
+  .sv-card-h{ font-size:18px; font-weight:800; color:#e5e7eb; margin:14px 16px 2px;
+    font-family:'Inter',system-ui,sans-serif; }
+  .sv-card-s{ font-size:12.5px; color:#94a3b8; margin:0 16px; font-family:'Inter',system-ui,sans-serif; }
+  .sv-back{ background:transparent; border:1px solid rgba(255,255,255,.22); color:#cbd5e1;
+    border-radius:8px; padding:7px 14px; font-size:12px; cursor:pointer; letter-spacing:1px; }
+  .sv-back:hover{ border-color:#22d3ee; color:#22d3ee; }
+  @media(max-width:560px){ .sv-card{ max-width:88vw; } .sv-cards{ gap:14px; } }
+  /* HIDE NAV (sost_nav_collapsed) also hides this WATCH button */
+  body.nav-collapsed nav a[onclick="openSv()"]{ display:none !important; }
+</style>
+<script>
+  function openSv(){
+    var m=document.getElementById('sv-modal');
+    m.classList.add('open'); m.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    backSv();  // always start on the chooser
+  }
+  function pickSv(src,cap){
+    document.getElementById('sv-chooser').style.display='none';
+    document.getElementById('sv-player').style.display='flex';
+    document.getElementById('sv-caption').innerHTML=cap;
+    var v=document.getElementById('sv-video'), s=document.getElementById('sv-source');
+    s.setAttribute('src',src); var b=src.split('?')[0].replace(/\.mp4$/,'');[].slice.call(v.querySelectorAll('track')).forEach(function(t){v.removeChild(t);});if(!document.getElementById('sv-cue-css')){var cs=document.createElement('style');cs.id='sv-cue-css';cs.textContent='video::cue{font-size:clamp(15px,2.8vh,34px);line-height:1.35;color:#fff;background:rgba(0,0,0,.62)}';document.head.appendChild(cs);}if(/sost-film-/.test(b)){[['en','English'],['es','Espa\u00f1ol']].forEach(function(l){var t=document.createElement('track');t.kind='subtitles';t.srclang=l[0];t.label=l[1];t.src=b+'.'+l[0]+'.vtt?v=f20261117db';if(l[0]==='en'){t.default=true;}v.appendChild(t);});var en=function(){for(var i=0;i<v.textTracks.length;i++){var k=v.textTracks[i];k.mode=(k.language==='en')?'showing':'disabled';}};en();v.addEventListener('loadedmetadata',en,{once:true});} v.load();
+    try{ v.currentTime=0; v.play().catch(function(){}); }catch(e){}
+  }
+  function backSv(){
+    var v=document.getElementById('sv-video');
+    try{ v.pause(); }catch(e){}
+    document.getElementById('sv-player').style.display='none';
+    document.getElementById('sv-chooser').style.display='block';
+  }
+  function closeSv(evt, force){
+    if(evt && !force && evt.target.id!=='sv-modal') return;
+    var m=document.getElementById('sv-modal');
+    m.classList.remove('open'); m.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+    var v=document.getElementById('sv-video');
+    try{ v.pause(); }catch(e){}
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape') closeSv(null,true);
+  });
+</script>
+<!-- u-skin (DIRECTIVA 4D §5-E) -->
+<script>window.SOSTU_NAV_FROM_ROOT=true;window.SOSTU_SECTION='technology'</script>
+<script src="universe/core/u-nav.js?v=er1230"></script>
+<script src="universe/core/u-legacy-skin.js?v=rs20261112g"></script>
+<!-- site soundtrack player (owner order 4 Nov 2026): replaces the NES chiptune button, js/retro-sounds.js and js/sost-music.js -->
+<link rel="stylesheet" href="universe/core/u-audio.css?v=gm-20261104">
+<script src="universe/core/u-audio.js?v=gm-20261130" data-autoplay data-dock="low" defer></script>
+<script src="universe/core/u-cursor.js?v=p0-20261105" defer></script>   <!-- gravitational cursor (one shared engine; off on touch, reduced motion and secret pages) -->
+</body>
+</html>

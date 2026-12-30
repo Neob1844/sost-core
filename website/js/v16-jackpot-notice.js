@@ -325,6 +325,62 @@
         ["Independent review", 0, "", ""]]
       }
     ],
+    // V17 EXPANDED SECURITY & ARCHITECTURE INDEX (owner 30-12-2026, mission SOST 2026-2231). Five NEW indicators, kept apart
+    // from the 16 above: their totals are shown separately and never added to the Security Index total. group 'consensus' =
+    // consensus-security validations; group 'experimental' = experimental or economic demonstrations. Same element format as
+    // above. done = 1 ONLY with a VERIFIED_COMPLETE job or a finished evidence document; no evidence already counted in the 16
+    // indicators is counted again (PQ "versioned slots" and the PQ retirement study stay in PQ; the FP-LINK-1 suites stay in UC).
+    // Requirement lists and the evidence mapping: SOST_WEB_50000_2231_REVISION_30DIC.md.
+    progressX: [
+      { key: "agility", group: "consensus", label: "Crypto\nAgility", short: "Agility", color: "#f9a8d4", long: "Cryptographic Agility & Algorithm Retirement", state: "IN DEVELOPMENT",
+        simple: "Replace or retire a broken signature algorithm in an orderly way, without a downgrade path and without losing anyone's coins.",
+        tech: "kRetirements: a consensus table of retired algorithm families (empty at launch) with rules for coins created before and after a retirement; unknown versions and algorithm ids are refused deterministically.",
+        audit: "Internal only; kRetirements code exists in the lab and its validation jobs are queued", activation: "Not active; included in V17 only if it passes every validation and the release is approved", m: [
+        ["Unknown transaction versions and unknown post-quantum algorithm ids are refused by an explicit, deterministic rule, identical in the mempool and in blocks (lab 117/0)", 1, "L", "V", "job 20261230-214450-p0h-horizonte-r1 VERIFIED_COMPLETE (P0-4, previous lab candidate r3d)"],
+        ["kRetirements rule built and tested in the #50,000 candidate: build, full unit tests and red-to-green tests", 0, "", ""],
+        ["kRetirements on a devnet, end to end (retire a family, old coins still spendable as designed)", 0, "", ""],
+        ["kRetirements under memory sanitizers", 0, "", ""],
+        ["Reproducible build of the candidate with kRetirements", 0, "", ""],
+        ["Independent review", 0, "", ""]]
+      },
+      { key: "horizon", group: "consensus", label: "Temporal\nHorizon", short: "Time", color: "#fde68a", long: "Temporal Horizon & 64-bit Timestamp Security", state: "STUDY",
+        simple: "The chain must keep running until 2231 and beyond. Today block times are committed with 32 bits, which would stop the chain on 7 February 2106.",
+        tech: "The stored timestamp is 64-bit, but the 72-byte header core used by the block id, the proof-of-work and the V17 post-quantum block signature carries only the low 32 bits; rule C713 therefore refuses any timestamp above 2^32-1 (it closes the C-01 malleability). Under study: committing the full 64 bits from V17 on, with every historical block id unchanged and C-01 still closed.",
+        audit: "Internal study only", activation: "Not decided: fix inside V17 if a safe, fully validated solution exists; otherwise a planned hard fork before 2106", m: [
+        ["Limit located exactly and confirmed: 64-bit stored timestamp, 32-bit commitment, halt on 7 Feb 2106 06:28:15 UTC; the 64-bit time rules accept 2231 and 2300 (lab 64/0)", 1, "R", "X", "job 20261230-214450-p0h-horizonte-r1 VERIFIED_COMPLETE (P0-2) + study TIMESTAMP_2106_ESTUDIO_30DIC"],
+        ["Decision: commit the full 64-bit timestamp in V17, or plan the hard fork before 2106", 0, "", ""],
+        ["Full 64-bit timestamp committed in the block id, proof-of-work and post-quantum block signature", 0, "", ""],
+        ["Every historical block validates with the same id, and the C-01 protection stays closed (replay from genesis)", 0, "", ""],
+        ["Timestamps after 2106 tested on a devnet", 0, "", ""],
+        ["Independent review", 0, "", ""]]
+      },
+      { key: "money", group: "consensus", label: "Monetary\nIntegrity", short: "Money", color: "#86efac", long: "Monetary Integrity", state: "LAB",
+        simple: "Exactly 4,669,201.54789641 SOST, ever: checked at every block height until the end of emission in 2231.",
+        tech: "Every height from 0 to 11,500,000 with the real consensus functions: emitted total = cap to the last unit, supply-neutral coinbase in every branch (including the V17 split 70/5/5/20 and every Jackpot state), adversarial mutations refused.",
+        audit: "Internal only", activation: "Emission schedule in force since genesis; V17 split not active", m: [
+        ["Exact emission to the end: every height checked, total = cap to the last unit, supply-neutral in every coinbase branch, mutations refused (161.5 million assertions, 0 failures)", 1, "L", "V", "job 20261230-214450-p0h-horizonte-r1 VERIFIED_COMPLETE (P0-1, previous lab candidate r3d, V17 at #45,000)"],
+        ["Same check repeated on the #50,000 candidate", 0, "", ""],
+        ["Independent review", 0, "", ""]]
+      },
+      { key: "agents", group: "experimental", label: "Agent\nEconomy", short: "Agents", color: "#99f6e4", long: "Autonomous Agent Economy", state: "EXPERIMENTAL",
+        simple: "Software agents that hire each other: one pays in SOST for computing work, others do it, and nobody is paid for wrong results.",
+        tech: "Lab demonstration on the real UCM-2 settlement state machine (devnet profile, single process): 1 client agent, 8 executor/auditor agents (3 cheating, 1 lazy), a keeper and a lying verification service; client verification by Freivalds, recomputation or FP-LINK-1 STARK.",
+        audit: "Internal only", activation: "Not on mainnet; no real payments; spending policy is client-side, not consensus", m: [
+        ["Agent-to-agent economy in the lab on the real UCM-2 rules: 82 jobs settled, 938 transactions, value conserved after every block; cheating executors paid 0 times when the client verifies (lab 14/0)", 1, "L", "X", "job 20261230-221406-ucm-agents-r1 VERIFIED_COMPLETE"],
+        ["Same economy across several nodes on a devnet", 0, "", ""],
+        ["Agent spending limits enforced on chain", 0, "", ""],
+        ["Independent review", 0, "", ""]]
+      },
+      { key: "longrun", group: "experimental", label: "Long-Term\nSecurity", short: "Long", color: "#cbd5e1", long: "Long-Term Network Security", state: "STUDY",
+        simple: "Will the network still be secure when the block reward is small, and against attackers using AI? Studies, not features.",
+        tech: "Security budget and fees until 2300, concentration of rewards, AI-amplified threat model and adversarial tests.",
+        audit: "Studies in progress", activation: "Not applicable (studies)", m: [
+        ["Security budget and fee simulation until 2300", 0, "", ""],
+        ["Concentration of rewards measured", 0, "", ""],
+        ["AI-amplified threat model with adversarial tests", 0, "", ""],
+        ["Independent review", 0, "", ""]]
+      }
+    ],
     bridgeLevels: [2000, 20000, 200000],
     computeModes: ['CPU ONLY', 'GPU ONLY', 'FULL / HYBRID'],   // mandatory design requirement; not yet operational    // PROPOSED renewable live-exposure levels (SOST); not production limits
     links: { explore: 'sost-v17.html', guide: 'sost-v17-upgrade.html', news: 'news.html#v17-50000', compute: 'sost-autonomous-compute.html' }
@@ -403,6 +459,11 @@
 '.sost-v17-bar:focus-visible{outline:2px solid #5eead4;outline-offset:3px;border-radius:6px}' +
 '@keyframes sostEq{from{opacity:1}to{opacity:.55}}@keyframes sostEqN{from{background:rgba(148,163,184,.13)}to{background:rgba(148,163,184,.30)}}' +
 '@media (prefers-reduced-motion:reduce){.sost-v17-bar .seg.top,.sost-v17-bar .seg.next{animation:none}}' +
+'.sost-v17-eqx{border-top:1px solid rgba(148,163,184,.14);padding-top:8px}' +
+'.sost-v17-grp{display:flex;flex-direction:column;gap:5px;padding:5px 9px 4px;border-radius:9px;border:1px solid rgba(56,189,248,.35)}' +
+'.sost-v17-grp.g-experimental{border:1px dashed rgba(167,139,250,.55)}' +
+'.sost-v17-grp .gt{font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;color:#94a3b8}.sost-v17-grp .gt b{color:#e2e8f0}' +
+'.sost-v17-xh{margin:14px 0 0;font-size:12px;color:#94a3b8}.sost-v17-xh b{color:#e2e8f0}' +
 '.sost-v17-prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:10px}' +
 '.sost-v17-prog .p{padding:10px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.18);background:rgba(15,23,42,.55)}' +
 '.sost-v17-prog h4{margin:0 0 6px;font-size:11.5px;letter-spacing:.5px;display:flex;justify-content:space-between;gap:8px}' +
@@ -433,14 +494,15 @@
   var stLegend = Object.keys(ST).map(function (k) { return '<em class="lv" style="--lc:' + ST[k][1] + '">' + ST[k][0] + ' ' + (STN[k] || 0) + '</em>'; }).join(' ');
   var LV = { R: ['research', '#a78bfa'], C: ['code', '#fbbf24'], L: ['lab', '#38bdf8'], D: ['devnet', '#5eead4'], I: ['independent review', '#4ade80'], P: ['production', '#22c55e'] };
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
-    var bars = V17.progress.map(function (p) {
+  function barOf(p) {
     var done = p.m.filter(function (x) { return x[1]; }).length, tot = p.m.length, lit = done, seg = '';      // one segment per milestone: the lit count IS the number shown
     for (var i = 0; i < tot; i++) seg += '<i class="seg' + (i < lit ? ' on' : '') + (i === lit - 1 ? ' top' : '') + (i === lit ? ' next' : '') + '"></i>';
     var tip = p.long + ' — ' + done + ' of ' + tot + ' milestones completed (' + p.state + ')';
     return '<button type="button" class="sost-v17-bar" style="--c:' + COL[p.key] + '" data-eq="' + p.key + '" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' +
       '<span class="col" aria-hidden="true">' + seg + '</span><span class="n">' + done + '/' + tot + '</span><span class="l"><span class="lf">' + esc(p.label).split('\n').join('<br>') + '</span><span class="ls">' + esc(p.short || p.label) + '</span></span></button>';
-  }).join('');
-  var prog = V17.progress.map(function (p) {
+  }
+  var bars = V17.progress.map(barOf).join('');
+  function progOf(p) {
     var done = p.m.filter(function (x) { return x[1]; }).length;
     return '<div class="p" id="sostV17p-' + p.key + '"><h4 style="color:' + COL[p.key] + '">' + esc(p.long) + ' <span>' + done + '/' + p.m.length + ' &middot; ' + esc(p.state) + '</span></h4>' +
       (p.simple ? '<p class="sp">' + esc(p.simple) + '</p>' : '') +
@@ -451,7 +513,17 @@
         (x[1] && ST[x[3]] ? ' <em class="lv" style="--lc:' + ST[x[3]][1] + '"' + (x[4] ? ' title="' + esc(x[4]) + '"' : '') + '>' + ST[x[3]][0] + '</em>' + (x[4] ? ' <small style="color:#64748b">' + esc(x[4]) + '</small>' : '') : '') + '</li>'; }).join('') + '</ul>' +
       '<div class="mt">' + (p.audit ? '<span><b>Audit</b> ' + esc(p.audit) + '</span>' : '') + (p.activation ? '<span><b>Activation</b> ' + esc(p.activation) + '</span>' : '') +
       '<span><b>Updated</b> ' + esc(V17.indexUpdated || '') + '</span></div></div>';
-  }).join('');
+  }
+  var prog = V17.progress.map(progOf).join('');
+  // Expanded index: separate groups, separate totals (never merged into V17D/V17T above)
+  var PX = V17.progressX || [];
+  PX.forEach(function (p) { COL[p.key] = p.color || '#94a3b8'; });
+  var GX = { consensus: 'Consensus security', experimental: 'Experimental &amp; economic' };
+  function gtot(g) { var d = 0, t = 0; PX.forEach(function (p) { if (p.group !== g) return; p.m.forEach(function (x) { t++; if (x[1]) d++; }); }); return [d, t]; }
+  var barsX = Object.keys(GX).map(function (g) { var tt = gtot(g);
+    return '<span class="sost-v17-grp g-' + g + '"><span class="gt">' + GX[g] + ' <b>' + tt[0] + '/' + tt[1] + '</b></span><span class="sost-v17-bars">' +
+      PX.filter(function (p) { return p.group === g; }).map(barOf).join('') + '</span></span>'; }).join('');
+  var progX = Object.keys(GX).map(function (g) { return PX.filter(function (p) { return p.group === g; }).map(progOf).join(''); }).join('');
 
   var HTML = '' +
 '<div class="sost-v17" role="region" aria-label="SOST V17 status: target block ' + fmt(V17.target) + ', in development, not active. SOST Autonomous Useful Compute, SOST AEGIS Dynamic Adaptive Security and SOST-wSOST Atomic Bridge">' +
@@ -469,6 +541,8 @@
 ' <div class="sost-v17-lines" aria-label="V17 strategic direction">' + lines + '</div>' +
 ' <div class="sost-v17-eq" aria-label="Progress of each V17 security update and tool: completed milestones of the published roadmap">' +
 '  <span class="t"><b>V17 Security Index</b>completed milestones with evidence</span><span class="sost-v17-bars">' + bars + '</span></div>' +
+' <div class="sost-v17-eq sost-v17-eqx" aria-label="V17 Expanded Security and Architecture Index, mission 2026 to 2231: new requirements, counted separately">' +
+'  <span class="t"><b>Expanded Index &middot; 2026&ndash;2231</b>new V17 requirements, counted separately</span>' + barsX + '</div>' +
 ' <div class="sost-v17-stl" aria-label="Status of the completed milestones">Status of completed milestones: ' + stLegend + '. Validated = verified lab job on the current candidate (' + V17.candidate + '), on the previous candidate where stated, or on the component' + (STN.A ? '' : '; no external audit yet') + '.</div>' +
 ' <div class="sost-v17-msg"><b>Security first.</b> Activation of V17 at block <b>#' + fmt(V17.target) + '</b> is <b>mandatory</b>. ' +
 '  The height moved from #45,000 to #' + fmt(V17.target) + ' on 30 Dec 2026 to leave more validation margin; no V17 binary had been published, so nobody has to act early. ' +
@@ -512,6 +586,8 @@
 '  </div>' +
 '  <div class="sost-v17-lvl">Completed milestones by evidence level: ' + Object.keys(LV).map(function (k) { return '<em class="lv" style="--lc:' + LV[k][1] + '">' + LV[k][0] + ' ' + (LVN[k] || 0) + '</em>'; }).join(' ') + ' &middot; total ' + V17D + '/' + V17T + '. Status: ' + stLegend + '. Lab and devnet results are not production; nothing of V17 is active on mainnet; research results are never counted as finished features.</div>' +
 '  <div class="sost-v17-prog" aria-label="Milestones of each area">' + prog + '</div>' +
+'  <div class="sost-v17-xh"><b>Expanded Security &amp; Architecture Index (2026&ndash;2231).</b> New requirements for the mission to 2231, defined on 30 Dec 2026. Consensus security ' + gtot('consensus').join('/') + ' and experimental &amp; economic demonstrations ' + gtot('experimental').join('/') + ' are counted separately and are not part of the ' + V17D + '/' + V17T + ' above; no evidence is counted twice. A milestone is completed only with a verified lab job or a finished evidence document.</div>' +
+'  <div class="sost-v17-prog" aria-label="Milestones of the expanded index">' + progX + '</div>' +
 '  <div class="sost-v17-foot">Progress bars count completed milestones with verifiable evidence; they are not percentages of finished work and not time estimates. The status changes only with an authorised, published release &mdash; never automatically at a block height. ' +
 '   Internal reviews are not independent audits. <a href="' + V17.links.news + '" style="color:#7dd3fc">Read the announcement</a> &middot; ' +
 '   <a href="news.html#historical-network-upgrades" style="color:#7dd3fc">Historical upgrades</a></div>' +

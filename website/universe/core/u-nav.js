@@ -267,7 +267,7 @@
       // widths (owner 30-Nov: ONE row, never a horizontal scroll). fitNav() adds compaction levels fl1..fl7 one by one until the
       // row fits (pages differ: section name, wordmark pair, foreign buttons). The portal pills keep their colour and icon always.
       '@media (min-width:981px){nav.u-nav .tools .btn.registry .rg-p' + x + '{display:none}nav.u-nav .kbtn kbd' + x + '{display:none}nav.u-nav .tools .btn.app .lb' + x + '{display:none}nav.u-nav .tools .btn.app' + x + '{gap:0;padding-left:8px!important;padding-right:8px!important}nav.u-nav .tools' + x + '{gap:5px!important}' +
-        'nav.u-nav.fl1 .brand .sect:not(.wm)' + x + ',nav.u-nav.fl1 .brand .yrs' + x + '{display:none!important}' +   // 2026–2231 goes first when the row is tight
+        'nav.u-nav.fl1 .brand .sect:not(.wm)' + x + '{display:none!important}' +   // 2026–2231 stays visible (owner 30-Dec-2026: part of the identity)
         'nav.u-nav.fl2 .tools .btn.pt .lf' + x + '{display:none}nav.u-nav.fl2 .tools .btn.pt .ls' + x + '{display:inline}nav.u-nav.fl2 .tools .btn' + x + '{padding-left:8px!important;padding-right:8px!important}' +
         'nav.u-nav.fl3 .xg' + x + '{display:inline-flex!important}nav.u-nav.fl3 .tools .btn.primary' + x + ',nav.u-nav.fl3 .tools a.btn[href$="explorer.html"]' + x + ',nav.u-nav.fl3 .tools .btn.app' + x + '{display:none!important}nav.u-nav.fl3 .tools .pt-sep' + x + '{display:none}nav.u-nav.fl3 .tools' + x + '{gap:4px!important}' +
         'nav.u-nav.fl4 .tools .btn.registry .rg-t' + x + '{display:none}nav.u-nav.fl4 .tools .btn.registry' + x + '{gap:0}nav.u-nav.fl4 .tools .btn' + x + '{padding-left:7px!important;padding-right:7px!important}' +
