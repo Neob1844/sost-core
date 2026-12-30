@@ -6703,7 +6703,7 @@ async function loadBlocks(){
       var lottCell;
       if(lottAmt>0&&lottWin){
         var lottAmtSost=(lottAmt/100000000).toFixed(4);
-        lottCell='<span class="td-link" onclick="showAddress(\''+lottWin+'\')" style="color:#ff00ff;font-size:10px" title="'+lottWin+' won '+lottAmtSost+' SOST">\u{1F3B0} '+lottWin.substr(0,10)+'…'+lottWin.substr(-4)+'</span> <span style="color:var(--text3);font-size:9px">'+lottAmtSost+'</span>';
+        lottCell='<span class="td-link" onclick="showAddress(\''+lottWin+'\')" style="color:#ff00ff;font-size:10px" title="'+lottWin+' received '+lottAmtSost+' SOST DTD reward">\u{1F3C6} '+lottWin.substr(0,10)+'…'+lottWin.substr(-4)+'</span> <span style="color:var(--text3);font-size:9px">'+lottAmtSost+'</span>';
       }else{
         lottCell='<span style="color:var(--text3)">—</span>';
       }
@@ -7378,7 +7378,7 @@ function _earningsHtml(addr,doc,tip){
   }
   return head+'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">'
     +card('\u26CF','MINING REWARDS','#fbbf24',f8(r[0])+' SOST',n(r[1])+' block'+(r[1]===1?'':'s'))
-    +card('\uD83C\uDFB0','DTD NORMAL','#ff00ff',f8(r[2])+' SOST',n(r[3])+' reward'+(r[3]===1?'':'s'))
+    +card('\uD83C\uDFC6','DTD NORMAL','#ff00ff',f8(r[2])+' SOST',n(r[3])+' reward'+(r[3]===1?'':'s'))
     +card('\uD83C\uDFC6','DTD JACKPOT','#ffd166',f8(r[4])+' SOST',n(r[5])+' reward'+(r[5]===1?'':'s')+' \u00b7 paid on-chain',jpDetail)
     +'</div>'
     +'<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px solid var(--border)">'
@@ -8222,7 +8222,7 @@ function renderAddrCharts(utxos){
       (mature?'<div style="width:'+mPct+'%;background:#3a3a3a;height:100%;border-radius:3px 0 0 3px;" title="Mature: '+mature+' UTXOs ('+mPct+'%) \u2014 Spendable"></div>':'')+
       (almost?'<div style="width:'+aPct+'%;background:#555;height:100%;" title="Almost mature: '+almost+' UTXOs ('+aPct+'%) \u2014 500-999 confirmations"></div>':'')+
       (immature?'<div style="width:'+iPct+'%;background:#666;height:100%;border-radius:0 3px 3px 0;" title="Immature: '+immature+' UTXOs ('+iPct+'%) \u2014 Less than 500 confirmations"></div>':'');
-    var lottLegend=lottUtxos?(' &nbsp; <span style="color:#ff00ff;" title="DTD Reward payouts (OUT_COINBASE_LOTTERY, type=4) currently unspent at this address. Spent entropic reward payouts are not in this count \u2014 they are reflected in TOTAL BALANCE via change outputs.">\u{1F3B0}</span> DTD reward: '+lottUtxos+' ('+lottAmt.toFixed(8)+' SOST)'):'';
+    var lottLegend=lottUtxos?(' &nbsp; <span style="color:#ff00ff;" title="DTD Reward payouts (OUT_COINBASE_LOTTERY, type=4) currently unspent at this address. Spent entropic reward payouts are not in this count \u2014 they are reflected in TOTAL BALANCE via change outputs.">\u{1F3C6}</span> DTD reward: '+lottUtxos+' ('+lottAmt.toFixed(8)+' SOST)'):'';
     matLeg.innerHTML='<span style="color:#3a3a3a;">\u25A0</span> Mature: '+mature+' ('+mPct+'%) &nbsp; '+
       (almost?'<span style="color:#555;">\u25A0</span> Almost: '+almost+' ('+aPct+'%) &nbsp; ':'')+
       (immature?'<span style="color:#666;">\u25A0</span> Immature: '+immature+' ('+iPct+'%)':'')+lottLegend;
