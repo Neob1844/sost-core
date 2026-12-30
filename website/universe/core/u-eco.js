@@ -18,7 +18,7 @@
  ['OTC / P2P','retired','Swap paths disabled under H-01.','../sost-otc.html'],
  ['wSOST / bridge','research','Research roadmap; not live. No bridge is active.','../sost-wsost-gold-vault.html','NOT ACTIVE'],
  ['E2E coordination','research','Signed off-chain offers and notices; design work.','../sost-e2e.html'],
- ['V17 · target #45,000','research','in development, not active: proposed 70/5/5/20, no release yet.','#research'],
+ ['V17 · target #50,000','research','in development, not active: proposed 70/5/5/20, no release yet.','#research'],
  ['Autonomous Useful Compute','research','lab testing; commercial compute not active on mainnet.','#auc'],
  ['Post-quantum migration','research','Study only; signatures are ECDSA today.','../sost-security.html'],
  ['Metals reserve (25 %)','retired','Ended at #25,000; the reserve is drained by the DTD Jackpot.','../sost-gold-reserve.html'],

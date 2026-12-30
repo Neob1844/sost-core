@@ -18,19 +18,19 @@
 <link rel="canonical" href="https://sostcore.com/sost-whitepaper.html">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SOST Whitepaper v4.8 (28 Nov 2026)</title>
-<meta name="description" content="Sovereign Stock Token - SOST technical whitepaper v4.8, 28 November 2026: ConvergenceX PoW, cASERT, exact supply 4,669,201.54789641 SOST, 50% miner / 50% DTD since #25,000, V17 target #45,000 (in development, not active), SOST-wSOST Atomic Bridge integrated in V17 with exposure zero (no wSOST deployed).">
+<meta name="description" content="Sovereign Stock Token - SOST technical whitepaper v4.8, 28 November 2026: ConvergenceX PoW, cASERT, exact supply 4,669,201.54789641 SOST, 50% miner / 50% DTD since #25,000, V17 target #50,000 (in development, not active), SOST-wSOST Atomic Bridge integrated in V17 with exposure zero (no wSOST deployed).">
 <meta name="keywords" content="SOST whitepaper, ConvergenceX whitepaper, proof of work whitepaper, metals reserve (historical, no longer funded) whitepaper, cASERT, constitutional protocol">
 <meta name="author" content="SOST">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SOST Whitepaper v4.8 (28 Nov 2026)">
-<meta property="og:description" content="Sovereign Stock Token - SOST technical whitepaper v4.8, 28 November 2026. Current rules; V17 proposal for block #45,000 (not active) with the SOST-wSOST Atomic Bridge integrated at exposure zero (no wSOST deployed).">
+<meta property="og:description" content="Sovereign Stock Token - SOST technical whitepaper v4.8, 28 November 2026. Current rules; V17 proposal for block #50,000 (not active) with the SOST-wSOST Atomic Bridge integrated at exposure zero (no wSOST deployed).">
 <meta property="og:url" content="https://sostcore.com/sost-whitepaper.html">
 <meta property="og:site_name" content="SOST">
 <meta property="og:image" content="https://sostcore.com/og-sost-logo.png?v=sl20261113">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SOST Whitepaper v4.8 (28 Nov 2026)">
-<meta name="twitter:description" content="Sovereign Stock Token - SOST technical whitepaper v4.8, 28 November 2026. Current rules; V17 proposal for block #45,000 (not active) with the SOST-wSOST Atomic Bridge integrated at exposure zero (no wSOST deployed).">
+<meta name="twitter:description" content="Sovereign Stock Token - SOST technical whitepaper v4.8, 28 November 2026. Current rules; V17 proposal for block #50,000 (not active) with the SOST-wSOST Atomic Bridge integrated at exposure zero (no wSOST deployed).">
 <meta name="twitter:image" content="https://sostcore.com/og-sost-logo.png?v=sl20261113">
 <style>
   :root {
@@ -746,8 +746,9 @@
 </nav>
 <main class="wp"><span id="adaptive-node-participation"></span><span id="research-wsost-grv2"></span><span id="research-atomic-bridge"></span><span id="research-horizon"></span><span id="pow-control"></span><span id="pow-control-three-layers"></span><span id="sec-sacs"></span><span id="sec-trading"></span><span id="sec-codebase"></span><span id="btc-eth-sost"></span><span id="sost-vs-btc-eth"></span><header class="wp-hero"><h1>Sovereign Stock Token - <b>SOST</b><br>Technical Whitepaper</h1>
 <div class="sub">Version 4.8 · 28 November 2026</div>
-<div class="wp-meta"><span>Data at block #37,179</span><span>Production rules: V16 (release V30000)</span><span>V17: target #45,000, in development, not active</span>
-<a href="whitepaper.pdf">PDF</a><a href="sost-whitepaper-v4.7-historical.html">v4.7 (historical)</a><a href="sost-whitepaper-v4.6-historical.html">v4.6 (historical)</a><a href="whitepaper-reader.html">Full historical whitepaper</a><a href="whitepaper-v4.0-historical.pdf">v4.0 PDF (historical)</a></div></header><div class="swap-retired-notice" role="alert" style="position:relative;z-index:5;margin:0 0 18px;box-sizing:border-box;padding:12px 16px;border:1px solid #5a1418;border-left:4px solid #fb010d;border-radius:10px;background:#2a0606;color:#ffb3b3;font-size:13.5px;font-weight:600;line-height:1.6;text-align:left">&#9940; SECURITY NOTICE — RETIRED: The affected HTLC atomic swap contracts have been retired following a security finding (H-01). Do not use these contracts or send funds to them. Public atomic swaps are not currently authorized. <span style="font-weight:400;opacity:.85">Reference: security advisory 2026-10-30, finding F-1 (published as H-01).</span></div><nav class="wp-toc" aria-label="Contents"><b>CONTENTS</b><ol><li><a href="#sec-notices">Important notices</a></li><li><a href="#sec-summary">1. Summary</a></li><li><a href="#sec-status">2. Feature status (12 December 2026)</a></li><li><a href="#sec-consensus">3. Consensus</a></li><li><a href="#sec-supply">4. Monetary policy and supply</a></li><li><a href="#sec-dtd">5. Block reward and the DTD</a></li><li><a href="#sec-reserve">6. Gold Funding Vault and PoPC Pool</a></li><li><a href="#sec-upgrades">7. Network upgrades (history)</a></li><li><a href="#sec-decentralization">8. Decentralisation (measured)</a></li><li><a href="#sec-v17">9. V17 — BLOCK #45,000: PROPOSED CONSENSUS UPGRADE</a></li><li><a href="#research-bridge-status">10. SOST–wSOST ATOMIC BRIDGE (INTEGRATED IN V17, EXPOSURE ZERO)</a></li><li><a href="#sec-assets">11. Universal Assets (native assets)</a></li><li><a href="#sec-wallet">12. Wallet and Digital Vault</a></li><li><a href="#sec-positioning">13. Gold reference (unit of account)</a></li><li><a href="#sec-security">14. Security and risks</a></li><li><a href="#sec-verify">15. How to verify</a></li><li><a href="#sec-stark-engine">16. SOST STARK ZK ENGINE (research track)</a></li><li><a href="#sec-revisions">Revision history</a></li></ol></nav><p><strong>Revision:</strong> whitepaper v4.8, 28 November 2026. It supersedes whitepaper v4.7 (16 November 2026), which was written for a #40,000 target; v4.7 and the earlier versions stay available as historical documents.</p>
+<div class="wp-meta"><span>Data at block #37,179</span><span>Production rules: V16 (release V30000)</span><span>V17: target #50,000, in development, not active</span>
+<a href="whitepaper.pdf">PDF</a><a href="sost-whitepaper-v4.7-historical.html">v4.7 (historical)</a><a href="sost-whitepaper-v4.6-historical.html">v4.6 (historical)</a><a href="whitepaper-reader.html">Full historical whitepaper</a><a href="whitepaper-v4.0-historical.pdf">v4.0 PDF (historical)</a></div></header><div class="swap-retired-notice" role="alert" style="position:relative;z-index:5;margin:0 0 18px;box-sizing:border-box;padding:12px 16px;border:1px solid #5a1418;border-left:4px solid #fb010d;border-radius:10px;background:#2a0606;color:#ffb3b3;font-size:13.5px;font-weight:600;line-height:1.6;text-align:left">&#9940; SECURITY NOTICE — RETIRED: The affected HTLC atomic swap contracts have been retired following a security finding (H-01). Do not use these contracts or send funds to them. Public atomic swaps are not currently authorized. <span style="font-weight:400;opacity:.85">Reference: security advisory 2026-10-30, finding F-1 (published as H-01).</span></div><nav class="wp-toc" aria-label="Contents"><b>CONTENTS</b><ol><li><a href="#sec-notices">Important notices</a></li><li><a href="#sec-summary">1. Summary</a></li><li><a href="#sec-status">2. Feature status (12 December 2026)</a></li><li><a href="#sec-consensus">3. Consensus</a></li><li><a href="#sec-supply">4. Monetary policy and supply</a></li><li><a href="#sec-dtd">5. Block reward and the DTD</a></li><li><a href="#sec-reserve">6. Gold Funding Vault and PoPC Pool</a></li><li><a href="#sec-upgrades">7. Network upgrades (history)</a></li><li><a href="#sec-decentralization">8. Decentralisation (measured)</a></li><li><a href="#sec-v17">9. V17 — BLOCK #50,000: PROPOSED CONSENSUS UPGRADE</a></li><li><a href="#research-bridge-status">10. SOST–wSOST ATOMIC BRIDGE (INTEGRATED IN V17, EXPOSURE ZERO)</a></li><li><a href="#sec-assets">11. Universal Assets (native assets)</a></li><li><a href="#sec-wallet">12. Wallet and Digital Vault</a></li><li><a href="#sec-positioning">13. Gold reference (unit of account)</a></li><li><a href="#sec-security">14. Security and risks</a></li><li><a href="#sec-verify">15. How to verify</a></li><li><a href="#sec-stark-engine">16. SOST STARK ZK ENGINE (research track)</a></li><li><a href="#sec-revisions">Revision history</a></li></ol></nav><p><strong>Revision:</strong> whitepaper v4.8, 28 November 2026. It supersedes whitepaper v4.7 (16 November 2026), which was written for a #40,000 target; v4.7 and the earlier versions stay available as historical documents.</p>
+<p id="wp-update-50000" style="padding:8px 12px;border-left:3px solid #f59e0b;background:rgba(245,158,11,.06)"><strong>Update, 30 December 2026 &mdash; V17 activation height is now #50,000</strong> (it was #45,000). Current statements in this document use #50,000; dated entries in the change log below keep the height they were written with. Emission ends in 2231 (block #10,787,345); that is the end of emission, not of the network, and a hard fork is required before 7 February 2106 (<a href="#sec-v17-2106">details</a>). The PDF edition has not been regenerated yet and still says #45,000.</p>
 <p id="wp-update-45000"><strong>What changed since v4.7:</strong> the V17 target is block <strong>#45,000</strong> (owner decision of 26&ndash;27 November 2026; #40,000 is obsolete); the SOST&ndash;wSOST Atomic Bridge (1:1 lock/mint and burn/release, no pre-mint) is integrated in the V17 candidate with exposure fixed at zero; data refreshed to block #37,179. The 70/5/5/20 allocation and the 4,669,201.54789641 SOST maximum supply are unchanged.</p>
 <p><strong>Data as of:</strong> mainnet block #37,179 (2026-11-28 19:08 UTC), read from the public read-only node RPC on 2026-11-28. Section 8 keeps the window table measured at block #35,246 (15 November 2026) and adds the figures at #37,179.</p>
 <p><strong>Code references:</strong></p>
@@ -774,7 +775,7 @@
 <li>Blocks target 600 seconds. Their proof of work is <strong>ConvergenceX</strong>, a memory-hard, sequential function about 8 GB in size.</li>
 <li>Emission decays smoothly by a factor of e^−1/4 per epoch of 131,553 blocks, towards a maximum of <strong>4,669,201.54789641 SOST</strong>.</li>
 <li>Since block #25,000 every block pays 50 % to its miner and 50 % to the <strong>DTD</strong> (Deterministic Token Distribution), an entropic selection among recent miners.</li>
-<li>A proposed upgrade, <strong>V17</strong>, would change this to 70 % miner / 5 % DTD / 5 % Jackpot accumulator / 20 % Useful Compute Vault from block #45,000. It is <strong>not active and not released</strong>. <em>Update 30 November 2026:</em> the V17 objective is to activate Useful Compute (UCM-2) and the Vault at #45,000, subject to final validation; the candidate code contains the switch, off in the default build until the release is approved.</li>
+<li>A proposed upgrade, <strong>V17</strong>, would change this to 70 % miner / 5 % DTD / 5 % Jackpot accumulator / 20 % Useful Compute Vault from block #50,000. It is <strong>not active and not released</strong>. <em>Update 30 November 2026:</em> the V17 objective is to activate Useful Compute (UCM-2) and the Vault at #50,000, subject to final validation; the candidate code contains the switch, off in the default build until the release is approved.</li>
 <li>Integrated in the V17 candidate: the SOST&ndash;wSOST Atomic Bridge (lock&rarr;mint, burn&rarr;release, no pre-mint) with exposure fixed at zero; real funds NO-GO (section 10).</li>
 </ul>
 <h2 id="sec-status">2. Feature status (12 December 2026)</h2>
@@ -807,7 +808,7 @@
 <td>paused / legacy</td>
 </tr>
 <tr>
-<td>V17 upgrade at #45,000 (70/5/5/20, J, U — Vault and UCM-2 planned to activate at #45,000, subject to final validation —, DTD-F1, Transcript V3, native multisig, Atomic Bridge at exposure zero)</td>
+<td>V17 upgrade at #50,000 (70/5/5/20, J, U — Vault and UCM-2 planned to activate at #50,000, subject to final validation —, DTD-F1, Transcript V3, native multisig, Atomic Bridge at exposure zero)</td>
 <td><span class="st st-prop">PROPOSED</span>, not released</td>
 </tr>
 <tr>
@@ -819,7 +820,7 @@
 <td><span class="st st-def">DEFERRED</span> on mainnet (fail-closed)</td>
 </tr>
 <tr>
-<td>Asset activation gate (keyless: miners signal over a 2,016-block window, 90 % threshold, then a 2,016-block notice before arming; earliest arm height #45,000; no keys and no power to restrict, cancel or rotate. Replaces the earlier 2-of-3 bootstrap design)</td>
+<td>Asset activation gate (keyless: miners signal over a 2,016-block window, 90 % threshold, then a 2,016-block notice before arming; earliest arm height #50,000; no keys and no power to restrict, cancel or rotate. Replaces the earlier 2-of-3 bootstrap design)</td>
 <td><span class="st st-lab">LAB</span> only, switched off</td>
 </tr>
 <tr>
@@ -864,7 +865,7 @@
 <ul>
 <li>Nodes follow the valid chain with the most cumulative work.</li>
 <li>Reorganisations deeper than 500 blocks are rejected.</li>
-<li>On exactly equal cumulative work a node keeps the tip it saw first. V17 proposes TB-1: from #45,000, equal-work tips are ordered by a deterministic hash so every node picks the same one (section B). TB-1 only breaks ties; it never overrides more work and does not reduce what a majority of the hash power can do.</li>
+<li>On exactly equal cumulative work a node keeps the tip it saw first. V17 proposes TB-1: from #50,000, equal-work tips are ordered by a deterministic hash so every node picks the same one (section B). TB-1 only breaks ties; it never overrides more work and does not reduce what a majority of the hash power can do.</li>
 <li>Coinbase outputs mature after 1,000 blocks. (V17 proposes 5,000 blocks for the miner reward of a miner that is not a DTD node participant; see section B.)</li>
 <li>Hard-coded checkpoints in the source release fix the early history: 14 checkpoints, up to block #3,554.</li>
 <li>Beyond those checkpoints, security is probabilistic proof of work. There is no validator quorum and no miner vote. A party with a majority of the hash power can produce a heavier chain (see §8).</li>
@@ -943,7 +944,7 @@
 <td><strong><span class="st st-ok">ACTIVE</span></strong></td>
 </tr>
 <tr>
-<td>45,000 onwards (if V17 is adopted)</td>
+<td>50,000 onwards (if V17 is adopted)</td>
 <td>70 % miner / 5 % DTD / 5 % J / 20 % U (withheld); fees 100 % to the miner</td>
 <td><span class="st st-prop">PROPOSED</span></td>
 </tr>
@@ -1035,8 +1036,8 @@
 <td>V16 (release V30000): DTD Jackpot V2; native assets kept deferred</td>
 </tr>
 <tr>
-<td>45,000</td>
-<td>V17 — proposed, see §9 (the earlier #40,000 target is obsolete)</td>
+<td>50,000</td>
+<td>V17 — proposed, see §9 (the earlier #40,000 and #50,000 targets are obsolete)</td>
 </tr>
 </tbody>
 </table></div>
@@ -1090,13 +1091,13 @@
 <li>The public node had 4 inbound peers when this revision was measured.</li>
 <li>The only operating DNS seed runs on the same server as the website and the public node.</li>
 </ul>
-<h2 id="sec-v17">9. V17 — BLOCK #45,000: PROPOSED CONSENSUS UPGRADE</h2>
-<p>The target was moved from #40,000 to <strong>#45,000</strong> on 26&ndash;27 November 2026. #45,000 is planned as the last hard fork, and activation at #45,000 is mandatory; no alternative height is planned.</p>
+<h2 id="sec-v17">9. V17 — BLOCK #50,000: PROPOSED CONSENSUS UPGRADE</h2>
+<p>The target was moved from #40,000 to #45,000 on 26&ndash;27 November 2026, and from #45,000 to <strong>#50,000</strong> on 30 December 2026, before any V17 binary was published, to leave more validation margin (integration of the crypto-agility rule kRetirements with its full test battery, and proofs of the monetary invariant). Activation at #50,000 is mandatory; no alternative height is planned. V17 is designed so that later changes need as few hard forks as possible, but it is <strong>not</strong> the last one: a known, planned hard fork is required before 7 February 2106 (see <a href="#sec-v17-2106">the 2106 timestamp limit</a> below).</p>
 <blockquote>
 <p><strong>Status: <span class="st st-prop">PROPOSED</span>, NOT YET ACTIVE.</strong></p>
 <ul>
 <li>No V17 release, tag, binary or checksum has been published.</li>
-<li>Activation needs a published release, adopted by validating nodes and miners before block #45,000. The release decision depends on the P0 criteria below.</li>
+<li>Activation needs a published release, adopted by validating nodes and miners before block #50,000. The release decision depends on the P0 criteria below.</li>
 </ul>
 </blockquote>
 <h3>A. V16 — <span class="st st-ok">ACTIVE</span> TODAY</h3>
@@ -1119,7 +1120,7 @@
 <tbody>
 <tr>
 <td>Block reward</td>
-<td>70 % miner / 5 % DTD / 5 % Jackpot accumulator J / 20 % Useful Compute vault U (DTD, J and U rounded down; the miner takes the remainder). U has no address and no key. In the v4.8 candidate U is withheld while Useful Compute is off; <em>update 30 November 2026:</em> Useful Compute and the Vault are planned to activate at #45,000, subject to final validation</td>
+<td>70 % miner / 5 % DTD / 5 % Jackpot accumulator J / 20 % Useful Compute vault U (DTD, J and U rounded down; the miner takes the remainder). U has no address and no key. In the v4.8 candidate U is withheld while Useful Compute is off; <em>update 30 November 2026:</em> Useful Compute and the Vault are planned to activate at #50,000, subject to final validation</td>
 </tr>
 <tr>
 <td>Fees</td>
@@ -1147,11 +1148,11 @@
 </tr>
 <tr>
 <td>Miner reward maturity</td>
-<td>1,000 blocks if the block's miner is a DTD node participant at that block (an active <code>NODE_BIND</code> and the heartbeat rule, the same test as normal DTD eligibility); 5,000 blocks otherwise. It applies only to the miner output, is fixed when the output is created and is never re-evaluated. Fees are paid inside the miner output, so they follow the same maturity (decision D10, approved 15 November 2026: fees and subsidy are not separated). DTD, Jackpot and every output created before #45,000 keep 1,000</td>
+<td>1,000 blocks if the block's miner is a DTD node participant at that block (an active <code>NODE_BIND</code> and the heartbeat rule, the same test as normal DTD eligibility); 5,000 blocks otherwise. It applies only to the miner output, is fixed when the output is created and is never re-evaluated. Fees are paid inside the miner output, so they follow the same maturity (decision D10, approved 15 November 2026: fees and subsidy are not separated). DTD, Jackpot and every output created before #50,000 keep 1,000</td>
 </tr>
 <tr>
 <td>Fork choice on equal work (TB-1)</td>
-<td>The chain with the most cumulative work still wins. Only when two tips have exactly equal work and both are at or above #45,000, every node picks the one whose <code>SHA-256("SOST/fork-choice/tiebreak/v1" ‖ block id)</code> is lower, instead of the first one it saw. This is fork choice only: no block becomes valid or invalid because of it</td>
+<td>The chain with the most cumulative work still wins. Only when two tips have exactly equal work and both are at or above #50,000, every node picks the one whose <code>SHA-256("SOST/fork-choice/tiebreak/v1" ‖ block id)</code> is lower, instead of the first one it saw. This is fork choice only: no block becomes valid or invalid because of it</td>
 </tr>
 <tr>
 <td>Native multisig</td>
@@ -1177,8 +1178,8 @@
 </table></div>
 <p><strong>Compatibility</strong></p>
 <ul>
-<li>Before #45,000 a V17 node validates exactly like V30000.</li>
-<li>From #45,000, V16 nodes reject V17 blocks, so every node and miner must upgrade before that height.</li>
+<li>Before #50,000 a V17 node validates exactly like V30000.</li>
+<li>From #50,000, V16 nodes reject V17 blocks, so every node and miner must upgrade before that height.</li>
 </ul>
 <p><strong>Release criteria</strong> (all must be met):</p>
 <ul>
@@ -1194,10 +1195,11 @@
 <p><strong>NO-GO procedure.</strong></p>
 <ul>
 <li>If a criterion fails, no release is published and V30000 keeps running. This creates no chain split.</li>
-<li>Activation at #45,000 is mandatory; no alternative height is planned.</li>
+<li>Activation at #50,000 is mandatory; no alternative height is planned.</li>
 <li>The height is never changed unilaterally.</li>
 </ul>
-<p><strong>Timing.</strong> At 600 s per block, #45,000 is 7,821 blocks after #37,179, around 22 January 2027. Block production is bursty, so the date can move. This is an estimate, not a commitment.</p>
+<p><strong>Timing.</strong> On 30 December 2026 the public height was #41,805, so #50,000 is 8,195 blocks away. At the observed rate of about 144 blocks per day (the 600 s target gives the same figure) that is about 57 days: around <strong>25 February 2027</strong> (23&ndash;27 February at 150&ndash;140 blocks per day). Block production is bursty, so the date can move. This is an estimate, not a commitment.</p>
+<p id="sec-v17-2106"><strong>Known planned hard fork before 2106 (disclosed 30 December 2026).</strong> Emission ends with block #10,787,345, around 22 April 2231 at 600 s per block (genesis 15 March 2026 18:00 UTC; 95.01 % of the 4,669,201.54789641 SOST is emitted after 30 years). <strong>2231 is the end of emission, not the end of the network.</strong> However, the node accepts block timestamps only up to 2<sup>32</sup>&minus;1 (rule C713 in the V17 candidate; the proof-of-work header commitment also carries 32 bits), so without an upgrade the chain cannot advance past <strong>7 February 2106, 06:28:15 UTC</strong>, around block #4,200,000. A hard fork that widens the timestamp is therefore required before that date; it does not change the supply cap. If it never happened, about 0.04 % of the supply (roughly 2,000 SOST, an estimate, not measured) would remain unemitted. Source: internal validation of 30 December 2026 on the real node library (not an external audit).</p>
 <h3 id="sec-v17-stark">C. Research track: SOST STARK ZK ENGINE and the ML-Root DTD beacon (addendum, 11 December 2026)</h3>
 <p><strong>Status: EXPERIMENTAL. Not part of the proposed V17 rules above.</strong> This work can enter V17 only after it is validated and the founder approves it. Until then, the rule ships switched off in the V17 candidate and runs only on development networks.</p>
 <p><strong>SOST STARK ZK ENGINE.</strong> An in-house hash-based proof system with two modes: STARK MODE (verifiable computation) and ZK-STARK MODE (the same, hiding secret inputs). Its parts:</p>
@@ -1241,13 +1243,13 @@
 <p><strong>Policy trees.</strong> One address can hold 2 to 16 alternative policies, for example a daily ML-DSA-87 key and a cold <code>vault5</code> backup. Only the policy actually used is revealed when spending, so the everyday spend stays small (about 7.3 KB with an ML-DSA-87 leaf, roughly 135 transactions per block).</p>
 <p><strong>Post-quantum k-of-n multisig (candidate code, not yet tested).</strong> A second policy version lets one address require any <em>k</em> of up to 15 post-quantum keys (for example 2 of 3 ML-DSA keys held by different people). A spend carries exactly <em>k</em> signatures; each signature is bound to its key position, and the network charges verification cost for the signatures actually present. Holders sign separately and offline: one participant prepares an unsigned template that contains every spent output, and each signer recomputes what is being signed before adding a signature. The rule has its own activation switch, so it can be held back without delaying the rest of the post-quantum layer. The same multisig can act as the control or recovery set of a Universal Asset. Status: written in the V17 candidate; unit and devnet tests written but not yet run; independent review pending.</p>
 <p><strong>Exact verification cost (measured, 12 December 2026).</strong> One ML-DSA-87 verification performs 311 Keccak-f permutations; one SLH-DSA-256s verification performs 4,033 SHA-256 and 527 SHA-512 compressions. These counts are the starting point for studying whether the SOST STARK ZK ENGINE could aggregate the signatures of a block into one proof, so that level 5 would no longer reduce capacity. That aggregation is <strong>research only</strong>: it is not in the V17 candidate, and its cost has not yet been measured.</p>
-<p><strong>Built for the long term (addendum 17, 17 December 2026; candidate code, not yet tested).</strong> V17 at block 45,000 may be the last hard fork, so the candidate is built to be extended without another one:</p>
+<p><strong>Built for the long term (addendum 17, 17 December 2026; candidate code, not yet tested).</strong> V17 at block 50,000 is built to be extended with as few further hard forks as possible (one is already known to be required before 2106, see section 9):</p>
 <ul>
 <li><strong>Four protection profiles</strong> in the wallet: STANDARD (ML-DSA-44), ADVANCED (ML-DSA-65), ULTRA (ML-DSA-87) and HYBRID ULTRA (ML-DSA-87 <em>and</em> SLH-DSA-256s from two independent 24-word phrases), next to the Vault 1/3/5 profiles.</li>
 <li><strong>Public keys stay hidden until the first spend.</strong> An address is a hash commitment to its policy, change goes to a fresh address, and when a payment reveals a key the wallet moves the other coins of that same key in the same transaction; coins that do not fit are flagged with the follow-up step, and spending mining rewards prompts the miner to renew the payout custody (unit succession keeps the miner's history and eligibility).</li>
 <li><strong>Cryptographic agility.</strong> Sixteen signature slots (0x30&ndash;0x3F) are reserved in the post-quantum policy format. A reserved slot is accepted only <em>next to</em> a standard ML-DSA or SLH-DSA key, and every key of the policy must sign, so a new algorithm can only add protection and never replaces the standard signatures. Until a slot is activated its signature is not verified and the network does not relay such spends; activating it later is a soft fork, not a new hard fork. Slot 0x31 is planned for SOST SpectralSign PQ and 0x32 for SOST STARK ZK ENGINE signature aggregation.</li>
 <li><strong>Measured activation criteria.</strong> Neither experimental technology meets them today: a SpectralSign PQ signature is 286&ndash;547 KB and an aggregation proof about 265 KB with at least 86 hours of proving per block. Each needs to reach 60 KB or less (and, for aggregation, under 10 minutes per block) plus an independent review before activation. A future signature larger than 64 KB would still need a hard fork; this is the only known limit of the design.</li>
-<li><strong>Hash.</strong> Addresses keep the SHA-256 commitment (finding a second policy with the same commitment costs about 2<sup>128</sup> quantum operations). A second, complete address format with a <strong>SHA-512</strong> commitment is built into the candidate with its spending rule fully defined (the revealed policy must match all 64 bytes, then the same standard signatures); it has its own switch, <strong>off</strong> until a separate activation decision, and while it is off such outputs are invalid, so no coin can be sent to an undefined format. SHA-256 addresses stay valid forever: moving to SHA-512 is voluntary. Switching it on is a consensus change: inside this fork if it is set at block 45,000, otherwise a coordinated upgrade.</li>
+<li><strong>Hash.</strong> Addresses keep the SHA-256 commitment (finding a second policy with the same commitment costs about 2<sup>128</sup> quantum operations). A second, complete address format with a <strong>SHA-512</strong> commitment is built into the candidate with its spending rule fully defined (the revealed policy must match all 64 bytes, then the same standard signatures); it has its own switch, <strong>off</strong> until a separate activation decision, and while it is off such outputs are invalid, so no coin can be sent to an undefined format. SHA-256 addresses stay valid forever: moving to SHA-512 is voluntary. Switching it on is a consensus change: inside this fork if it is set at block 50,000, otherwise a coordinated upgrade.</li>
 </ul>
 <p><strong>Limits.</strong> Larger signatures mean fewer transactions per block for anyone who uses them. The post-quantum wallets have been tested only on development networks. The default profile for long-term custody is an open founder decision.</p>
 <p><strong>Integral validation of the final candidate (addendum 18, 19 December 2026; laboratory and development networks only, not active on mainnet).</strong> The V17 candidate was frozen and validated end to end before any release decision:</p>
@@ -1260,12 +1262,12 @@
 <li><strong>Keyless bridge</strong> on a development network and a local Ethereum test chain: 65 of 65 checks, including the emergency halt, the 1,008-block settlement period and pro-rata exits. No real funds.</li>
 <li><strong>Web wallet</strong> limits, content security policy and browser tests passed; ConvergenceX ran 50 attempts per profile with stable results and no undefined-behaviour errors.</li>
 </ul>
-<p><strong>Limits of this validation.</strong> The ARM check ran as a simulation on an x86 processor, not on real ARM hardware. ML-Root final parameters and production verification are not closed. The validation is internal; the release, the activation at block 45,000 and opening the bridge to real funds each still require a separate founder decision.</p>
-<p><strong>Status by component and closure of the independent review (addendum 19, 19 December 2026).</strong> An independent review of the validation package asked for the remaining points to be closed. Each component is reported as <em>built</em> (code in the candidate), <em>tested</em> (own tests), <em>reviewed</em> (independent review) and <em>operational</em> (active on mainnet). <strong>No V17 component is operational yet</strong>: mainnet runs the current rules until block 45,000 and the founder's activation decision.</p>
+<p><strong>Limits of this validation.</strong> The ARM check ran as a simulation on an x86 processor, not on real ARM hardware. ML-Root final parameters and production verification are not closed. The validation is internal; the release, the activation at block 50,000 and opening the bridge to real funds each still require a separate founder decision.</p>
+<p><strong>Status by component and closure of the independent review (addendum 19, 19 December 2026).</strong> An independent review of the validation package asked for the remaining points to be closed. Each component is reported as <em>built</em> (code in the candidate), <em>tested</em> (own tests), <em>reviewed</em> (independent review) and <em>operational</em> (active on mainnet). <strong>No V17 component is operational yet</strong>: mainnet runs the current rules until block 50,000 and the founder's activation decision.</p>
 <ul>
 <li><strong>Second shadow fork on a recent copy of mainnet</strong> (block 39,621, V17 rules from 39,625): 31 of 31 checks, including exact 70/5/5/20 rewards with the compute market and U services active and conserved, a reorganisation that undoes the market state exactly, and an unmodified current node refusing the first V17 block. The test harness was hardened so that an empty node response can never count as a pass.</li>
 <li><strong>Release build guard:</strong> a check refuses any build with a development, test-only or laboratory option enabled; the reproducible node, wallet CLI and miner binaries contain no test-only code.</li>
-<li><strong>ML-Root epoch proof</strong> (271,485 bytes): it verifies in 17.4 ms with the engine version that produced it and every one of 10 tampered variants is refused; the candidate's verifier, which includes later engine hardening, rejects it as a proof from another engine version, as it should. A new full epoch is being generated with the candidate engine. The D-B beacon stays <strong>off</strong> at block 45,000 and needs its own decision and parameters.</li>
+<li><strong>ML-Root epoch proof</strong> (271,485 bytes): it verifies in 17.4 ms with the engine version that produced it and every one of 10 tampered variants is refused; the candidate's verifier, which includes later engine hardening, rejects it as a proof from another engine version, as it should. A new full epoch is being generated with the candidate engine. The D-B beacon stays <strong>off</strong> at block 50,000 and needs its own decision and parameters.</li>
 <li><strong>Entropic rewards:</strong> both the DTD and the Jackpot give exactly one equal chance per eligible mining unit. A residual risk remains and is stated openly: an entity can split its mining across several units (with the 288-block, two-block rule, a miner with 40 % of the hash facing ten honest units would expect about 85 % of these rewards); without bonds, identity checks or weighting this cannot be fully removed.</li>
 <li><strong>Not yet done:</strong> tests on real ARM hardware, and an independent formal verification of the final candidate.</li>
 </ul>
@@ -1277,14 +1279,14 @@
 <tr><td>STARK proof</td><td>Verified in milliseconds with no honest-majority assumption</td><td>Specific lab circuits only; not yet connected to the market</td></tr>
 <tr><td>Not verifiable (class C)</td><td>Open-ended AI generation, training without a checker, GPU rental</td><td>Not admitted in consensus</td></tr>
 </tbody></table></div>
-<p>Splitting a job into tasks is not distribution: every selected provider computes the whole batch. Selection randomness comes from the chain plus an optional customer secret and can be biased by a block producer with a large share of the hashrate (the VDF beacon against this is lab-only, off on mainnet). Replication and checkers assume an honest majority of the selected bond. Physics and medicine with GPU floating point, and multi-agent simulations driven by large language models, are not bit-reproducible and are not presented as verifiable. Inputs and outputs are public unless the application encrypts them. No new token is created. UCM-2 is built and tested in the lab and is <strong>not active on mainnet</strong>; it starts at #45,000 only with the final go-ahead. The guide for third parties is on the <a href="universe/useful-compute.html#researchers">Useful Compute page</a>.</p>
+<p>Splitting a job into tasks is not distribution: every selected provider computes the whole batch. Selection randomness comes from the chain plus an optional customer secret and can be biased by a block producer with a large share of the hashrate (the VDF beacon against this is lab-only, off on mainnet). Replication and checkers assume an honest majority of the selected bond. Physics and medicine with GPU floating point, and multi-agent simulations driven by large language models, are not bit-reproducible and are not presented as verifiable. Inputs and outputs are public unless the application encrypts them. No new token is created. UCM-2 is built and tested in the lab and is <strong>not active on mainnet</strong>; it starts at #50,000 only with the final go-ahead. The guide for third parties is on the <a href="universe/useful-compute.html#researchers">Useful Compute page</a>.</p>
 
 <h2 id="research-bridge-status">10. SOST–wSOST ATOMIC BRIDGE (INTEGRATED IN V17, EXPOSURE ZERO)</h2>
 <blockquote>
 <p><strong>Status: <span class="st st-prop">PROPOSED</span> in V17. Exposure fixed at zero. Real funds: <span class="st st-blk">NO-GO</span>.</strong></p>
 <ul>
 <li>No wSOST contract exists on Ethereum mainnet or on any public test network, and no contract address has been published. Any address presented as "wSOST" is not from this project.</li>
-<li>The bridge rules are part of the V17 candidate, but reaching block #45,000 does not open the bridge, create wSOST or list it. Integrating the code, activating V17 and opening the bridge are three separate milestones.</li>
+<li>The bridge rules are part of the V17 candidate, but reaching block #50,000 does not open the bridge, create wSOST or list it. Integrating the code, activating V17 and opening the bridge are three separate milestones.</li>
 </ul>
 </blockquote>
 <p><strong>Design</strong> (V17 candidate; tested in a local laboratory and on devnet only):</p>
@@ -1308,7 +1310,7 @@
 <li>At most 500 SOST per operation. A completed redemption frees capacity.</li>
 <li>Opening needs the audited contract proven on Ethereum, approval by 2 of 3 authorised deployer keys and then a delay of 4,320 blocks (≈ 30 days). Raising a level needs 2-of-3 approval <strong>and</strong> the clean period. These keys cannot mint, withdraw or transfer funds. <em>Superseded design decision, 30 November 2026:</em> the bridge is being rebuilt with <strong>zero governance keys from the start</strong> (option A) and a permissionless breach circuit-breaker; how capacity is opened and raised without keys is part of the design under validation. The v4.8 text above describes the earlier candidate.</li>
 <li>Any incident (a stale light client) drops capacity to zero while it lasts and restarts the clean period. No block height alone opens the bridge or raises a level.</li>
-<li><strong>Why exposure is zero today:</strong> in the candidate the deployer set and the audited contract code hash are empty by design, so the rule cannot open and every bridge deposit from #45,000 is rejected.</li>
+<li><strong>Why exposure is zero today:</strong> in the candidate the deployer set and the audited contract code hash are empty by design, so the rule cannot open and every bridge deposit from #50,000 is rejected.</li>
 </ul>
 <p><strong>Conditions before any operation with real funds:</strong></p>
 <ol>
@@ -1324,7 +1326,7 @@
 <ul>
 <li>The native-asset layer (issuance, transfer and burn of user assets) exists in the code.</li>
 <li>It is <strong><span class="st st-def">DEFERRED</span> on mainnet</strong>: its activation height is <code>INT64_MAX</code>, so every asset operation is rejected (fail-closed). V17 does not change this.</li>
-<li>The V17 candidate includes the asset rules and a threshold-signature activation gate. <strong>Public issuance stays closed:</strong> reaching #45,000 does not open it, and no RPC, CLI, wallet or hand-built transaction can open it (36 tests on the mainnet build).</li>
+<li>The V17 candidate includes the asset rules and a threshold-signature activation gate. <strong>Public issuance stays closed:</strong> reaching #50,000 does not open it, and no RPC, CLI, wallet or hand-built transaction can open it (36 tests on the mainnet build).</li>
 <li>Gate governance (candidate, 15 November 2026): a one-time 2-of-3 <strong>bootstrap</strong> (three public keys compiled into the V17 rules; one key alone is not enough) can only install the first group of 2 to 5 custodians, with at least 2,016 blocks of notice, and has no power afterwards. This initial set is multi-signature protection, not decentralised governance by itself; custody is spread to independent custodians later by key rotation, without a fork. Custodians act with a quorum of at least 2-of-2, 2-of-3, 3-of-4 or 4-of-5 and can be replaced or re-sized later without a fork. A first opening or a key rotation needs 2,016 blocks of notice; lifting an emergency restriction needs 1,008. Any single custodian can veto a pending opening. The gate can only open or restrict the creation of new assets. It cannot move, freeze or confiscate SOST or existing assets.</li>
 <li><strong>Governance is pending.</strong> The three bootstrap public keys have not been provided. The official release build refuses to compile without them; a build without them keeps the mainnet gate closed, and it could then only be enabled by a later hard fork.</li>
 <li>The website's "Asset Passport" registry is a web tool that records hashes off-chain. It does not issue on-chain assets.</li>
@@ -1337,7 +1339,7 @@
 <li>Keys are encrypted locally with AES-256-GCM, using a key derived with PBKDF2 (100,000 iterations). The wallet auto-locks after inactivity.</li>
 <li>Optional TOTP (two-factor) screens are <strong>interface protections only</strong>. They are not part of transaction authorisation and do not change what the key can sign.</li>
 <li>Multisignature (<code>sostms1…</code>) addresses are <strong>not active on mainnet</strong>. Native multisig exists only in the V17 proposal.</li>
-<li>The V17 candidate's Digital Vault (not published) adds: binding a mining address to a node (<code>NODE_BIND</code>, signed in two halves so the node key never enters the browser), heartbeat and DTD/Jackpot status, the maturity of each reward (1,000 or 5,000 blocks), manual coin selection, and a two-signature native multisig workflow that the wallet refuses before #45,000.</li>
+<li>The V17 candidate's Digital Vault (not published) adds: binding a mining address to a node (<code>NODE_BIND</code>, signed in two halves so the node key never enters the browser), heartbeat and DTD/Jackpot status, the maturity of each reward (1,000 or 5,000 blocks), manual coin selection, and a two-signature native multisig workflow that the wallet refuses before #50,000.</li>
 <li>The V17 candidate's post-quantum web wallet (not published) signs in the browser with the same profiles as the command-line wallet: standard (ML-DSA-44), and vault, vault 3 and vault 5 (ML-DSA <em>and</em> SLH-DSA at NIST levels 1, 3 and 5). It never builds a transaction above the 80,000-byte relay limit, and it sends change to a fresh address whose key has never been revealed. On a V17 devnet a browser-signed level-5 spend was accepted by the node, and a tampered signature was rejected. The Digital Vault can also add its signature to a multisig signing file created by <code>sost-cli</code>, so the signers of one multisig can use different devices.</li>
 <li><strong>V17 wallet (laboratory, not published, addendum 13).</strong> Recovery phrases have 24 words (256 bits) by default; 12-word phrases keep working and restore to the same address. New wallets can choose BIP32/BIP44 accounts on the path <code>m/44'/1869902947'/account'/change/index</code> (SOST&rsquo;s registered SLIP-0044 coin type), with an optional BIP39 passphrase. Post-quantum accounts can be derived from the same phrase through a separate, versioned rule (HKDF-SHA512, never BIP32 on ML-DSA or SLH-DSA keys), and an independent post-quantum key is backed up as 24 words. Every account records its format, so a phrase is never reinterpreted silently. A multi-account dashboard and a voluntary migration assistant send coins to a post-quantum address through the same spend protection as any other payment. No consensus rule changes. Lab evidence: the web and command-line wallets derive identical keys and addresses for every format, and a migration was mined and spent on a V17 devnet. A single 48-word BIP39 phrase is not used: post-quantum keys are generated from 32 bytes, so a longer single phrase adds no measurable security. Changing a miner&rsquo;s payout address starts a new mining unit, as in V16, unless the miner declares a unit succession (next item); moving funds does not affect mining.</li>
 <li><strong>HYBRID ULTRA and mining payouts to post-quantum addresses (tested on a V17 development network, not active, addendum 14).</strong> An optional wallet mode uses two independent 24-word phrases (48 words in total, two secrets of 256 bits each). Phrase A alone generates an ML-DSA-87 key and phrase B alone an SLH-DSA-256s key; every spend needs both signatures (the Vault 5 policy already in the V17 candidate). The 512 bits are initial entropy, not 512 bits of signature security: each algorithm keeps its own NIST category 5 level, and the gain is that one leaked phrase, or a break of one signature family, is not enough to spend. There is no recovery path that bypasses either signature, so both phrases must be stored, in different places. The pair is not a standard BIP39 phrase. Separately, a <em>unit succession</em> rule lets a miner who changes its payout to a post-quantum address, or who moves from a V16 key to a post-quantum identity at the fork, carry over its node participation history and Entropic Reward tickets, signed by both the old and the new key; existing funds are never moved or locked and nobody is forced to migrate. Both have been tested end to end on a V17 development network: a HYBRID ULTRA account created in the browser, restored from its 48 words and spent with both signatures from the browser and the command line; a V16 miner keeping its tickets and short reward maturity after moving to a post-quantum identity at the fork, and after a later custody change. Like a node binding, a succession takes effect two blocks after the block that declares it. Each HYBRID ULTRA input is about 37 KB, so at most two fit one standard transaction; aggregating the signatures with the STARK engine was studied and is not practical today. Nothing is active, and activation depends on the integral validation of V17.</li>
@@ -1359,7 +1361,7 @@
 <li><strong>Experimental software.</strong> It may contain defects that cause loss of funds.</li>
 <li><strong>Testing is not an audit.</strong> The V17 lab candidate rc22 was fuzzed for about 735 million executions under AddressSanitizer and UndefinedBehaviorSanitizer (post-quantum transaction parser, V17 post-quantum inputs, JSON reader) with no failure, and rc23 was replayed from genesis with every block hash identical to the production chain. This reduces risk; it does not prove the absence of defects.</li>
 <li><strong>Identity splitting (Sybil) in the V17 entropic rewards.</strong> In the V17 candidate every eligible miner identity has exactly the same chance in the normal DTD and the Jackpot, whatever its hashrate. Identities cost nothing, so a large miner can split its blocks over several identities and hold several entries. The candidate rule (at least 2 blocks in the last 288, for both rewards) limits how many identities one miner can keep eligible, but does not remove the advantage: in the closed-form model, a miner with 40&nbsp;% of the hashrate facing 10 honest miners would hold about 85&nbsp;% of the entries in each reward, against 92&nbsp;% (normal DTD) and 99&nbsp;% (Jackpot) under the earlier one-block rule. This is a model estimate, not an observed attack. No bonds, identity checks or weighting are used. The residual risk is documented, not solved, and the rule is not active without the final go-ahead.</li>
-<li><strong>Network notices.</strong> Operator notices shown by nodes are signed with ECDSA today, which is not post-quantum. The V17 candidate requires an ML-DSA-87 signature on every notice from block #45,000 (the ECDSA signature, if present, must also verify), with a domain-separated message, so an ECDSA-only notice can neither replace nor forge a post-quantum one. Until the post-quantum notice key is installed, nodes refuse every notice from #45,000 rather than accept a classical one. Notices never change consensus. Tested in the lab (20/20), not active.</li>
+<li><strong>Network notices.</strong> Operator notices shown by nodes are signed with ECDSA today, which is not post-quantum. The V17 candidate requires an ML-DSA-87 signature on every notice from block #50,000 (the ECDSA signature, if present, must also verify), with a domain-separated message, so an ECDSA-only notice can neither replace nor forge a post-quantum one. Until the post-quantum notice key is installed, nodes refuse every notice from #50,000 rather than accept a classical one. Notices never change consensus. Tested in the lab (20/20), not active.</li>
 <li><strong>Regulatory uncertainty.</strong> No regulatory assessment, authorisation or legal opinion is claimed.</li>
 </ul>
 <h2 id="sec-verify">15. How to verify</h2>
@@ -1590,7 +1592,7 @@ document.querySelectorAll('.dl-btn[data-download]').forEach(function(btn) {
 <script src="js/sost-pwa-install.js?v=v392"></script>
 <script src="js/crt-effects.js?v=v392"></script>
 <script src="js/developer-note.js?v=v393" defer></script>
-<script src="js/v16-jackpot-notice.js?v=v17p1229a" defer></script>
+<script src="js/v16-jackpot-notice.js?v=v17p1230a" defer></script>
 <!-- ════════════════════════════════════════════════════════════ -->
 <!-- SOST Watch films (2026-11 cinematic rebuild, 1920x1080, H.264 / AAC, EN/ES subtitles; music Scott Buckley, CC BY 4.0) -->
 <!-- ════════════════════════════════════════════════════════════ -->
@@ -1718,7 +1720,7 @@ document.querySelectorAll('.dl-btn[data-download]').forEach(function(btn) {
 </script>
 <!-- u-skin (DIRECTIVA 4D §5-E) -->
 <script>window.SOSTU_NAV_FROM_ROOT=true;window.SOSTU_SECTION='technology'</script>
-<script src="universe/core/u-nav.js?v=er1208"></script>
+<script src="universe/core/u-nav.js?v=er1230"></script>
 <script src="universe/core/u-legacy-skin.js?v=rs20261112g"></script>
 <!-- site soundtrack player (owner order 4 Nov 2026): replaces the NES chiptune button, js/retro-sounds.js and js/sost-music.js -->
 <link rel="stylesheet" href="universe/core/u-audio.css?v=gm-20261104">

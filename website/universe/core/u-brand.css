@@ -64,3 +64,7 @@ body{background:#000}
 @media (prefers-reduced-motion:reduce){.u-nav.hud .brand .eyemark,.u-nav.hud:after,.u-nav.hud .nv-m,.kpal[open]{animation:none}.btn.primary:after{display:none}}
 /* 981–1260 px: the full header (5 sections + Wallet, Explorer, Search) did not fit and the Search button was clipped: tighter spacing, no shortcut hint */
 @media (min-width:981px) and (max-width:1260px){.u-nav.hud .nv-b:not(#_){padding:8px 7px;letter-spacing:.05em!important;font-size:12px}.u-nav.hud .kbtn kbd{display:none}.u-nav.hud .tools{gap:6px}.u-nav.hud .tools .btn{padding-left:11px;padding-right:11px}}
+
+/* 30-Dec-2026: emission period next to the wordmark («SOST 2026–2231»); hidden where the section name is hidden */
+.u-nav.hud .brand .yrs{font:600 10.5px/1 var(--f-mono,ui-monospace,monospace);letter-spacing:.18em;color:var(--tx-2,#94a3b8);padding:4px 0 4px 10px;border-left:1px solid #ffffff1f;white-space:nowrap}
+@media (max-width:520px){.u-nav.hud .brand .yrs{display:none}}

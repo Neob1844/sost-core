@@ -314,3 +314,7 @@ html.u-skin :where(h1,h2,h3):not(.mono):not([class*="mono"]){font-family:'SOST W
 html.u-skin :where(h1,h2,h3) :where(code,kbd,samp,.mono,.addr,.hash){font-family:ui-monospace,'JetBrains Mono',monospace!important;letter-spacing:0!important}
 html.u-skin footer.u-skin-dir h3:not(#_),html.u-skin .dir h3:not(#_){font-family:ui-monospace,'JetBrains Mono',monospace!important;font-weight:600!important;letter-spacing:.22em!important}
 html.u-skin nav.u-nav .nv-b,html.u-skin nav.u-nav .nv-m a{font-family:'SOST Wordmark',system-ui,sans-serif!important;font-weight:700!important;letter-spacing:.1em!important}
+
+/* 30-Dec-2026: emission period next to the wordmark («SOST 2026–2231»); hidden where the section name is hidden */
+html.u-skin .u-nav.hud .brand .yrs{font:600 10.5px/1 var(--f-mono,ui-monospace,monospace);letter-spacing:.18em;color:var(--tx-2,#94a3b8);padding:4px 0 4px 10px;border-left:1px solid #ffffff1f;white-space:nowrap}
+@media (max-width:520px){html.u-skin .u-nav.hud .brand .yrs{display:none}}

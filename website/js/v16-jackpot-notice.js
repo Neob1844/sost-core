@@ -17,16 +17,18 @@
   window.__sostV16NoticeInjected = true;
 
   var V17 = window.SOST_V17 = Object.freeze({
-    target: 45000,
-    previousTarget: 40000,                 // withdrawn 26-Nov-2026
+    target: 50000,
+    previousTarget: 45000,                 // replaced by #50,000 on 30-Dec-2026 (the #40,000 target was withdrawn on 26-Nov-2026)
     status: 'IN DEVELOPMENT',
     statusLong: 'IN DEVELOPMENT — NOT ACTIVE',
     released: false,                       // no official V17 binaries, tag or checksums exist
     candidate: 'RC30',                     // current V17 candidate (378da69cc, tree dd803fd06): in validation, not frozen, not a release; NO-GO for release until the fix RC30b
     candidateNote: 'a red-team finding is being fixed in RC30b',
-    estimate: '21\u201322 January 2027',  // #45,000 estimate from the daily public-height computation (audits/v17-final/evidence/mainnet_height_daily.tsv, 27/28/29-Dec)
+    estimate: '25 February 2027',          // #50,000 estimate, computed 30-Dec-2026: public tip #41,805 (api/node_participation.json, 21:02 UTC),
+                                           // 8,195 blocks left / ~144.2 blocks per day (observed; genesis-to-tip average 144.1) = 56.8 days -> 25 Feb 2027;
+                                           // 23-27 Feb at 150-140 blocks per day. An estimate, not a fixed date: recompute from the public height.
     binariesTarget: '15 January 2027',     // target only: binaries are published after the final candidate passes validation
-    mandatory: true,                       // owner 27-Dec-2026: activation at #45,000 is mandatory; #50,000 is no longer the planned alternative
+    mandatory: true,                       // owner 30-Dec-2026: activation moved from #45,000 to #50,000 (validation margin, kRetirements); mandatory, no alternative height
     securityHold: true,                    // no release until the post-quantum / post-AI security review is complete
     allocation: [                          // PROPOSED V17 allocation of the block subsidy
       { pct: 70, key: 'pow', label: 'PoW', long: 'Proof-of-Work miners (+ all fees)' },
@@ -105,7 +107,7 @@
         ["Coordinated disclosure process (published, with RFC 9116 security.txt)", 1, "P", "M"],
         ["Network partition, flood and 10,000-block deep-reorg recovery tests (lab tests passed)", 1, "L", "M"],
         ["AEGIS module test suite: monitors, canary, control room, vulnerability and release watches, code-review rules (lab 239/239)", 1, "L", "M"],
-        ["SACS V3 in the candidate: V3-2 (refuse any reorg deeper than the undo journals, before touching state) in the candidate's mainnet profile from #45,000, not active on mainnet today; V3-1 rebuild tested on devnet only (5/5, flood 4/4, 10,000-block reorg, partition) and inactive on mainnet", 1, "L", "M"],
+        ["SACS V3 in the candidate: V3-2 (refuse any reorg deeper than the undo journals, before touching state) in the candidate's mainnet profile from #50,000, not active on mainnet today; V3-1 rebuild tested on devnet only (5/5, flood 4/4, 10,000-block reorg, partition) and inactive on mainnet", 1, "L", "M"],
         ["Independent review", 0, "", ""]]
       },
       { key: "v17", label: "Core\nCX", short: "Core", color: "#38bdf8", long: "SOST Core & ConvergenceX — V17 candidate", state: "VALIDATION",
@@ -114,7 +116,7 @@
         tech: "Regression battery, reproducible builds, replay from genesis against the live network, shadow fork and devnet suites. ConvergenceX Spectral is a research line (no change to mining).",
         audit: "Internal reviews only, no external audit. Red team of candidate RC30 (29 Dec 2026): one HIGH regression in the ML-Root recomputation worker (if starting the worker thread fails once, blocks that need it stay deferred until a restart). RC30 is NO-GO for release; the fix RC30b is in progress with red-to-green tests and independent review", activation: "Not active; mining unchanged (V16)", m: [
         ["Regression battery: 21/21 sections on the previous candidate RC29b (27 Dec 2026); on RC30 (29 Dec) 21 of 22 sections passed and the rollback section, which failed in the test harness, passed after the harness fix (12/12 twice); to be repeated on RC30b", 1, "L", "V", "RC29b tree: job 20261227-093919-audit-comb-0456-r1 VERIFIED_COMPLETE; RC30: job 20261228-164435-rc30-battery-r1 FAILED on the rollback section only (all other sections rc=0) + job 20261229-015926-rc30-rollback-r4 VERIFIED_COMPLETE"],
-        ["ConvergenceX Transcript V3: from #45,000 every node re-executes the winning attempt in full instead of checking sampled witnesses (0.5 to 1 s and about 13 MB per block on a laptop CPU; 12 real mainnet blocks re-executed; forged or altered proofs rejected; history before #45,000 unchanged; lab tests passed)", 1, "L", "M"],
+        ["ConvergenceX Transcript V3: from #50,000 every node re-executes the winning attempt in full instead of checking sampled witnesses (0.5 to 1 s and about 13 MB per block on a laptop CPU; 12 real mainnet blocks re-executed; forged or altered proofs rejected; history before #50,000 unchanged; lab tests passed)", 1, "L", "M"],
         ["Transcript V3 determinism checked on a second CPU architecture (ARM)", 0, "", ""],
         ["Reproducible build", 1, "L", "M"],
         ["Replay of mainnet from genesis to #41,049, identical to the running network, on RC29b (27 Dec) and RC30 (29 Dec); to be repeated on RC30b", 1, "L", "V", "RC29b tree: job 20261227-093919-audit-comb-0456-r1 VERIFIED_COMPLETE (full replay #0..#41,049, V16 vs candidate); RC30: replay section rc=0 in job 20261228-164435-rc30-battery-r1"],
@@ -157,7 +159,7 @@
         origin: "Own SOST technology — ML-Root is SOST’s own design; the class-group VDF is a published technique adapted to SOST.",
         simple: "Fair, unpredictable selection of the Jackpot and DTD winners: two independent delays must both be broken to predict a winner.",
         tech: "Class-group VDF plus an ML-Root sequential, memory-hard delay proven by the SOST STARK ZK ENGINE; the beacon output is SHA-256; selection with equal probability for every eligible miner (one entry per eligible mining unit, whatever its hashrate or blocks; owner decision 15-12-2026, lab tests passed, not active).",
-        audit: "Independent audit of the uniform DTD passed; beacon audit in progress (selective-publication finding fixed in code and re-tested on a devnet of the candidate)", activation: "Not active on mainnet today; ON in the V17 candidate from #45,000 (owner decision 20-12)", m: [
+        audit: "Independent audit of the uniform DTD passed; beacon audit in progress (selective-publication finding fixed in code and re-tested on a devnet of the candidate)", activation: "Not active on mainnet today; ON in the V17 candidate from #50,000 (owner decision 20-12)", m: [
         ["VDF implementation", 1, "L", "M"],
         ["VDF tests", 1, "L", "M"],
         ["Included in the V17 candidate", 1, "L", "M"],
@@ -165,8 +167,8 @@
         ["Equal probability per eligible miner, one entry per unit (owner decision 15-12): unit suites 12/12, devnet Jackpot 27/27 and DTD with independent audit, full battery 237/237", 1, "L", "M"],
         ["VDF algorithm retirement decided by the escrow's selection height (unit 41/41, devnet Jackpot 25/25 and DTD 11/11)", 1, "D", "M"],
         ["Beacon on the V17 candidate with a real proof from the pinned engine: devnet end-to-end 38/38", 1, "D", "M"],
-        ["Hybrid rule: winner bound to both the VDF and the ML-Root/STARK beacon (devnet 20/20; ON in the V17 candidate from #45,000, owner decision 20-12; not active on mainnet today)", 1, "D", "M"],
-        ["ML-Root beacon in the V17 candidate consensus (devnet 20/20; ON in the candidate from #45,000; not active on mainnet today)", 1, "D", "M"],
+        ["Hybrid rule: winner bound to both the VDF and the ML-Root/STARK beacon (devnet 20/20; ON in the V17 candidate from #50,000, owner decision 20-12; not active on mainnet today)", 1, "D", "M"],
+        ["ML-Root beacon in the V17 candidate consensus (devnet 20/20; ON in the candidate from #50,000; not active on mainnet today)", 1, "D", "M"],
         ["Production beacon prover: beacons produced and accepted automatically on a V17 devnet (11/11)", 1, "D", "M"],
         ["Broken-verifier safeguard: two conflicting beacons are recorded on chain as proof; epochs then resolve by every node recomputing ML-Root, never by a selectable VDF-only winner (rule changed after the second audit; re-tested on a devnet of the candidate with a deliberately broken test verifier: claims wait for the challenge end, then use the recomputed value, 17/17)", 1, "D", "M"],
         ["No selectable fallback and no blocked prizes: an epoch without a beacon waits, then every node recomputes ML-Root itself (same winner an honest beacon gives; devnet of the candidate: epoch recomputed in the background, prizes claimed, a late beacon refused, 38/38)", 1, "D", "M"],
@@ -241,7 +243,7 @@
         ["Post-quantum accounts from the same recovery phrase, separate and versioned derivation: identical keys in the web and command-line wallets for all six profiles up to Vault 5 (lab)", 1, "L", "M"],
         ["Multi-account dashboard: classic, HD, post-quantum and watch-only mining accounts in one view; secrets only in the encrypted account vault, none in the public account list (browser E2E 8/0, lab)", 1, "L", "M"],
         ["Voluntary migration assistant to post-quantum addresses: preview, double confirmation and spend protection showing the real post-quantum destination; the migration was mined on a V17 devnet and the coins arrived exactly (E2E 9/0, lab)", 1, "L", "M"],
-        ["Mining payout to a post-quantum address keeping the miner's node participation history and existing funds, without forced migration (unit succession signed by the old and new identity; consensus rule in the V17 candidate from #45,000, not active on mainnet today; V17 devnet 11/11: V16 key to post-quantum at the fork keeps its tickets and 5-block maturity, custody change keeps participation, survives restart, a second successor is rejected)", 1, "D", "M"],
+        ["Mining payout to a post-quantum address keeping the miner's node participation history and existing funds, without forced migration (unit succession signed by the old and new identity; consensus rule in the V17 candidate from #50,000, not active on mainnet today; V17 devnet 11/11: V16 key to post-quantum at the fork keeps its tickets and 5-block maturity, custody change keeps participation, survives restart, a second successor is rejected)", 1, "D", "M"],
         ["Cross tests of every format between the web and command-line wallets: classic, BIP44 with and without passphrase, post-quantum accounts in six profiles, 24-word backups (31/0, 14/0, 9/0, lab)", 1, "L", "M"],
         ["Independent review", 0, "", ""]]
       },
@@ -325,7 +327,7 @@
     ],
     bridgeLevels: [2000, 20000, 200000],
     computeModes: ['CPU ONLY', 'GPU ONLY', 'FULL / HYBRID'],   // mandatory design requirement; not yet operational    // PROPOSED renewable live-exposure levels (SOST); not production limits
-    links: { explore: 'sost-v17.html', guide: 'sost-v17-upgrade.html', news: 'news.html#v17-strategic-direction', compute: 'sost-autonomous-compute.html' }
+    links: { explore: 'sost-v17.html', guide: 'sost-v17-upgrade.html', news: 'news.html#v17-50000', compute: 'sost-autonomous-compute.html' }
   });
 
   function fmt(n) { return Number(n).toLocaleString('en-US'); }
@@ -469,7 +471,8 @@
 '  <span class="t"><b>V17 Security Index</b>completed milestones with evidence</span><span class="sost-v17-bars">' + bars + '</span></div>' +
 ' <div class="sost-v17-stl" aria-label="Status of the completed milestones">Status of completed milestones: ' + stLegend + '. Validated = verified lab job on the current candidate (' + V17.candidate + '), on the previous candidate where stated, or on the component' + (STN.A ? '' : '; no external audit yet') + '.</div>' +
 ' <div class="sost-v17-msg"><b>Security first.</b> Activation of V17 at block <b>#' + fmt(V17.target) + '</b> is <b>mandatory</b>. ' +
-'  Estimated date: about <b>' + V17.estimate + '</b>, computed on 29 Dec 2026 from the public block height and the 7-day block rate (an estimate, not a fixed date: it moves with the real block rate). ' +
+'  The height moved from #45,000 to #' + fmt(V17.target) + ' on 30 Dec 2026 to leave more validation margin; no V17 binary had been published, so nobody has to act early. ' +
+'  Estimated date: about <b>' + V17.estimate + '</b>, computed on 30 Dec 2026 from the public block height (#41,805) and the observed block rate (about 144 blocks per day) (an estimate, not a fixed date: it moves with the real block rate). ' +
 '  Official V17 binaries will be published only after the final candidate passes validation, including the post-quantum and post-AI security review ' +
 '  (wallets, signatures, mining identity and the migration of existing coins); target ' + V17.binariesTarget + '. <b>No official V17 binaries are available yet.</b> ' +
 '  If the final candidate does not pass validation, no release is published and V16 continues. Current V16 mining continues normally. Any change is announced well in advance, never silently. ' +

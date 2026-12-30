@@ -22,8 +22,9 @@
       ['Home', 'home.html', null, 'start overview'],
       ['News & updates', P + 'news.html', null, 'announcements releases'],
       ['Watch: SOST in 3 minutes', 'home.html#watch', null, 'video intro'],
-      ['V17 · target #45,000', 'home.html#research', 'research', 'v17 upgrade 45000 70 5 5 20 useful compute'],
+      ['V17 · target #50,000', 'home.html#research', 'research', 'v17 upgrade 50000 45000 70 5 5 20 useful compute'],
       ['Autonomous Useful Compute', 'home.html#auc', 'research', 'useful compute marketplace gpu cpu verified compute credits'],
+      ['The Sovereign Autonomous Economy', P + 'sost-sovereign-autonomous-economy.html', 'research', 'sovereign autonomous economy agents useful compute 2231 emission 2106'],
       ['Developer note', 'home.html#devnote', null, 'experimental not guaranteed'],
     ] },
     { id: 'technology', title: 'Technology', href: 'technology.html', items: [
@@ -152,7 +153,10 @@
     var isHome = current === 'home' && here('home.html'), isLegacy = here(P + 'sost-explorer.html');
     var bHref = isHome ? lk(P + 'sost-explorer.html') : isLegacy ? '/' : lk('home.html'), bLab = isHome ? 'SOST: open the Explorer' : 'SOST home';
     var wmS = WMSECT[current] || '';
-    var h = '<a class="brand' + (wmS ? ' has-sect-m wm-pair' : '') + '" id="navBrand" href="' + bHref + '" aria-label="' + bLab + '"><span class="eyemark" aria-hidden="true"><img class="sig" src="' + lk(P + 'universe/assets/brand/sost-eye-128.png?v=sl20261113') + '" srcset="' + lk(P + 'universe/assets/brand/sost-eye-128.png?v=sl20261113') + ' 2x, ' + lk(P + 'universe/assets/brand/sost-eye-180.png?v=sl20261113') + ' 3x" width="56" height="56" alt="" decoding="async"><canvas></canvas></span><span class="wm">SOST</span>' + (sect ? '<span class="sect' + (wmS ? ' wm' : '') + '">' + esc(wmS || sect) + '</span>' : '') + '' + '</a><ul class="nv" id="navList">';
+    var h = '<a class="brand' + (wmS ? ' has-sect-m wm-pair' : '') + '" id="navBrand" href="' + bHref + '" aria-label="' + bLab + '"><span class="eyemark" aria-hidden="true"><img class="sig" src="' + lk(P + 'universe/assets/brand/sost-eye-128.png?v=sl20261113') + '" srcset="' + lk(P + 'universe/assets/brand/sost-eye-128.png?v=sl20261113') + ' 2x, ' + lk(P + 'universe/assets/brand/sost-eye-180.png?v=sl20261113') + ' 3x" width="56" height="56" alt="" decoding="async"><canvas></canvas></span><span class="wm">SOST</span>' + (sect ? '<span class="sect' + (wmS ? ' wm' : '') + '">' + esc(wmS || sect) + '</span>' : '') +
+      // owner 30-Dec-2026: header «SOST 2026–2231» / «SOST EXPLORER 2026–2231»; logo, name and symbol unchanged. 2231 = end of emission
+      // (last paying block #10,787,345 at 600 s/block), not end of the network.
+      '<span class="yrs" title="Emission period: genesis 15 March 2026; the last paying block is #10,787,345 (about April 2231). 2231 is the end of emission, not the end of the network.">2026&ndash;2231</span>' + '</a><ul class="nv" id="navList">';
     current = cur;
     MAP.forEach(function (s) {
       // phones / tablets (≤ 980 px): the section name is a real link to its page and the ▾ next to it opens the sub-menu explicitly
@@ -264,7 +268,7 @@
       // widths (owner 30-Nov: ONE row, never a horizontal scroll). fitNav() adds compaction levels fl1..fl7 one by one until the
       // row fits (pages differ: section name, wordmark pair, foreign buttons). The portal pills keep their colour and icon always.
       '@media (min-width:981px){nav.u-nav .tools .btn.registry .rg-p' + x + '{display:none}nav.u-nav .kbtn kbd' + x + '{display:none}nav.u-nav .tools .btn.app .lb' + x + '{display:none}nav.u-nav .tools .btn.app' + x + '{gap:0;padding-left:8px!important;padding-right:8px!important}nav.u-nav .tools' + x + '{gap:5px!important}' +
-        'nav.u-nav.fl1 .brand .sect:not(.wm)' + x + '{display:none!important}' +
+        'nav.u-nav.fl1 .brand .sect:not(.wm)' + x + ',nav.u-nav.fl1 .brand .yrs' + x + '{display:none!important}' +   // 2026–2231 goes first when the row is tight
         'nav.u-nav.fl2 .tools .btn.pt .lf' + x + '{display:none}nav.u-nav.fl2 .tools .btn.pt .ls' + x + '{display:inline}nav.u-nav.fl2 .tools .btn' + x + '{padding-left:8px!important;padding-right:8px!important}' +
         'nav.u-nav.fl3 .xg' + x + '{display:inline-flex!important}nav.u-nav.fl3 .tools .btn.primary' + x + ',nav.u-nav.fl3 .tools a.btn[href$="explorer.html"]' + x + ',nav.u-nav.fl3 .tools .btn.app' + x + '{display:none!important}nav.u-nav.fl3 .tools .pt-sep' + x + '{display:none}nav.u-nav.fl3 .tools' + x + '{gap:4px!important}' +
         'nav.u-nav.fl4 .tools .btn.registry .rg-t' + x + '{display:none}nav.u-nav.fl4 .tools .btn.registry' + x + '{gap:0}nav.u-nav.fl4 .tools .btn' + x + '{padding-left:7px!important;padding-right:7px!important}' +

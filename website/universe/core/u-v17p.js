@@ -96,9 +96,9 @@
     try { if (U.nav && nav !== false) { U.nav.render(document.getElementById('nav'), nav || 'ecosystem'); if (document.getElementById('dir')) U.nav.directory(document.getElementById('dir')); } } catch (e) {}
     document.querySelectorAll('[data-st]').forEach(function (e) { var p = e.dataset.st.split('|'); e.innerHTML = st(p[0], p[1] ? [p[1], p[2] || p[1]] : null); });
     reveal();
-    // blocks to V17 (#45,000) wherever [data-v17left] appears
+    // blocks to V17 (#50,000) wherever [data-v17left] appears
     var els = document.querySelectorAll('[data-v17left]');
-    if (els.length) live().then(function (d) { var tgt = (root.SOST_V17 && root.SOST_V17.target) || 45000;
+    if (els.length) live().then(function (d) { var tgt = (root.SOST_V17 && root.SOST_V17.target) || 50000;
       els.forEach(function (e) { if (!d) { e.innerHTML = '<span lang="en">live height unavailable</span><span lang="es">altura en vivo no disponible</span>'; return; }
         var hgt = d.height || d.bundle.info.blocks, left = Math.max(0, tgt - hgt);
         e.innerHTML = '#' + num(hgt) + ' → #' + num(tgt) + ' · <b>' + num(left) + '</b> <span lang="en">blocks to go</span><span lang="es">bloques restantes</span>'; }); });
