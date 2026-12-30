@@ -66,6 +66,5 @@ body{background:#000}
 @media (min-width:981px) and (max-width:1260px){.u-nav.hud .nv-b:not(#_){padding:8px 7px;letter-spacing:.05em!important;font-size:12px}.u-nav.hud .kbtn kbd{display:none}.u-nav.hud .tools{gap:6px}.u-nav.hud .tools .btn{padding-left:11px;padding-right:11px}}
 
 /* 30-Dec-2026: «SOST 2026–2231» / «SOST EXPLORER 2026–2231»: the years are part of the wordmark and inherit its font, size,
-   weight, colour and tracking. Phones (≤520 px): same size on a second line, so nothing overflows. */
+   weight, colour and tracking. One line at every width; on phones u-nav.js scales logo and wordmark together. */
 .u-nav.hud .brand .yrs{font:inherit;letter-spacing:inherit;color:inherit;white-space:nowrap;padding-left:.3em}
-@media (max-width:520px){.u-nav.hud .brand .wm,.u-nav.hud .brand .sect.wm{line-height:1.05}.u-nav.hud .brand .yrs{display:block;padding-left:0}}

@@ -349,7 +349,16 @@
       'nav.u-nav .nv-tools-m a' + x + ',nav.u-nav .nv-tools-m button' + x + '{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 10px;border:1px solid #ffffff26;border-radius:10px;color:#e5e7eb;font:600 14px var(--f-head,sans-serif);text-align:center;-webkit-tap-highlight-color:transparent}' +
       'nav.u-nav .nv-tools-m a[aria-current]' + x + '{border-color:#22d3ee99;color:#fff}' +
       'nav.u-nav .nv-tools-m a' + x + ':focus-visible,nav.u-nav .nv-tools-m button' + x + ':focus-visible{outline:2px solid #22d3ee;outline-offset:1px}' +
-      '}';
+      '}' +
+      // owner 30-Dec-2026: «SOST 2026–2231» / «SOST EXPLORER 2026–2231» on ONE line at every width, at the wordmark's size.
+      // Desktop: the wider wordmark takes its room from spacing only (gaps, paddings, header inset); no item is resized here.
+      '@media (min-width:981px){nav.u-nav.hud' + x + '{gap:6px!important;padding-left:10px!important;padding-right:10px!important;left:8px!important;right:8px!important;margin:0!important;max-width:none!important;width:auto!important}' +
+        'nav.u-nav .nv' + x + '{gap:0!important}nav.u-nav .nv-b' + x + '{padding-left:3px!important;padding-right:3px!important;letter-spacing:.02em!important}' +
+        'nav.u-nav .tools' + x + '{gap:2px!important}nav.u-nav .tools .btn' + x + '{padding-left:7px!important;padding-right:7px!important}.u-nav.hud .brand.wm-pair' + x + '{gap:0!important}}' +
+      // Phones: logo and wordmark (with the years) scale together with the screen width, so the line fits beside the Menu button.
+      '@media (max-width:520px){.u-nav.hud .brand .yrs' + x + '{display:inline!important}' +
+        '.u-nav.hud .brand .wm' + x + '{font-size:min(26px,5.6vw)!important}.u-nav.hud .brand .eyemark' + x + '{width:min(44px,10.5vw)!important;height:min(44px,10.5vw)!important}' +
+        '.u-nav.hud .brand.wm-pair .wm' + x + ',.u-nav.hud .brand.wm-pair .sect.wm' + x + '{font-size:min(21px,3.4vw)!important}.u-nav.hud .brand.wm-pair .eyemark' + x + '{width:min(40px,9vw)!important;height:min(40px,9vw)!important}.u-nav.hud .brand.wm-pair' + x + '{gap:min(5px,1.2vw)!important}}';
     document.head.appendChild(st);
   }
 

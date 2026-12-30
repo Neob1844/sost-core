@@ -316,6 +316,5 @@ html.u-skin footer.u-skin-dir h3:not(#_),html.u-skin .dir h3:not(#_){font-family
 html.u-skin nav.u-nav .nv-b,html.u-skin nav.u-nav .nv-m a{font-family:'SOST Wordmark',system-ui,sans-serif!important;font-weight:700!important;letter-spacing:.1em!important}
 
 /* 30-Dec-2026: «SOST 2026–2231» / «SOST EXPLORER 2026–2231»: the years are part of the wordmark and inherit its font, size,
-   weight, colour and tracking. Phones (≤520 px): same size on a second line, so nothing overflows. */
+   weight, colour and tracking. One line at every width; on phones u-nav.js scales logo and wordmark together. */
 html.u-skin .u-nav.hud .brand .yrs{font:inherit;letter-spacing:inherit;color:inherit;white-space:nowrap;padding-left:.3em}
-@media (max-width:520px){html.u-skin .u-nav.hud .brand .wm,html.u-skin .u-nav.hud .brand .sect.wm{line-height:1.05}html.u-skin .u-nav.hud .brand .yrs{display:block;padding-left:0}}
