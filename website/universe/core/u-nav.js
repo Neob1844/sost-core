@@ -351,10 +351,13 @@
       'nav.u-nav .nv-tools-m a' + x + ':focus-visible,nav.u-nav .nv-tools-m button' + x + ':focus-visible{outline:2px solid #22d3ee;outline-offset:1px}' +
       '}' +
       // owner 30-Dec-2026: «SOST 2026–2231» / «SOST EXPLORER 2026–2231» on ONE line at every width, at the wordmark's size.
-      // Desktop: the wider wordmark takes its room from spacing only (gaps, paddings, header inset); no item is resized here.
-      '@media (min-width:981px){nav.u-nav.hud' + x + '{gap:6px!important;padding-left:10px!important;padding-right:10px!important;left:8px!important;right:8px!important;margin:0!important;max-width:none!important;width:auto!important}' +
+      // Desktop: only the two-word Explorer header (wm-pair) takes its room from spacing; every other page keeps its original spacing (owner 31-Dec-2026).
+      '@media (min-width:981px) and (max-width:1599px){nav.u-nav.hud' + x + '{gap:6px!important;padding-left:10px!important;padding-right:10px!important;left:8px!important;right:8px!important;margin:0!important;max-width:none!important;width:auto!important}' +
         'nav.u-nav .nv' + x + '{gap:0!important}nav.u-nav .nv-b' + x + '{padding-left:3px!important;padding-right:3px!important;letter-spacing:.02em!important}' +
         'nav.u-nav .tools' + x + '{gap:2px!important}nav.u-nav .tools .btn' + x + '{padding-left:7px!important;padding-right:7px!important}.u-nav.hud .brand.wm-pair' + x + '{gap:0!important}}' +
+      '@media (min-width:981px){nav.u-nav.hud:has(.wm-pair)' + x + '{gap:6px!important;padding-left:10px!important;padding-right:10px!important;left:8px!important;right:8px!important;margin:0!important;max-width:none!important;width:auto!important}' +
+        'nav.u-nav:has(.wm-pair) .nv' + x + '{gap:0!important}nav.u-nav:has(.wm-pair) .nv-b' + x + '{padding-left:3px!important;padding-right:3px!important;letter-spacing:.02em!important}' +
+        'nav.u-nav:has(.wm-pair) .tools' + x + '{gap:2px!important}nav.u-nav:has(.wm-pair) .tools .btn' + x + '{padding-left:7px!important;padding-right:7px!important}.u-nav.hud .brand.wm-pair' + x + '{gap:0!important}}' +
       // Phones: logo and wordmark (with the years) scale together with the screen width, so the line fits beside the Menu button.
       '@media (max-width:520px){.u-nav.hud .brand .yrs' + x + '{display:inline!important}' +
         '.u-nav.hud .brand .wm' + x + '{font-size:min(26px,5.6vw)!important}.u-nav.hud .brand .eyemark' + x + '{width:min(44px,10.5vw)!important;height:min(44px,10.5vw)!important}' +
