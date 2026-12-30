@@ -14,7 +14,12 @@ K=~/.ssh/sost_webdeploy
 PUB=$(cat "$K.pub")
 scp -q "$HERE/sost-web-deploy" "root@$HOST:/tmp/sost-web-deploy.new"
 ssh "root@$HOST" "set -e
-mkdir -p /opt/sost/web-backups && [ ! -f /usr/local/sbin/sost-web-deploy ] || cp -p /usr/local/sbin/sost-web-deploy /opt/sost/web-backups/sost-web-deploy.bak-\$(date -u +%Y%m%d_%H%M%S)
+TS=\$(date -u +%Y%m%d_%H%M%S); B=/opt/sost/web-backups; mkdir -p \$B && chmod 700 \$B
+# back up everything this installer overwrites (script, sudoers entry, sostdeploy authorized_keys) before touching it
+[ ! -f /usr/local/sbin/sost-web-deploy ] || cp -p /usr/local/sbin/sost-web-deploy \$B/sost-web-deploy.bak-\$TS
+[ ! -f /etc/sudoers.d/sost-web-deploy ] || cp -p /etc/sudoers.d/sost-web-deploy \$B/sudoers-sost-web-deploy.bak-\$TS
+[ ! -f /home/sostdeploy/.ssh/authorized_keys ] || cp -p /home/sostdeploy/.ssh/authorized_keys \$B/sostdeploy-authorized_keys.bak-\$TS
+ls -l \$B/*.bak-\$TS 2>/dev/null || echo 'no previous files to back up'
 install -o root -g root -m 0755 /tmp/sost-web-deploy.new /usr/local/sbin/sost-web-deploy && rm -f /tmp/sost-web-deploy.new
 id sostdeploy >/dev/null 2>&1 || useradd --system --create-home --shell /bin/sh sostdeploy
 usermod -s /bin/sh sostdeploy   # sshd starts the forced command through the login shell; nologin would block it
