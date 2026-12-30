@@ -24,7 +24,6 @@
       ['Watch: SOST in 3 minutes', 'home.html#watch', null, 'video intro'],
       ['V17 · target #50,000', 'home.html#research', 'research', 'v17 upgrade 50000 45000 70 5 5 20 useful compute'],
       ['Autonomous Useful Compute', 'home.html#auc', 'research', 'useful compute marketplace gpu cpu verified compute credits'],
-      ['The Sovereign Autonomous Economy', P + 'sost-sovereign-autonomous-economy.html', 'research', 'sovereign autonomous economy agents useful compute 2231 emission 2106'],
       ['Developer note', 'home.html#devnote', null, 'experimental not guaranteed'],
     ] },
     { id: 'technology', title: 'Technology', href: 'technology.html', items: [
@@ -156,7 +155,7 @@
     var h = '<a class="brand' + (wmS ? ' has-sect-m wm-pair' : '') + '" id="navBrand" href="' + bHref + '" aria-label="' + bLab + '"><span class="eyemark" aria-hidden="true"><img class="sig" src="' + lk(P + 'universe/assets/brand/sost-eye-128.png?v=sl20261113') + '" srcset="' + lk(P + 'universe/assets/brand/sost-eye-128.png?v=sl20261113') + ' 2x, ' + lk(P + 'universe/assets/brand/sost-eye-180.png?v=sl20261113') + ' 3x" width="56" height="56" alt="" decoding="async"><canvas></canvas></span><span class="wm">SOST</span>' + (sect ? '<span class="sect' + (wmS ? ' wm' : '') + '">' + esc(wmS || sect) + '</span>' : '') +
       // owner 30-Dec-2026: header «SOST 2026–2231» / «SOST EXPLORER 2026–2231»; logo, name and symbol unchanged. 2231 = end of emission
       // (last paying block #10,787,345 at 600 s/block), not end of the network.
-      '<span class="yrs" title="Emission period: genesis 15 March 2026; the last paying block is #10,787,345 (about April 2231). 2231 is the end of emission, not the end of the network.">2026&ndash;2231</span>' + '</a><ul class="nv" id="navList">';
+      '<span class="yrs" title="Emission period: genesis 15 March 2026; the last paying block is #10,787,345 (about April 2231). 2231 is the end of emission, not the end of the network. A hard fork is required before 7 February 2106 (32-bit block timestamps).">2026&ndash;2231</span>' + '</a><ul class="nv" id="navList">';
     current = cur;
     MAP.forEach(function (s) {
       // phones / tablets (≤ 980 px): the section name is a real link to its page and the ▾ next to it opens the sub-menu explicitly

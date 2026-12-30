@@ -27,7 +27,7 @@
     estimate: '25 February 2027',          // #50,000 estimate, computed 30-Dec-2026: public tip #41,805 (api/node_participation.json, 21:02 UTC),
                                            // 8,195 blocks left / ~144.2 blocks per day (observed; genesis-to-tip average 144.1) = 56.8 days -> 25 Feb 2027;
                                            // 23-27 Feb at 150-140 blocks per day. An estimate, not a fixed date: recompute from the public height.
-    binariesTarget: '15 January 2027',     // target only: binaries are published after the final candidate passes validation
+    binariesTarget: '5 February 2027',      // owner 30-Dec-2026; about 20 days before #50,000. Target only: binaries are published after the final candidate passes validation
     mandatory: true,                       // owner 30-Dec-2026: activation moved from #45,000 to #50,000 (validation margin, kRetirements); mandatory, no alternative height
     securityHold: true,                    // no release until the post-quantum / post-AI security review is complete
     allocation: [                          // PROPOSED V17 allocation of the block subsidy
