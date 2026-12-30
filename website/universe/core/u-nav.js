@@ -152,10 +152,9 @@
     var isHome = current === 'home' && here('home.html'), isLegacy = here(P + 'sost-explorer.html');
     var bHref = isHome ? lk(P + 'sost-explorer.html') : isLegacy ? '/' : lk('home.html'), bLab = isHome ? 'SOST: open the Explorer' : 'SOST home';
     var wmS = WMSECT[current] || '';
-    var h = '<a class="brand' + (wmS ? ' has-sect-m wm-pair' : '') + '" id="navBrand" href="' + bHref + '" aria-label="' + bLab + '"><span class="eyemark" aria-hidden="true"><img class="sig" src="' + lk(P + 'universe/assets/brand/sost-eye-128.png?v=sl20261113') + '" srcset="' + lk(P + 'universe/assets/brand/sost-eye-128.png?v=sl20261113') + ' 2x, ' + lk(P + 'universe/assets/brand/sost-eye-180.png?v=sl20261113') + ' 3x" width="56" height="56" alt="" decoding="async"><canvas></canvas></span><span class="wm">SOST</span>' + (sect ? '<span class="sect' + (wmS ? ' wm' : '') + '">' + esc(wmS || sect) + '</span>' : '') +
-      // owner 30-Dec-2026: header «SOST 2026–2231» / «SOST EXPLORER 2026–2231»; logo, name and symbol unchanged. 2231 = end of emission
-      // (last paying block #10,787,345 at 600 s/block), not end of the network.
-      '<span class="yrs" title="Emission period: genesis 15 March 2026; the last paying block is #10,787,345 (about April 2231). 2231 is the end of emission, not the end of the network. A hard fork is required before 7 February 2106 (32-bit block timestamps).">2026&ndash;2231</span>' + '</a><ul class="nv" id="navList">';
+    var YRS = '<span class="yrs" title="Emission period: genesis 15 March 2026; the last paying block is #10,787,345 (about April 2231). 2231 is the end of emission, not the end of the network. A hard fork is required before 7 February 2106 (32-bit block timestamps).">2026&ndash;2231</span>';   // owner 30-Dec-2026: same font, size and colour as the wordmark (inherits it)
+    var h = '<a class="brand' + (wmS ? ' has-sect-m wm-pair' : '') + '" id="navBrand" href="' + bHref + '" aria-label="' + bLab + '"><span class="eyemark" aria-hidden="true"><img class="sig" src="' + lk(P + 'universe/assets/brand/sost-eye-128.png?v=sl20261113') + '" srcset="' + lk(P + 'universe/assets/brand/sost-eye-128.png?v=sl20261113') + ' 2x, ' + lk(P + 'universe/assets/brand/sost-eye-180.png?v=sl20261113') + ' 3x" width="56" height="56" alt="" decoding="async"><canvas></canvas></span><span class="wm">SOST' + (wmS ? '' : YRS) + '</span>' + (sect ? '<span class="sect' + (wmS ? ' wm' : '') + '">' + esc(wmS || sect) + (wmS ? YRS : '') + '</span>' : '') +
+      '</a><ul class="nv" id="navList">';
     current = cur;
     MAP.forEach(function (s) {
       // phones / tablets (≤ 980 px): the section name is a real link to its page and the ▾ next to it opens the sub-menu explicitly
