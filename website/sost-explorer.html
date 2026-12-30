@@ -10608,7 +10608,7 @@ window.addEventListener('load',function(){ setTimeout(fetchSostChart,400); });
 @media(max-width:560px){.sjp-title{font-size:19px}}
 </style>
 <div id="sjp-ov" role="dialog" aria-modal="true" aria-label="DTD Jackpot"></div>
-<button id="sjp-replay" type="button" title="Replay the last DTD Jackpot">&#127920; REPLAY JACKPOT</button>
+<button id="sjp-replay" type="button" title="Replay the last DTD Jackpot">&#127942; REPLAY JACKPOT</button>
 <script id="sjp-script">
 (function(){
   "use strict";
@@ -10918,7 +10918,7 @@ window.addEventListener('load',function(){ setTimeout(fetchSostChart,400); });
     // Replay needs a known last winner; the ARCHIVE does not — it reconstructs from
     // the chain — so the two buttons are gated separately. Before this, a visitor
     // whose last-winner lookup had not landed yet saw no way into the archive at all.
-    var _replayOne=(paid>0&&_w)?'<button class="sjpd-x" id="sjpd-replay" style="margin:0">&#127920; Replay last jackpot</button>':'';
+    var _replayOne=(paid>0&&_w)?'<button class="sjpd-x" id="sjpd-replay" style="margin:0">&#127942; Replay last jackpot</button>':'';
     var _archiveOne='<button class="sjpd-x" id="sjpd-archive-btn" style="margin:0;border-color:#2b7a3d;color:#39ff14">&#128220; View all Entropic Reward events'+(_drawsN>0?' ('+_drawsN+')':'')+'</button>';
     var replayBtn='<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">'+_replayOne+_archiveOne+'</div>';
     // JACKPOT ELIGIBLE (20k): FINAL (getlotteryaudit at a mined jackpot height) >
