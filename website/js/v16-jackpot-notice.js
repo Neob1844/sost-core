@@ -157,7 +157,7 @@
       },
       { key: "vdf", label: "ML-Root\nVDF", short: "VDF", color: "#fbbf24", long: "ML-Root & VDF — Entropic Reward (Jackpot and DTD)", state: "IN CANDIDATE",
         origin: "Own SOST technology — ML-Root is SOST’s own design; the class-group VDF is a published technique adapted to SOST.",
-        simple: "Fair, unpredictable selection of the Jackpot and DTD winners: two independent delays must both be broken to predict a winner.",
+        simple: "Fair, unpredictable selection of the Jackpot and DTD recipients: two independent delays must both be broken to predict a recipient.",
         tech: "Class-group VDF plus an ML-Root sequential, memory-hard delay proven by the SOST STARK ZK ENGINE; the beacon output is SHA-256; selection with equal probability for every eligible miner (one entry per eligible mining unit, whatever its hashrate or blocks; owner decision 15-12-2026, lab tests passed, not active).",
         audit: "Independent audit of the uniform DTD passed; beacon audit in progress (selective-publication finding fixed in code and re-tested on a devnet of the candidate)", activation: "Not active on mainnet today; ON in the V17 candidate from #50,000 (owner decision 20-12)", m: [
         ["VDF implementation", 1, "L", "M"],
@@ -167,11 +167,11 @@
         ["Equal probability per eligible miner, one entry per unit (owner decision 15-12): unit suites 12/12, devnet Jackpot 27/27 and DTD with independent audit, full battery 237/237", 1, "L", "M"],
         ["VDF algorithm retirement decided by the escrow's selection height (unit 41/41, devnet Jackpot 25/25 and DTD 11/11)", 1, "D", "M"],
         ["Beacon on the V17 candidate with a real proof from the pinned engine: devnet end-to-end 38/38", 1, "D", "M"],
-        ["Hybrid rule: winner bound to both the VDF and the ML-Root/STARK beacon (devnet 20/20; ON in the V17 candidate from #50,000, owner decision 20-12; not active on mainnet today)", 1, "D", "M"],
+        ["Hybrid rule: recipient bound to both the VDF and the ML-Root/STARK beacon (devnet 20/20; ON in the V17 candidate from #50,000, owner decision 20-12; not active on mainnet today)", 1, "D", "M"],
         ["ML-Root beacon in the V17 candidate consensus (devnet 20/20; ON in the candidate from #50,000; not active on mainnet today)", 1, "D", "M"],
         ["Production beacon prover: beacons produced and accepted automatically on a V17 devnet (11/11)", 1, "D", "M"],
-        ["Broken-verifier safeguard: two conflicting beacons are recorded on chain as proof; epochs then resolve by every node recomputing ML-Root, never by a selectable VDF-only winner (rule changed after the second audit; re-tested on a devnet of the candidate with a deliberately broken test verifier: claims wait for the challenge end, then use the recomputed value, 17/17)", 1, "D", "M"],
-        ["No selectable fallback and no blocked prizes: an epoch without a beacon waits, then every node recomputes ML-Root itself (same winner an honest beacon gives; devnet of the candidate: epoch recomputed in the background, prizes claimed, a late beacon refused, 38/38)", 1, "D", "M"],
+        ["Broken-verifier safeguard: two conflicting beacons are recorded on chain as proof; epochs then resolve by every node recomputing ML-Root, never by a selectable VDF-only recipient (rule changed after the second audit; re-tested on a devnet of the candidate with a deliberately broken test verifier: claims wait for the challenge end, then use the recomputed value, 17/17)", 1, "D", "M"],
+        ["No selectable fallback and no blocked rewards: an epoch without a beacon waits, then every node recomputes ML-Root itself (same recipient an honest beacon gives; devnet of the candidate: epoch recomputed in the background, rewards claimed, a late beacon refused, 38/38)", 1, "D", "M"],
         ["Final ML-Root parameters (reads per step, memory, delay)", 0, "", ""],
         ["Main-size ML-Root epoch measured", 1, "L", "X"],
         ["Activation", 0, "", ""]]

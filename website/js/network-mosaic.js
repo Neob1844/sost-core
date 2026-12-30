@@ -675,7 +675,7 @@
     if (enr && enr.subsidy != null) lines.push('reward&nbsp;' + fmtSost(enr.subsidy) + ' SOST');
     else if (b.lp > 0) lines.push('reward&nbsp;' + fmtSost(b.lp) + ' SOST');
     if (b.lp > 0 && b.lw) {
-      lines.push('<span style="color:var(--purple)">&#127881; DTD winner&nbsp;' + shortAddr(b.lw) + '</span>');
+      lines.push('<span style="color:var(--purple)">&#127881; DTD recipient&nbsp;' + shortAddr(b.lw) + '</span>');
     }
     var prof = profName(b.p, b.pm) || (enr && enr.casert_mode) || '';
     if (prof) lines.push('Equalizer&nbsp;' + prof);

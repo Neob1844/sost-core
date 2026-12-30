@@ -41,7 +41,7 @@
     ['addresses', [['xsObs', 'Producer addresses (observatory)'], ['ainOut', 'Address inspector result'], ['producerDistSection', 'Producers distribution']]],
     ['mining', [['miningSection', 'Mining status'], ['xsObs', 'Mining observatory'], ['producerDistSection', 'Producers distribution'], ['xsEmission', 'Emission'], ['xsTiming', 'Chain timing']]],
     ['galaxy', [['xsObs', 'Galaxy · Mining observatory']]],   // owner P0: own tab right after Mining (opens the observatory in GALAXY view)
-    ['dtd', [['dtdWinnersSection', 'DTD & Jackpot winners'], ['jackpotCard', 'Jackpot card']]],
+    ['dtd', [['dtdWinnersSection', 'DTD & Jackpot recipients'], ['jackpotCard', 'Jackpot card']]],
     ['network', [['netHealthSection', 'Network health'], ['nodesSection', 'Active nodes'], ['boundNodesWrap', 'Bound nodes'], ['xsAdvCfg', 'Advanced settings (own node, optional)']]],
     ['markets', [['priceChartsRow', 'Gold prices'], ['xsOverlays', 'Overlays'], ['sostDisclaimer', 'Gold reference · not a price']]]
   ];
@@ -259,7 +259,7 @@
   var consoleLoaded = false;
   function loadConsole() {
     if (V1 || consoleLoaded || !$('xsConsole')) return; consoleLoaded = true;
-    var files = ['control-room/state.js?v=3', 'control-room/adapter.js?v=3', 'control-room/ui.js?v=5'];
+    var files = ['control-room/state.js?v=3', 'control-room/adapter.js?v=3', 'control-room/ui.js?v=dtdr1231'];
     (function next(i) { if (i >= files.length) return; var s = d.createElement('script'); s.src = files[i]; s.onload = function () { next(i + 1); }; d.body.appendChild(s); })(0);
   }
   var con = $('xsConsole'), hist = $('xsHistorical');
@@ -271,7 +271,7 @@
   }
   // ---------- 8. Galaxy Mining Observatory (4J §2): x-galaxy.js loads when the panel is about to be seen ----------
   var obs = $('xsObs'), galLoaded = false;
-  function loadGalaxy() { if (galLoaded || !obs) return; galLoaded = true; var s = d.createElement('script'); s.src = 'universe/explorer-shell/x-galaxy.js?v=gxper-20261130'; d.body.appendChild(s); }
+  function loadGalaxy() { if (galLoaded || !obs) return; galLoaded = true; var s = d.createElement('script'); s.src = 'universe/explorer-shell/x-galaxy.js?v=dtdr1231'; d.body.appendChild(s); }
   if (obs) {
     if (location.hash === '#galaxy') setTimeout(function () { openGalaxy(); }, 60);
     // ?galaxy=1206|genesis|24|72|144|288: a direct link to the Galaxy view (owner order 15-Nov-2026)

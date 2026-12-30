@@ -147,7 +147,7 @@
       ['miners.active288', 'Active miners (288)', mi.active288.value], ['miners.active288Series', 'Active miners cross-check (series)', mi.active288Series.value],
       ['miners.top1share', 'Top producer share 288 (%)', mi.shares[0] ? mi.shares[0].share * 100 : null],
       ['dtd.eligible', 'DTD eligible next', d.eligibleNext.value], ['dtd.next', 'DTD next height', d.nextHeight.value], ['dtd.cooldownWindow', 'Cooldown window', d.cooldownWindow.value],
-      ['dtd.cooldown', 'In cooldown', (d.cooldownMiners.value || []).join(',')], ['dtd.payout', 'DTD payout (SOST)', d.payout.value], ['dtd.projected', 'Projected next DTD winner', d.projectedWinner.value],
+      ['dtd.cooldown', 'In cooldown', (d.cooldownMiners.value || []).join(',')], ['dtd.payout', 'DTD payout (SOST)', d.payout.value], ['dtd.projected', 'Projected next DTD recipient', d.projectedWinner.value],
       ['net.peers', 'Connected peers', n.connectedPeers.value], ['net.synced', 'Synced peers (≥ tip−1)', n.syncedPeers.value], ['net.unique', 'Unique active nodes seen', n.uniqueActiveNodes.value],
       ['net.local', 'Public node', n.localStatus.value],
       ['jp.next', 'Jackpot next entropic selection', j.nextHeight.value], ['jp.left', 'Jackpot blocks left', j.blocksRemaining.value], ['jp.eta', 'Jackpot ETA (s)', j.etaSeconds.value],

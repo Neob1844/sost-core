@@ -1072,12 +1072,12 @@ html.sx-loading #jackpotHint{visibility:hidden!important}
   <div class="dash-card" id="avgTime1000Card" onclick="toggleDashPanel('avgtime')" style="color:#fb010d" title="Maturity-window informational metric. Not used by consensus. avg288 is the consensus-relevant average."><div class="dash-label" style="color:#fb010d">LAST 1,000 BLOCKS</div><div class="dash-val" id="dAvgTime1000" style="color:#fb010d">&mdash;</div><div class="dash-sub" id="dAvgTime1000Sub" style="color:#fb010d">loading &hellip;</div><div class="dash-lag" id="dAvgTime1000Lag" title="Schedule deviation accumulated INSIDE this window: intervals × (600 s − window average) / 600 s. Historical, from block timestamps; it is not the chain's current lag (see AVG · GENESIS, NOW line)." style="font-size:9px;letter-spacing:0.5px;margin-top:2px;color:#9CA3AF">&mdash;</div></div>
   <div class="dash-card" id="avgTimeGenesisCard" onclick="toggleDashPanel('avgtime')" style="color:#ec4899" title="All-time average since genesis. O(1) computed as (tip_time - GENESIS_TIME) / tip_height. Not used by consensus. avg288 is the consensus-relevant average."><div class="dash-label" style="color:#ec4899">AVG &middot; GENESIS</div><div class="dash-val" id="dAvgTimeGenesis" style="color:#ec4899">&mdash;</div><div class="dash-sub" id="dAvgTimeGenesisSub" style="color:#ec4899">since block 0 &middot; visual</div><div class="dash-lag" id="dAvgTimeGenesisLag" style="font-size:9px;letter-spacing:0.5px;margin-top:2px;color:#9CA3AF" title="Schedule deviation at the TIP BLOCK's timestamp: tip height minus (tip time − genesis) / 600 s. It does not move while no block is found.">&mdash;</div><div class="dash-lag" id="dScheduleNow" style="font-size:9px;letter-spacing:0.5px;margin-top:2px;color:#9CA3AF" title="CURRENT SCHEDULE LAG: tip height minus (now − genesis) / 600 s, using this device's clock. Unlike the window cards, it keeps growing while no block is found, so it shows a stalled chain.">&mdash;</div></div>
   <div class="dash-card" data-panel="supply" onclick="toggleDashPanel('supply')"><div class="dash-label" style="color:var(--green)">TOTAL SUPPLY</div><div class="dash-val green" id="dSupply">—</div><div class="dash-sub" id="dSupplySub">SOST emitted</div></div>
-  <div class="dash-card" data-panel="supply" onclick="toggleDashPanel('supply')" title="True circulating SOST = TOTAL SUPPLY − GOLD VAULT BALANCE − POPC POOL BALANCE. Counts all SOST currently in user wallets (miners + reward recipients). The DTD reward payouts ARE circulating — they sit in winners' wallets. The CIRCULATING MINING card next to this one shows only the miner-side share (excluding entropic reward)."><div class="dash-label" style="color:#FFFF00">CIRCULATING SUPPLY</div><div class="dash-val" id="dCircReal" style="color:#FFFF00">—</div><div class="dash-sub" id="dCircRealSub" style="color:#FFFF00">total − vault − pool</div></div>
+  <div class="dash-card" data-panel="supply" onclick="toggleDashPanel('supply')" title="True circulating SOST = TOTAL SUPPLY − GOLD VAULT BALANCE − POPC POOL BALANCE. Counts all SOST currently in user wallets (miners + reward recipients). The DTD reward payouts ARE circulating — they sit in recipients' wallets. The CIRCULATING MINING card next to this one shows only the miner-side share (excluding entropic reward)."><div class="dash-label" style="color:#FFFF00">CIRCULATING SUPPLY</div><div class="dash-val" id="dCircReal" style="color:#FFFF00">—</div><div class="dash-sub" id="dCircRealSub" style="color:#FFFF00">total − vault − pool</div></div>
   <div class="dash-card" data-panel="supply" onclick="toggleDashPanel('supply')" title="Miner-side circulating SOST = TOTAL SUPPLY − GOLD VAULT BALANCE − POPC POOL BALANCE − DTD REWARD BALANCE. Excludes DTD reward payouts (those are shown as part of TRUE CIRCULATING SUPPLY to the left). Computed deterministically from consensus constants (V11 Phase 2 activation #7100, bootstrap cadence 2-of-3 until #12100, then 1-of-3 permanent; 50% of subsidy per triggered block). No background scan required."><div class="dash-label" style="color:var(--red)">CIRCULATING MINING</div><div class="dash-val red" id="dCirc">—</div><div class="dash-sub" id="dCircSub">total − vault − pool − reward</div></div>
   <div class="dash-card auth-only" style="display:none" id="dMinerCard" onclick="if(_activeMiner)showAddress(_activeMiner)"><div class="dash-label">⛏ MINER BALANCE</div><div class="dash-val orange" id="dMinerBal">loading...</div><div class="dash-sub" id="dMinerSub">loading data…</div></div>
   <div class="dash-card" onclick="showAddress('sost11a9c6fe1de076fc31c8e74ee084f8e5025d2bb4d')" title="Gold Vault reserve. Until block 25,000 it received 25% of every block reward. At V15 (#25,000) that emission ENDED and the accumulated reserve is progressively returned to active miners through the DTD Jackpot — not a treasury, not founder spend."><div class="dash-label" style="color:var(--gold)">◆ GOLD VAULT BALANCE</div><div class="dash-val gold" id="dGoldBal">—</div><div class="dash-sub" id="dGoldBalSub">V15: emission ended (#25,000)</div></div>
   <div class="dash-card" onclick="showAddress('sost1d876c5b8580ca8d2818ab0fed393df9cb1c3a30f')" title="PoPC Pool reserve. Until block 25,000 it received 25% of every block reward. At V15 (#25,000) that emission ENDED and the accumulated reserve is progressively returned to active miners through the DTD Jackpot — not a treasury, not founder spend."><div class="dash-label" style="color:var(--cyan)">◇ POPC POOL BALANCE</div><div class="dash-val cyan" id="dPopcBal">—</div><div class="dash-sub" id="dPopcBalSub">V15: emission ended (#25,000)</div></div>
-  <div id="jackpotCard" class="dash-card jackpot-gold-pulse" data-panel="dtd" onclick="try{if(window.SJP&&window.SJP.openDash)window.SJP.openDash();}catch(e){};return false;" title="DTD Jackpot — live since #25,290. The existing Gold-Vault + PoPC reserve is progressively returned to active miners: a supply-neutral treasury spend (no mint, no treasury, no founder spend). Variable prize: base 100 SOST while the reserve covers it, + rollover, cap 500, cadence 288 blocks. Until #30,000 it reuses the DTD winner and its eligibility; from #30,000 (V16.1) it becomes an INDEPENDENT entropic selection — node-gated (NODE_BIND + heartbeats) and weighted linearly by SbPoW blocks in the previous 2,016 — with its own winner, no cooldown and no anti-dominance. First V2 entropic selection #30,186." style="position:relative"><div class="dash-label" style="letter-spacing:.5px;color:var(--gold)"><span style="color:var(--gold)">◈</span> DTD JACKPOT</div><div class="dash-val" id="dJackReserve" style="background:linear-gradient(90deg,var(--gold),var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">—</div><div class="dash-sub" id="dJackSub" style="color:var(--gold)">LIVE · first #25,290 · 100 SOST</div><button type="button" class="elig-btn" onclick="event.stopPropagation();window.SostElig&&SostElig.open();return false;">CHECK ELIGIBILITY</button></div>
+  <div id="jackpotCard" class="dash-card jackpot-gold-pulse" data-panel="dtd" onclick="try{if(window.SJP&&window.SJP.openDash)window.SJP.openDash();}catch(e){};return false;" title="DTD Jackpot — live since #25,290. The existing Gold-Vault + PoPC reserve is progressively returned to active miners: a supply-neutral treasury spend (no mint, no treasury, no founder spend). Variable reward: base 100 SOST while the reserve covers it, + rollover, cap 500, cadence 288 blocks. Until #30,000 it reuses the DTD recipient and its eligibility; from #30,000 (V16.1) it becomes an INDEPENDENT entropic selection — node-gated (NODE_BIND + heartbeats) and weighted linearly by SbPoW blocks in the previous 2,016 — with its own recipient, no cooldown and no anti-dominance. First V2 entropic selection #30,186." style="position:relative"><div class="dash-label" style="letter-spacing:.5px;color:var(--gold)"><span style="color:var(--gold)">◈</span> DTD JACKPOT</div><div class="dash-val" id="dJackReserve" style="background:linear-gradient(90deg,var(--gold),var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">—</div><div class="dash-sub" id="dJackSub" style="color:var(--gold)">LIVE · first #25,290 · 100 SOST</div><button type="button" class="elig-btn" onclick="event.stopPropagation();window.SostElig&&SostElig.open();return false;">CHECK ELIGIBILITY</button></div>
   <div class="dash-card" data-panel="dtd" onclick="toggleDashPanel('dtd')" title="SOST distributed via the DTD reward since V11 Phase 2 activation (block #7,100). Before V15: 50% of subsidy × triggered blocks (bootstrap 2-of-3 in [7100,12100), then 1-of-3 from #12100). From V15 (block 25,000): DTD receives 50% of EVERY block (the Gold-Vault + PoPC shares are redirected here) — 50% miner / 50% DTD. Click for the full DTD panel detail."><div class="dash-label" style="color:#ff00ff">⚡ DTD REWARD DISTRIBUTED BALANCE</div><div class="dash-val" id="dDtdBal" style="color:#ff00ff">—</div><div class="dash-sub" id="dDtdBalSub" style="color:#ff00ff">payouts · 50% of every block from V15</div></div>
   <div class="dash-card" data-panel="mempool" onclick="toggleDashPanel('mempool')"><div class="dash-label" style="color:var(--purple)">MEMPOOL</div><div class="dash-val purple" id="dMempool">0</div><div class="dash-sub" id="dMempoolSub">pending txs</div></div>
   <div class="dash-card" data-panel="hashrate" onclick="toggleDashPanel('hashrate')" title="ConvergenceX attempt rate, measured from the chain: each block's nonce is about the number of attempts its miner made since the previous block. Per miner, the median of nonce / block interval; the card adds up the miners of the last 288 blocks. A lower bound. The secondary figure is the node's profile-based model. Attempts per second alone do not describe SOST&#39;s computational cost: read it together with bitsQ, the active Equalizer profile and the number/distribution of miners. It is not comparable to Bitcoin SHA-256 hashrate. Click for details."><div class="dash-label" style="color:var(--orange)">CONVERGENCEX ATTEMPT RATE · HISTORICAL</div><div class="dash-val orange" id="dHashrate">&mdash;</div><div class="dash-sub" id="dHashrateSub">H/s</div></div>
@@ -1118,7 +1118,7 @@ html.sx-loading #jackpotHint{visibility:hidden!important}
     <span style="color:var(--text3)">• = block without a DTD payout</span>
   </div>
 </div>
-<script src="js/network-mosaic.js?v=er1208" defer></script>
+<script src="js/network-mosaic.js?v=dtdr1231" defer></script>
 <script src="js/control-room.js?v=v3" defer></script>
 
 <!-- ===== BLOCK PRODUCERS DISTRIBUTION (observability card) ===== -->
@@ -1186,21 +1186,21 @@ html.sx-loading #jackpotHint{visibility:hidden!important}
 
 <!-- ===== DTD WINNERS DISTRIBUTION: normal DTD + DTD Jackpot V2 (observability card) ===== -->
 <div class="section" id="dtdWinnersSection">
-  <div class="sec-head"><div class="sec-title">// <b>DTD WINNERS DISTRIBUTION</b></div><div class="sec-meta">Who received normal DTD and DTD Jackpot V2 payouts</div></div>
+  <div class="sec-head"><div class="sec-title">// <b>DTD RECIPIENTS DISTRIBUTION</b></div><div class="sec-meta">Who received normal DTD and DTD Jackpot V2 payouts</div></div>
   <div class="dwz-grid">
     <div class="dwz-col">
       <div class="dwz-h" style="color:#22d3ee">NORMAL DTD &middot; every block</div>
       <div class="dwz-ctl" data-kind="dtd"></div>
       <div class="dwz-donut"><canvas id="dwzDtd" width="220" height="220"></canvas><div class="dwz-empty" id="dwzDtdEmpty">Loading DTD<br>payouts&hellip;</div></div>
       <div class="dwz-met" id="dwzDtdMet"></div>
-      <div id="dwzDtdListPanel" style="overflow-x:auto"><table class="tbl dwz-t"><thead><tr><th>#</th><th>WINNER</th><th>WINS</th><th>SOST</th><th>SHARE</th><th>LAST</th></tr></thead><tbody id="dwzDtdBody"></tbody></table></div>
+      <div id="dwzDtdListPanel" style="overflow-x:auto"><table class="tbl dwz-t"><thead><tr><th>#</th><th>RECIPIENT</th><th>REWARDS</th><th>SOST</th><th>SHARE</th><th>LAST</th></tr></thead><tbody id="dwzDtdBody"></tbody></table></div>
     </div>
     <div class="dwz-col">
       <div class="dwz-h" style="color:#ffd166">DTD JACKPOT V2 &middot; every 288 blocks</div>
       <div class="dwz-ctl" data-kind="jp"></div>
       <div class="dwz-donut"><canvas id="dwzJp" width="220" height="220"></canvas><div class="dwz-empty" id="dwzJpEmpty">Loading jackpot<br>entropic selections&hellip;</div></div>
       <div class="dwz-met" id="dwzJpMet"></div>
-      <div id="dwzJpListPanel" style="overflow-x:auto"><table class="tbl dwz-t"><thead><tr><th>#</th><th>WINNER</th><th>WINS</th><th>SOST</th><th>SHARE</th><th>LAST</th></tr></thead><tbody id="dwzJpBody"></tbody></table></div>
+      <div id="dwzJpListPanel" style="overflow-x:auto"><table class="tbl dwz-t"><thead><tr><th>#</th><th>RECIPIENT</th><th>REWARDS</th><th>SOST</th><th>SHARE</th><th>LAST</th></tr></thead><tbody id="dwzJpBody"></tbody></table></div>
     </div>
   </div>
   <div style="font-size:10px;color:var(--text3);margin-top:10px">Periods are block-count proxies (48h = 288 blocks, 3D = 432, 1W = 1,008, 1M = 4,320, 3M = 12,960; All = everything recorded). Normal DTD: one entropic selection per block, uniform among eligible recent miners. Jackpot V2 (from #30,000): one entropic selection every 288 blocks, weighted by PoW blocks, NODE_BIND + heartbeats required; an entropic selection with no eligible miner rolls over (shown grey). Read from the canonical chain.</div>
@@ -1259,8 +1259,8 @@ function createCollapsibleProducerList(panelId,noun){
   return btn;
 }
 createCollapsibleProducerList('pdListPanel','producer list');
-createCollapsibleProducerList('dwzDtdListPanel','winner list');
-createCollapsibleProducerList('dwzJpListPanel','winner list');
+createCollapsibleProducerList('dwzDtdListPanel','recipient list');
+createCollapsibleProducerList('dwzJpListPanel','recipient list');
 </script>
 <script>
 (function(){
@@ -1297,7 +1297,7 @@ createCollapsibleProducerList('dwzJpListPanel','winner list');
   function nFor(k){ for(var i=0;i<PER.length;i++) if(PER[i].k===k) return PER[i].n; return 0; }
   function table(id,rows,totalWins){
     var tb=document.getElementById(id); if(!tb) return;
-    if(!rows.length){ tb.innerHTML='<tr><td colspan="6" style="color:var(--text3)">No winners in this period.</td></tr>'; return; }
+    if(!rows.length){ tb.innerHTML='<tr><td colspan="6" style="color:var(--text3)">No recipients in this period.</td></tr>'; return; }
     tb.innerHTML=rows.slice(0,15).map(function(r,i){
       return '<tr><td>'+(i+1)+'</td><td style="font-family:monospace"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:7px;vertical-align:middle;background:'+col(r.a,i)+'"></span>'+
         '<span onclick="showAddress(\''+r.a+'\')" style="color:#22d3ee;cursor:pointer;text-decoration:underline">'+short(r.a)+'</span></td><td>'+r.n+'</td><td>'+sost(r.s)+'</td><td>'+(100*r.n/totalWins).toFixed(1)+'%</td><td>#'+r.last.toLocaleString('en-US')+'</td></tr>';
@@ -1316,7 +1316,7 @@ createCollapsibleProducerList('dwzJpListPanel','winner list');
     var segs=top.map(function(r,i){return {n:r.n,c:col(r.a,i)};}); if(other) segs.push({n:other,c:'#334155'});
     donut('dwzDtd',segs,tot,'PAYOUTS');
     var paid=list.reduce(function(s,p){return s+(p.amt||0);},0);
-    met('dwzDtdMet',[['PAYOUTS',tot.toLocaleString('en-US')],['UNIQUE WINNERS',String(rows.length)],['TOP 1',(100*rows[0].n/tot).toFixed(1)+'%',rows[0].n/tot>0.5?'#fb010d':'#22d3ee'],['PAID',sost(paid)+' SOST','#39ff14']]);
+    met('dwzDtdMet',[['PAYOUTS',tot.toLocaleString('en-US')],['UNIQUE RECIPIENTS',String(rows.length)],['TOP 1',(100*rows[0].n/tot).toFixed(1)+'%',rows[0].n/tot>0.5?'#fb010d':'#22d3ee'],['PAID',sost(paid)+' SOST','#39ff14']]);
     table('dwzDtdBody',rows,tot);
   }
 
@@ -1337,10 +1337,10 @@ createCollapsibleProducerList('dwzJpListPanel','winner list');
     var rows=agg(won);
     var segs=rows.slice(0,10).map(function(r,i){return {n:r.n,c:col(r.a,i)};}); if(rolled) segs.push({n:rolled,c:'#3a3f4b'});
     empty('dwzJpEmpty','');
-    donut('dwzJp',segs,draws.length,'DRAWS');
+    donut('dwzJp',segs,draws.length,'SELECTIONS');
     var paid=won.reduce(function(s,p){return s+p.amt;},0);
-    met('dwzJpMet',[['DRAWS',String(draws.length)],['WITH WINNER',String(won.length),'#39ff14'],['ROLLED OVER',String(rolled),rolled?'#f5b301':'#e6edf3'],['PAID',sost(paid)+' SOST','#ffd166']]);
-    if(!rows.length){ var tb=document.getElementById('dwzJpBody'); if(tb) tb.innerHTML='<tr><td colspan="6" style="color:var(--text3)">No Jackpot V2 winner yet in this period ('+rolled+' entropic selection'+(rolled!==1?'s':'')+' rolled over: nobody met NODE_BIND + heartbeats + PoW).</td></tr>'; }
+    met('dwzJpMet',[['SELECTIONS',String(draws.length)],['WITH RECIPIENT',String(won.length),'#39ff14'],['ROLLED OVER',String(rolled),rolled?'#f5b301':'#e6edf3'],['PAID',sost(paid)+' SOST','#ffd166']]);
+    if(!rows.length){ var tb=document.getElementById('dwzJpBody'); if(tb) tb.innerHTML='<tr><td colspan="6" style="color:var(--text3)">No Jackpot V2 recipient yet in this period ('+rolled+' entropic selection'+(rolled!==1?'s':'')+' rolled over: nobody met NODE_BIND + heartbeats + PoW).</td></tr>'; }
     else table('dwzJpBody',rows,won.length);
   }
   window.renderDtdWinners=function(){ controls('dtd',renderDtd); controls('jp',renderJp); renderDtd(); renderJp(); };
@@ -2844,7 +2844,7 @@ function _drawDtdCharts(ph2,rows,cooldownSet,height){
     var winners=Object.keys(ph2.winners).map(function(a){return {addr:a,stocks:ph2.winners[a]};});
     winners.sort(function(a,b){return b.stocks-a.stocks;});
     winners=winners.slice(0,20);
-    if(winners.length===0){ ctx.fillStyle='var(--text3)';ctx.font='10px "Fira Code"';ctx.textAlign='center';ctx.fillText('no entropic reward wins yet',W/2,Hc/2);return; }
+    if(winners.length===0){ ctx.fillStyle='var(--text3)';ctx.font='10px "Fira Code"';ctx.textAlign='center';ctx.fillText('no entropic rewards yet',W/2,Hc/2);return; }
     var maxV=winners[0].stocks;
     var padL=140,padR=12,padT=6,padB=6;
     var rowH=(Hc-padT-padB)/winners.length;
@@ -3097,7 +3097,7 @@ function dtdEligibilityBanner(height, progressHtml){
     +era(e3,'Blocks 25,000 &rarr; 30,000 &middot; V15 Final Decentralization',
         elig3+'<li>everything above</li><li><b>+ recency window</b>: must have mined &ge; 1 block in the last <b>5,000</b> (20,000 at a jackpot height) &mdash; active miners only</li><li><b>entropic selection cadence 3-of-3</b>: the DTD now selects on <b>every block</b>, superseding the 1-of-3 steady state</li><li><b>50% miner / 50% DTD</b> every block (Gold-Vault + PoPC emission redirected to DTD)</li><li><span style="color:var(--gold)">◈</span> <b>DTD Jackpot</b>: the existing reserve returned to active miners</li><li style="color:var(--text3)">No PoPC-contract requirement &mdash; the old PoPC eligibility gate is retired (DTD never requires PoPC)</li>','#c084fc')
     +era(e4,'From block 30,000 &middot; V30000 rules &middot; software V30000 &mdash; current miners only',
-        elig4+'<li><b>recency tightened to 288 blocks</b> (~2 days), at EVERY height &mdash; the wider jackpot-height window is gone, because the jackpot now has its own winner</li>'
+        elig4+'<li><b>recency tightened to 288 blocks</b> (~2 days), at EVERY height &mdash; the wider jackpot-height window is gone, because the jackpot now has its own recipient</li>'
         +'<li><b>cooldown yields</b>: the 6-block recent-producer exclusion is skipped when applying it would leave the entropic selection with nobody</li>'
         +'<li><b>anti-dominance armed only at &ge;11 distinct miners</b> in the 288-block window &mdash; below that it would exclude the only miners securing the chain</li>'
         +'<li>unchanged: every-block cadence, uniform selection, the seed, the 50/50 split, and NO NODE_BIND / NO heartbeats &mdash; those belong to the Accumulated Reward V2 only</li>'
@@ -3386,8 +3386,8 @@ async function _renderDTDHistory(body,title,silent){
       summary+=cell('PAYOUT blocks',ph2.payoutCount+'  ('+payoutPct.toFixed(1)+'%)','var(--purple)');
       summary+=cell('NORMAL blocks',ph2.normalCount+'  ('+normalPct.toFixed(1)+'%)','var(--cyan)');
       summary+=cell('UPDATE_EMPTY blocks',ph2.emptyCount+'  ('+emptyPct.toFixed(1)+'%)','var(--text3)');
-      summary+=cell('entropic reward wins',String(ph2.lotteryWins),'#ff00ff');
-      summary+=cell('unique winners',String(uniqueWinners),'#ff00ff');
+      summary+=cell('entropic rewards paid',String(ph2.lotteryWins),'#ff00ff');
+      summary+=cell('unique recipients',String(uniqueWinners),'#ff00ff');
       summary+=cell('avg reward payout',ph2.lotteryWins>0?(dtdSost8(Math.round(avgLottery))+' SOST'):'0.00000000 SOST','var(--purple)');
       summary+=cell('largest single entropic reward',ph2.largestLottery>0?(dtdSost8(ph2.largestLottery)+' SOST'):'0.00000000 SOST','var(--purple)');
       summary+=cell('phase 2 miner share',dtdSost8(ph2.minerSharePhase2)+' SOST','#fbbf24');
@@ -3406,7 +3406,7 @@ async function _renderDTDHistory(body,title,silent){
       // Charts row: schedule pie · entropic reward distribution bar · top miners bar
       summary+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;margin-top:8px">'
         +'<div style="background:rgba(0,0,0,.3);border:1px solid var(--border);padding:10px"><div style="font-size:9px;color:var(--text3);letter-spacing:2px;margin-bottom:6px">// PHASE 2 SHAPE BREAKDOWN</div><canvas id="dtdShapeCanvas" style="width:100%;height:180px"></canvas></div>'
-        +'<div style="background:rgba(0,0,0,.3);border:1px solid var(--border);padding:10px"><div style="font-size:9px;color:var(--text3);letter-spacing:2px;margin-bottom:6px">// ENTROPIC REWARD WINNERS · SOST WON (top 20)</div><canvas id="dtdLotteryCanvas" style="width:100%;height:340px"></canvas></div>'
+        +'<div style="background:rgba(0,0,0,.3);border:1px solid var(--border);padding:10px"><div style="font-size:9px;color:var(--text3);letter-spacing:2px;margin-bottom:6px">// ENTROPIC REWARD RECIPIENTS · SOST RECEIVED (top 20)</div><canvas id="dtdLotteryCanvas" style="width:100%;height:340px"></canvas></div>'
         +'<div style="background:rgba(0,0,0,.3);border:1px solid var(--border);padding:10px"><div style="font-size:9px;color:var(--text3);letter-spacing:2px;margin-bottom:6px">// TOP MINERS · PHASE 2 BLOCKS</div><canvas id="dtdMinersCanvas" style="width:100%;height:180px"></canvas></div>'
         +'</div>';
       // Per-block timeline of phase 2: every block since 7100 colored by shape
@@ -3432,7 +3432,7 @@ async function _renderDTDHistory(body,title,silent){
           +'<button id="lotteryAuditCloseBtn" onclick="closeLotteryAudit()" title="Close audit and clear results" style="display:none;font-size:14px;font-weight:700;background:transparent;color:#a855f7;border:1px solid rgba(168,85,247,.5);width:34px;height:34px;border-radius:3px;cursor:pointer;line-height:1;padding:0" onmouseover="this.style.background=\'rgba(168,85,247,.15)\'" onmouseout="this.style.background=\'transparent\'">✕</button>'
         +'</div>'
       +'</div>'
-      +'<div style="font-size:10px;color:var(--text3);line-height:1.6;margin-bottom:10px">Re-derives the entropic reward winner for every PAYOUT block by hashing the same 16-block window the consensus rule uses, then compares against the address that actually received the reward payout. Any row where <b style="color:#fb010d">Audit winner</b> differs from <b style="color:#22c55e">On-chain winner</b> would be evidence of selection tampering. <b>Cooldown</b> column lists the distinct <i>miners</i> of the cooldown window (5 blocks pre-V13, 6 from V13 / #12,000) — those addresses are excluded from THIS entropic reward. Winning the entropic reward does NOT trigger cooldown; only mining a recent block does.</div>'
+      +'<div style="font-size:10px;color:var(--text3);line-height:1.6;margin-bottom:10px">Re-derives the entropic reward recipient for every PAYOUT block by hashing the same 16-block window the consensus rule uses, then compares against the address that actually received the reward payout. Any row where <b style="color:#fb010d">Audit recipient</b> differs from <b style="color:#22c55e">On-chain recipient</b> would be evidence of selection tampering. <b>Cooldown</b> column lists the distinct <i>miners</i> of the cooldown window (5 blocks pre-V13, 6 from V13 / #12,000) — those addresses are excluded from THIS entropic reward. Winning the entropic reward does NOT trigger cooldown; only mining a recent block does.</div>'
       +'<div id="lotteryAuditTable" style="font-size:10px;color:var(--text3)">click <b style="color:#a855f7">▶ RUN AUDIT</b> to scan all PAYOUT blocks</div>'
     +'</div>';
     // Technical explainer panel — hidden by default, toggled by
@@ -3460,17 +3460,17 @@ async function _renderDTDHistory(body,title,silent){
       + 'is still active (no eligible address yet).'
       + '<br>&bull; <span style="color:var(--text3)">UPDATE_EMPTY</span> '
       + '&mdash; <code>lottery_payout = 0</code> after bootstrap, when the '
-      + 'consensus rule found no eligible winner this block. The would-be '
+      + 'consensus rule found no eligible recipient this block. The would-be '
       + 'reward stays in the pending accumulated reward.</p>'
 
-      + '<p style="margin:4px 0"><b style="color:var(--text)">2. Winner '
+      + '<p style="margin:4px 0"><b style="color:var(--text)">2. Recipient '
       + 'derivation (deterministic, public).</b> For every PAYOUT block at '
-      + 'height H the winner is computed as '
+      + 'height H the recipient is computed as '
       + '<code>sha256(DOMAIN || hash(H-16) &hellip; hash(H-1) || H)</code> '
       + '&mdash; a single domain-separated SHA-256 over the <b>block hashes</b> '
       + 'of the 16 preceding blocks and the height, reduced modulo the size of '
       + 'the eligible set. The same input always produces the same '
-      + 'winner; no randomness leaves the chain. Anyone can reproduce the '
+      + 'recipient; no randomness leaves the chain. Anyone can reproduce the '
       + 'selection locally by reading those 16 blocks &mdash; that is what '
       + 'the <b style="color:#a855f7">RUN AUDIT</b> button below does for '
       + 'every historical PAYOUT block.</p>'
@@ -3491,7 +3491,7 @@ async function _renderDTDHistory(body,title,silent){
       + 'The miner of any of the last N blocks (N = 5 pre-V13, 6 from V13) is '
       + 'temporarily excluded from THIS entropic reward. The '
       + 'cooldown applies only to mining activity, not to past entropic reward '
-      + 'wins. Winning the entropic reward does NOT trigger cooldown; mining a '
+      + 'payouts. Receiving the entropic reward does NOT trigger cooldown; mining a '
       + 'block does. The eligibility set for the entropic selection at height H is '
       + 'therefore <code>{eligible} &minus; {miner of H-1, '
       + 'H-2, &hellip;, H-N}</code>. <b style="color:#ffd166">From #30,000 '
@@ -3514,7 +3514,7 @@ async function _renderDTDHistory(body,title,silent){
       + '&mdash; below that it would exclude the very miners securing the '
       + 'chain.</p>'
 
-      + '<p style="margin:4px 0"><b style="color:var(--text)">5. Prize '
+      + '<p style="margin:4px 0"><b style="color:var(--text)">5. Reward '
       + 'composition.</b> A PAYOUT block pays <code>this block&apos;s DTD '
       + 'share + pending</code> &mdash; since V15 that share is the 50% half '
       + 'of the block subsidy, paid in the same block it was created. '
@@ -3540,20 +3540,20 @@ async function _renderDTDHistory(body,title,silent){
 
       + '<p style="margin:4px 0"><b style="color:var(--text)">7. Audit '
       + 'guarantee.</b> Because step 2 is a pure function of public chain '
-      + 'data, a third party can recompute every historical winner from a '
+      + 'data, a third party can recompute every historical recipient from a '
       + 'block range alone. The <b style="color:#a855f7">RUN AUDIT</b> '
       + 'tool below reads the headers of every PAYOUT block, re-derives '
-      + 'the winner via the same hash, and reports any divergence between '
-      + '<span style="color:#fb010d">Audit winner</span> and the '
-      + '<span style="color:#22c55e">On-chain winner</span> recorded in '
+      + 'the recipient via the same hash, and reports any divergence between '
+      + '<span style="color:#fb010d">Audit recipient</span> and the '
+      + '<span style="color:#22c55e">On-chain recipient</span> recorded in '
       + 'the coinbase. A divergence would be evidence of selection '
       + 'tampering; in the current chain there should be zero such '
       + 'rows.</p>'
 
-      + '<p style="margin:4px 0"><b style="color:var(--text)">8. Draw '
+      + '<p style="margin:4px 0"><b style="color:var(--text)">8. Selection '
       + 'cadence.</b> The "entropic selection cadence" lines above are not three payout '
       + 'streams &mdash; they are the three eras of <i>how often the DTD '
-      + 'draws</i>, all height-anchored and automatic: '
+      + 'selects</i>, all height-anchored and automatic: '
       + '<b>2 of every 3 blocks</b> during the bootstrap window '
       + '(#7,100 &rarr; #12,100), <b>1 of every 3</b> in the steady state '
       + '(#12,100 &rarr; #25,000), and <b style="color:#39ff14">every block '
@@ -3565,9 +3565,9 @@ async function _renderDTDHistory(body,title,silent){
       + '<b>DTD-normal</b>, which keeps its payout, its every-block cadence, '
       + 'its uniform selection and its seed, and needs <b>no NODE_BIND and no '
       + 'heartbeats</b>. From #30,000 the <b>DTD Accumulated Reward V2</b> becomes an '
-      + 'independent entropic selection with its own winner: node-gated (NODE_BIND + '
+      + 'independent entropic selection with its own recipient: node-gated (NODE_BIND + '
       + 'heartbeats), weighted linearly by SbPoW blocks in the previous '
-      + '2,016, with no cooldown and no anti-dominance. The two winners may '
+      + '2,016, with no cooldown and no anti-dominance. The two recipients may '
       + 'be the same address or different ones; both are valid.</p>'
 
       + '<p style="margin:8px 0 0 0;font-size:10px;color:var(--text3)">'
@@ -3719,19 +3719,19 @@ window.loadLotteryAudit = async function(){
   var statusHtml='<div id="lotteryAuditStatus" style="margin-bottom:6px;font-size:10px;color:var(--cyan)">scanning 0 / '+total+' PAYOUT blocks...</div>';
   var TT_BLOCK='Height of the PAYOUT block being audited. Phase 2 schedules a reward payout on every 3rd reward block; only those blocks appear here.';
   var TT_MINER='Address that mined this PAYOUT block. The miner is excluded from winning the entropic reward on the same block (the cooldown rule covers this and the previous 4 blocks).';
-  var TT_ON='Entropic Reward winner address as recorded on-chain — the address that actually received the DTD Reward payout output in this block.';
-  var TT_AUDIT='Entropic Reward winner address re-derived in real time from the same 16-block window the consensus rule uses (sha256(SOST_LOTTERY_V11 || prev16_hashes || height_le)). Same input → same winner. Any divergence from ON-CHAIN WINNER is evidence of selection tampering.';
-  var TT_WIDX='Index of the winner inside the eligible-set list at this block. Deterministic: idx = first 8 bytes of seed mod eligible_count.';
+  var TT_ON='Entropic Reward recipient address as recorded on-chain — the address that actually received the DTD Reward payout output in this block.';
+  var TT_AUDIT='Entropic Reward recipient address re-derived in real time from the same 16-block window the consensus rule uses (sha256(SOST_LOTTERY_V11 || prev16_hashes || height_le)). Same input → same recipient. Any divergence from ON-CHAIN RECIPIENT is evidence of selection tampering.';
+  var TT_WIDX='Index of the recipient inside the eligible-set list at this block. Deterministic: idx = first 8 bytes of seed mod eligible_count.';
   var TT_ELIG='Number of eligible addresses considered for this block — coinbase-bearing addresses minus the cooldown set (recent distinct miners: 5 pre-V13, 6 from V13 / #12,000) and, from #12,100, minus the V13 anti-dominance set (any address with ≥10% of the last 288 blocks).';
   var TT_SEED='First 12 hex chars of sha256(SOST_LOTTERY_V11 || 16 prev block hashes || height_le). Hover for the full seed and the seed-input prefix used to build it.';
   var TT_COOL='Count of distinct miners in the cooldown window (previous 5 blocks pre-V13, 6 from V13 / #12,000) — those addresses are excluded from THIS entropic reward. Hover the cell for the actual addresses. Winning the entropic reward does NOT trigger cooldown; only mining a recent block does.';
-  var TT_MATCH='OK = audit winner equals on-chain winner (selection reproduces from public chain data). MISMATCH = the on-chain payout went to a different address than the consensus rule produces — would indicate tampering.';
+  var TT_MATCH='OK = audit recipient equals on-chain recipient (selection reproduces from public chain data). MISMATCH = the on-chain payout went to a different address than the consensus rule produces — would indicate tampering.';
   var tableHead='<table class="tbl" style="font-size:10px;width:100%"><thead>'
     +'<tr><th title="'+TT_BLOCK+'">BLOCK</th>'
     +'<th title="'+TT_MINER+'">MINER</th>'
-    +'<th title="'+TT_ON+'">ON-CHAIN WINNER</th>'
-    +'<th title="'+TT_AUDIT+'">AUDIT WINNER</th>'
-    +'<th title="'+TT_WIDX+'">WINNER IDX</th>'
+    +'<th title="'+TT_ON+'">ON-CHAIN RECIPIENT</th>'
+    +'<th title="'+TT_AUDIT+'">AUDIT RECIPIENT</th>'
+    +'<th title="'+TT_WIDX+'">RECIPIENT IDX</th>'
     +'<th title="'+TT_ELIG+'">ELIG</th>'
     +'<th title="'+TT_SEED+'">SEED</th>'
     +'<th title="'+TT_COOL+'">COOLDOWN</th>'
@@ -3755,7 +3755,7 @@ window.loadLotteryAudit = async function(){
     var auditShort=auditWinner?(auditWinner.substring(0,10)+'…'):'';
     var seedShort=r.seed_hex?(r.seed_hex.substring(0,12)+'…'):'';
     var cdCount=Array.isArray(r.cooldown_addresses)?r.cooldown_addresses.length:0;
-    var cdTitle=Array.isArray(r.cooldown_addresses)?('Recent miners (cooldown window: 5 blocks pre-V13, 6 from V13) excluded from this lottery:\n'+r.cooldown_addresses.join('\n')):'';
+    var cdTitle=Array.isArray(r.cooldown_addresses)?('Recent miners (cooldown window: 5 blocks pre-V13, 6 from V13) excluded from this entropic reward selection:\n'+r.cooldown_addresses.join('\n')):'';
     var matchTag=ok
       ? '<span style="color:#4ade80;font-weight:700">OK</span>'
       : '<span style="color:#fb010d;font-weight:700">MISMATCH</span>';
@@ -6824,7 +6824,7 @@ async function showBlock(hash){
           +'(~'+(savedBitsQ/65536).toFixed(3)+' bits).</span>';
       }
     }
-    c.innerHTML='<div class="dtl-head"><b>Block #'+b.height+'</b> <span class="dtl-tag">confirmed</span> <span style="font-size:10px;color:var(--text3)">'+txC+' tx'+(txC>1?'s':'')+'</span></div><div class="dtl-grid"><div class="k">hash</div><div class="v">'+b.hash+cpBtn(b.hash)+'</div><div class="k">next_hash</div><div class="v">'+nextLink+'</div><div class="k">prev_hash</div><div class="v">'+prevLink+'</div><div class="k">merkle_root</div><div class="v">'+b.merkleroot+cpBtn(b.merkleroot)+'</div><div class="k">timestamp</div><div class="v">'+fTFull(b.time)+' \u00B7 '+fT(b.time)+'</div><div class="k">mining_time</div><div class="v"><span style="color:'+mtColor+';font-weight:600">\u23F1 '+miningTimeStr+'</span> <span style="color:var(--text3)">// time since prev block</span></div><div class="k">bits_q</div><div class="v"><span style="color:var(--purple)">'+b.bits_q.toLocaleString('en-US')+'</span> <span style="color:var(--text3)">// Q16.16 compact</span></div><div class="k">bits_real</div><div class="v"><span style="color:var(--orange);font-weight:600">'+(b.bits_q/65536).toFixed(3)+'</span> <span style="color:var(--text3)">// bits_q \u00F7 65536</span></div><div class="k">cASERT_target</div><div class="v"><span style="color:'+getLevelColor(targetProf.H)+';font-weight:600">'+targetProf.name+'</span> <span style="color:var(--text3)">// natural profile from lag ('+casertDesc+'), ceiling '+(b.height>=7350?"H20 (V12)":b.height>=5750?"H13":b.height>=5635?"H12":b.height>=5480?"H11":b.height>=5075?"H10":"H35")+'</span></div><div class="k">cASERT_mined</div><div class="v"><span style="color:'+getLevelColor(displayProf.H)+';font-weight:600">'+displayProf.name+'</span> <span style="color:var(--text3)">// '+reliefNote+'</span></div><div class="k">anti_stall</div><div class="v">'+asHtml+'</div><div class="k" title="V12 4-tier slingshot: bits_q is reduced by a fixed percentage when the current block search elapsed exceeds the tier threshold. Tiers: T1>20m -6.5%, T2>30m -12.5%, T3>60m -25%, T4>120m -37.5%, T5>180m -50%. Source: V12_SLINGSHOT_T*_DROP_BPS in include/sost/params.h.">slingshot</div><div class="v">'+ssHtml+'</div><div class="k">nonce</div><div class="v">'+b.nonce.toLocaleString('en-US')+'</div><div class="k">subsidy</div><div class="v"><span style="color:var(--green);font-weight:600">'+fS(b.subsidy)+' SOST</span></div>'+(b.miner_address?'<div class="k" title="Address that mined this block (received the coinbase miner output, 50% of subsidy).">miner</div><div class="v"><span class="td-link" style="color:var(--orange);font-family:monospace;font-size:11px" onclick="showAddress(\''+b.miner_address+'\')">'+b.miner_address+'</span>'+cpBtn(b.miner_address)+'</div>':'')+(b.lottery_winner_address&&parseInt(b.lottery_payout||0,10)>0?'<div class="k" title="Normal DTD (every block): address that received this block\'s DTD payout (50% of the subsidy). This is NOT the DTD Jackpot; a jackpot entropic selection, when this block is a jackpot height, is shown in its own row below.">DTD winner (normal)</div><div class="v"><span class="td-link" style="color:#ff00ff;font-family:monospace;font-size:11px" onclick="showAddress(\''+b.lottery_winner_address+'\')">'+b.lottery_winner_address+'</span>'+cpBtn(b.lottery_winner_address)+' <span style="color:var(--text3)">// '+fS(parseInt(b.lottery_payout||0,10))+' SOST normal DTD payout</span></div>':'')+((window.jpIsOpportunity?window.jpIsOpportunity(b.height):(b.height>=25290&&(b.height-25290)%288===0))?'<div class="k" title="DTD Jackpot entropic selection at this height. Independent of the normal DTD: it has its own eligibility, its own winner (or none) and its own payout.">DTD jackpot entropic selection</div><div class="v" id="dtlJpDraw" data-h="'+b.height+'"><span style="color:var(--text3)">reading the entropic selection from the chain\u2026</span></div>':'')+'<div class="k">split</div><div class="v"><span style="color:var(--orange)">50%</span> miner \u00B7 <span style="color:var(--gold)">25%</span> gold \u00B7 <span style="color:var(--cyan)">25%</span> popc</div></div>'+renderCasertPanel(signal,b.casert_mode,b.height)+'<div class="block-txs" style="margin-top:20px"><div class="sec-title" style="margin-bottom:8px">// <b>TRANSACTIONS</b> <span style="color:var(--text3);font-weight:400">'+txC+' total</span></div><table class="tbl"><thead><tr><th>TYPE</th><th>DETAIL</th><th>SPLIT / OUTPUTS</th><th>TOTAL</th></tr></thead><tbody>'+txRows+'</tbody></table></div>';
+    c.innerHTML='<div class="dtl-head"><b>Block #'+b.height+'</b> <span class="dtl-tag">confirmed</span> <span style="font-size:10px;color:var(--text3)">'+txC+' tx'+(txC>1?'s':'')+'</span></div><div class="dtl-grid"><div class="k">hash</div><div class="v">'+b.hash+cpBtn(b.hash)+'</div><div class="k">next_hash</div><div class="v">'+nextLink+'</div><div class="k">prev_hash</div><div class="v">'+prevLink+'</div><div class="k">merkle_root</div><div class="v">'+b.merkleroot+cpBtn(b.merkleroot)+'</div><div class="k">timestamp</div><div class="v">'+fTFull(b.time)+' \u00B7 '+fT(b.time)+'</div><div class="k">mining_time</div><div class="v"><span style="color:'+mtColor+';font-weight:600">\u23F1 '+miningTimeStr+'</span> <span style="color:var(--text3)">// time since prev block</span></div><div class="k">bits_q</div><div class="v"><span style="color:var(--purple)">'+b.bits_q.toLocaleString('en-US')+'</span> <span style="color:var(--text3)">// Q16.16 compact</span></div><div class="k">bits_real</div><div class="v"><span style="color:var(--orange);font-weight:600">'+(b.bits_q/65536).toFixed(3)+'</span> <span style="color:var(--text3)">// bits_q \u00F7 65536</span></div><div class="k">cASERT_target</div><div class="v"><span style="color:'+getLevelColor(targetProf.H)+';font-weight:600">'+targetProf.name+'</span> <span style="color:var(--text3)">// natural profile from lag ('+casertDesc+'), ceiling '+(b.height>=7350?"H20 (V12)":b.height>=5750?"H13":b.height>=5635?"H12":b.height>=5480?"H11":b.height>=5075?"H10":"H35")+'</span></div><div class="k">cASERT_mined</div><div class="v"><span style="color:'+getLevelColor(displayProf.H)+';font-weight:600">'+displayProf.name+'</span> <span style="color:var(--text3)">// '+reliefNote+'</span></div><div class="k">anti_stall</div><div class="v">'+asHtml+'</div><div class="k" title="V12 4-tier slingshot: bits_q is reduced by a fixed percentage when the current block search elapsed exceeds the tier threshold. Tiers: T1>20m -6.5%, T2>30m -12.5%, T3>60m -25%, T4>120m -37.5%, T5>180m -50%. Source: V12_SLINGSHOT_T*_DROP_BPS in include/sost/params.h.">slingshot</div><div class="v">'+ssHtml+'</div><div class="k">nonce</div><div class="v">'+b.nonce.toLocaleString('en-US')+'</div><div class="k">subsidy</div><div class="v"><span style="color:var(--green);font-weight:600">'+fS(b.subsidy)+' SOST</span></div>'+(b.miner_address?'<div class="k" title="Address that mined this block (received the coinbase miner output, 50% of subsidy).">miner</div><div class="v"><span class="td-link" style="color:var(--orange);font-family:monospace;font-size:11px" onclick="showAddress(\''+b.miner_address+'\')">'+b.miner_address+'</span>'+cpBtn(b.miner_address)+'</div>':'')+(b.lottery_winner_address&&parseInt(b.lottery_payout||0,10)>0?'<div class="k" title="Normal DTD (every block): address that received this block\'s DTD payout (50% of the subsidy). This is NOT the DTD Jackpot; a jackpot entropic selection, when this block is a jackpot height, is shown in its own row below.">DTD recipient (normal)</div><div class="v"><span class="td-link" style="color:#ff00ff;font-family:monospace;font-size:11px" onclick="showAddress(\''+b.lottery_winner_address+'\')">'+b.lottery_winner_address+'</span>'+cpBtn(b.lottery_winner_address)+' <span style="color:var(--text3)">// '+fS(parseInt(b.lottery_payout||0,10))+' SOST normal DTD payout</span></div>':'')+((window.jpIsOpportunity?window.jpIsOpportunity(b.height):(b.height>=25290&&(b.height-25290)%288===0))?'<div class="k" title="DTD Jackpot entropic selection at this height. Independent of the normal DTD: it has its own eligibility, its own recipient (or none) and its own payout.">DTD jackpot entropic selection</div><div class="v" id="dtlJpDraw" data-h="'+b.height+'"><span style="color:var(--text3)">reading the entropic selection from the chain\u2026</span></div>':'')+'<div class="k">split</div><div class="v"><span style="color:var(--orange)">50%</span> miner \u00B7 <span style="color:var(--gold)">25%</span> gold \u00B7 <span style="color:var(--cyan)">25%</span> popc</div></div>'+renderCasertPanel(signal,b.casert_mode,b.height)+'<div class="block-txs" style="margin-top:20px"><div class="sec-title" style="margin-bottom:8px">// <b>TRANSACTIONS</b> <span style="color:var(--text3);font-weight:400">'+txC+' total</span></div><table class="tbl"><thead><tr><th>TYPE</th><th>DETAIL</th><th>SPLIT / OUTPUTS</th><th>TOTAL</th></tr></thead><tbody>'+txRows+'</tbody></table></div>';
     if(document.getElementById('dtlJpDraw')&&window.SJP&&window.SJP.drawSummary) window.SJP.drawSummary(b.height).then(function(t){ var el=document.getElementById('dtlJpDraw'); if(el&&el.getAttribute('data-h')===String(b.height)) el.innerHTML=t; });
     _navStack[_navStack.length-1].label='Block #'+b.height;renderNav();
     window.scrollTo({top:0,behavior:'smooth'});
@@ -6997,7 +6997,7 @@ function renderIndexedTx(tx,c){
     }
     var changeBadge=isChange?'<span class="change-badge">CHANGE</span>':'';
     var payLabel=isPayment?'<span style="color:var(--green);font-size:8px;border:1px solid var(--green);padding:1px 5px;letter-spacing:1px;margin-left:6px">PAYMENT</span>':'';
-    var tl=['transfer','coinbase_miner','coinbase_gold','coinbase_popc','lottery'][o.type||0]||'output';var tc=['var(--green)','var(--orange)','var(--gold)','var(--cyan)','#ff00ff'][o.type||0]||'var(--green)';outputsHtml+='<div class="tx-io-item"><div class="tx-io-label" style="color:'+tc+'">'+tl.toUpperCase()+' \u00B7 vout:'+i+' '+changeBadge+payLabel+'</div><div class="tx-io-addr" onclick="showAddress(\''+o.address+'\')">'+o.address+addrTag(o.address)+'</div><div class="tx-io-amt">'+oamt+' SOST</div></div>';}
+    var tl=['transfer','coinbase_miner','coinbase_gold','coinbase_popc','dtd_reward'][o.type||0]||'output';var tc=['var(--green)','var(--orange)','var(--gold)','var(--cyan)','#ff00ff'][o.type||0]||'var(--green)';outputsHtml+='<div class="tx-io-item"><div class="tx-io-label" style="color:'+tc+'">'+tl.toUpperCase()+' \u00B7 vout:'+i+' '+changeBadge+payLabel+'</div><div class="tx-io-addr" onclick="showAddress(\''+o.address+'\')">'+o.address+addrTag(o.address)+'</div><div class="tx-io-amt">'+oamt+' SOST</div></div>';}
   // NETWORK FEE flow item — the network fee is the implicit "output" paid to
   // the miner that included this tx. Non-coinbase only; the block miner address
   // is filled in async by _paintTxFeeMiner (same pattern as the neighbour
@@ -7157,7 +7157,7 @@ function renderFallbackTx(txid,outputs,c){
   var inputsHtml='';
   if(isCB){inputsHtml='<div class="tx-io-item"><div class="tx-io-label" style="color:var(--yellow)">COINBASE</div><div style="font-size:11px;color:var(--yellow)">\u26CF Block reward #'+bh+'</div><div class="tx-io-amt">'+totalOut.toFixed(8)+' SOST</div></div>';}
   else{inputsHtml='<div class="tx-io-item"><div class="tx-io-label">INPUTS</div><div style="font-size:11px;color:var(--text2)">Input details unavailable (outputs partially spent)</div></div>';}
-  var typeLabels=['transfer','coinbase_miner','coinbase_gold','coinbase_popc','lottery'];
+  var typeLabels=['transfer','coinbase_miner','coinbase_gold','coinbase_popc','dtd_reward'];
   var typeColors2=['var(--green)','var(--orange)','var(--gold)','var(--cyan)','#ff00ff'];
   var changeIdx=-1;
   if(!isCB&&outputs.length===2){var a0=typeof outputs[0].amount==='number'?outputs[0].amount:parseFloat(outputs[0].amount);var a1=typeof outputs[1].amount==='number'?outputs[1].amount:parseFloat(outputs[1].amount);changeIdx=a0<a1?0:1;}
@@ -7307,7 +7307,7 @@ function renderMempoolTx(tx,c){
 }
 // --- UTXO Pagination helpers ---
 var _addrUtxos=[],_addrTxidCounts={},_addrPage=0,_addrPageSize=10;
-var typeLabels=['transfer','coinbase_miner','coinbase_gold','coinbase_popc','lottery'];
+var typeLabels=['transfer','coinbase_miner','coinbase_gold','coinbase_popc','dtd_reward'];
 var typeColors=['var(--green)','var(--orange)','var(--gold)','var(--cyan)','#ff00ff'];
 function _buildUtxoRow(u,txidCounts){
   var txid=u.txid||'';var confs=H-u.height+1;
@@ -7378,8 +7378,8 @@ function _earningsHtml(addr,doc,tip){
   }
   return head+'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">'
     +card('\u26CF','MINING REWARDS','#fbbf24',f8(r[0])+' SOST',n(r[1])+' block'+(r[1]===1?'':'s'))
-    +card('\uD83C\uDFB0','DTD NORMAL','#ff00ff',f8(r[2])+' SOST',n(r[3])+' win'+(r[3]===1?'':'s'))
-    +card('\uD83C\uDFC6','DTD JACKPOT','#ffd166',f8(r[4])+' SOST',n(r[5])+' win'+(r[5]===1?'':'s')+' \u00b7 paid on-chain',jpDetail)
+    +card('\uD83C\uDFB0','DTD NORMAL','#ff00ff',f8(r[2])+' SOST',n(r[3])+' reward'+(r[3]===1?'':'s'))
+    +card('\uD83C\uDFC6','DTD JACKPOT','#ffd166',f8(r[4])+' SOST',n(r[5])+' reward'+(r[5]===1?'':'s')+' \u00b7 paid on-chain',jpDetail)
     +'</div>'
     +'<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px solid var(--border)">'
     +'<div style="font-size:10px;letter-spacing:1.5px;color:var(--text2)">TOTAL EARNED <span style="letter-spacing:0;color:var(--text3)">= mining + DTD normal + DTD jackpot</span></div>'
@@ -7390,7 +7390,7 @@ function _addrJpCard(jpWins){
   var _fmt8=function(n){return Number(n||0).toFixed(8);};
   var jpTotal=0; jpWins.forEach(function(w){jpTotal+=w.amount;});
   var _jpF=jpWins.length?jpWins[0]:null;
-  return '<div style="background:linear-gradient(135deg,rgba(245,209,102,.12),rgba(57,255,20,.10));border:1px solid #ffd166;border-radius:6px;padding:8px 10px"><div style="font-size:10px;color:#ffd166">\uD83C\uDFE6 DTD JACKPOT</div><div style="font-weight:800;color:#39ff14;font-size:15px">'+_fmt8(jpTotal)+' SOST</div><div style="font-size:9px;color:#ffd166">'+jpWins.length+' jackpot'+(jpWins.length===1?'':'s')+(_jpF?(' \u00B7 Block #'+fComma(_jpF.h)):'')+'</div>'+((_jpF&&_jpF.h===25290)?'<div style="font-size:8px;letter-spacing:.6px;color:#39ff14;margin-top:3px">\uD83C\uDFC6 FIRST DTD JACKPOT WINNER \u00B7 \u2713 VERIFIED ON-CHAIN</div>':'')+((_jpF&&_jpF.txid)?('<div style="font-size:8px;margin-top:2px"><span class="sjp-w" onclick="(window.showTxDetail&&showTxDetail(\''+_jpF.txid+'\'))" style="color:#22d3ee;cursor:pointer">view jackpot tx</span></div>'):'')+'</div>';
+  return '<div style="background:linear-gradient(135deg,rgba(245,209,102,.12),rgba(57,255,20,.10));border:1px solid #ffd166;border-radius:6px;padding:8px 10px"><div style="font-size:10px;color:#ffd166">\uD83C\uDFE6 DTD JACKPOT</div><div style="font-weight:800;color:#39ff14;font-size:15px">'+_fmt8(jpTotal)+' SOST</div><div style="font-size:9px;color:#ffd166">'+jpWins.length+' jackpot'+(jpWins.length===1?'':'s')+(_jpF?(' \u00B7 Block #'+fComma(_jpF.h)):'')+'</div>'+((_jpF&&_jpF.h===25290)?'<div style="font-size:8px;letter-spacing:.6px;color:#39ff14;margin-top:3px">\uD83C\uDFC6 FIRST DTD JACKPOT RECIPIENT \u00B7 \u2713 VERIFIED ON-CHAIN</div>':'')+((_jpF&&_jpF.txid)?('<div style="font-size:8px;margin-top:2px"><span class="sjp-w" onclick="(window.showTxDetail&&showTxDetail(\''+_jpF.txid+'\'))" style="color:#22d3ee;cursor:pointer">view jackpot tx</span></div>'):'')+'</div>';
 }
 async function _enrichUtxosWithChangeSelf(addr){
   var arr=window._addrUtxos;
@@ -7768,7 +7768,7 @@ async function showAddress(addr){
         'lot-cur',
         '🔀 DTD ENTROPIC REWARD (current unspent)',
         '<span style="color:#ff00ff;font-weight:600">'+lottUnspentAmt.toFixed(8)+' SOST</span> <span style="color:var(--text3)">('+lottUnspentCount+' UTXO'+(lottUnspentCount===1?'':'s')+')</span>',
-        '<p><b>Currently unspent reward payout outputs</b> (<code>OUT_COINBASE_LOTTERY</code>, <code>type=4</code>). Each entry is one DTD Reward win on a Phase 2 PAYOUT block whose payout output has not yet been moved &mdash; when an entry is spent it disappears from this row immediately.</p>'+
+        '<p><b>Currently unspent reward payout outputs</b> (<code>OUT_COINBASE_LOTTERY</code>, <code>type=4</code>). Each entry is one DTD Reward payout on a Phase 2 PAYOUT block whose payout output has not yet been moved &mdash; when an entry is spent it disappears from this row immediately.</p>'+
         '<p>Already excluded from the MINED row above so the three sub-balances (MINED + RECEIVED currently held + ENTROPIC REWARD current unspent) sum to TOTAL BALANCE without double-counting.</p>'+
         '<p>Entropic Reward outputs are coinbase, so they share the <code>'+COINBASE_MATURITY+' confirmations</code> maturity rule with regular MINED outputs. While immature, an entropic reward UTXO still appears here but cannot be spent yet &mdash; the maturity column in the UTXO list further down shows how many confirmations remain.</p>',
         'color:#ff00ff'
@@ -7793,20 +7793,20 @@ async function showAddress(addr){
       }
       balHtml += _addrBalRow(
         'lot-life',
-        '🔀 DTD ENTROPIC REWARD WON (lifetime)'
-          +(lottLifetimeIncomplete?' <span style="color:#fbbf24;font-size:9px;letter-spacing:1.5px" title="Auto-scan reached part of the chain; the rest of the lifetime total is inferred from the live UTXO floor (which is mathematically exact). Open the DTD section to run the full chain walk and replace the inferred portion with directly-attested wins.">// PARTIAL AUTO-SCAN &middot; UTXO FLOOR APPLIED</span>':''),
+        '🔀 DTD ENTROPIC REWARD RECEIVED (lifetime)'
+          +(lottLifetimeIncomplete?' <span style="color:#fbbf24;font-size:9px;letter-spacing:1.5px" title="Auto-scan reached part of the chain; the rest of the lifetime total is inferred from the live UTXO floor (which is mathematically exact). Open the DTD section to run the full chain walk and replace the inferred portion with directly-attested payouts.">// PARTIAL AUTO-SCAN &middot; UTXO FLOOR APPLIED</span>':''),
         '<span style="color:'
           +(lottLifetimeIncomplete?'#fbbf24':'#ff00ff')
           +';font-weight:600">'+lottLifetimeSost.toFixed(8)+' SOST</span> <span style="color:var(--text3)">('
           +lottLifetimeCount+(lottLifetimeCount===1?' win':' wins')
           +lottDeltaTxt+')</span>',
-        '<p><b>Lifetime sum of DTD Reward wins for this address</b>, including payouts that have already been spent. The displayed number is the higher of two independent inputs:</p>'+
+        '<p><b>Lifetime sum of DTD Reward payouts for this address</b>, including payouts that have already been spent. The displayed number is the higher of two independent inputs:</p>'+
         '<ol>'+
         '<li><b>DTD chain scan.</b> Walks Phase 2 PAYOUT blocks and counts those crediting this address. The auto-scan loaded at page open covers the last 1000 blocks; the full chain walk runs when you open the DTD section of the explorer (results cache for the rest of the session in <code>localStorage</code>).</li>'+
-        '<li><b>UTXO floor.</b> Every unspent entropic reward UTXO at this address is the proof of a past win. The displayed lifetime is never below this floor &mdash; you cannot hold an unspent entropic reward UTXO you never won.</li>'+
+        '<li><b>UTXO floor.</b> Every unspent entropic reward UTXO at this address is the proof of a past payout. The displayed lifetime is never below this floor &mdash; you cannot hold an unspent entropic reward UTXO you never received.</li>'+
         '</ol>'+
-        '<p><b>Partial auto-scan annotation.</b> When the chain scan has not yet covered the full history (typical at page open, since the auto-scan reaches only the last 1000 blocks), the row is annotated with the breakdown <em>"X from scan + Y from UTXO floor"</em>. The displayed total is mathematically correct in both cases &mdash; only the breakdown is partial. Open the DTD section to run the full chain walk and replace the inferred portion with directly-attested wins.</p>'+
-        '<p><b>Relation to the current-unspent row above.</b> If lifetime equals current unspent, no entropic reward wins have been moved yet. If lifetime is larger, the difference is the count of wins already spent or consolidated, shown inline as <em>"N already spent"</em>.</p>'+
+        '<p><b>Partial auto-scan annotation.</b> When the chain scan has not yet covered the full history (typical at page open, since the auto-scan reaches only the last 1000 blocks), the row is annotated with the breakdown <em>"X from scan + Y from UTXO floor"</em>. The displayed total is mathematically correct in both cases &mdash; only the breakdown is partial. Open the DTD section to run the full chain walk and replace the inferred portion with directly-attested payouts.</p>'+
+        '<p><b>Relation to the current-unspent row above.</b> If lifetime equals current unspent, no entropic reward payouts have been moved yet. If lifetime is larger, the difference is the count of payouts already spent or consolidated, shown inline as <em>"N already spent"</em>.</p>'+
         '<p><b>Persistence.</b> Unlike the current-unspent row, this one persists across sessions (<code>localStorage</code> key <code>sost_dtd_lottery_v1</code>). Re-run the DTD scan after new reward payouts land to refresh it.</p>',
         (lottLifetimeIncomplete?'color:#fbbf24':'color:#ff00ff')
       );
@@ -7816,14 +7816,14 @@ async function showAddress(addr){
         '🔀 DTD ENTROPIC REWARD',
         '<span style="color:var(--text3)">no entropic reward UTXOs · open DTD section to confirm lifetime</span>',
         '<p><b>No DTD Reward payouts are currently held at this address.</b> That is the snapshot answer.</p>'+
-        '<p>For a definitive lifetime answer (whether any entropic reward has ever been won and already spent), open the DTD section of the explorer. It walks Phase 2 PAYOUT blocks looking for <code>OUT_COINBASE_LOTTERY</code> outputs paid to this address and caches the result for the rest of the session in <code>localStorage</code>.</p>'+
-        '<p>If the DTD scan also reports zero, this address has never won a DTD Reward payout.</p>',
+        '<p>For a definitive lifetime answer (whether any entropic reward has ever been received and already spent), open the DTD section of the explorer. It walks Phase 2 PAYOUT blocks looking for <code>OUT_COINBASE_LOTTERY</code> outputs paid to this address and caches the result for the rest of the session in <code>localStorage</code>.</p>'+
+        '<p>If the DTD scan also reports zero, this address has never received a DTD Reward payout.</p>',
         'color:#ff00ff'
       );
     }else{
       balHtml += _addrBalRow(
         'lot-life',
-        '🔀 DTD ENTROPIC REWARD WON (lifetime)',
+        '🔀 DTD ENTROPIC REWARD RECEIVED (lifetime)',
         '<span style="color:var(--text3)">open DTD section to scan lifetime</span>',
         '<p><b>The DTD chain scan has not run yet in this session</b>, so the lifetime entropic reward total has not been computed for this address.</p>'+
         '<p>The CURRENT UNSPENT row above is exact regardless &mdash; that one comes straight from the live UTXO set. Lifetime requires walking historical PAYOUT blocks, which is what the DTD scan does.</p>'+
@@ -8222,7 +8222,7 @@ function renderAddrCharts(utxos){
       (mature?'<div style="width:'+mPct+'%;background:#3a3a3a;height:100%;border-radius:3px 0 0 3px;" title="Mature: '+mature+' UTXOs ('+mPct+'%) \u2014 Spendable"></div>':'')+
       (almost?'<div style="width:'+aPct+'%;background:#555;height:100%;" title="Almost mature: '+almost+' UTXOs ('+aPct+'%) \u2014 500-999 confirmations"></div>':'')+
       (immature?'<div style="width:'+iPct+'%;background:#666;height:100%;border-radius:0 3px 3px 0;" title="Immature: '+immature+' UTXOs ('+iPct+'%) \u2014 Less than 500 confirmations"></div>':'');
-    var lottLegend=lottUtxos?(' &nbsp; <span style="color:#ff00ff;" title="DTD Reward payouts (OUT_COINBASE_LOTTERY, type=4) currently unspent at this address. Spent entropic reward wins are not in this count \u2014 they are reflected in TOTAL BALANCE via change outputs.">\u{1F3B0}</span> Lottery: '+lottUtxos+' ('+lottAmt.toFixed(8)+' SOST)'):'';
+    var lottLegend=lottUtxos?(' &nbsp; <span style="color:#ff00ff;" title="DTD Reward payouts (OUT_COINBASE_LOTTERY, type=4) currently unspent at this address. Spent entropic reward payouts are not in this count \u2014 they are reflected in TOTAL BALANCE via change outputs.">\u{1F3B0}</span> DTD reward: '+lottUtxos+' ('+lottAmt.toFixed(8)+' SOST)'):'';
     matLeg.innerHTML='<span style="color:#3a3a3a;">\u25A0</span> Mature: '+mature+' ('+mPct+'%) &nbsp; '+
       (almost?'<span style="color:#555;">\u25A0</span> Almost: '+almost+' ('+aPct+'%) &nbsp; ':'')+
       (immature?'<span style="color:#666;">\u25A0</span> Immature: '+immature+' ('+iPct+'%)':'')+lottLegend;
@@ -10196,7 +10196,7 @@ window.addEventListener('resize',function(){['xaut','paxg','xautbtc','paxgbtc','
 <link rel="stylesheet" href="css/crt-effects.css?v=v392">
 <script src="js/sost-pwa-install.js?v=v392"></script>
 <script src="js/crt-effects.js?v=v392"></script>
-<script src="js/v16-jackpot-notice.js?v=v17p1230a" defer></script>
+<script src="js/v16-jackpot-notice.js?v=dtdr1231" defer></script>
 <link rel="stylesheet" href="universe/core/u-audio.css?v=gm-20261104">
 <script src="universe/core/u-audio.js?v=gm-20261130" data-autoplay data-wait-ready data-dock="low" defer></script>
 <script src="universe/core/u-cursor.js?v=p0-20261105" defer></script>   <!-- gravitational cursor (one shared engine; off on touch, reduced motion and secret pages) -->
@@ -10653,9 +10653,9 @@ window.addEventListener('load',function(){ setTimeout(fetchSostChart,400); });
       '<span class="sjp-badge">&#127974; DTD JACKPOT</span>'+
       '<div class="sjp-title">JACKPOT</div>'+
       '<div class="sjp-amt">+'+famt+' SOST</div>'+
-      (win?'<div class="sjp-wbox"><button type="button" class="sjp-win" id="sjp-win" title="Open winner in Explorer">'+esc(win)+'</button>'+
-           '<button type="button" class="sjp-copy" id="sjp-copy" aria-label="Copy winner address">Copy</button></div>'
-          :'<div class="sjp-nowin">No eligible winner</div>')+
+      (win?'<div class="sjp-wbox"><button type="button" class="sjp-win" id="sjp-win" title="Open recipient in Explorer">'+esc(win)+'</button>'+
+           '<button type="button" class="sjp-copy" id="sjp-copy" aria-label="Copy recipient address">Copy</button></div>'
+          :'<div class="sjp-nowin">No eligible recipient</div>')+
       '<div class="sjp-meta">BLOCK <a id="sjp-blk" href="#" role="button">#'+esc(data.block)+'</a>'+(realTx?' · <a id="sjp-tx" href="#" role="button">view tx</a>':'')+'</div>'+
       (realTx&&win?'<span class="sjp-verified">&#10003; VERIFIED ON-CHAIN</span>':'')+
       '<div class="sjp-note">RETURNED TO THE NETWORK &middot; <b>NO NEW EMISSION</b></div>'+
@@ -10899,7 +10899,7 @@ window.addEventListener('load',function(){ setTimeout(fetchSostChart,400); });
     var lastDrawHtml=(_ld&&!_ld.winner&&_ld.rolled!=null)
       ? ('<div style="border:1px solid #f5b301;border-radius:6px;padding:8px 10px;margin-bottom:8px;background:rgba(245,179,1,.06)">'
          +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>LAST ENTROPIC SELECTION #'+fc(_ld.h)+' &middot; JACKPOT V2</b><span style="font-size:8px;letter-spacing:.8px;color:#0a0a0c;background:#f5b301;padding:2px 6px;border-radius:4px;font-weight:800">VERIFIED &middot; ROLLOVER</span></div>'
-         +'<div style="margin-top:5px;font-size:11px"><b style="color:#f5b301">NO ELIGIBLE WINNER</b> &middot; candidates '+fc(_ld.cand||0)+' &middot; eligible 0 &middot; <b>0 SOST paid</b> &middot; <b style="color:#ffd166">+'+(Math.round(_ld.rolled*1e4)/1e4)+' SOST rolled over</b> to #'+fc(_ld.h+CAD)+'</div>'
+         +'<div style="margin-top:5px;font-size:11px"><b style="color:#f5b301">NO ELIGIBLE RECIPIENT</b> &middot; candidates '+fc(_ld.cand||0)+' &middot; eligible 0 &middot; <b>0 SOST paid</b> &middot; <b style="color:#ffd166">+'+(Math.round(_ld.rolled*1e4)/1e4)+' SOST rolled over</b> to #'+fc(_ld.h+CAD)+'</div>'
          +(_ld.dtdWinner?('<div style="font-size:10px;color:var(--text3);margin-top:3px">Normal DTD of block #'+fc(_ld.h)+' (a different Entropic Reward event): <span class="sjp-w" onclick="showAddress(\''+esc(_ld.dtdWinner)+'\')" style="color:#22d3ee;cursor:pointer">'+esc(_sw(_ld.dtdWinner))+'</span> +'+(Math.round((_ld.dtd||0)*1e4)/1e4)+' SOST</div>'):'')
          +'</div>')
       : '';
@@ -10908,13 +10908,13 @@ window.addEventListener('load',function(){ setTimeout(fetchSostChart,400); });
     var histHtml=lastDrawHtml+((paid>0&&_w)
       ? ('<div style="border:1px solid var(--border);border-radius:6px;padding:8px 10px;background:rgba(245,209,102,.05)">'
          +'<div style="display:flex;justify-content:space-between;align-items:center"><b>BLOCK #'+fc(_lastH)+'</b><span style="font-size:8px;letter-spacing:.8px;color:#0a0a0c;background:#39ff14;padding:2px 6px;border-radius:4px;font-weight:800">VERIFIED ON-CHAIN</span></div>'
-         +'<div style="margin-top:5px;font-size:11px"><span style="color:var(--text3)">WINNER </span>&#127942; <span class="sjp-w" onclick="showAddress(\''+esc(_w)+'\')" style="color:#39ff14;cursor:pointer" title="'+esc(_w)+'">'+esc(_wshort)+'</span></div>'
+         +'<div style="margin-top:5px;font-size:11px"><span style="color:var(--text3)">RECIPIENT </span>&#127942; <span class="sjp-w" onclick="showAddress(\''+esc(_w)+'\')" style="color:#39ff14;cursor:pointer" title="'+esc(_w)+'">'+esc(_wshort)+'</span></div>'
          +'<div style="font-size:11px">'+(_dtd!=null&&!_lp?('<span style="color:var(--text3)">NORMAL DTD </span>'+_dtd+' SOST &middot; '):'')+'<span style="color:var(--text3)">DTD JACKPOT </span><b style="color:#ffd166">+'+esc(_amt)+' SOST</b></div>'
          +'<div style="font-size:11px"><span style="color:var(--text3)">ELIGIBLE </span>'+esc(state.jpEligible!=null?state.jpEligible:'\u2014')+' <span style="color:var(--text3)">(20k window)</span>'+(_tx?(' &middot; <span class="sjp-w" onclick="(window.showTxDetail&&showTxDetail(\''+esc(_tx)+'\'))" style="cursor:pointer;color:#22d3ee">view tx</span>'):'')+'</div>'
          +'</div>'+((window._sjpdPaid||0)>1?('<div style="font-size:9px;color:var(--text3);margin-top:4px">+ '+(window._sjpdPaid-1)+' earlier paid jackpot(s)</div>'):''))
       : (lastDrawHtml?'':'No DTD jackpots paid yet.'));
     var legendHtml='<div style="display:flex;flex-wrap:wrap;gap:10px;font-size:9px;color:var(--text3);margin:8px 0 2px">'
-      +'<span>&#127942; WINNER</span><span style="color:#39ff14">&#128994; DTD JACKPOT ELIGIBLE</span><span style="color:#22d3ee">&#128309; DTD ELIGIBLE</span><span style="color:#f5b301">&#128992; COOLDOWN</span><span>&#9899; NOT ELIGIBLE</span></div>';
+      +'<span>&#127942; RECIPIENT</span><span style="color:#39ff14">&#128994; DTD JACKPOT ELIGIBLE</span><span style="color:#22d3ee">&#128309; DTD ELIGIBLE</span><span style="color:#f5b301">&#128992; COOLDOWN</span><span>&#9899; NOT ELIGIBLE</span></div>';
     // Replay needs a known last winner; the ARCHIVE does not — it reconstructs from
     // the chain — so the two buttons are gated separately. Before this, a visitor
     // whose last-winner lookup had not landed yet saw no way into the archive at all.
@@ -10950,15 +10950,15 @@ window.addEventListener('load',function(){ setTimeout(fetchSostChart,400); });
       ? ('<div style="border:1px solid #f5b301;border-radius:8px;padding:11px 13px;margin:2px 0 14px;background:rgba(245,179,1,.07)">'
          +'<div style="font:800 11px ui-monospace;letter-spacing:.8px;color:#ffd166">&#11014;&#65039; V16 UPGRADE &middot; DTD JACKPOT V2 &middot; PREVIEW</div>'
          +'<div style="font-size:11px;color:var(--text2);margin-top:6px;line-height:1.5">Activates at block <b>#'+fc(V2H)+'</b> &middot; first V2 entropic selection <b>#'+fc(V2FIRST)+'</b> &middot; <b>'+fc(_v2rem)+'</b> blocks remaining (~'+eta(_v2rem)+').<br>'
-         +'From #'+fc(V2H)+' the DTD Jackpot becomes an <b>independent entropic selection</b>: eligibility = an <b>active node</b> (NODE_BIND + heartbeats) with a valid SbPoW identity and &ge;3 SbPoW blocks in the last <b>2,016</b>; win chance is <b>linear in your SbPoW blocks</b>. <b>No cooldown, no anti-dominance.</b> The <b>first entropic selection (#30,186) requires 0/0 heartbeats</b> &mdash; no epoch has completed yet &mdash; ramping to the permanent 3-of-4 from #31,338. Rollover 100&rarr;500 SOST is unchanged. <b>DTD normal keeps its payout and needs no NODE_BIND</b>, but from #'+fc(V2H)+' its ELIGIBILITY changes too: 288-block window, cooldown yields if it would empty the entropic selection, anti-dominance only at &ge;11 miners.</div></div>')
+         +'From #'+fc(V2H)+' the DTD Jackpot becomes an <b>independent entropic selection</b>: eligibility = an <b>active node</b> (NODE_BIND + heartbeats) with a valid SbPoW identity and &ge;3 SbPoW blocks in the last <b>2,016</b>; selection chance is <b>linear in your SbPoW blocks</b>. <b>No cooldown, no anti-dominance.</b> The <b>first entropic selection (#30,186) requires 0/0 heartbeats</b> &mdash; no epoch has completed yet &mdash; ramping to the permanent 3-of-4 from #31,338. Rollover 100&rarr;500 SOST is unchanged. <b>DTD normal keeps its payout and needs no NODE_BIND</b>, but from #'+fc(V2H)+' its ELIGIBILITY changes too: 288-block window, cooldown yields if it would empty the entropic selection, anti-dominance only at &ge;11 miners.</div></div>')
       : ('<div style="border:1px solid #2b7a3d;border-radius:8px;padding:9px 13px;margin:2px 0 14px;background:rgba(57,255,20,.06)">'
          +'<div style="font:800 11px ui-monospace;letter-spacing:.8px;color:#39ff14">&#9989; V16 ACTIVE &middot; DTD JACKPOT V2 (node-gated, PoW-weighted)</div>'
-         +'<div style="font-size:11px;color:var(--text2);margin-top:5px">First V2 entropic selection #'+fc(V2FIRST)+'. Eligibility = active node + SbPoW identity; win chance linear in SbPoW blocks.</div></div>');
+         +'<div style="font-size:11px;color:var(--text2);margin-top:5px">First V2 entropic selection #'+fc(V2FIRST)+'. Eligibility = active node + SbPoW identity; selection chance linear in SbPoW blocks.</div></div>');
     var cdArr=(Object.prototype.toString.call(state.cooldownList)==='[object Array]')?state.cooldownList:[];
     var cdCount=state.cooldownList?cdArr.length:'\u2014';
     var cdWindow=(state.cooldownWindow!=null?state.cooldownWindow:6);
     var cdListHtml=cdArr.length
-      ? ('<div style="font:700 8px/1.3 ui-monospace;letter-spacing:1px;color:#8a97a3;margin-bottom:5px">WALLET / MINING IDENTITY IN COOLDOWN<br><span style="font-weight:400;letter-spacing:.4px;color:var(--text3)">mined a block in the window \u2014 not a DTD win</span></div>'
+      ? ('<div style="font:700 8px/1.3 ui-monospace;letter-spacing:1px;color:#8a97a3;margin-bottom:5px">WALLET / MINING IDENTITY IN COOLDOWN<br><span style="font-weight:400;letter-spacing:.4px;color:var(--text3)">mined a block in the window \u2014 not a DTD reward</span></div>'
          +cdArr.map(function(a){return '<div style="font:600 10px/1.7 ui-monospace;color:#22d3ee;cursor:pointer;word-break:break-all" title="Open address detail" onclick="event.stopPropagation();showAddress(\''+esc(a)+'\')">'+esc(a)+'</div>';}).join(''))
       : '<div style="font:600 10px/1.5 ui-monospace;color:var(--text3)">No identities currently in cooldown</div>';
     var _v2Refocus=!!(document.activeElement&&document.activeElement.id==='sjpd-v2cand-tg');
@@ -11001,18 +11001,18 @@ window.addEventListener('load',function(){ setTimeout(fetchSostChart,400); });
         // the cooldown itself is still explained (and listed) in the eligibility
         // note further down, where it is about the right draw.
         '<div class="sjpd-c sjpd-archive-card" style="cursor:pointer;border-color:#2b7a3d" '+
-             'title="Every DTD Jackpot paid so far: block, winner, amount, eligible set and transaction." '+
+             'title="Every DTD Jackpot paid so far: block, recipient, amount, eligible set and transaction." '+
              'onclick="event.stopPropagation();if(window.SJP&&window.SJP.openArchive)window.SJP.openArchive();">'+
           '<div class="sjpd-l" style="color:#39ff14">\uD83D\uDCDC JACKPOT ENTROPIC SELECTIONS</div>'+
           '<div class="sjpd-v g">'+_drawsD+'</div>'+
-          '<div style="font-size:8px;color:var(--text3);margin-top:2px;line-height:1.35">events held \u00B7 events with no winner: <b>'+_noWinD+'</b> \u00B7 click for the archive</div>'+
+          '<div style="font-size:8px;color:var(--text3);margin-top:2px;line-height:1.35">events held \u00B7 events with no recipient: <b>'+_noWinD+'</b> \u00B7 click for the archive</div>'+
         '</div>'+
         '<div class="sjpd-c" style="cursor:pointer" title="Click to open the full jackpot archive" '+
              'onclick="event.stopPropagation();if(window.SJP&&window.SJP.openArchive)window.SJP.openArchive();">'+
           '<div class="sjpd-l">JACKPOTS PAID</div><div class="sjpd-v">'+_paidD+'</div>'+
-          '<div style="font-size:8px;color:var(--text3);margin-top:2px">events with a winner (jackpot tx on chain)</div>'+
+          '<div style="font-size:8px;color:var(--text3);margin-top:2px">events with a recipient (jackpot tx on chain)</div>'+
         '</div>'+
-        '<div class="sjpd-c" style="cursor:pointer" title="Total SOST paid out via DTD Jackpot so far — on-chain sum of every paid jackpot amount. Click to view all winners." '+
+        '<div class="sjpd-c" style="cursor:pointer" title="Total SOST paid out via DTD Jackpot so far — on-chain sum of every paid jackpot amount. Click to view all recipients." '+
              'onclick="event.stopPropagation();if(window.SJP&&window.SJP.openArchive)window.SJP.openArchive();">'+
           '<div class="sjpd-l">TOTAL JACKPOT PAID</div><div class="sjpd-v g" id="sjpd-total-paid">'+_totalD+'</div>'+
           '<div style="font-size:8px;color:var(--text3);margin-top:2px">on-chain sum of jackpot txs \u00B7 normal DTD not included</div>'+
@@ -11022,16 +11022,16 @@ window.addEventListener('load',function(){ setTimeout(fetchSostChart,400); });
       '</div>'+
       v2CandHtml+
       '<div class="sjpd-c" style="margin-bottom:12px"><div class="sjpd-l">STATUS</div><div class="sjpd-v g" style="font-size:13px">'+_statD+'</div>'+
-        '<div class="sjpd-l" style="margin-top:8px">LAST WINNER</div><div class="sjpd-v" style="font-size:13px;word-break:break-all;overflow-wrap:anywhere">'+_winD+'</div></div>'+
+        '<div class="sjpd-l" style="margin-top:8px">LAST RECIPIENT</div><div class="sjpd-v" style="font-size:13px;word-break:break-all;overflow-wrap:anywhere">'+_winD+'</div></div>'+
       '<div class="sjpd-sec">DTD JACKPOT ELIGIBILITY</div>'+
-      '<div class="sjpd-note">Until #30,000 the DTD Jackpot reuses the DTD winner and its eligibility (a wider <b>20,000-block</b> recency window instead of 5,000, plus the same gates: recent-producer cooldown, anti-dominance, SbPoW). <b style="color:#ffd166">From #30,000 (V16.1) it is an INDEPENDENT entropic selection</b> with its own winner: node-gated (NODE_BIND + heartbeats), weighted linearly by SbPoW blocks in the previous 2,016, <b>no cooldown and no anti-dominance</b>. DTD-normal keeps its payout and needs neither NODE_BIND nor heartbeats, but its own eligibility tightens the same day (288-block recency, conditional cooldown, anti-dominance only at &ge;11 miners). </div>'+
-      '<div class="sjpd-note" style="margin-top:2px"><b>100 SOST</b> base reward while the reserve covers it; the prize is variable. Unpaid jackpots (no eligible winner) roll over to the next eligible jackpot, up to a <b>500 SOST</b> maximum. The first jackpot (#'+fc(JP_FIRST)+') pays <b>100 SOST</b> (no prior rollover). The Explorer always shows the <b>real on-chain amount</b> from the jackpot transaction.</div>'+
+      '<div class="sjpd-note">Until #30,000 the DTD Jackpot reuses the DTD recipient and its eligibility (a wider <b>20,000-block</b> recency window instead of 5,000, plus the same gates: recent-producer cooldown, anti-dominance, SbPoW). <b style="color:#ffd166">From #30,000 (V16.1) it is an INDEPENDENT entropic selection</b> with its own recipient: node-gated (NODE_BIND + heartbeats), weighted linearly by SbPoW blocks in the previous 2,016, <b>no cooldown and no anti-dominance</b>. DTD-normal keeps its payout and needs neither NODE_BIND nor heartbeats, but its own eligibility tightens the same day (288-block recency, conditional cooldown, anti-dominance only at &ge;11 miners). </div>'+
+      '<div class="sjpd-note" style="margin-top:2px"><b>100 SOST</b> base reward while the reserve covers it; the reward is variable. Unpaid jackpots (no eligible recipient) roll over to the next eligible jackpot, up to a <b>500 SOST</b> maximum. The first jackpot (#'+fc(JP_FIRST)+') pays <b>100 SOST</b> (no prior rollover). The Explorer always shows the <b>real on-chain amount</b> from the jackpot transaction.</div>'+
       legendHtml+
       // The cooldown that used to sit in a jackpot card lives here instead, stated
       // as what it is: a NORMAL-DTD rule that has no effect on the Jackpot entropic selection.
       '<div class="sjpd-note" style="margin-top:2px;border-left:2px solid #f59e0b;padding-left:8px">'+
         '<b>Normal DTD only \u2014 not the Jackpot.</b> The miners of the last '+cdWindow+' blocks are '+
-        'temporarily excluded from the <i>normal</i> DTD entropic selection (based on having mined recently, not on having won). '+
+        'temporarily excluded from the <i>normal</i> DTD entropic selection (based on having mined recently, not on having received a reward). '+
         '<b>DTD Accumulated Reward V2 has no cooldown and no anti-dominance.</b> '+
         'Currently <b>'+cdCount+'</b> identit'+(cdArr.length===1?'y':'ies')+' in cooldown '+
         '<span style="cursor:pointer;color:#22d3ee" onclick="event.stopPropagation();window._sjpdCdOpen=!window._sjpdCdOpen;var e=document.getElementById(\'sjpd-cd-list\');if(e)e.style.display=window._sjpdCdOpen?\'block\':\'none\';">[list]</span>'+
@@ -11157,7 +11157,7 @@ window.addEventListener('load',function(){ setTimeout(fetchSostChart,400); });
         return window.rpc('getjackpotv2audit',[String(ctx.v2h)]).then(function(a){ ctx.v2=a; return ctx; }).catch(function(){ ctx.v2=null; return ctx; }); }
       return window.rpc('gethistoricaljackpotstatus',[]).then(function(st){ ctx.st=st; return ctx; }).catch(function(){ ctx.st=null; return ctx; });
     }).then(function(ctx){
-      var winBadge=''; if(ctx.won.length){ var w=ctx.won[0]; winBadge='<div style="margin-top:6px;background:linear-gradient(135deg,rgba(245,209,102,.14),rgba(57,255,20,.10));border:1px solid #ffd166;border-radius:6px;padding:7px 10px;font-size:10px"><b style="color:#ffd166">\uD83C\uDFC6 WINNER OF DTD JACKPOT #'+fc(w.h)+'</b> &middot; <b style="color:#39ff14">+'+esc(w.amount)+' SOST</b> &middot; VERIFIED ON-CHAIN</div>'; }
+      var winBadge=''; if(ctx.won.length){ var w=ctx.won[0]; winBadge='<div style="margin-top:6px;background:linear-gradient(135deg,rgba(245,209,102,.14),rgba(57,255,20,.10));border:1px solid #ffd166;border-radius:6px;padding:7px 10px;font-size:10px"><b style="color:#ffd166">\uD83C\uDFC6 RECIPIENT OF DTD JACKPOT #'+fc(w.h)+'</b> &middot; <b style="color:#39ff14">+'+esc(w.amount)+' SOST</b> &middot; VERIFIED ON-CHAIN</div>'; }
       var st=ctx.st, main='';
       if(ctx.tip>=30000){
         var c=null; var cs=(ctx.v2&&Object.prototype.toString.call(ctx.v2.candidates)==='[object Array]')?ctx.v2.candidates:[];
@@ -11212,7 +11212,7 @@ tr.sjp-blkrow .sjp-v{color:#0a0a0c;background:#39ff14;font:800 9px/1 ui-monospac
     var tr=document.createElement('tr'); tr.className='sjp-blkrow'; tr.setAttribute('data-sjp-h',String(h));
     var winHtml=(win&&typeof window.showAddress==='function')?'<span class="sjp-w" onclick="showAddress(\''+win+'\')" title="'+win+'">'+wshort+'</span>':wshort;
     var txHtml=rec.txid?' · <span class="sjp-w" onclick="(window.showTxDetail&&showTxDetail(\''+esc(rec.txid)+'\'))">view tx</span>':'';
-    tr.innerHTML='<td colspan="9">&#127974; <b>DTD JACKPOT</b> &middot; #'+fc(h)+' &middot; WINNER: '+winHtml+' &middot; <b style="color:#ffd166">+'+esc(amt)+' SOST</b>'+txHtml+' &middot; <span class="sjp-v">VERIFIED ON-CHAIN</span></td>';
+    tr.innerHTML='<td colspan="9">&#127974; <b>DTD JACKPOT</b> &middot; #'+fc(h)+' &middot; RECIPIENT: '+winHtml+' &middot; <b style="color:#ffd166">+'+esc(amt)+' SOST</b>'+txHtml+' &middot; <span class="sjp-v">VERIFIED ON-CHAIN</span></td>';
     return tr;
   }
   // Reconstruct a jackpot from ON-CHAIN data (canonical; never depends on live-witnessed memory).
@@ -11379,7 +11379,7 @@ table.sjpa-t tr:hover td{background:rgba(57,255,20,.05)}
     return gather(h).then(function(o){
       var nx=o.h+CAD;
       if(o.winner) return '<span style="color:#39ff14">&#127942; jackpot paid</span> to <span class="td-link" style="color:#39ff14;font-family:monospace;font-size:11px" onclick="showAddress(\''+esc(o.winner)+'\')">'+esc(short(o.winner))+'</span> <b style="color:#ffd166">+'+amtSost(o.amount)+' SOST</b> <span style="color:var(--text3)">// '+(o.v2?'Jackpot V2':'DTD Jackpot (pre-V2)')+(o.elig!=null?' \u00B7 eligible '+fc(o.elig):'')+'</span>';
-      if(o.rolled!=null) return '<b style="color:#f5b301">NO ELIGIBLE WINNER</b> <span style="color:var(--text3)">// Jackpot V2 \u00B7 candidates '+fc(o.cand||0)+' \u00B7 eligible 0 \u00B7 <b style="color:var(--text)">0 SOST paid</b> \u00B7 <b style="color:#ffd166">+'+amtSost(o.rolled)+' SOST rolled over</b> to #'+fc(nx)+'</span>';
+      if(o.rolled!=null) return '<b style="color:#f5b301">NO ELIGIBLE RECIPIENT</b> <span style="color:var(--text3)">// Jackpot V2 \u00B7 candidates '+fc(o.cand||0)+' \u00B7 eligible 0 \u00B7 <b style="color:var(--text)">0 SOST paid</b> \u00B7 <b style="color:#ffd166">+'+amtSost(o.rolled)+' SOST rolled over</b> to #'+fc(nx)+'</span>';
       if(!o.ok) return '<span style="color:var(--text3)">event data unavailable (node RPC)</span>';
       return '<span style="color:var(--text3)">no jackpot transaction in this block \u00B7 eligible '+fc(o.elig)+'</span>';
     });
@@ -11397,7 +11397,7 @@ table.sjpa-t tr:hover td{background:rgba(57,255,20,.05)}
   function rowHtml(o){
     var blk=o.hash?'<a class="sjpa-lnk" onclick="SJP.go(\'showBlock\',\''+esc(o.hash)+'\')">#'+fc(o.h)+'</a>':('#'+fc(o.h));
     var win=o.winner?'<a class="sjpa-lnk" onclick="SJP.go(\'showAddress\',\''+esc(o.winner)+'\')" title="'+esc(o.winner)+'">'+esc(short(o.winner))+'</a>'
-           :(o.rolled!=null?'<span style="color:#f5b301;font-weight:800">NO ELIGIBLE WINNER</span>':'<span class="sjpa-mut">pending</span>');
+           :(o.rolled!=null?'<span style="color:#f5b301;font-weight:800">NO ELIGIBLE RECIPIENT</span>':'<span class="sjpa-mut">pending</span>');
     var jp=(o.amount!=null)?'<span class="sjpa-amt">+'+amtSost(o.amount)+' SOST</span>'
            :(o.rolled!=null?'<span class="sjpa-mut">0 SOST paid</span> <span class="sjpa-amt">+'+amtSost(o.rolled)+' rolled over</span>':'<span class="sjpa-mut">—</span>');
     var dtdW=o.dtdWinner?'<a class="sjpa-lnk" onclick="SJP.go(\'showAddress\',\''+esc(o.dtdWinner)+'\')" title="'+esc(o.dtdWinner)+'">'+esc(short(o.dtdWinner))+'</a> ':'';
@@ -11417,11 +11417,11 @@ table.sjpa-t tr:hover td{background:rgba(57,255,20,.05)}
     if(!list.length){ body.innerHTML='<div class="sjpa-empty">No jackpot entropic selections yet.</div>'; return; }
     var totalJp=paid.reduce(function(s,o){return s+((typeof o.amount==='number')?o.amount:parseFloat(o.amount||0));},0);
     var totalDtd=list.reduce(function(s,o){return s+((o.dtd!=null)?o.dtd:0);},0);
-    var sum='<div class="sjpa-sum"><b>'+list.length+'</b> event'+(list.length>1?'s':'')+' · <b>'+paid.length+'</b> jackpot'+(paid.length!==1?'s':'')+' paid · <b>'+nowin.length+'</b> without an eligible winner (rolled over) · jackpot paid in total <b>+'+amtSost(totalJp)+' SOST</b> · reconstructed from the canonical chain'
-      +'<br><span style="font-weight:400">The NORMAL DTD column is the ordinary per-block DTD of the same block: a different Entropic Reward event with its own winner. Normal DTD paid in these blocks: '+amtSost(totalDtd)+' SOST.</span></div>';
+    var sum='<div class="sjpa-sum"><b>'+list.length+'</b> event'+(list.length>1?'s':'')+' · <b>'+paid.length+'</b> jackpot'+(paid.length!==1?'s':'')+' paid · <b>'+nowin.length+'</b> without an eligible recipient (rolled over) · jackpot paid in total <b>+'+amtSost(totalJp)+' SOST</b> · reconstructed from the canonical chain'
+      +'<br><span style="font-weight:400">The NORMAL DTD column is the ordinary per-block DTD of the same block: a different Entropic Reward event with its own recipient. Normal DTD paid in these blocks: '+amtSost(totalDtd)+' SOST.</span></div>';
     var rows=list.map(rowHtml).join('');
     body.innerHTML=sum+'<div class="sjpa-wrap"><table class="sjpa-t"><thead><tr>'+
-      '<th>BLOCK</th><th>AGE</th><th>JACKPOT WINNER</th><th>DTD JACKPOT</th><th>NORMAL DTD (same block)</th><th>JACKPOT ELIGIBLE</th><th>TX</th><th>STATUS</th>'+
+      '<th>BLOCK</th><th>AGE</th><th>JACKPOT RECIPIENT</th><th>DTD JACKPOT</th><th>NORMAL DTD (same block)</th><th>JACKPOT ELIGIBLE</th><th>TX</th><th>STATUS</th>'+
       '</tr></thead><tbody>'+rows+'</tbody></table></div>';
   }
 
@@ -11467,7 +11467,7 @@ table.sjpa-t tr:hover td{background:rgba(57,255,20,.05)}
   var card=document.getElementById("jackpotCard"); if(!card) return;
   var hint=document.createElement("div"); hint.id="jackpotHint";
   var mobile=false; try{mobile=window.matchMedia("(max-width:640px)").matches;}catch(e){}
-  hint.innerHTML='<span class="jh-hand">&#128070;</span>'+(mobile?"Tap":"Click")+" here to see jackpot info &amp; winners";
+  hint.innerHTML='<span class="jh-hand">&#128070;</span>'+(mobile?"Tap":"Click")+" here to see jackpot info &amp; recipients";
   card.appendChild(hint);
   hint.addEventListener("click",function(ev){ ev.stopPropagation();
     if(window.SJP&&typeof window.SJP.openDash==="function") window.SJP.openDash(); });
@@ -11811,7 +11811,7 @@ table.sjpa-t tr:hover td{background:rgba(57,255,20,.05)}
 <footer class="xs-foot" aria-label="Site directory"><div class="row"><span>SOST Explorer · read-only public view</span><span id="xsVisits"></span></div><div class="dir" id="xsDir"></div><details class="u-legacy-links"><summary>Previous Explorer menu (42 links)</summary><ul><li><a href="index.html">SOST EXPLORER</a></li><li><a href="casert-spec.html">ConvergenceX — memory-hard PoW</a></li><li><a href="index.html#dtd">DTD DETERMINISTIC TOKEN DISTRIBUTION</a></li><li><a href="sost-dex.html">⚛ ATOMIC SWAP DEX</a></li><li><a href="#">▶ Watch</a></li><li><a href="index.html">Home</a></li><li><a href="sost-protocol-spec.html">Layer 1</a></li><li><a href="sost-genesis.html">Genesis</a></li><li><a href="sost-technology.html">Technology</a></li><li><a href="sost-transactions.html">Transactions</a></li><li><a href="sost-gold-reserve.html">Gold model (discarded)</a></li><li><a href="sost-reference.html">Gold reference (info only)</a></li><li><a href="sost-tokenomics.html">Tokenomics</a></li><li><a href="sost-roadmap.html">Roadmap</a></li><li><a href="sost-protocol-spec.html">Protocol Spec</a></li><li><a href="sost-whitepaper.html">Whitepaper</a></li><li><a href="sost-mine.html">Mine</a></li><li><a href="sost-network-status.html">Network</a></li><li><a href="sost-decentralization.html">Decentralization</a></li><li><a href="sost-mining-calculator.html">Calculator</a></li><li><a href="sost-why-no-pools.html">Why No Pools</a></li><li><a href="sost-getting-started.html">Getting Started</a></li><li><a href="sost-quickstart.html">Quick Start</a></li><li><a href="sost-community.html">Community</a></li><li><a href="sost-foundation.html">Governance</a></li><li><a href="sost-foundation-balances.html">Governance Balances</a></li><li><a href="sost-e2e.html">E2E Protocol</a></li><li><a href="sost-gold-dex.html">Atomic Swap DEX</a></li><li><a href="sost-security.html">Security</a></li><li><a href="sost-faq.html">FAQ</a></li><li><a href="protocol-registry.html">Protocol Registry</a></li><li><a href="casert-spec.html">cASERT</a></li><li><a href="sost-explorer.html">Explorer</a></li><li><a href="sost-help.html">Help</a></li><li><a href="sost-miner-troubleshooter.html">Troubleshooter</a></li><li><a href="sost-markets.html">Markets LIVE</a></li><li><a href="sost-infrastructure.html">Infrastructure</a></li><li><a href="sost-otc.html">OTC / P2P</a></li><li><a href="sost-wallet.html">Wallet</a></li><li><a href="universe/install.html">📱 App</a></li><li><a href="sost-talk.html">SOST Talk</a></li><li><a href="sost-contact.html">Contact</a></li></ul></details></footer>
 <script>window.SOSTU_NAV_FROM_ROOT=true;window.SOSTU_SECTION='explorer'</script>
 <script src="universe/core/u-nav.js?v=er1231c"></script>
-<script src="universe/explorer-shell/x-shell.js?v=v17c-gxper"></script>
+<script src="universe/explorer-shell/x-shell.js?v=dtdr1231"></script>
 <script src="/sw-register.js?v=pwa20261118" defer></script>
 </body>
 </html>
